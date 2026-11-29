@@ -40,3 +40,12 @@ Lens files are about 1.04 GB for 9B (31 layers x 4096^2, fp16). The README says 
    it's cheap, and we need the fitting pipeline anyway for Phase 3 (refitting after fine-tuning). Use the 9B J++ lens as a robustness check.
 2. Use Qwen3.5-9B-Base with the pre-fitted J-lens and few-shot prompts. This needs no fitting, but the base model is weaker at instructed transformations.
 3. Develop on Qwen3.5-4B, which has J, J++ and R lenses pre-fitted and runs ~3x faster. Do the main runs on 9B.
+
+## Who released which lens (what "open source" covers)
+
+- **J-lens:** Anthropic released the code with the workspace paper (Gurnee et al. 2026). Most of the hosted fits are by Neuronpedia.
+- **J++ lens:** Ayonrinde & Lindsey (Anthropic Fellows). Code at `safety-research/jpp_lens`, Apache-2.0. This came after the paper.
+- **R-lens:** Blank, Bhatia & Nanda. External to Anthropic, Apache-2.0.
+- **Oracle lens:** Anthropic did not release one. Neuronpedia trained its own adapters for Qwen3.5-0.8B/2B and Qwen3.6-27B,
+  following the method in App. A.9.2 of the paper. These are reimplementations on small models, not Anthropic's oracle.
+- **Template lens:** no public release found.

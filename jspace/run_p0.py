@@ -42,6 +42,8 @@ def main():
     ap.add_argument("--max-items", type=int, default=None)
     ap.add_argument("--swap-layer-stride", type=int, default=1)
     ap.add_argument("--partners", type=int, default=2)
+    ap.add_argument("--sections", default="ABCDE", help="subset of ABCDE; E alone skips readout/swap")
+    ap.add_argument("--tag", default="")
     args = ap.parse_args()
 
     kinds = [k for k in args.lenses.split(",") if k in core.MODELS[args.model][1]]
@@ -71,6 +73,7 @@ def main():
     log("A", A)
 
     # ---------------- B. behaviour + C. readout ----------------
+    full = 'C' in args.sections or 'D' in args.sections
     country_ids = {c: core.first_token_variants(tok, c) for c, _, _ in items}
     lang_tok = {lang: core.answer_token(tok, lang) for _, _, lang in items}
     readers = kinds + ["logit"]
@@ -81,7 +84,7 @@ def main():
         ids2 = S.model.encode(p2)
         cap_end = S.model.encode(pre + " " + capital).shape[1] - 1  # last capital token
         cap_start = S.model.encode(pre).shape[1]
-        lg2, rec, _ = core.run(S, p2, record=range(L - 1))
+        lg2, rec, _ = core.run(S, p2, record=range(L - 1) if full else ())
         lg1, _, _ = core.run(S, p1)
         ans = lang_tok[lang]
         row = {
@@ -95,7 +98,7 @@ def main():
             "readout": {},
         }
         others = [c for c in country_ids if c != country]
-        for r in readers:
+        for r in (readers if full else []):
             kind = None if r == "logit" else r
             per = {"last": {"target": [], "other_hit10": []}, "cap": {"target": [], "other_hit10": []}}
             for l in range(L - 1):
@@ -133,8 +136,9 @@ def main():
         return out
 
     correct = [r for r in rows if r["two_hop_correct"]]
-    res["C_readout_all"] = summarize_readout(rows)
-    res["C_readout_correct"] = summarize_readout(correct) if correct else None
+    if full:
+        res["C_readout_all"] = summarize_readout(rows)
+        res["C_readout_correct"] = summarize_readout(correct) if correct else None
 
     # ---------------- D. swap ----------------
     pairs = []
@@ -151,7 +155,7 @@ def main():
         if a["country"] not in base_cache:
             lg, _, _ = core.run(S, two_hop(a["capital"])[0])
             base_cache[a["country"]] = lg
-    for m in methods:
+    for m in (methods if 'D' in args.sections else []):
         for l in layers:
             succ, shift = [], []
             for a, b in pairs:
@@ -174,7 +178,7 @@ def main():
                 shift.append(float((lg[tb] - lg[ta]) - (base[tb] - base[ta])))
             swap[m]["success_by_layer"].append(sum(succ) / max(len(succ), 1))
             swap[m]["logitdiff_shift_by_layer"].append(sum(shift) / max(len(shift), 1))
-        best = max(swap[m]["success_by_layer"]) if layers else None
+        best = max(swap[m]["success_by_layer"]) if layers else 0.0
         log(f"D swap {m:18s} best-layer success={best:.2f}")
     res["D_swap"] = {"n_pairs": len(pairs), "layers": layers, "methods": swap}
 
@@ -188,7 +192,7 @@ def main():
     abl_items = rows
     for band, (lo, hi) in bands.items():
         E[band] = {}
-        for mode in ("none", "topk", "random_tokens", "gaussian"):
+        for mode in ("none", "topk", "random_tokens", "gaussian", "random_tokens_matched", "gaussian_matched"):
             stats = core.AblationStats()
             out = {}
             for task in ("two_hop", "one_hop"):
@@ -207,11 +211,11 @@ def main():
                 out[task] = {"acc": sum(acc) / len(acc), "mean_logprob": sum(lp) / len(lp)}
             out["frac_sq_norm_removed"] = stats.frac_removed if mode != "none" else 0.0
             E[band][mode] = out
-            log(f"E {band:14s} {mode:14s} 2hop={out['two_hop']['acc']:.2f} 1hop={out['one_hop']['acc']:.2f} removed={out['frac_sq_norm_removed']:.3f}")
+            log(f"E {band:14s} {mode:14s} 2hop={out['two_hop']['acc']:.2f} 1hop={out['one_hop']['acc']:.2f} lp2={out['two_hop']['mean_logprob']:.2f} lp1={out['one_hop']['mean_logprob']:.2f} removed={out['frac_sq_norm_removed']:.4f}")
     res["E_ablation"] = {"bands": {k: list(v) for k, v in bands.items()}, "results": E}
 
     os.makedirs(args.out, exist_ok=True)
-    path = os.path.join(args.out, f"{args.model}.json")
+    path = os.path.join(args.out, f"{args.model}{args.tag}.json")
     with open(path, "w") as f:
         json.dump(res, f, indent=1)
     log("wrote", path, f"total {time.time()-t0:.0f}s")

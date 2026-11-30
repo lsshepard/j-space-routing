@@ -24,7 +24,7 @@ python -c "import torch,transformers;print('torch',torch.__version__,'tf',transf
 echo "SETUP_DONE $(date -u)"
 
 for m in ${MODELS:-llama3.1-8b-it qwen3.5-4b}; do
-  timeout 5400 python -m jspace.run_p0 --model "$m" --out "$OUT" || echo "FAILED $m"
+  timeout 5400 python -m jspace.run_p0 --model "$m" --out "$OUT" ${RUN_ARGS:-} || echo "FAILED $m"
   rm -rf ~/.cache/huggingface/hub/models--*  # free disk between models
 done
 echo "ALL_DONE $(date -u)"

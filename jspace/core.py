@@ -255,31 +255,74 @@ def ablate_topk_fn(S: Setup, layer: int, kind: str, k: int, spare: torch.Tensor 
     mode="random_tokens": J-lens vectors of k random vocabulary tokens
         (same direction distribution, not targeted at current content).
     mode="gaussian": k isotropic random directions.
+
+    Norm-matched controls (per position, the removed squared norm is matched to
+    what the top-k J-space ablation removes at that position and layer):
+    mode="random_tokens_matched": project out a growing prefix of up to
+        ``max_random`` random-token J-lens vectors until the removed squared norm
+        reaches the top-k target (a projection, like the real ablation).
+    mode="gaussian_matched": subtract a perturbation of exactly the top-k
+        removal's norm along a random direction (not a projection).
     """
     gen = torch.Generator(device="cpu").manual_seed(seed * 1000 + layer)
+    max_random = 256
+
+    def project(V, x):
+        Q, _ = torch.linalg.qr(V.transpose(1, 2))  # [seq, d, k]
+        return torch.einsum("sdk,sk->sd", Q, torch.einsum("sdk,sd->sk", Q, x))
+
+    def topk_proj(x):
+        seq, d = x.shape
+        lg = lens_logits(S, x, layer, kind)  # [seq, vocab]
+        if spare is not None:
+            lg.scatter_(1, spare[:seq].to(lg.device), float("-inf"))
+        chosen = lg.topk(k, dim=-1).indices  # [seq, k]
+        V = lens_vectors(S, layer, chosen.reshape(-1), kind).reshape(seq, k, d)
+        return project(V, x)
 
     def fn(h):
         x = h[0].float()  # [seq, d]
         seq, d = x.shape
         if mode == "topk":
-            lg = lens_logits(S, x, layer, kind)  # [seq, vocab]
-            if spare is not None:
-                lg.scatter_(1, spare[:seq].to(lg.device), float("-inf"))
-            chosen = lg.topk(k, dim=-1).indices  # [seq, k]
-            V = lens_vectors(S, layer, chosen.reshape(-1), kind).reshape(seq, k, d)
+            proj = topk_proj(x)
         elif mode == "random_tokens":
             ids = torch.randint(0, S.W_U.shape[0], (seq * k,), generator=gen)
             V = lens_vectors(S, layer, ids.to(S.device), kind).reshape(seq, k, d)
+            proj = project(V, x)
         elif mode == "gaussian":
-            V = torch.randn(seq, k, d, generator=gen).to(x.device)
+            proj = project(torch.randn(seq, k, d, generator=gen).to(x.device), x)
+        elif mode == "random_tokens_matched":
+            target = (topk_proj(x) ** 2).sum(-1)  # [seq]
+            ids = torch.randint(0, S.W_U.shape[0], (seq * max_random,), generator=gen)
+            V = lens_vectors(S, layer, ids.to(S.device), kind).reshape(seq, max_random, d)
+            Q, _ = torch.linalg.qr(V.transpose(1, 2))  # [seq, d, m]
+            c = torch.einsum("sdk,sd->sk", Q, x)  # coords on orthonormal basis
+            e = c**2
+            cum = e.cumsum(-1)  # removed energy for each prefix length
+            n_full = (cum < target[:, None]).sum(-1)  # components removed fully
+            idx = torch.arange(max_random, device=x.device)[None]
+            mask = (idx < n_full[:, None]).float()
+            # remove only the fraction of the next component needed to hit the
+            # target exactly (so removed energy == target, not overshooting)
+            prev = torch.where(n_full > 0, cum.gather(-1, (n_full - 1).clamp(min=0)[:, None])[:, 0],
+                               torch.zeros_like(target))
+            nxt = n_full.clamp(max=max_random - 1)
+            e_next = e.gather(-1, nxt[:, None])[:, 0].clamp(min=1e-12)
+            frac = ((target - prev).clamp(min=0) / e_next).clamp(max=1.0).sqrt()
+            frac = torch.where(n_full < max_random, frac, torch.zeros_like(frac))
+            mask = mask + (idx == nxt[:, None]).float() * frac[:, None] * (n_full < max_random).float()[:, None]
+            proj = torch.einsum("sdk,sk->sd", Q, c * mask)
+        elif mode == "gaussian_matched":
+            target = (topk_proj(x) ** 2).sum(-1).sqrt()  # [seq]
+            u = torch.randn(seq, d, generator=gen).to(x.device)
+            u = u / u.norm(dim=-1, keepdim=True)
+            proj = u * target[:, None]
         else:
             raise ValueError(mode)
-        Q, _ = torch.linalg.qr(V.transpose(1, 2))  # [seq, d, k]
-        proj = torch.einsum("sdk,sk->sd", Q, torch.einsum("sdk,sd->sk", Q, x))
         proj[0] = 0.0  # leave the first (attention-sink) position untouched
         if stats is not None:
-            stats.removed_sq += float((proj**2).sum())
-            stats.total_sq += float((x**2).sum())
+            stats.removed_sq += float((proj[1:] ** 2).sum())
+            stats.total_sq += float((x[1:] ** 2).sum())
         h2 = h.clone()
         h2[0] = (x - proj).to(h.dtype)
         return h2

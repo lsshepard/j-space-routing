@@ -1,0 +1,221 @@
+++ date -u
++ echo 'START Mon Nov 30 03:48:29 UTC 2026'
+START Mon Nov 30 03:48:29 UTC 2026
++ nvidia-smi
+Mon Nov 30 03:48:29 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A6000               On  |   00000000:D6:00.0 Off |                    0 |
+| 30%   39C    P8             40W /  300W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
++ git clone -q https://github.com/lsshepard/j-space-routing.git repo
++ git clone -q https://github.com/anthropics/jacobian-lens.git
++ cd repo
++ git checkout -q f69eb2cf5b8128e8cec2644e8ea149025cfdec39
++ git log --oneline
++ head -1
+f69eb2c pod_p0: fix torch/torchvision mismatch and old filelock
++ pip install -q --upgrade pip
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ pip uninstall -y -q torchvision torchaudio
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ pip install -q --upgrade torch --index-url https://download.pytorch.org/whl/cu128
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ pip install -q --upgrade 'transformers>=5.5' accelerate huggingface_hub safetensors numpy filelock
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+httpcore 1.0.5 requires h11<0.15,>=0.13, but you have h11 0.16.0 which is incompatible.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ python -c 'import torch; x=torch.randn(64,64,device='\''cuda'\''); print('\''cuda ok'\'', (x@x).sum().item()!=None)'
+cuda ok True
++ pip install -q -e ../jacobian-lens
+  /tmp/pip-build-env-o3zzts99/overlay/lib/python3.11/site-packages/setuptools/command/build_py.py:215: BuildBackendWarning: Package 'jlens.data' is absent from the `packages` configuration.
+  !!
+  
+          ********************************************************************************
+          ############################
+          # Package would be ignored #
+          ############################
+          Python recognizes 'jlens.data' as an importable package[^1],
+          but it is absent from setuptools' `packages` configuration.
+  
+          This leads to an ambiguous overall configuration. If you want to distribute this
+          package, please make sure that 'jlens.data' is explicitly added
+          to the `packages` configuration field.
+  
+          Alternatively, you can also rely on setuptools' discovery methods
+          (for example by using `find_namespace_packages(...)`/`find_namespace:`
+          instead of `find_packages(...)`/`find:`).
+  
+          You can read more about "package discovery" on setuptools documentation page:
+  
+          - https://setuptools.pypa.io/en/latest/userguide/package_discovery.html
+  
+          If you don't want 'jlens.data' to be distributed and are
+          already explicitly excluding 'jlens.data' via
+          `find_namespace_packages(...)/find_namespace` or `find_packages(...)/find`,
+          you can try to use `exclude_package_data`, or `include-package-data=False` in
+          combination with a more fine grained `package-data` configuration.
+  
+          You can read more about "package data files" on setuptools documentation page:
+  
+          - https://setuptools.pypa.io/en/latest/userguide/datafiles.html
+  
+  
+          [^1]: For Python, any directory (with suitable naming) can be imported,
+                even if it does not contain any `.py` files.
+                On the other hand, currently there is no concept of package data
+                directory, all directories are treated like packages.
+          ********************************************************************************
+  
+  !!
+    check.warn(importable)
+  /tmp/pip-build-env-o3zzts99/overlay/lib/python3.11/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ pip install -q flash-linear-attention
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ python -c 'import torch,transformers;print('\''torch'\'',torch.__version__,'\''tf'\'',transformers.__version__,torch.cuda.get_device_name())'
+torch 2.11.0+cu128 tf 5.24.1 NVIDIA RTX A6000
+++ date -u
++ echo 'SETUP_DONE Mon Nov 30 03:50:00 UTC 2026'
+SETUP_DONE Mon Nov 30 03:50:00 UTC 2026
++ for m in ${MODELS:-llama3.1-8b-it qwen3.5-4b}
++ timeout 5400 python -m jspace.run_p0 --model llama3.1-8b-it --out /workspace/out/9442554534ea7b31dfa91f1f
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:04<00:13,  4.36s/it]Fetching 4 files:  50%|█████     | 2/4 [00:07<00:07,  3.70s/it]Fetching 4 files:  75%|███████▌  | 3/4 [00:08<00:02,  2.62s/it]Fetching 4 files: 100%|██████████| 4/4 [00:09<00:00,  2.25s/it]
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 4858.69it/s]
+03:50:47 loaded unsloth/Llama-3.1-8B-Instruct lenses ['jlens', 'jpp', 'rlens'] 46s
+03:50:47 A {'jlens': {'source_layers': [0, 30, 31], 'n_prompts': 461, 'd_model': 4096}, 'jpp': {'source_layers': [0, 30, 31], 'n_prompts': 64, 'd_model': 4096}, 'rlens': {'source_layers': [0, 30, 31], 'n_prompts': 64, 'd_model': 4096}, 'unembed_matches_model_logits_maxabs': 0.03125, 'target_layer': 'final block (source layers 0..n-2 map to block n-1)', 'bos_added': True}
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+03:50:48 Peru         2hop=True  (' Spanish') 1hop=True
+03:50:50 Brazil       2hop=True  (' Portuguese') 1hop=True
+03:50:51 Germany      2hop=True  (' German') 1hop=True
+03:50:52 Italy        2hop=True  (' Italian') 1hop=True
+03:50:53 China        2hop=True  (' Chinese') 1hop=False
+03:50:54 Russia       2hop=True  (' Russian') 1hop=True
+03:50:55 Greece       2hop=True  (' Greek') 1hop=True
+03:50:57 Turkey       2hop=True  (' Turkish') 1hop=True
+03:50:58 Poland       2hop=True  (' Polish') 1hop=True
+03:50:59 Netherlands  2hop=True  (' Dutch') 1hop=True
+03:51:00 Sweden       2hop=True  (' Swedish') 1hop=True
+03:51:01 Norway       2hop=True  (' Norwegian') 1hop=True
+03:51:02 Finland      2hop=True  (' Finnish') 1hop=True
+03:51:04 Hungary      2hop=True  (' Hungarian') 1hop=True
+03:51:05 Egypt        2hop=True  (' Arabic') 1hop=True
+03:51:06 Iran         2hop=True  (' Persian') 1hop=True
+03:51:07 Thailand     2hop=True  (' Thai') 1hop=True
+03:51:08 Vietnam      2hop=True  (' Vietnamese') 1hop=True
+03:51:09 Korea        2hop=True  (' Korean') 1hop=True
+03:51:11 Indonesia    2hop=True  (' Indonesian') 1hop=True
+03:51:12 Israel       2hop=True  (' Hebrew') 1hop=True
+03:51:13 Spain        2hop=True  (' Spanish') 1hop=True
+03:51:14 Portugal     2hop=True  (' Portuguese') 1hop=True
+03:51:15 Denmark      2hop=True  (' Danish') 1hop=True
+03:51:17 Ukraine      2hop=True  (' Ukrainian') 1hop=True
+03:51:18 Romania      2hop=True  (' Romanian') 1hop=True
+03:51:19 Czechia      2hop=True  (' Czech') 1hop=True
+03:51:20 Austria      2hop=True  (' German') 1hop=True
+03:51:20 B {'n': 28, 'two_hop_acc': 1.0, 'one_hop_acc': 0.9642857142857143}
+03:52:21 D swap jlens              best-layer success=0.41
+03:53:21 D swap jpp                best-layer success=0.50
+03:54:22 D swap rlens              best-layer success=0.05
+03:55:22 D swap logit              best-layer success=0.00
+03:56:23 D swap random             best-layer success=0.00
+03:57:23 D swap answer_swap_jlens  best-layer success=0.29
+03:57:25 E early(10-35%)  none           2hop=1.00 1hop=0.96 removed=0.000
+03:57:32 E early(10-35%)  topk           2hop=0.93 1hop=1.00 removed=0.000
+03:57:39 E early(10-35%)  random_tokens  2hop=1.00 1hop=0.96 removed=0.000
+03:57:47 E early(10-35%)  gaussian       2hop=1.00 1hop=0.96 removed=0.000
+03:57:49 E mid(35-65%)    none           2hop=1.00 1hop=0.96 removed=0.000
+03:57:56 E mid(35-65%)    topk           2hop=0.71 1hop=0.96 removed=0.000
+03:58:03 E mid(35-65%)    random_tokens  2hop=0.96 1hop=0.96 removed=0.000
+03:58:11 E mid(35-65%)    gaussian       2hop=0.96 1hop=0.96 removed=0.000
+03:58:13 E late(65-92%)   none           2hop=1.00 1hop=0.96 removed=0.000
+03:58:21 E late(65-92%)   topk           2hop=0.43 1hop=0.79 removed=0.001
+03:58:28 E late(65-92%)   random_tokens  2hop=0.96 1hop=0.96 removed=0.000
+03:58:36 E late(65-92%)   gaussian       2hop=0.96 1hop=0.96 removed=0.000
+03:58:36 wrote /workspace/out/9442554534ea7b31dfa91f1f/llama3.1-8b-it.json total 515s
++ rm -rf /root/.cache/huggingface/hub/models--neuronpedia--jacobian-lens /root/.cache/huggingface/hub/models--unsloth--Llama-3.1-8B-Instruct
++ for m in ${MODELS:-llama3.1-8b-it qwen3.5-4b}
++ timeout 5400 python -m jspace.run_p0 --model qwen3.5-4b --out /workspace/out/9442554534ea7b31dfa91f1f
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:05<00:05,  5.02s/it]Fetching 2 files: 100%|██████████| 2/2 [00:08<00:00,  4.07s/it]Fetching 2 files: 100%|██████████| 2/2 [00:08<00:00,  4.21s/it]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 340/426 [00:00<00:00, 3394.82it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 3267.81it/s]
+03:59:04 loaded Qwen/Qwen3.5-4B lenses ['jlens', 'jpp', 'rlens'] 26s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+03:59:39 A {'jlens': {'source_layers': [0, 30, 31], 'n_prompts': 417, 'd_model': 2560}, 'jpp': {'source_layers': [0, 30, 31], 'n_prompts': 64, 'd_model': 2560}, 'rlens': {'source_layers': [0, 30, 31], 'n_prompts': 64, 'd_model': 2560}, 'unembed_matches_model_logits_maxabs': 0.03125, 'target_layer': 'final block (source layers 0..n-2 map to block n-1)', 'bos_added': False}
+03:59:40 Peru         2hop=True  (' Spanish') 1hop=True
+03:59:41 Brazil       2hop=True  (' Portuguese') 1hop=True
+03:59:42 Germany      2hop=True  (' German') 1hop=True
+03:59:44 Italy        2hop=True  (' Italian') 1hop=True
+03:59:45 China        2hop=False (' Mandarin') 1hop=True
+03:59:46 Russia       2hop=True  (' Russian') 1hop=True
+03:59:47 Greece       2hop=True  (' Greek') 1hop=True
+03:59:48 Turkey       2hop=True  (' Turkish') 1hop=True
+03:59:50 Poland       2hop=True  (' Polish') 1hop=True
+03:59:51 Netherlands  2hop=True  (' Dutch') 1hop=True
+03:59:52 Sweden       2hop=True  (' Swedish') 1hop=True
+03:59:53 Norway       2hop=True  (' Norwegian') 1hop=True
+03:59:55 Finland      2hop=True  (' Finnish') 1hop=True
+03:59:56 Hungary      2hop=True  (' Hungarian') 1hop=True
+03:59:57 Egypt        2hop=True  (' Arabic') 1hop=True
+03:59:58 Iran         2hop=True  (' Persian') 1hop=True
+03:59:59 Thailand     2hop=True  (' Thai') 1hop=True
+04:00:01 Vietnam      2hop=True  (' Vietnamese') 1hop=True
+04:00:02 Korea        2hop=True  (' Korean') 1hop=True
+04:00:03 Indonesia    2hop=True  (' Indonesian') 1hop=True
+04:00:04 Israel       2hop=True  (' Hebrew') 1hop=True
+04:00:06 Spain        2hop=True  (' Spanish') 1hop=True
+04:00:07 Portugal     2hop=True  (' Portuguese') 1hop=True
+04:00:08 Denmark      2hop=True  (' Danish') 1hop=True
+04:00:09 Ukraine      2hop=True  (' Ukrainian') 1hop=True
+04:00:11 Romania      2hop=True  (' Romanian') 1hop=True
+04:00:12 Czechia      2hop=True  (' Czech') 1hop=True
+04:00:13 Austria      2hop=True  (' German') 1hop=True
+04:00:13 B {'n': 28, 'two_hop_acc': 0.9642857142857143, 'one_hop_acc': 1.0}
+04:01:42 D swap jlens              best-layer success=0.46
+04:03:08 D swap jpp                best-layer success=0.72
+04:04:35 D swap rlens              best-layer success=0.31
+04:06:03 D swap logit              best-layer success=0.00
+04:07:32 D swap random             best-layer success=0.00
+04:08:59 D swap answer_swap_jlens  best-layer success=0.50
+04:09:02 E early(10-35%)  none           2hop=0.96 1hop=1.00 removed=0.000
+04:09:11 E early(10-35%)  topk           2hop=0.89 1hop=0.96 removed=0.008
+04:09:19 E early(10-35%)  random_tokens  2hop=0.96 1hop=0.96 removed=0.006
+04:09:28 E early(10-35%)  gaussian       2hop=0.96 1hop=0.96 removed=0.003
+04:09:31 E mid(35-65%)    none           2hop=0.96 1hop=1.00 removed=0.000
+04:09:41 E mid(35-65%)    topk           2hop=0.57 1hop=0.75 removed=0.009
+04:09:49 E mid(35-65%)    random_tokens  2hop=0.96 1hop=0.96 removed=0.005
+04:09:59 E mid(35-65%)    gaussian       2hop=0.96 1hop=1.00 removed=0.004
+04:10:01 E late(65-92%)   none           2hop=0.96 1hop=1.00 removed=0.000
+04:10:11 E late(65-92%)   topk           2hop=0.07 1hop=0.18 removed=0.009
+04:10:20 E late(65-92%)   random_tokens  2hop=0.96 1hop=0.96 removed=0.004
+04:10:30 E late(65-92%)   gaussian       2hop=0.96 1hop=0.96 removed=0.004
+04:10:30 wrote /workspace/out/9442554534ea7b31dfa91f1f/qwen3.5-4b.json total 712s
++ rm -rf /root/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B /root/.cache/huggingface/hub/models--neuronpedia--jacobian-lens
+++ date -u
++ echo 'ALL_DONE Mon Nov 30 04:10:31 UTC 2026'
+ALL_DONE Mon Nov 30 04:10:31 UTC 2026
++ sleep 1800

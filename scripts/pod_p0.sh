@@ -14,7 +14,10 @@ git clone -q https://github.com/lsshepard/j-space-routing.git repo
 git clone -q https://github.com/anthropics/jacobian-lens.git
 cd repo && git checkout -q "${BRANCH:-claude/sharp-carson-6cnvvs}" && git log --oneline | head -1
 pip install -q --upgrade pip
-pip install -q --upgrade torch "transformers>=5.5" accelerate huggingface_hub safetensors numpy
+pip uninstall -y -q torchvision torchaudio
+pip install -q --upgrade torch --index-url https://download.pytorch.org/whl/cu128
+pip install -q --upgrade "transformers>=5.5" accelerate huggingface_hub safetensors numpy filelock
+python -c "import torch; x=torch.randn(64,64,device='cuda'); print('cuda ok', (x@x).sum().item()!=None)" || { echo "CUDA_BROKEN"; }
 pip install -q -e ../jacobian-lens
 pip install -q flash-linear-attention || echo "fla install failed (fallback kernels)"
 python -c "import torch,transformers;print('torch',torch.__version__,'tf',transformers.__version__,torch.cuda.get_device_name())"

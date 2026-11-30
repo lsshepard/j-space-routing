@@ -132,3 +132,13 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 18:16:53 swap 375/531 F2 T_letter Denmark: mean jlens shift=3.05 (916s)
 18:17:58 swap 400/531 F2 T_letter Argentina: mean jlens shift=1.91 (981s)
 18:19:06 swap 425/531 F2 T_letter Iceland: mean jlens shift=3.53 (1049s)
+18:20:14 swap 450/531 F2 T_letter Lithuania: mean jlens shift=0.77 (1117s)
+18:21:21 swap 475/531 F2 T_letter Georgia: mean jlens shift=0.26 (1184s)
+18:22:29 swap 500/531 F2 T_letter Philippines: mean jlens shift=2.67 (1252s)
+18:23:36 swap 525/531 F2 T_letter Cambodia: mean jlens shift=4.20 (1319s)
+18:23:50 done 531 prompts
++ rm -rf /root/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B /root/.cache/huggingface/hub/models--neuronpedia--jacobian-lens
+++ date -u
++ echo 'ALL_DONE Mon Nov 30 18:23:51 UTC 2026'
+ALL_DONE Mon Nov 30 18:23:51 UTC 2026
++ sleep 7200

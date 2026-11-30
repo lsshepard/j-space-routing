@@ -115,3 +115,29 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 17:59:39 clean 500/531
 17:59:42 swap 0/531 F1 N Spanish: mean jlens shift=-0.59 (2s)
 18:00:28 swap 25/531 F1 A Polish: mean jlens shift=0.06 (49s)
+18:01:21 swap 50/531 F1 R Portuguese: mean jlens shift=1.49 (101s)
+18:02:16 swap 75/531 F1 T German: mean jlens shift=4.62 (156s)
+18:03:08 swap 100/531 F1 N French: mean jlens shift=1.86 (208s)
+18:04:00 swap 125/531 F1 A Swedish: mean jlens shift=1.57 (260s)
+18:04:54 swap 150/531 F1 R Dutch: mean jlens shift=1.28 (314s)
+18:05:44 swap 175/531 F1 T Italian: mean jlens shift=-0.39 (364s)
+18:06:35 swap 200/531 F1 N German: mean jlens shift=0.16 (415s)
+18:07:27 swap 225/531 F1 A Spanish: mean jlens shift=0.50 (467s)
+18:08:19 swap 250/531 F1 R Polish: mean jlens shift=1.44 (519s)
+18:09:12 swap 275/531 F2 T_letter Italy: mean jlens shift=15.71 (572s)
+18:10:03 swap 300/531 F2 T_letter Poland: mean jlens shift=2.02 (623s)
+18:10:54 swap 325/531 F2 T_letter Hungary: mean jlens shift=7.14 (674s)
+18:11:45 swap 350/531 F2 T_letter Korea: mean jlens shift=0.08 (725s)
+18:12:36 swap 375/531 F2 T_letter Denmark: mean jlens shift=10.09 (777s)
+18:13:26 swap 400/531 F2 T_letter Argentina: mean jlens shift=0.72 (826s)
+18:14:17 swap 425/531 F2 T_letter Iceland: mean jlens shift=0.69 (878s)
+18:15:09 swap 450/531 F2 T_letter Lithuania: mean jlens shift=0.34 (930s)
+18:16:01 swap 475/531 F2 T_letter Georgia: mean jlens shift=-0.08 (981s)
+18:16:53 swap 500/531 F2 T_letter Philippines: mean jlens shift=0.09 (1033s)
+18:17:45 swap 525/531 F2 T_letter Cambodia: mean jlens shift=7.17 (1085s)
+18:17:55 done 531 prompts
++ rm -rf /root/.cache/huggingface/hub/models--neuronpedia--jacobian-lens /root/.cache/huggingface/hub/models--unsloth--Llama-3.1-8B-Instruct
+++ date -u
++ echo 'ALL_DONE Mon Nov 30 18:17:56 UTC 2026'
+ALL_DONE Mon Nov 30 18:17:56 UTC 2026
++ sleep 7200

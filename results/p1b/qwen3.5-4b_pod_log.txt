@@ -110,3 +110,25 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
 18:01:06 clean 0/531
 18:01:12 clean 100/531
+18:01:18 clean 200/531
+18:01:24 clean 300/531
+18:01:30 clean 400/531
+18:01:35 clean 500/531
+18:01:39 swap 0/531 F1 N Spanish: mean jlens shift=-0.31 (2s)
+18:02:31 swap 25/531 F1 A Polish: mean jlens shift=-0.00 (54s)
+18:03:29 swap 50/531 F1 R Portuguese: mean jlens shift=2.76 (112s)
+18:04:29 swap 75/531 F1 T German: mean jlens shift=6.92 (172s)
+18:05:28 swap 100/531 F1 N French: mean jlens shift=0.88 (231s)
+18:06:26 swap 125/531 F1 A Swedish: mean jlens shift=0.86 (289s)
+18:07:25 swap 150/531 F1 R Dutch: mean jlens shift=4.79 (348s)
+18:08:21 swap 175/531 F1 T Italian: mean jlens shift=10.26 (404s)
+18:09:17 swap 200/531 F1 N German: mean jlens shift=0.59 (460s)
+18:10:16 swap 225/531 F1 A Spanish: mean jlens shift=2.63 (519s)
+18:11:14 swap 250/531 F1 R Polish: mean jlens shift=-0.10 (577s)
+18:12:22 swap 275/531 F2 T_letter Italy: mean jlens shift=7.19 (645s)
+18:13:29 swap 300/531 F2 T_letter Poland: mean jlens shift=2.10 (712s)
+18:14:37 swap 325/531 F2 T_letter Hungary: mean jlens shift=4.32 (780s)
+18:15:45 swap 350/531 F2 T_letter Korea: mean jlens shift=1.61 (848s)
+18:16:53 swap 375/531 F2 T_letter Denmark: mean jlens shift=3.05 (916s)
+18:17:58 swap 400/531 F2 T_letter Argentina: mean jlens shift=1.91 (981s)
+18:19:06 swap 425/531 F2 T_letter Iceland: mean jlens shift=3.53 (1049s)

@@ -1,0 +1,12 @@
+total 3516
+drwxr-xr-x 2 root root    4096 Nov 30 07:40 .
+drwxr-xr-x 4 root root    4096 Nov 30 07:40 ..
+-rw-r--r-- 1 root root 3575657 Nov 30 07:40 llama3.1-8b-it.jsonl
+-rw-r--r-- 1 root root   13286 Nov 30 07:40 llama3.1-8b-it_neutral.json
+07:33:29 interv 450/531 F2 T_letter Lithuania: cue:jlens drop=0.00 abl=-0.03 vs -0.00
+07:35:34 interv 475/531 F2 T_letter Georgia: cue:jlens drop=-0.00 abl=-0.03 vs -0.01
+07:37:39 interv 500/531 F2 T_letter Philippines: cue:jlens drop=-0.00 abl=-0.06 vs 0.03
+07:39:44 interv 525/531 F2 T_letter Cambodia: cue:jlens drop=0.01 abl=0.37 vs -0.05
+07:40:17 done 531 prompts
+
+[exited with code 0]

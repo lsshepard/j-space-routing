@@ -77,11 +77,52 @@ The controls work: both conditions remove the same 1.0% of residual energy per p
 
 ## 5. Qwen3.5-4B (replication; does not count towards the decision)
 
-_Pending: the first Qwen pod's results were lost (see Deviations in the pre-registration), and it is being re-run._
+Qwen is much less saturated than Llama, and it shows the predicted pattern clearly. Run with the identical pre-registered analysis, the J-lens X-swap at the cue gives **SUPPORTED for both families**.
+
+**Effects by arm** (log-prob drop in nats; 95% CI):
+
+| Family | Units | N | A | R | T | Answer-swap (T) |
+|---|---|---|---|---|---|---|
+| F1 | 64 (all) | +0.01 [−0.00, +0.03] | +0.76 [+0.35, +1.25] | +0.95 [+0.56, +1.41] | **+1.37 [+0.93, +1.88]** | +0.20 [+0.12, +0.31] |
+| F1 | 17 (correct in N, R, T) | +0.01 | +0.03 | +0.61 | **+1.09** | +0.19 |
+| F2 | 55 (all) | +0.45 [+0.28, +0.63] | — | +0.92 [+0.54, +1.35] | **+1.41 [+0.86, +2.01]** | +0.83 [+0.39, +1.37] |
+| F2 | 49 (correct) | +0.46 | — | +0.93 | **+1.50** | +0.87 |
+
+**Contrasts** (all units, cue position):
+
+| Contrast | F1 | F2 |
+|---|---|---|
+| T − N | +1.36 [+0.92, +1.86], Holm p < 0.001 | +0.96 [+0.52, +1.48], Holm p < 0.001 |
+| R − N | +0.94 [+0.55, +1.40] | +0.47 [+0.20, +0.79] |
+| T − R | +0.42 [+0.21, +0.62] | +0.49 [+0.15, +0.86] |
+| X-swap minus answer-swap (T arm) | +1.17 [+0.76, +1.63] | +0.61 [+0.23, +1.00] |
+| A − R | −0.19 [−0.42, +0.01] | — |
+
+In the correct-only F1 subset, A − R is −0.57 [−0.91, −0.26], which meets the A < R prediction.
+
+**What this shows:**
+- **The ordering N ≈ A < R < T holds** (A ≈ N in the correct-only subset), and it holds for both families.
+- **The controls stay at zero:** logit-lens and random-direction swaps.
+- **The X-swap clearly beats the answer-swap.** That argues against "the cue already encodes the answer" as a full explanation.
+- **J-lens is the strongest swap direction on Qwen.** R-lens comes second and J++ is weaker. This is the reverse of Phase 0's two-hop ranking, so lens choice matters.
+- **Final-token swaps do nothing in either model.** The routing happens at the cue, not at the read-out position.
+
+**Confidence check:**
+- **F2 is the clean case.** R and T arms are equally confident (median clean log-prob −0.03 and −0.07), yet T is hurt more. N is *less* confident (−0.39) but hurt *less*, so headroom cannot explain the ordering.
+- **F1's T arm is the weak spot.** Qwen mostly fails the endonym task: accuracy 0.27, median log-prob −1.7. The all-units F1 T effect is therefore partly headroom. The correct-only subset (n = 17) keeps the same ordering.
+
+**Other measures:**
+- **T_letter** is excluded by the pre-registered rule (accuracy 0.13).
+- **Ablation:**
+  - F2 fits H: R, T_latent and T_instr ≈ +1.0 to +1.2 net of the control, against N at +0.56.
+  - F1 is uninformative: N comes out negative, and T is dominated by the control (both remove about 5 nats).
+- **The exploratory clamp** is uninterpretable again: the patch drops are about 0.
+
+**Overall: model disagreement.** Qwen supports H strongly. Llama shows the same *direction*, but the effect is roughly 20–30× smaller, and we attribute most of that to ceiling saturation (§2). Phase 0 already flagged Qwen as leaky under ablation, so neither model alone is the full answer.
 
 ## 6. Recommendation for Phase 2
 
-Do **not** scale to 8–10 families with this measure. Fix the sensitivity first (a cheap Phase 1b on the same stimuli):
+On Qwen, the measure works and shows the predicted N ≈ A < R < T pattern. On Llama, the main pre-registered model, it is nearly blind. Before scaling to 8–10 families, fix the sensitivity, so that Llama can confirm or refute the Qwen pattern. This is a cheap Phase 1b on the same stimuli, about $1–2:
 
 1. **Score swaps with a metric that has headroom.**
    - Primary: the logit-difference shift towards the partner, defined for **every** arm, including N (for N, use the partner's would-be answer token).

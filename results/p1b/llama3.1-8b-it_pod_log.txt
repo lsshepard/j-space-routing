@@ -1,0 +1,117 @@
+++ date -u
++ echo 'START Mon Nov 30 17:56:58 UTC 2026'
+START Mon Nov 30 17:56:58 UTC 2026
++ nvidia-smi
+Mon Nov 30 17:56:58 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     On  |   00000000:52:00.0 Off |                    0 |
+|  0%   38C    P8             37W /  300W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
++ git clone -q https://github.com/lsshepard/j-space-routing.git repo
++ git clone -q https://github.com/anthropics/jacobian-lens.git
++ cd repo
++ git checkout -q 78e66557c9df2999838c88813d376ca8b2fc3887
++ git log --oneline
++ head -1
+78e6655 Phase 1b: pre-registration, runner and analysis (freeze)
++ pip install -q --upgrade pip
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ pip uninstall -y -q torchvision torchaudio
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ pip install -q --upgrade torch --index-url https://download.pytorch.org/whl/cu128
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ pip install -q --upgrade 'transformers>=5.5' accelerate huggingface_hub safetensors numpy filelock
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+httpcore 1.0.5 requires h11<0.15,>=0.13, but you have h11 0.16.0 which is incompatible.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ python -c 'import torch; x=torch.randn(64,64,device='\''cuda'\''); print('\''cuda ok'\'', (x@x).sum().item()!=None)'
+cuda ok True
++ pip install -q -e ../jacobian-lens
+  /tmp/pip-build-env-pp74vm2p/overlay/lib/python3.11/site-packages/setuptools/command/build_py.py:215: BuildBackendWarning: Package 'jlens.data' is absent from the `packages` configuration.
+  !!
+  
+          ********************************************************************************
+          ############################
+          # Package would be ignored #
+          ############################
+          Python recognizes 'jlens.data' as an importable package[^1],
+          but it is absent from setuptools' `packages` configuration.
+  
+          This leads to an ambiguous overall configuration. If you want to distribute this
+          package, please make sure that 'jlens.data' is explicitly added
+          to the `packages` configuration field.
+  
+          Alternatively, you can also rely on setuptools' discovery methods
+          (for example by using `find_namespace_packages(...)`/`find_namespace:`
+          instead of `find_packages(...)`/`find:`).
+  
+          You can read more about "package discovery" on setuptools documentation page:
+  
+          - https://setuptools.pypa.io/en/latest/userguide/package_discovery.html
+  
+          If you don't want 'jlens.data' to be distributed and are
+          already explicitly excluding 'jlens.data' via
+          `find_namespace_packages(...)/find_namespace` or `find_packages(...)/find`,
+          you can try to use `exclude_package_data`, or `include-package-data=False` in
+          combination with a more fine grained `package-data` configuration.
+  
+          You can read more about "package data files" on setuptools documentation page:
+  
+          - https://setuptools.pypa.io/en/latest/userguide/datafiles.html
+  
+  
+          [^1]: For Python, any directory (with suitable naming) can be imported,
+                even if it does not contain any `.py` files.
+                On the other hand, currently there is no concept of package data
+                directory, all directories are treated like packages.
+          ********************************************************************************
+  
+  !!
+    check.warn(importable)
+  /tmp/pip-build-env-pp74vm2p/overlay/lib/python3.11/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ pip install -q flash-linear-attention
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ python -c 'import torch,transformers;print('\''torch'\'',torch.__version__,'\''tf'\'',transformers.__version__,torch.cuda.get_device_name())'
+torch 2.11.0+cu128 tf 5.24.1 NVIDIA A40
+++ date -u
++ echo 'SETUP_DONE Mon Nov 30 17:58:54 UTC 2026'
+SETUP_DONE Mon Nov 30 17:58:54 UTC 2026
++ for m in ${MODELS:-llama3.1-8b-it qwen3.5-4b}
++ timeout 30000 python -m jspace.run_p1b --model llama3.1-8b-it --out /workspace/out/9442554534ea7b31dfa91f1f
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:03<00:09,  3.22s/it]Fetching 4 files:  50%|█████     | 2/4 [00:07<00:07,  3.58s/it]Fetching 4 files:  75%|███████▌  | 3/4 [00:09<00:03,  3.27s/it]Fetching 4 files: 100%|██████████| 4/4 [00:10<00:00,  2.03s/it]Fetching 4 files: 100%|██████████| 4/4 [00:10<00:00,  2.52s/it]
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 4652.95it/s]
+17:59:18 loaded unsloth/Llama-3.1-8B-Instruct swap layers [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+17:59:18 clean 0/531
+17:59:23 clean 100/531
+17:59:27 clean 200/531
+17:59:31 clean 300/531
+17:59:35 clean 400/531
+17:59:39 clean 500/531
+17:59:42 swap 0/531 F1 N Spanish: mean jlens shift=-0.59 (2s)
+18:00:28 swap 25/531 F1 A Polish: mean jlens shift=0.06 (49s)

@@ -152,4 +152,4 @@ Roughly 25–35 forward passes per prompt × 531 prompts per model. That is abou
 
 ## Deviations
 
-*(none yet)*
+- **2026-11-30 (administrative, no change to design or analysis):** the git proxy for this environment rejects tag pushes, so the `prereg-p1` tag exists only locally. The authoritative freeze point is commit `a25f018` on branch `claude/sharp-carson-6cnvvs`. It was pushed at about 05:35 UTC, before the Phase 1 pod started its runs.

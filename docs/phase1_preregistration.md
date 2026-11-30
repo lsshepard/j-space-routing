@@ -153,3 +153,4 @@ Roughly 25–35 forward passes per prompt × 531 prompts per model. That is abou
 ## Deviations
 
 - **2026-11-30 (administrative, no change to design or analysis):** the git proxy for this environment rejects tag pushes, so the `prereg-p1` tag exists only locally. The authoritative freeze point is commit `a25f018` on branch `claude/sharp-carson-6cnvvs`. It was pushed at about 05:35 UTC, before the Phase 1 pod started its runs.
+- **2026-11-30 (engineering, no change to design or analysis):** `run_p1.py` now appends each prompt's record to the output file as soon as its interventions finish, instead of writing everything at the end. The per-model timeout became configurable. Both changes protect against losing a run to a timeout. Qwen3.5-4B runs on a second pod in parallel. The Llama run on the first pod uses the frozen code unchanged.

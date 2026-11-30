@@ -135,7 +135,9 @@ def main():
 
     gen = torch.Generator().manual_seed(1234)
 
-    # ---------- pass 2: interventions ----------
+    # ---------- pass 2: interventions (records are appended as they finish) ----------
+    os.makedirs(args.out, exist_ok=True)
+    partial = open(os.path.join(args.out, f"{args.model}.jsonl"), "w")
     for i, r in enumerate(recs):
         p, cpos, lg0 = clean[(r["item"], r["arm"], r["X"])]
         lp0 = torch.log_softmax(lg0, -1)
@@ -213,6 +215,8 @@ def main():
                 drops.append(float(lp0[a] - torch.log_softmax(lg, -1)[a]))
                 fr.append(st.frac_removed)
             r["ablation"][mode] = {"drops": drops, "frac_removed": fr}
+        partial.write(json.dumps(r) + "\n")
+        partial.flush()
         if i % 25 == 0:
             s0 = r["swaps"][0] if r["swaps"] else {}
             log(f"interv {i}/{len(recs)} {r['family']} {r['arm']} {r['X']}: "
@@ -234,10 +238,7 @@ def main():
                     neutral[f][x][l] += int((rank <= 10).sum())
     neutral = {f: {x: [c / npos for c in v] for x, v in d.items()} for f, d in neutral.items()}
 
-    os.makedirs(args.out, exist_ok=True)
-    with open(os.path.join(args.out, f"{args.model}.jsonl"), "w") as f:
-        for r in recs:
-            f.write(json.dumps(r) + "\n")
+    partial.close()
     json.dump({"model": args.model, "swap_layers": swap_layers, "ablate_layers": abl_layers,
                "neutral_hit10_rate_per_position": neutral, "n_neutral_positions": npos},
               open(os.path.join(args.out, f"{args.model}_neutral.json"), "w"))

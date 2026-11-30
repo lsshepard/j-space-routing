@@ -106,7 +106,29 @@ At each position except the first, we remove the J-lens vectors of the top-10 le
 Takeaways:
 - **On Llama the mid-band ablation is selective, as the paper predicts.** The two-hop task with its intermediate drops to 0.71 while one-hop recall is untouched (0.96). Matched random controls do nothing.
 - **On Qwen the ablation is much less selective.** One-hop also drops, and the late band destroys both. Quispe found the same: on Qwen even the control ablation hurts more.
-- **Known bug:** the "fraction of norm removed" statistic is about 0 for Llama. Its denominator includes the very large norm of the BOS / first position. To fix before Phase 1, by computing the statistic over non-sink positions.
+- **Fixed in E2 below:** the original norm-removed statistic included the very large norm of the first (sink) position.
+
+
+### E2. Rerun with norm-matched controls (`*_ablation_v2.json`)
+
+This rerun fixes the norm statistic: the first (sink) position is now excluded. It adds two controls, each removing **exactly the same squared norm as the J-space ablation, per position and per layer**:
+- `random_tokens_matched`: projects out random-token J-lens vectors until the removed norm equals the real ablation's.
+- `gaussian_matched`: subtracts a random direction with the same norm.
+
+Each cell shows mean log-prob of the correct answer, two-hop / one-hop. The clean model scores about −0.06 / −0.07 on Llama and −0.10 / −0.12 on Qwen.
+
+| Band | Model | J-space top-10 | random-token, norm-matched | Gaussian, norm-matched | J-space minus random-matched (2hop / 1hop) |
+|---|---|---|---|---|---|
+| early | Llama | −0.34 / −0.03 | −0.16 / −0.05 | −0.11 / −0.08 | −0.18 / +0.02 |
+| **mid** | **Llama** | **−1.67 / −0.18** | −0.15 / −0.08 | −0.08 / −0.06 | **−1.52 / −0.10** |
+| late | Llama | −2.35 / −0.90 | −0.41 / −0.12 | −0.16 / −0.10 | −1.94 / −0.78 |
+| early | Qwen | −0.34 / −0.19 | −0.40 / −0.17 | −0.09 / −0.15 | +0.06 / −0.02 |
+| mid | Qwen | −2.40 / −0.90 | −0.85 / −0.19 | −0.10 / −0.09 | −1.55 / −0.71 |
+| late | Qwen | −4.29 / −3.71 | −0.31 / −0.16 | −0.31 / −0.08 | −3.98 / −3.55 |
+
+The total fraction of squared norm removed across the band is about 0.010 for the J-space ablation. It is 0.02–0.03 for random-token-matched and 0.04–0.07 for Gaussian-matched. The matching is exact at each layer, as checked in a unit test. Across the band the controls end up removing *more*, because earlier perturbations increase what later layers remove.
+
+**Conclusion:** the J-space ablation's damage is **not a norm artefact**. Controls that remove 2–5× more norm barely change the output. On Llama the mid band is clearly selective: two-hop loses 1.5 nats beyond the control, one-hop 0.1. On Qwen the mid band is selective but leaky (−1.55 vs −0.71), and the late band destroys everything. This confirms the Phase 0 decisions below.
 
 ## Decisions for Phase 1
 
@@ -114,5 +136,5 @@ Takeaways:
 2. **The answer swap is mandatory.** It is nearly as strong as the intermediate swap at the capital token. Swaps must be scored as intermediate vs. answer, and we should also swap at later positions (e.g. the final token), where the two should separate.
 3. **Pre-register the swap band (about L5–14 for Llama) and the ablation band (mid, L11–20)** from this run, so Phase 1 doesn't search over layers again.
 4. **Treat R-lens as a readout cross-check only,** not a causal one.
-5. **Fix the norm-removed statistic.** Add a norm-matched control: random-token vectors scaled to remove the same norm as the top-k ablation.
+5. **Done (E2):** the norm-matched controls are implemented. Phase 1 uses `random_tokens_matched` as the primary ablation control.
 6. **Use a harder family next.** This one is near ceiling. Phase 1 needs the instructed arms (report, then transform) and families where the "automatic" arm is defined from task structure.

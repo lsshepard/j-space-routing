@@ -1,0 +1,139 @@
+{
+ "source": "FLORES-200 dev (NLLB Team et al. 2022), CC-BY-SA 4.0, https://github.com/facebookresearch/flores",
+ "fewshot_indices": [
+  7,
+  8
+ ],
+ "test_indices": [
+  13,
+  16,
+  17,
+  18,
+  20,
+  21,
+  22,
+  24
+ ],
+ "sentences": {
+  "English": {
+   "7": "The protest started around 11:00 local time (UTC+1) on Whitehall opposite the police-guarded entrance to Downing Street, the Prime Minister's official residence.",
+   "8": "Just after 11:00, protesters blocked traffic on the northbound carriage in Whitehall.",
+   "13": "Nadal bagged 88% net points in the match winning 76 points in the first serve.",
+   "16": "The documents showed fourteen banks helped wealthy clients hide billions of US dollars of wealth to avoid taxes and other regulations.",
+   "17": "British newspaper The Guardian suggested Deutsche Bank controlled roughly a third of the 1200 shell companies used to accomplish this.",
+   "18": "There were protests worldwide, several criminal prosecutions, and the leaders of the governments of Iceland and Pakistan both resigned.",
+   "20": "Hsieh implied during the election that Ma might flee the country during a time of crisis.",
+   "21": "Hsieh also argued that the photogenic Ma was more style than substance.",
+   "22": "Despite these accusations, Ma won handily on a platform advocating closer ties with the Chinese mainland.",
+   "24": "He had 2 goals and 2 assists in Washington's 5-3 win over the Atlanta Thrashers."
+  },
+  "Finnish": {
+   "7": "Protesti alkoi noin klo 11.00 paikallista aikaa (UTC+1) Whitehall-kadulla vastapäätä poliisin vartioimaa sisäänkäyntiä Downing Streetiä, jonka varrella on pääministerin virka-asunto. ",
+   "8": "Pian klo 11.00 jälkeen mielenosoittajat tukkivat liikenteen Whitehallin pohjoiseen johtavilla kaistoilla.",
+   "13": "Nadal sai 88 % ottelun verkkopisteistä ja sai 76 pistettä ensimmäisellä syötöllä.",
+   "16": "Asiakirjoista selvisi, että neljätoista pankkia auttoi varakkaita asiakkaita piilottamaan miljardeja USA:n dollareita verojen ja muiden sääntelyjen välttämiseksi.",
+   "17": "Brittiläisen sanomalehden The Guardianin mukaan Deutsche Bank hallitsi tämän toteuttamiseen käytetyistä 1 200 postilaatikkoyrityksestä suunnilleen kolmasosaa.",
+   "18": "Seurasi maailmanlaajuisia protesteja ja useita rikossyytteitä, ja Islannin ja Pakistanin hallitusten johtajat kumpikin erosivat.",
+   "20": "Hsieh vihjasi vaalien aikana, että Ma saattaisi paeta maasta kriisin koittaessa.",
+   "21": "Lisäksi Hsieh väitti, että valokuvauksellinen Ma oli korea pinnalta mutta silkkoa sisältä.",
+   "22": "Näistä syytöksistä huolimatta Ma voitti selvästi vaaliohjelmallaan, joka puolsi läheisempiä suhteita Manner-Kiinan kanssa.",
+   "24": "Hän teki 2 maalia ja 2 syöttöä Washingtonin voittaessa Atlanta Thrashersin 5–3."
+  },
+  "Spanish": {
+   "7": "La manifestación inició cerca de las 11:00 hora local (UTC +1) en Whitehall, frente a la puerta de acceso a Downing Street, residencia oficial del primer ministro, la cual contaba con vigilancia policial.",
+   "8": "Apenas pasadas las 11:00 h, los integrantes de la manifestación bloquearon la circulación del carril de Whitehall que va hacia el norte.",
+   "13": "En el partido, Nadal acumuló un 88% de puntos netos y ganó 76 en el primer servicio. ",
+   "16": "La documentación reveló que catorce entidades bancarias ayudaron a clientes acaudalados a ocultar riquezas que ascendían a miles de millones de dólares estadounidenses con el fin de evadir obligaciones impositivas y otras regulaciones.",
+   "17": "El periódico británico The Guardian señaló que Deutsche Bank tenía el control de cerca de la tercera parte de las 1200 compañías fantasma que se usaron para llevar esto a cabo.",
+   "18": "Se llevaron a cabo manifestaciones a nivel mundial, se condujeron numerosos juicios criminales, y los jefes de estado tanto de Islandia como de Pakistán renunciaron.",
+   "20": "Durante las elecciones, Hsieh insinuó que Ma podría escapar del país en tiempos de crisis.",
+   "21": "Hsieh también manifestó que el agraciado Ma era más apariencia que contenido.",
+   "22": "Ma logró una cómoda victoria, pese a estas acusaciones, en una plataforma partidaria de establecer relaciones más estrechas con la China continental.",
+   "24": "Marcó 2 goles y 2 asistencias en el triunfo por 5 a 3 de Washington sobre los Thrashers de Atlanta."
+  },
+  "French": {
+   "7": "La manifestation a commencé vers 11 h heure locale (UTC+1) sur Whitehall, en face de l'entrée gardée par la police de Downing Street, la résidence officielle du Premier ministre.",
+   "8": "À Whitehall, peu après 11 h 00, des manifestants ont bloqué la circulation des véhicules en direction du nord.",
+   "13": "Nadal a amassé 88 % de points nets dans le match, remportant 76 points au premier service.",
+   "16": "Les documents montrent que 14 banques ont aidé des clients fortunés à cacher des milliards de dollars américains de richesse pour éviter les impôts et autres réglementations.",
+   "17": "Le journal britannique The Guardian a suggéré que la Deutsche Bank contrôlait environ un tiers des 1200 sociétés écrans utilisées à cette fin.",
+   "18": "Des manifestations ont eu lieu un peu partout dans le monde, il y a eu plusieurs poursuites pénales, et les dirigeants des gouvernements islandais et pakistanais ont tous deux démissionné.",
+   "20": "Hsieh a laissé entendre pendant les élections que Ma pourrait fuir le pays à l'occasion d'une crise.",
+   "21": "Hsieh a également affirmé que le très photogénique Ma offrait plus de style que de véritables idées.",
+   "22": "Malgré ces accusations, Ma a gagné haut la main sur une plateforme prônant des liens plus étroits avec la Chine continentale.",
+   "24": "Il a marqué 2 buts et fait 2 passes décisives durant le match contre les Atlanta Trashers, remporté 5-3 par Washington."
+  },
+  "German": {
+   "7": "Der Protest begann gegen 11:00 Uhr Ortszeit (UTC +1) in Whitehall gegenüber dem von der Polizei bewachten Eingang zur Downing Street, dem offiziellen Wohnsitz des Premierministers.",
+   "8": "Kurz nach 11.00 Uhr blockierten die Demonstranten den Verkehr Richtung Norden in Whitehall.",
+   "13": "Nadal sackte 88% der Netzpunkte im Spiel ein, womit er im ersten Aufschlag 76 Punkte gewann.",
+   "16": "Die Dokumente zeigten, dass vierzehn Banken reichen Klienten dabei halfen, Vermögen im Wert von mehreren Milliarden US-Dollar zu verstecken, um Steuern und andere gesetzliche Vorgaben zu umgehen.",
+   "17": "Die britische Zeitung The Guardian deutete an, dass die Deutsche Bank etwa ein Drittel der 1200 Briefkastenfirmen kontrollierte, die genutzt wurden, um das zu erreichen.",
+   "18": "Es kam weltweit zu Protesten, mehreren Strafverfolgungen, und die Regierungschefs von Island und Pakistan sind beide zurückgetreten.",
+   "20": "Hsieh deutete während der Wahl an, dass Ma während einer Krisenzeit aus dem Land fliehen könnte.",
+   "21": "Hsieh argumentierte zudem, dass die photogene Ma mehr Stil als Substanz war.",
+   "22": "Trotz dieser Vorwürfe hat Ma auf einem Podium, das für engere Beziehungen zum chinesischen Festland eintritt, mühelos gewonnen.x",
+   "24": "Beim 5:3-Sieg Washingtons gegen die Atlanta Thrashers machte er 2 Tore und 2 Assists."
+  },
+  "Italian": {
+   "7": "La dimostrazione è iniziata intorno alle 11:00 ora locale (UTC+1) a Whitehall, di fronte all'ingresso della residenza ufficiale del Primo Ministro a Downing Street, presidiato dalla polizia.",
+   "8": "Subito dopo le 11:00, i manifestanti hanno interrotto il traffico della locomotiva che si dirigeva a nord, presso Whitehall.",
+   "13": "Nadal si aggiudica l'88% dei punti netti in partita, con 76 punti conquistati al primo servizio.",
+   "16": "I documenti hanno dimostrato che quattordici banche hanno aiutato clienti danarosi a nascondere miliardi di dollari statunitensi di patrimonio per eludere tasse e altre normative.",
+   "17": "Secondo il quotidiano britannico The Guardian, la Deutsche Bank controllava circa un terzo delle 1.200 società fittizie usate per raggiungere questo scopo.",
+   "18": "Si sono verificate proteste in tutto il mondo, come pure varie azioni penali e si sono dimessi i capi di governo di Islanda e Pakistan.",
+   "20": "Durante le elezioni Hsieh ha lasciato intendere che Ma potrebbe lasciare il Paese in caso di crisi.",
+   "21": "Hsieh ha anche affermato che la fotogenia di Ma era più una questione di stile che di sostanza.",
+   "22": "A discapito di queste accuse, Ma ha vinto con facilità su una piattaforma che promuove una collaborazione più stretta con la Cina continentale.",
+   "24": "Ha realizzato 2 gol e 2 assist nella partita vinta dai Washington per 5-3 contro gli Atlanta Thrashers."
+  },
+  "Portuguese": {
+   "7": "O protesto começou por volta das 11:00 hora local (Tempo Universal Coordenado + 1) em Whitehall, em frente à entrada da residência oficial do Primeiro Ministro, guardada pela polícia de Downing Street.",
+   "8": "Logo após as 11h, os manifestantes bloquearam o acesso em direção ao norte de Whitehall.",
+   "13": "Nadal conquistou 88% de pontos líquidos nos 76 pontos vencedores da partida na primeira servida.",
+   "16": "Os documentos demonstraram que quatorze bancos ajudaram seus clientes ricos a esconder bilhões de dólares norte-americanos para driblarem os impostos e outras fiscalizações.",
+   "17": "O jornal britânico The Guardian sugeriu que o Deutsche Bank controlava praticamente um terço das 1200 empresas fantasmas usadas para isso.",
+   "18": "Houve protestos em todo o mundo, vários julgamentos criminais e os líderes dos governos da Islândia e do Paquistão, ambos, renunciaram.",
+   "20": "Hsieh implicou durante a eleição que Ma poderia fugir do país durante um período de crise.",
+   "21": "Hsieh falou, em adição, que o fotogênico Ma tinha mais estilo do que tinha de substância",
+   "22": "Apesar dessas acusações, Ma venceu com folga por meio de um discurso defendendo laços mais estreitos com a China continental.",
+   "24": "Ele fez 2 gols e 2 assistências na vitória do time de Washington de 5 a 3 em cima do Atlanta Thrashers."
+  },
+  "Dutch": {
+   "7": "Het protest begon rond 11.00 lokale tijd (UTC+1) op Whitehall, tegenover de door politie bewaakte ingang van Downing Street, de ambtswoning van de premier.",
+   "8": "Iets na 11.00 uur begonnen betogers het verkeer op de rijbaan in noordelijke richting in Whitehall te blokkeren.",
+   "13": "Nadal won 88% van de netpunten in de wedstrijd, waardoor hij 76 punten behaalde in de eerste service.",
+   "16": "Uit de documenten blijkt dat veertien banken rijke klanten hielpen bij het verbergen van miljarden Amerikaanse dollars aan rijkdommen om belastingen en andere regelgeving te omzeilen.",
+   "17": "Volgens de Britse krant The Guardian beheerde Deutsche Bank ongeveer een op de drie van de 1200 hierbij betrokken lege vennootschappen.",
+   "18": "Er werd wereldwijd geprotesteerd, verschillende strafrechtelijke vervolgingen werden opgestart en de regeringsleiders van IJsland en Pakistan traden af.",
+   "20": "Tijdens de verkiezingen liet Hsieh doorschemeren dat Ma gedurende een crisistijd het land zou kunnen ontvluchten.",
+   "21": "Volgens Hsieh was de fotogenieke Ma wel stijlvol, maar had ze niet zo bar veel inhoud.",
+   "22": "Hoewel deze beschuldigingen werden geuit, won Ma eenvoudig op een platform dat zich hard maakte voor nauwere banden met het Chinese vasteland.",
+   "24": "In de wedstrijd waarin Washington met 5-3 van de Atlanta Thrashers won, maakte hij 2 doelpunten en 2 assists."
+  },
+  "Polish": {
+   "7": "Protest zaczął się około godz. 11:00 czasu lokalnego (UTC +1) w Whitehall, po drugiej stronie pilnowanego przez policję wejścia do oficjalnej siedziby premiera na Downing Street.",
+   "8": "Zaraz po godzinie 11:00 demonstranci zablokowali ruch na Whitehall w kierunku północnym.",
+   "13": "Nadal zdobył 88% punktów przy siatce w całym meczu i wygrał pierwszy serwis z wynikiem 76 punktów.",
+   "16": "Dokumenty pokazały, że czternaście banków pomogło zamożnym klientom w zatajeniu miliardów dolarów w celu uniknięcia podatków i obejścia innych regulacji.",
+   "17": "Brytyjska gazeta The Guardian zasugerowała, że Deutsche Bank kontrolował około jednej trzeciej z 1200 spółek fasadowych, które wykorzystano do osiągnięcia tego celu.",
+   "18": "Na całym świecie doszło do protestów, kilku postępowań karnych, a obaj przywódcy rządów Islandii i Pakistanu zrezygnowali.",
+   "20": "Podczas wyborów Hsieh zasugerował, że podczas kryzysu MA może czmychnąć z kraju.",
+   "21": "Hsieh przekonywał również, że fotogeniczny Ma ucieleśnia przerost formy nad treścią.",
+   "22": "Na przekór tym zarzutom Ma wygrał z łatwością dzięki postulatowi bliższych więzi z Chinami kontynentalnymi.",
+   "24": "W wygranym 5:3 meczu Waszyngtonu z Atlanta Thrasher zdobył dwa gole i dwie asysty."
+  },
+  "Swedish": {
+   "7": "Protesten startade vid 11-tiden lokal tid (UTC+1) på Whitehall mitt emot den polisbevakade ingången till Downing Street, premiärministerns officiella residens.",
+   "8": "Strax efter 11:00 blockerade demonstranter trafiken i det norrgående körfältet i Whitehall.",
+   "13": "Nadal satte 88 % nätpoäng i matchen och vann 76 poäng på första serven.",
+   "16": "Dokumenten visar att fjorton banker hjälpte rika kunder att gömma förmögenehter på miljardbelopp för att undvika skatter och andra regleringar.",
+   "17": "Den brittiska tidningen The Guardian antydde att Deutsche bank kontrollerade ungefär en tredjedel av de 1200 skalbolag som användes för att uppnå detta.",
+   "18": "Det förekom protester i hela världen, flera åtal, och både Islands och Pakistans regeringsföreträdare avgick.",
+   "20": "Under valet antydde Hsieh att Ma kanske skulle fly landet under en kris.",
+   "21": "Hsieh menade också att den bildsköne Ma hade mer stil än substans.",
+   "22": "Trots dessa anklagelser vann Ma med ett program som förespråkade närmare förbindelser med det kinesiska fastlandet.",
+   "24": "Han gjorde 2 mål och 2 assists i Washingtons 5-3-seger över Atlanta Thrashers."
+  }
+ }
+}

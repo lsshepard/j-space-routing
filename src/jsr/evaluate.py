@@ -92,11 +92,13 @@ def eval_sets(split: Split) -> dict[str, list[Item]]:
 
 
 def evaluate_model(model, tok, spec, split: Split, lenses: dict, layers: Sequence[int], *,
-                   max_items: int = 400, seed: int = 0) -> dict:
+                   max_items: int = 400, seed: int = 0, raw: dict | None = None) -> dict:
     """Behaviour and lens readout for one model state over :func:`eval_sets`.
 
     Args:
         lenses: ``{name: JacobianLens | None}``; ``None`` is the logit lens.
+        raw: if given, filled with per-item arrays (correct, logprob, ranks
+            per lens) keyed ``"<set>/<field>"``, for offline re-analysis.
     """
     handles = Handles(model)
     rng = np.random.default_rng(seed)
@@ -109,9 +111,14 @@ def evaluate_model(model, tok, spec, split: Split, lenses: dict, layers: Sequenc
         concept = [token_variants(tok, it.intermediate) for it in items]
         dev = next(model.parameters()).device
         resid = {l: a.to(dev) for l, a in acts.items()}
+        if raw is not None:
+            raw[f"{name}/correct"] = exact.numpy()
+            raw[f"{name}/logprob"] = lp.numpy()
         for lname, lens in lenses.items():
             ranks = concept_ranks(handles, resid, concept, lens, layers)
             r[f"readout/{lname}"] = readout_summary(ranks, layers)
+            if raw is not None:
+                raw[f"{name}/ranks/{lname}"] = ranks.numpy().astype(np.int32)
         results[name] = r
     return results
 

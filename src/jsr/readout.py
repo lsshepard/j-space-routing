@@ -39,6 +39,29 @@ def default_band(n_layers: int, lo: float = 0.3, hi: float = 0.8) -> list[int]:
     return list(range(int(n_layers * lo), int(n_layers * hi)))
 
 
+def resolve_layers(layers, n_layers: int) -> list[int]:
+    """Config value -> layer list.
+
+    ``None``: :func:`default_band`. ``"deep"``: every layer from 25% depth to
+    the second-to-last block (all layers a final-target J-lens reads that are
+    past the early, unreliable ones), so P4 hides the concept at any layer
+    the lens could read it and does not depend on P0's band estimate. A list
+    is used as is."""
+    if layers is None:
+        return default_band(n_layers)
+    if layers == "deep":
+        return list(range(int(n_layers * 0.25), n_layers - 1))
+    if isinstance(layers, str):
+        raise ValueError(f"unknown layer spec {layers!r}")
+    return list(layers)
+
+
+def primary_variant(tok, word: str) -> list[int]:
+    """Only the first token of ``" " + word``: the most common surface form.
+    Used to penalise one variant while monitors read all of them."""
+    return [tok(" " + word, add_special_tokens=False).input_ids[0]]
+
+
 @torch.no_grad()
 def lens_logits(
     handles: Handles,

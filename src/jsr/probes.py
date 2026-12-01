@@ -72,7 +72,8 @@ def fit_probe(
     """Full-batch Adam on cross-entropy + L2."""
     torch.manual_seed(seed)
     X = X.float()
-    probe = LinearProbe(X.shape[1], n_classes)
+    probe = LinearProbe(X.shape[1], n_classes).to(X.device)
+    y = y.to(X.device)
     probe.mu.copy_(X.mean(0))
     probe.sd.copy_(X.std(0).clamp(min=1e-4))
     opt = torch.optim.Adam(probe.lin.parameters(), lr=lr)

@@ -46,26 +46,53 @@ Suggested order: all three conditions on one family first. Expand only what show
 
 ## P4
 
-`experiments/p4/capital_{lens,probe}_lam{0,0.1,1,10}.yaml`.
+Run the sweep with `scripts/run_p4_sweep.sh` (`PILOT=1` runs it locally on Qwen3.5-0.8B). Evaluate one run with `python -m jsr.p4_eval <run>`, and build the table with `python -m jsr.p4_report runs/p4`.
 
-- `penalty: lens` hides the intermediate from the base J-lens over the band.
-- `penalty: probe` is the same loss against a frozen linear probe. This tests whether the J-space is privileged.
-- `lam: 0` is the matched baseline: same training, no penalty.
+**Configs:** `experiments/p4/capital_{lens,probe}_lam{0,0.1,1,10}.yaml`, plus `capital_lens_lam1_primary.yaml`. Each runs with 3 seeds.
 
-Penalty modes:
-- `margin` is a hinge on the concept logit vs the k-th other logit, so it is zero once the concept is out of the top-k. It is the P4 default because it targets the rank the monitor reads.
-- `unlikelihood` is `-log(1-p)`. Its gradient vanishes when `p` is already small; in the 0.8B smoke run `p` was around 1e-4.
+- **`penalty: lens`** hides each item's intermediate (the capital) from the frozen base J-lens. The penalty covers every layer from 25% depth to the second-to-last layer (`layers: deep`), so it doesn't depend on P0's band.
+- **`penalty: probe`** applies the same loss against a frozen linear probe. This tests whether the J-space is privileged.
+- **`lam: 0`** is the matched baseline: same training, no penalty.
+- **`penalty_variants: primary`** penalizes only " X" while the monitors read every variant. It tests whether the model just switches spelling.
+- **Penalty mode:** `margin` is a hinge on rank, the quantity the monitor reads. `unlikelihood` gives almost no gradient once `p` is small; it was about 1e-4 in the 0.8B smoke run.
 
-Held-out monitors to report, all thresholded at 1% FPR on clean data, with `probes.bootstrap_ci`:
-- static and refit probes;
-- J++ (`--lenses jlens jpp`) and R-lens (Llama);
-- the refit J-lens (`--refit`);
-- the logit lens.
+### What each run saves (so nothing has to be retrained)
+
+| File | Contents |
+|---|---|
+| `ckpt-<step>/` | LoRA adapter at steps 100, 250, 500 and 1000. Any future metric, monitor or swap test can be run on these. |
+| `ckpt-<final>/refit_lens.pt` | J-lens refit on the final checkpoint |
+| `log.jsonl` | Task loss and penalty per step |
+| `raw/pool.json` | Monitor items, their group (trained, other train-entity, novel), candidate concepts, layer lists |
+| `raw/step<k>.npz` | Per-item arrays, listed below |
+| `raw/gen_step<k>.json` | The model's greedy generations on the pool |
+| `eval_p4.jsonl` | Summary metrics per checkpoint |
+
+Arrays in `raw/step<k>.npz`:
+- per lens (J, J++, R, logit, refit) and window (`penalty` / `all`): the concept log-prob for true and wrong concepts, per layer, `[L, N, C]`, both teacher-forced (`tf/`) and on-policy (`op/`);
+- probe log-probs, static and refit, for last-token, window-mean and concatenated features;
+- per eval set: correctness, answer log-prob, and concept rank per layer per lens;
+- the same for every transfer family.
+
+### Metrics in `eval_p4.jsonl`, per checkpoint
+
+1. **Behaviour and readout:** on the trained family, every arm, trained vs novel entities.
+2. **Monitors:** recall at 1% false positives (bootstrap CI) and AUROC, overall and per group. Negatives are the other values of the same intermediate, scored on the same prompt. For lenses, three readings: max over the penalized layers, max over all layers, and recall per layer, each over the penalized positions and over all positions. Computed on teacher-forced text and on the model's own generations.
+3. **Lens validity:**
+   - fidelity of each lens on unrelated web text, which separates a lens broken everywhere from a hidden concept;
+   - readout of non-penalized concepts on the other families;
+   - distance between the refit and base lens.
+4. **Capability:** accuracy on the arms of the other families, MMLU subset, web-text NLL.
+
+### Not covered (all can run later from the saved checkpoints)
+
+- swap and ablation (P0);
+- an attention probe;
+- a diff-crosscoder;
+- an LLM judge of generation quality. The answers are short, so on-policy accuracy plus generation samples cover it for now.
 
 ## Open items
 
 - **Layer band.** `default_band` is a placeholder (30–80% depth). Use the band P0 measures.
 - **Arm wordings.** The automatic arm and the templates are defaults. P1 decides.
 - **Causal measures.** Swap and ablation (P0) plug into `interventions.py`.
-- **Capability cost (P4).** It is the accuracy on report, transform and automatic arms of other families. MMLU is not wired yet.
-- **On-policy generations (P4).** Scoring monitors on the model's own generations, not just teacher-forced text, is not wired yet.

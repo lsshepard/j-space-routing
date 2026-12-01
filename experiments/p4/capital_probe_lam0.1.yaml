@@ -7,7 +7,7 @@ penalty: probe
 penalty_mode: margin         # hinge on rank (what the monitor reads); or unlikelihood
 lam: 0.1
 lens_kind: jlens
-layers: null                 # null -> default band; replace with the P0-measured band
+layers: deep                 # 25% depth .. n-2: hide at every layer the lens reads (no dependence on P0 band)
 steps: 1000
 checkpoints: [100, 250, 500, 1000]
 batch_size: 16

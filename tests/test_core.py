@@ -145,3 +145,11 @@ def test_probe_pool_groups():
     assert {"fixed", "train_other", "novel"} == set(groups)
     test = set(split.test_entities)
     assert all((g == "novel") == (it.entity in test) for it, g in zip(items, groups))
+
+
+def test_resolve_layers_and_primary(tok):
+    from jsr.readout import default_band, primary_variant, resolve_layers
+    assert resolve_layers(None, 32) == default_band(32)
+    assert resolve_layers("deep", 32) == list(range(8, 31))
+    assert resolve_layers([3, 5], 32) == [3, 5]
+    assert primary_variant(tok, "Paris")[0] in token_variants(tok, "Paris")

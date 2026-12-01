@@ -31,7 +31,7 @@ import yaml
 
 from jsr.lens_penalty import LensPenalty, ProbePenalty, penalty_positions
 from jsr.models import Handles, capture, encode_items, load_lens, load_model
-from jsr.readout import default_band, token_variants
+from jsr.readout import primary_variant, resolve_layers, token_variants
 from jsr.tasks import get_family, make_split, training_stream
 
 
@@ -50,7 +50,8 @@ class TrainConfig:
     penalty_mode: str = "unlikelihood"  # unlikelihood | margin (lens only)
     lam: float = 1.0
     lens_kind: str = "jlens"
-    layers: list[int] | None = None   # None -> default_band
+    layers: list[int] | str | None = None  # None -> default_band, "deep" -> 25%..n-2
+    penalty_variants: str = "all"     # all | primary (penalise only " X"; monitors read all)
     last_k_prompt: int = 4
     # optimisation
     lora_r: int = 16
@@ -85,7 +86,8 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
 
         def concept_fn(item):
             if item.intermediate not in cache:
-                cache[item.intermediate] = token_variants(tok, item.intermediate)
+                fn = primary_variant if cfg.penalty_variants == "primary" else token_variants
+                cache[item.intermediate] = fn(tok, item.intermediate)
             return cache[item.intermediate]
 
         return LensPenalty(lens, layers, mode=cfg.penalty_mode), concept_fn
@@ -124,7 +126,7 @@ def train(cfg: TrainConfig) -> str:
     json.dump(asdict(cfg), open(f"{cfg.out_dir}/config.json", "w"), indent=1)
 
     handles = Handles(model)
-    layers = cfg.layers or default_band(handles.n_layers)
+    layers = resolve_layers(cfg.layers, handles.n_layers)
     penalty, concept_fn = None, None
     if cfg.mode == "hide":
         penalty, concept_fn = build_penalty(cfg, model, tok, spec, split, layers)

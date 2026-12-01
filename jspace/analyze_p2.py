@@ -25,12 +25,15 @@ FAMILY_NAMES = {
     "F5": "sentiment", "F6": "country -> capital", "F7": "arithmetic", "F8": "rhyme", "F9": "year bridge",
 }
 A_FAMILIES = {"F1", "F3", "F4", "F5", "F8"}
-# T arms that make up each family's primary T. FROZEN at the freeze commit, after the
-# behaviour screen applies the inclusion rule (accuracy >= INCLUSION_ACC on Llama).
+# T arms that make up each family's primary T. FROZEN: the behaviour screen's inclusion rule
+# (accuracy >= INCLUSION_ACC on Llama; docs/phase2_preregistration.md §4) dropped F3 T (0.70)
+# and F6 T_back (0.03) from the candidates {F3: [T], F6: [T_letter, T_back]}.
 T_ARMS = {
-    "F1": ["T"], "F2": ["T_latent", "T_instr"], "F3": ["T"], "F4": ["T"], "F5": ["T"],
-    "F6": ["T_letter", "T_back"], "F7": ["T"], "F8": ["T"], "F9": ["T"],
+    "F1": ["T"], "F2": ["T_latent", "T_instr"], "F3": [], "F4": ["T"], "F5": ["T"],
+    "F6": ["T_letter"], "F7": ["T"], "F8": ["T"], "F9": ["T"],
 }
+# Candidate list before the screen, so the behaviour report keeps showing every candidate.
+T_ARM_CANDIDATES = {**T_ARMS, "F3": ["T"], "F6": ["T_letter", "T_back"]}
 INCLUSION_ACC = 0.80
 INCLUSION_EXEMPT = {"F8", "F9"}  # control families are analysed whatever their accuracy
 PREDICTION = {
@@ -98,7 +101,7 @@ def behaviour_report(recs, model):
     g = behaviour_table(recs, out)
     out.append(f"\n## T-arm inclusion rule (accuracy >= {INCLUSION_ACC:.2f}; {', '.join(sorted(INCLUSION_EXEMPT))} exempt)\n")
     keep = {}
-    for fam, arms in T_ARMS.items():
+    for fam, arms in T_ARM_CANDIDATES.items():
         kept = []
         for a in arms:
             rs = g.get((fam, a), [])
@@ -129,7 +132,7 @@ def main_report(recs, model, args):
         units[(r["family"], r["item"], r["X"])][r["arm"]] = r
 
     def arm_val(u, fam, arm, cond, field="shift", summary="mean"):
-        arms = T_ARMS[fam] if arm == "T" else [arm]
+        arms = T_ARMS[fam] if arm == "T" and T_ARMS[fam] else [arm]  # excluded raw "T" arm: descriptive
         vals = [per_record(u[a], cond, field, summary) for a in arms if a in u]
         return mean(vals) if vals else float("nan")
 
@@ -160,7 +163,8 @@ def main_report(recs, model, args):
             groups = ["N"] + (["A"] if fam in A_FAMILIES else []) + ["R"] + (["T"] if T_ARMS[fam] else [])
             extra = [a for a in present if a not in groups]
             cols = groups + extra
-            out.append(f"\n### {fam}: {FAMILY_NAMES[fam]} (n units = {len(us)}; T = mean of {T_ARMS[fam] or 'none'})\n")
+            tnote = f"T = mean of {T_ARMS[fam]}" if T_ARMS[fam] else "no T arm passed §4; other T columns are descriptive"
+            out.append(f"\n### {fam}: {FAMILY_NAMES[fam]} (n units = {len(us)}; {tnote})\n")
             if len(us) < 3:
                 out.append("Too few units.")
                 continue

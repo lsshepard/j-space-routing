@@ -62,7 +62,8 @@ def main():
     ap.add_argument("--stage", choices=["behaviour", "main"], required=True)
     ap.add_argument("--out", default="results/p2")
     ap.add_argument("--limit", type=int, default=None, help="prompts per (family, arm)")
-    ap.add_argument("--families", default=None, help="debug: comma-separated, overrides the per-model default")
+    ap.add_argument("--families", default=None, help="comma-separated families, overriding the per-model default; the main run is "
+                    "sharded by family this way (docs/phase2_preregistration.md §9)")
     ap.add_argument("--abl-draws", type=int, default=N_ABL_DRAWS)
     args = ap.parse_args()
     main_stage = args.stage == "main"

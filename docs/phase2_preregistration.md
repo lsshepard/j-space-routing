@@ -1,6 +1,6 @@
 # Phase 2: pre-registration (main study, 9 families)
 
-**Status:** DRAFT, not yet frozen. The freeze is the commit "Phase 2: pre-registration (freeze)". It comes after the behaviour screen (§4) and before any Phase 2 intervention data is collected on Llama-3.1-8B-Instruct or Qwen3.5-4B. Later changes are logged under "Deviations".
+**Status:** FROZEN at the commit "Phase 2: pre-registration (freeze)". This comes after the behaviour screen (§4) and before any Phase 2 intervention data is collected on Llama-3.1-8B-Instruct or Qwen3.5-4B. Later changes are logged under "Deviations".
 
 **Builds on:**
 - `PLAN.md` §P2;
@@ -10,7 +10,8 @@
 **Code that implements this document:**
 - `jspace/p2_data.py`: stimuli, the partner rule, and a tokenizer-only stimulus lint (`--check`);
 - `jspace/run_p2.py`: the behaviour screen and the interventions;
-- `jspace/analyze_p2.py`: the analysis, including the decision rules.
+- `jspace/analyze_p2.py`: the analysis, including the decision rules;
+- `jspace/merge_p2.py`: merges the family shards of the main run (§9).
 
 **Disclosure:**
 - The code was smoke-tested on Qwen3.5-0.8B on CPU. That model is not part of the study, and its outputs were used only for debugging.
@@ -18,7 +19,7 @@
   - The main stage ran on 34 prompts (F1–F4), then was stopped once every measure had run.
   - The analyser's decision paths were exercised on noisy synthetic copies of those records.
 - The stimulus lint was run on both study tokenizers (no model weights).
-- Before the freeze, the behaviour screen (§4) runs a clean forward pass on both study models. It produces correctness and confidence only, with no interventions.
+- Before the freeze, the behaviour screen (§4) ran a clean forward pass on both study models. It produced correctness and confidence only, with no interventions. Its results were seen before the freeze, and they set `T_ARMS`.
 - Phase 1 and 1b results on both models were seen before this design was written.
 
 ## 1. Hypothesis
@@ -122,7 +123,29 @@ All prompts are raw text with a few-shot prefix in the same format and no chat t
 - **What gets frozen:** the resulting `T_ARMS` in `analyze_p2.py`.
 - **Stimulus fixes:** before the freeze, stimuli may be changed only to fix errors, such as a wrong answer label or a tokenization problem. Each fix is listed here at the freeze.
 
-*Outcome (filled in at the freeze):* TBD.
+*Outcome (filled in at the freeze):*
+- **Run:** done on RunPod (A40), `--limit 30`, on the draft commit `ed34c44`. The files are in `results/p2/behaviour/`.
+- **Llama accuracy of the candidate T arms:**
+
+  | Candidate | Accuracy | Result |
+  |---|---|---|
+  | F1 T | 1.00 | kept |
+  | F2 T_latent | 1.00 | kept |
+  | F2 T_instr | 0.97 | kept |
+  | F3 T | 0.70 | **excluded** |
+  | F4 T | 0.93 | kept |
+  | F5 T | 1.00 | kept |
+  | F6 T_letter | 0.97 | kept |
+  | F6 T_back | 0.03 | **excluded** |
+  | F7 T | 0.97 | kept |
+  | F8 T | 0.17 | kept (exempt) |
+  | F9 T | 0.50 | kept (exempt) |
+
+- **Frozen `T_ARMS`:** F3 has no T arm, so its verdict will be "NO T ARM". F6's T is T_letter alone. Every other family keeps its candidates.
+- **F3 T misses are knowledge failures, not label errors.** All 9 misses are on Rust (Graydon), Lua (Roberto) and Swift (Chris), whose labels are correct. So no stimulus is changed.
+- **Qwen gets the same list, as pre-registered,** although its own accuracy is low on F1 T (0.33) and F6 T_letter (0.43). Phase 1 showed the same Qwen F1 T headroom confound. Qwen's T contrasts in these two families are therefore read with that caveat.
+- **A arms have low accuracy on Llama:** F1 A 0.47, F4 A 0.43, F5 A 0.07. These arms predict an open-ended next word, so the labelled word is often not the top-1. The misses are plausible alternatives (for example "watched" for "washed", "very" for "delighted"), not label errors. A arms have no inclusion rule, and the A contrasts are analysed as planned.
+- **Stimulus fixes:** none.
 
 ## 5. Measures
 
@@ -230,9 +253,19 @@ The figures below count arms where a step applies; otherwise there's nothing to 
   - the band swap;
   - the clamp;
   - the ablation and its 20 control draws.
-- **Time:** about 5–8 hours per model on one A40 or A6000, on separate pods.
+- **Sharding:** the main run is split by family across three pods per model, using `run_p2 --families`:
+
+  | Shard | Llama | Qwen |
+  |---|---|---|
+  | A | F1, F2, F9 (754 prompts) | F1, F2 (586) |
+  | B | F3, F4, F7 (736) | F3, F4 (556) |
+  | C | F5, F6, F8 (740) | F5, F6, F8 (740) |
+
+  Partners, readout vocabularies and neutral base rates are all within-family, so sharding does not change any record. The exception is the random draws (the random swap control and the ablation control), which come from a different random sequence. `jspace/merge_p2.py` concatenates the shards into `<model>.jsonl` and `<model>_neutral.json`. It checks that every family is present exactly once with its full prompt count, and that the shards agree on layers, lenses and draws.
+- **GPU:** H100 80GB preferred, then A100 80GB, L40S, RTX 6000 Ada, A40 or A6000. The GPU type may differ between shards.
+- **Time:** not yet measured at full size. Roughly 2–6 hours per shard.
 - **Behaviour screen:** a few minutes per model.
-- **Total:** about $5–15.
+- **Total:** about $50–100 on Secure Cloud, within PLAN.md's $63–125 for P2.
 
 ## Deviations
 

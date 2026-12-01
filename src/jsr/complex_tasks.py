@@ -100,14 +100,15 @@ def gsm8k_items(n: int = 100, *, cot: bool) -> list[Item]:
 
 
 def battery(*, n_arith: int = 60, n_hop: int = 80, n_gsm: int = 100,
-            depths: Sequence[int] = (1, 2, 3, 4)) -> dict[str, tuple[list[Item], int]]:
+            depths: Sequence[int] = (1, 2, 3, 4), cot: bool = True) -> dict[str, tuple[list[Item], int]]:
     """``{task: (items, max_new_tokens)}``."""
     b = {f"arith_d{d}": (arith_items(d, n_arith), 10) for d in depths}
     b["capital_next"] = (capital_next_items(n_hop), 6)
     b["antonym_next"] = (antonym_next_items(n_hop), 6)
     if n_gsm:
         b["gsm8k_direct"] = (gsm8k_items(n_gsm, cot=False), 16)
-        b["gsm8k_cot"] = (gsm8k_items(n_gsm, cot=True), 384)
+        if cot:  # ~20x the generation cost of everything else
+            b["gsm8k_cot"] = (gsm8k_items(n_gsm, cot=True), 384)
     return b
 
 

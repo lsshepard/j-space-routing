@@ -131,6 +131,7 @@ def main():
     ap.add_argument("--max-items", type=int, default=200)
     ap.add_argument("--n-gsm", type=int, default=60)
     ap.add_argument("--no-complex", action="store_true")
+    ap.add_argument("--cot", action="store_true", help="include GSM8K chain-of-thought (slow)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--device")
     a = ap.parse_args()
@@ -155,7 +156,7 @@ def main():
     print("direction norms |v_l|:", {l: round(float(v[l].norm()), 2) for l in layers[::4]})
 
     splits = {f: make_split(get_family(f), seed=0) for f in a.targets}
-    bat = None if a.no_complex else battery(n_gsm=a.n_gsm, n_arith=40, n_hop=60)
+    bat = None if a.no_complex else battery(n_gsm=a.n_gsm, n_arith=40, n_hop=60, cot=a.cot)
     out = open(f"{a.out}/steer.jsonl", "a")
     base.eval()
     for name, inc in dirs.items():

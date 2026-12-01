@@ -132,6 +132,8 @@ def main():
     ap.add_argument("--n-gsm", type=int, default=60)
     ap.add_argument("--no-complex", action="store_true")
     ap.add_argument("--cot", action="store_true", help="include GSM8K chain-of-thought (slow)")
+    ap.add_argument("--single-layer", type=int, default=None,
+                    help="steer with v_l at this one layer only (no cumulative increments)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--device")
     a = ap.parse_args()
@@ -147,11 +149,14 @@ def main():
 
     dirs = {}
     v, base = shift_direction(base, tok, spec, a.hide, a.base_run, src_items, layers, window=a.window)
-    dirs["hide"] = increments(v)
+    # Cumulative increments over-steer: the model's own downstream layers
+    # already amplify an early shift, so v_l at one layer is the cleaner test.
+    shape = (lambda w: {a.single_layer: w[a.single_layer]}) if a.single_layer is not None else increments
+    dirs["hide"] = shape(v)
     dirs["random"] = random_like(dirs["hide"])
     if a.probe:
         vp, base = shift_direction(base, tok, spec, a.probe, a.base_run, src_items, layers, window=a.window)
-        dirs["probe"] = increments(vp)
+        dirs["probe"] = shape(vp)
     torch.save({"v_hide": v, "dirs": dirs, "layers": layers}, f"{a.out}/directions.pt")
     print("direction norms |v_l|:", {l: round(float(v[l].norm()), 2) for l in layers[::4]})
 

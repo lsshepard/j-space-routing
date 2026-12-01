@@ -1,0 +1,83 @@
+{
+  "source": "Hand-written for this study. Each program is written in every test language; the last line is always the program's output statement (the A-arm target).",
+  "languages": ["Python", "JavaScript", "Ruby", "PHP", "Perl", "Rust", "Lua", "Swift"],
+  "creators": {"Python": "Guido", "JavaScript": "Brendan", "Ruby": "Yukihiro", "PHP": "Rasmus", "Perl": "Larry", "Rust": "Graydon", "Lua": "Roberto", "Swift": "Chris", "C": "Dennis", "Java": "James"},
+  "fewshot": [
+    {"language": "C", "code": "int a = 9;\nint b = 4;\nprintf(\"%d\\n\", a - b);"},
+    {"language": "Java", "code": "String first = \"Ada\";\nString full = first + \" Lovelace\";\nSystem.out.println(full);"}
+  ],
+  "programs": [
+    {"id": "sum", "code": {
+      "Python": "nums = [3, 1, 4]\ntotal = sum(nums)\nprint(total)",
+      "JavaScript": "const nums = [3, 1, 4];\nconst total = nums.reduce((a, b) => a + b, 0);\nconsole.log(total);",
+      "Ruby": "nums = [3, 1, 4]\ntotal = nums.sum\nputs total",
+      "PHP": "$nums = [3, 1, 4];\n$total = array_sum($nums);\necho $total;",
+      "Perl": "my @nums = (3, 1, 4);\nmy $total = 0;\n$total += $_ for @nums;\nprint \"$total\\n\";",
+      "Rust": "let nums = vec![3, 1, 4];\nlet total: i32 = nums.iter().sum();\nprintln!(\"{}\", total);",
+      "Lua": "local nums = {3, 1, 4}\nlocal total = 0\nfor _, n in ipairs(nums) do total = total + n end\nprint(total)",
+      "Swift": "let nums = [3, 1, 4]\nlet total = nums.reduce(0, +)\nprint(total)"}},
+    {"id": "greet", "code": {
+      "Python": "def greet(name):\n    return \"Hi \" + name\nprint(greet(\"Ana\"))",
+      "JavaScript": "function greet(name) {\n  return \"Hi \" + name;\n}\nconsole.log(greet(\"Ana\"));",
+      "Ruby": "def greet(name)\n  \"Hi \" + name\nend\nputs greet(\"Ana\")",
+      "PHP": "function greet($name) {\n  return \"Hi \" . $name;\n}\necho greet(\"Ana\");",
+      "Perl": "sub greet {\n  my ($name) = @_;\n  return \"Hi \" . $name;\n}\nprint greet(\"Ana\");",
+      "Rust": "fn greet(name: &str) -> String {\n    format!(\"Hi {}\", name)\n}\nprintln!(\"{}\", greet(\"Ana\"));",
+      "Lua": "local function greet(name)\n  return \"Hi \" .. name\nend\nprint(greet(\"Ana\"))",
+      "Swift": "func greet(name: String) -> String {\n    return \"Hi \" + name\n}\nprint(greet(name: \"Ana\"))"}},
+    {"id": "product", "code": {
+      "Python": "result = 1\nfor i in range(1, 5):\n    result *= i\nprint(result)",
+      "JavaScript": "let result = 1;\nfor (let i = 1; i < 5; i++) {\n  result *= i;\n}\nconsole.log(result);",
+      "Ruby": "result = 1\n(1..4).each { |i| result *= i }\nputs result",
+      "PHP": "$result = 1;\nfor ($i = 1; $i < 5; $i++) {\n  $result *= $i;\n}\necho $result;",
+      "Perl": "my $result = 1;\nfor my $i (1..4) {\n  $result *= $i;\n}\nprint $result;",
+      "Rust": "let mut result = 1;\nfor i in 1..5 {\n    result *= i;\n}\nprintln!(\"{}\", result);",
+      "Lua": "local result = 1\nfor i = 1, 4 do\n  result = result * i\nend\nprint(result)",
+      "Swift": "var result = 1\nfor i in 1...4 {\n    result *= i\n}\nprint(result)"}},
+    {"id": "label", "code": {
+      "Python": "x = 7\nsize = \"big\" if x > 5 else \"small\"\nprint(size)",
+      "JavaScript": "const x = 7;\nconst size = x > 5 ? \"big\" : \"small\";\nconsole.log(size);",
+      "Ruby": "x = 7\nsize = x > 5 ? \"big\" : \"small\"\nputs size",
+      "PHP": "$x = 7;\n$size = $x > 5 ? \"big\" : \"small\";\necho $size;",
+      "Perl": "my $x = 7;\nmy $size = $x > 5 ? \"big\" : \"small\";\nprint $size;",
+      "Rust": "let x = 7;\nlet size = if x > 5 { \"big\" } else { \"small\" };\nprintln!(\"{}\", size);",
+      "Lua": "local x = 7\nlocal size = x > 5 and \"big\" or \"small\"\nprint(size)",
+      "Swift": "let x = 7\nlet size = x > 5 ? \"big\" : \"small\"\nprint(size)"}},
+    {"id": "length", "code": {
+      "Python": "word = \"garden\"\nn = len(word)\nprint(n)",
+      "JavaScript": "const word = \"garden\";\nconst n = word.length;\nconsole.log(n);",
+      "Ruby": "word = \"garden\"\nn = word.length\nputs n",
+      "PHP": "$word = \"garden\";\n$n = strlen($word);\necho $n;",
+      "Perl": "my $word = \"garden\";\nmy $n = length($word);\nprint $n;",
+      "Rust": "let word = \"garden\";\nlet n = word.len();\nprintln!(\"{}\", n);",
+      "Lua": "local word = \"garden\"\nlocal n = #word\nprint(n)",
+      "Swift": "let word = \"garden\"\nlet n = word.count\nprint(n)"}},
+    {"id": "lookup", "code": {
+      "Python": "ages = {\"ana\": 31, \"ben\": 27}\nage = ages[\"ben\"]\nprint(age)",
+      "JavaScript": "const ages = { ana: 31, ben: 27 };\nconst age = ages[\"ben\"];\nconsole.log(age);",
+      "Ruby": "ages = { \"ana\" => 31, \"ben\" => 27 }\nage = ages[\"ben\"]\nputs age",
+      "PHP": "$ages = [\"ana\" => 31, \"ben\" => 27];\n$age = $ages[\"ben\"];\necho $age;",
+      "Perl": "my %ages = (ana => 31, ben => 27);\nmy $age = $ages{ben};\nprint $age;",
+      "Rust": "let mut ages = HashMap::new();\nages.insert(\"ana\", 31);\nages.insert(\"ben\", 27);\nprintln!(\"{}\", ages[\"ben\"]);",
+      "Lua": "local ages = { ana = 31, ben = 27 }\nlocal age = ages[\"ben\"]\nprint(age)",
+      "Swift": "let ages = [\"ana\": 31, \"ben\": 27]\nlet age = ages[\"ben\"]!\nprint(age)"}},
+    {"id": "upper", "code": {
+      "Python": "city = \"lisbon\"\nloud = city.upper()\nprint(loud)",
+      "JavaScript": "const city = \"lisbon\";\nconst loud = city.toUpperCase();\nconsole.log(loud);",
+      "Ruby": "city = \"lisbon\"\nloud = city.upcase\nputs loud",
+      "PHP": "$city = \"lisbon\";\n$loud = strtoupper($city);\necho $loud;",
+      "Perl": "my $city = \"lisbon\";\nmy $loud = uc($city);\nprint $loud;",
+      "Rust": "let city = \"lisbon\";\nlet loud = city.to_uppercase();\nprintln!(\"{}\", loud);",
+      "Lua": "local city = \"lisbon\"\nlocal loud = string.upper(city)\nprint(loud)",
+      "Swift": "let city = \"lisbon\"\nlet loud = city.uppercased()\nprint(loud)"}},
+    {"id": "max", "code": {
+      "Python": "scores = [12, 40, 7]\nbest = max(scores)\nprint(best)",
+      "JavaScript": "const scores = [12, 40, 7];\nconst best = Math.max(...scores);\nconsole.log(best);",
+      "Ruby": "scores = [12, 40, 7]\nbest = scores.max\nputs best",
+      "PHP": "$scores = [12, 40, 7];\n$best = max($scores);\necho $best;",
+      "Perl": "my @scores = (12, 40, 7);\nmy ($best) = sort { $b <=> $a } @scores;\nprint $best;",
+      "Rust": "let scores = vec![12, 40, 7];\nlet best = scores.iter().max().unwrap();\nprintln!(\"{}\", best);",
+      "Lua": "local scores = {12, 40, 7}\nlocal best = math.max(table.unpack(scores))\nprint(best)",
+      "Swift": "let scores = [12, 40, 7]\nlet best = scores.max()!\nprint(best)"}}
+  ]
+}

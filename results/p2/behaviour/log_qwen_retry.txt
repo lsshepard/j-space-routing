@@ -1,0 +1,129 @@
+++ date -u
++ echo 'START Tue Dec  1 00:35:48 UTC 2026'
+START Tue Dec  1 00:35:48 UTC 2026
++ nvidia-smi
+Tue Dec  1 00:35:48 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     On  |   00000000:4F:00.0 Off |                    0 |
+|  0%   31C    P8             33W /  300W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
++ git clone -q https://github.com/lsshepard/j-space-routing.git repo
++ git clone -q https://github.com/anthropics/jacobian-lens.git
++ cd repo
++ git checkout -q lance/p2
++ git log --oneline
++ head -1
+ed34c44 Phase 2: stimuli, runner, analysis, draft pre-registration (not yet frozen)
++ pip install -q --upgrade pip
++ pip uninstall -y -q torchvision torchaudio
++ pip install -q --upgrade torch --index-url https://download.pytorch.org/whl/cu128
++ pip install -q --upgrade 'transformers>=5.5' accelerate huggingface_hub safetensors numpy filelock
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+virtualenv 20.34.0 requires filelock<4,>=3.12.2, but you have filelock 4.3.2 which is incompatible.
++ python -c 'import torch; x=torch.randn(64,64,device='\''cuda'\''); print('\''cuda ok'\'', (x@x).sum().item()!=None)'
+cuda ok True
++ pip install -q -e ../jacobian-lens
+  /tmp/pip-build-env-42ksoox4/overlay/lib/python3.12/site-packages/setuptools/command/build_py.py:215: BuildBackendWarning: Package 'jlens.data' is absent from the `packages` configuration.
+  !!
+  
+          ********************************************************************************
+          ############################
+          # Package would be ignored #
+          ############################
+          Python recognizes 'jlens.data' as an importable package[^1],
+          but it is absent from setuptools' `packages` configuration.
+  
+          This leads to an ambiguous overall configuration. If you want to distribute this
+          package, please make sure that 'jlens.data' is explicitly added
+          to the `packages` configuration field.
+  
+          Alternatively, you can also rely on setuptools' discovery methods
+          (for example by using `find_namespace_packages(...)`/`find_namespace:`
+          instead of `find_packages(...)`/`find:`).
+  
+          You can read more about "package discovery" on setuptools documentation page:
+  
+          - https://setuptools.pypa.io/en/latest/userguide/package_discovery.html
+  
+          If you don't want 'jlens.data' to be distributed and are
+          already explicitly excluding 'jlens.data' via
+          `find_namespace_packages(...)/find_namespace` or `find_packages(...)/find`,
+          you can try to use `exclude_package_data`, or `include-package-data=False` in
+          combination with a more fine grained `package-data` configuration.
+  
+          You can read more about "package data files" on setuptools documentation page:
+  
+          - https://setuptools.pypa.io/en/latest/userguide/datafiles.html
+  
+  
+          [^1]: For Python, any directory (with suitable naming) can be imported,
+                even if it does not contain any `.py` files.
+                On the other hand, currently there is no concept of package data
+                directory, all directories are treated like packages.
+          ********************************************************************************
+  
+  !!
+    check.warn(importable)
+  /tmp/pip-build-env-42ksoox4/overlay/lib/python3.12/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
++ pip install -q flash-linear-attention
++ python -c 'import torch,transformers;print('\''torch'\'',torch.__version__,'\''tf'\'',transformers.__version__,torch.cuda.get_device_name())'
+torch 2.11.0+cu128 tf 5.24.1 NVIDIA A40
+++ date -u
++ echo 'SETUP_DONE Tue Dec  1 00:37:32 UTC 2026'
+SETUP_DONE Tue Dec  1 00:37:32 UTC 2026
++ for m in ${MODELS:-llama3.1-8b-it qwen3.5-4b}
++ timeout 3600 python -m jspace.run_p2 --model qwen3.5-4b --out /workspace/out/jP0bws5RYWehNjSH --stage behaviour --limit 30
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:05<00:05,  5.77s/it]Fetching 2 files: 100%|██████████| 2/2 [00:10<00:00,  5.30s/it]Fetching 2 files: 100%|██████████| 2/2 [00:10<00:00,  5.37s/it]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 54/426 [00:00<00:00, 531.19it/s]Loading weights:  29%|██▉       | 125/426 [00:00<00:00, 624.58it/s]Loading weights:  46%|████▌     | 197/426 [00:00<00:00, 655.86it/s]Loading weights:  63%|██████▎   | 268/426 [00:00<00:00, 642.46it/s]Loading weights:  78%|███████▊  | 333/426 [00:00<00:00, 604.82it/s]Loading weights:  92%|█████████▏| 394/426 [00:00<00:00, 561.07it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 617.15it/s]
+00:38:15 loaded Qwen/Qwen3.5-4B ['jlens'] behaviour swap [6, 7, 8, 9, 10, 11, 12, 13, 14] ablate [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+00:38:15 900 prompts
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+00:38:46 clean 0/900 F1 N Spanish: correct=True top1=' En'
+00:38:49 clean 50/900 F1 R Portuguese: correct=True top1=' Portuguese'
+00:38:52 clean 100/900 F1 N French: correct=True top1=' Des'
+00:38:55 clean 150/900 F2 N_assoc Greece: correct=True top1=' Athens'
+00:38:58 clean 200/900 F2 N_assoc Thailand: correct=True top1=' Bangkok'
+00:39:01 clean 250/900 F2 N_assoc Czechia: correct=True top1=' Prague'
+00:39:04 clean 300/900 F3 N Python: correct=True top1=' kettle'
+00:39:06 clean 350/900 F3 R Perl: correct=True top1=' Perl'
+00:39:09 clean 400/900 F3 N JavaScript: correct=True top1=' magnet'
+00:39:12 clean 450/900 F4 R present: correct=True top1=' present'
+00:39:15 clean 500/900 F4 N future: correct=True top1=' funnel'
+00:39:18 clean 550/900 F5 R positive: correct=True top1=' positive'
+00:39:21 clean 600/900 F5 N negative: correct=True top1=' curtain'
+00:39:23 clean 650/900 F5 R negative: correct=False top1='\n\n'
+00:39:26 clean 700/900 F6 N Stockholm: correct=True top1=' pillow'
+00:39:29 clean 750/900 F6 T_letter Lisbon: correct=False top1=' P'
+00:39:32 clean 800/900 F8 N bear: correct=True top1=' carpet'
+00:39:35 clean 850/900 F8 R stork: correct=False top1='\n\n'
+00:39:37 done 900 prompts
++ rm -rf '/root/.cache/huggingface/hub/models--*'
+++ date -u
++ echo 'ALL_DONE Tue Dec  1 00:39:39 UTC 2026'
+ALL_DONE Tue Dec  1 00:39:39 UTC 2026
++ sleep 3600

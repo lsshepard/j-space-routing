@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+results/p2/shards/*.jsonl
+results/p2/shards/*_neutral.json

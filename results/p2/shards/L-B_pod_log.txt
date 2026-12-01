@@ -1,0 +1,156 @@
+++ date -u
++ echo 'START Tue Dec  1 01:38:36 UTC 2026'
+START Tue Dec  1 01:38:36 UTC 2026
++ nvidia-smi
+Tue Dec  1 01:38:36 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-80GB          On  |   00000000:90:00.0 Off |                    0 |
+| N/A   42C    P0             65W /  400W |       0MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
++ git clone -q https://github.com/lsshepard/j-space-routing.git repo
++ git clone -q https://github.com/anthropics/jacobian-lens.git
++ cd repo
++ git checkout -q lance/p2
++ git log --oneline
++ head -1
+31f42b4 Phase 2: deviation, ablation draws 20 -> 8
++ pip install -q --upgrade pip
++ pip uninstall -y -q torchvision torchaudio
++ pip install -q --upgrade torch --index-url https://download.pytorch.org/whl/cu128
++ pip install -q --upgrade 'transformers>=5.5' accelerate huggingface_hub safetensors numpy filelock
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+virtualenv 20.34.0 requires filelock<4,>=3.12.2, but you have filelock 4.3.2 which is incompatible.
++ python -c 'import torch; x=torch.randn(64,64,device='\''cuda'\''); print('\''cuda ok'\'', (x@x).sum().item()!=None)'
+cuda ok True
++ pip install -q -e ../jacobian-lens
+  /tmp/pip-build-env-m_0zx_9o/overlay/lib/python3.12/site-packages/setuptools/command/build_py.py:215: BuildBackendWarning: Package 'jlens.data' is absent from the `packages` configuration.
+  !!
+  
+          ********************************************************************************
+          ############################
+          # Package would be ignored #
+          ############################
+          Python recognizes 'jlens.data' as an importable package[^1],
+          but it is absent from setuptools' `packages` configuration.
+  
+          This leads to an ambiguous overall configuration. If you want to distribute this
+          package, please make sure that 'jlens.data' is explicitly added
+          to the `packages` configuration field.
+  
+          Alternatively, you can also rely on setuptools' discovery methods
+          (for example by using `find_namespace_packages(...)`/`find_namespace:`
+          instead of `find_packages(...)`/`find:`).
+  
+          You can read more about "package discovery" on setuptools documentation page:
+  
+          - https://setuptools.pypa.io/en/latest/userguide/package_discovery.html
+  
+          If you don't want 'jlens.data' to be distributed and are
+          already explicitly excluding 'jlens.data' via
+          `find_namespace_packages(...)/find_namespace` or `find_packages(...)/find`,
+          you can try to use `exclude_package_data`, or `include-package-data=False` in
+          combination with a more fine grained `package-data` configuration.
+  
+          You can read more about "package data files" on setuptools documentation page:
+  
+          - https://setuptools.pypa.io/en/latest/userguide/datafiles.html
+  
+  
+          [^1]: For Python, any directory (with suitable naming) can be imported,
+                even if it does not contain any `.py` files.
+                On the other hand, currently there is no concept of package data
+                directory, all directories are treated like packages.
+          ********************************************************************************
+  
+  !!
+    check.warn(importable)
+  /tmp/pip-build-env-m_0zx_9o/overlay/lib/python3.12/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
++ pip install -q flash-linear-attention
++ python -c 'import torch,transformers;print('\''torch'\'',torch.__version__,'\''tf'\'',transformers.__version__,torch.cuda.get_device_name())'
+torch 2.11.0+cu128 tf 5.24.1 NVIDIA A100-SXM4-80GB
+++ date -u
++ echo 'SETUP_DONE Tue Dec  1 01:40:03 UTC 2026'
+SETUP_DONE Tue Dec  1 01:40:03 UTC 2026
++ for m in ${MODELS:-llama3.1-8b-it qwen3.5-4b}
++ timeout 86400 python -m jspace.run_p2 --model llama3.1-8b-it --out /workspace/out/smRlZcxhR9ezqPcs --stage main --families F3,F4,F7
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:28<01:26, 28.93s/it]Fetching 4 files:  50%|█████     | 2/4 [00:45<00:43, 21.71s/it]Fetching 4 files:  75%|███████▌  | 3/4 [00:49<00:13, 13.44s/it]Fetching 4 files: 100%|██████████| 4/4 [00:49<00:00,  8.39s/it]Fetching 4 files: 100%|██████████| 4/4 [00:49<00:00, 12.46s/it]
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 6691.64it/s]
+01:41:31 loaded unsloth/Llama-3.1-8B-Instruct ['jlens', 'jpp', 'rlens'] main swap [5, 6, 7, 8, 9, 10, 11, 12, 13, 14] ablate [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+01:41:31 736 prompts
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+01:41:32 clean 0/736 F3 N Python: correct=True top1=' kettle'
+01:41:58 clean 50/736 F3 R Perl: correct=True top1=' Perl'
+01:42:24 clean 100/736 F3 N JavaScript: correct=True top1=' magnet'
+01:42:50 clean 150/736 F3 R Rust: correct=True top1=' Rust'
+01:43:16 clean 200/736 F3 N Ruby: correct=True top1=' fence'
+01:43:41 clean 250/736 F3 R Lua: correct=True top1=' Lua'
+01:43:59 clean 300/736 F4 N future: correct=True top1=' hammer'
+01:44:15 clean 350/736 F4 R future: correct=True top1=' future'
+01:44:31 clean 400/736 F4 N past: correct=True top1=' trumpet'
+01:44:47 clean 450/736 F4 R past: correct=True top1=' past'
+01:45:03 clean 500/736 F4 N present: correct=True top1=' nail'
+01:45:19 clean 550/736 F4 R present: correct=True top1=' present'
+01:45:52 clean 600/736 F7 T 11: correct=True top1='33'
+01:46:27 clean 650/736 F7 R 12: correct=True top1='12'
+01:47:01 clean 700/736 F7 N 14: correct=True top1=' cushion'
+01:47:56 interv 0/736 F3 N Python: mean jlens shift=0.00 abl=0.01 vs -0.01 (30s)
+02:00:34 interv 25/736 F3 A Lua: mean jlens shift=0.19 abl=-0.07 vs -0.07 (789s)
+02:13:53 interv 50/736 F3 R Perl: mean jlens shift=0.83 abl=-0.01 vs 0.01 (1588s)
+02:27:12 interv 75/736 F3 T Ruby: mean jlens shift=-0.05 abl=0.77 vs 0.29 (2386s)
+02:40:18 interv 100/736 F3 N JavaScript: mean jlens shift=-0.03 abl=-0.00 vs -0.01 (3172s)
+02:54:09 interv 125/736 F3 A Swift: mean jlens shift=0.06 abl=-0.31 vs 0.90 (4004s)
+03:05:57 interv 150/736 F3 R Rust: mean jlens shift=-0.09 abl=0.01 vs 0.02 (4711s)
+03:19:12 interv 175/736 F3 T PHP: mean jlens shift=0.28 abl=-0.18 vs 0.07 (5506s)
+03:32:30 interv 200/736 F3 N Ruby: mean jlens shift=0.08 abl=0.01 vs -0.01 (6304s)
+03:44:16 interv 225/736 F3 A Python: mean jlens shift=0.54 abl=0.46 vs -0.35 (7011s)
+03:58:17 interv 250/736 F3 R Lua: mean jlens shift=0.65 abl=0.03 vs 0.01 (7851s)
+04:13:43 interv 275/736 F4 T present: mean jlens shift=-0.01 abl=-0.00 vs -0.00 (8777s)
+04:29:43 interv 300/736 F4 N future: mean jlens shift=0.04 abl=0.00 vs -0.00 (9737s)
+04:45:24 interv 325/736 F4 A future: mean jlens shift=0.08 abl=0.06 vs -0.00 (10679s)
+05:01:23 interv 350/736 F4 R future: mean jlens shift=0.36 abl=0.01 vs -0.00 (11638s)
+05:17:49 interv 375/736 F4 T future: mean jlens shift=0.06 abl=-0.00 vs -0.00 (12623s)
+05:33:41 interv 400/736 F4 N past: mean jlens shift=0.03 abl=0.00 vs 0.01 (13576s)
+05:49:24 interv 425/736 F4 A past: mean jlens shift=-0.01 abl=3.27 vs 1.21 (14518s)
+06:05:14 interv 450/736 F4 R past: mean jlens shift=-0.01 abl=-0.02 vs 0.01 (15468s)
+06:21:40 interv 475/736 F4 T past: mean jlens shift=0.06 abl=-0.00 vs -0.00 (16454s)
+06:37:38 interv 500/736 F4 N present: mean jlens shift=0.05 abl=-0.01 vs -0.01 (17413s)
+06:53:18 interv 525/736 F4 A present: mean jlens shift=-0.03 abl=1.03 vs -0.41 (18353s)
+07:09:13 interv 550/736 F4 R present: mean jlens shift=0.13 abl=1.57 vs 0.10 (19307s)
+07:17:44 interv 575/736 F7 R 9: mean jlens shift=-0.07 abl=-0.01 vs -0.01 (19818s)
+07:24:00 interv 600/736 F7 T 11: mean jlens shift=0.04 abl=-0.00 vs 0.00 (20195s)
+07:30:21 interv 625/736 F7 N 14: mean jlens shift=0.01 abl=0.02 vs -0.01 (20576s)
+07:36:34 interv 650/736 F7 R 12: mean jlens shift=-0.02 abl=-0.01 vs -0.01 (20948s)
+07:42:50 interv 675/736 F7 T 14: mean jlens shift=0.05 abl=0.17 vs 0.49 (21324s)
+07:49:03 interv 700/736 F7 N 14: mean jlens shift=-0.02 abl=-0.02 vs -0.01 (21697s)
+07:55:11 interv 725/736 F7 R 9: mean jlens shift=-0.09 abl=-0.02 vs -0.01 (22065s)
+07:57:50 done 736 prompts
++ rm -rf '/root/.cache/huggingface/hub/models--*'
+++ date -u
++ echo 'ALL_DONE Tue Dec  1 07:57:51 UTC 2026'
+ALL_DONE Tue Dec  1 07:57:51 UTC 2026
++ sleep 43200

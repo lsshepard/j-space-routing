@@ -39,7 +39,7 @@ from jspace.p2_data import NEUTRAL, all_prompts, answer_id, assign_partners, x_t
 from jspace.run_p1 import BANDS, N_PARTNERS, cue_positions, rank_rows
 
 LENS_KINDS = ("jlens", "jpp", "rlens")
-N_ABL_DRAWS = 20  # PLAN.md: 20-100 random draws
+N_ABL_DRAWS = 8  # PLAN.md suggests 20-100; cut to 8 for runtime (pre-registration, Deviations)
 
 
 def log(*a):

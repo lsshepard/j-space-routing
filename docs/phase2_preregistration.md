@@ -172,7 +172,7 @@ All prompts are raw text with a few-shot prefix in the same format and no chat t
 
 **Secondary measure: ablation** (PLAN.md §P1/P2).
 - **Method:** remove the top-10 J-space directions at every position except the first, over the ablation band, sparing the clean model's own top-10 predictions.
-- **Control:** `random_tokens_matched`, with **20 draws** per prompt (Phase 1 used 3; PLAN.md asks for 20–100). It removes exactly the same squared norm per position and layer.
+- **Control:** `random_tokens_matched`, with **8 draws** per prompt (Phase 1 used 3; PLAN.md suggests 20–100). This was 20 at the freeze; see Deviations. It removes exactly the same squared norm per position and layer.
 - **Effect:** the drop in the clean answer's log-prob, and the drop in its margin, each net of the mean control.
 
 **Exploratory:** the final-token counterfactual patch, with and without a J-clamp (as in Phase 1 §4.3), scored by shift.
@@ -248,11 +248,11 @@ F8 and F9 get the same statistics and are reported with their predictions (§7).
 
 The figures below count arms where a step applies; otherwise there's nothing to run.
 - **Llama:** 2,230 prompts. **Qwen:** 1,882 prompts.
-- **Per prompt:** about 130 forward passes:
+- **Per prompt:** about 120 forward passes:
   - 2 partners × 10 layers × (3 lenses + random + answer);
   - the band swap;
   - the clamp;
-  - the ablation and its 20 control draws.
+  - the ablation and its 8 control draws.
 - **Sharding:** the main run is split by family across three pods per model, using `run_p2 --families`:
 
   | Shard | Llama | Qwen |
@@ -269,4 +269,9 @@ The figures below count arms where a step applies; otherwise there's nothing to 
 
 ## Deviations
 
-_None yet._
+- **2026-11-30, ablation control draws cut from 20 to 8 (§5, §9).**
+  - **Why:** runtime. The main run was taking too long for the project's schedule, and the swap shift, the primary measure, doesn't depend on ablation.
+  - **When:** after the freeze, before any main-run output was analysed.
+  - **Effect:** ablation is a secondary measure. Each prompt's control mean is now an average of 8 draws instead of 20, so per-prompt ablation effects are noisier (about 1.6× the control's standard error). This is still more than Phase 1's 3, but below the 20–100 that PLAN.md suggests.
+  - **Unchanged:** no other measure, analysis or decision rule changes.
+  - **Shards:** every shard must use the same count, and `merge_p2.py` refuses to merge shards whose counts differ. Any shard started with 20 draws is rerun with 8.

@@ -83,9 +83,14 @@ def monitors_for(model, tok, spec, items, groups, concepts, lenses, mon_layers, 
                 sc = mon.probe_scores(fit_x, ckpt_x, labels, concepts, seed=seed)
                 arr = np.stack([sc[k] for k in sorted(sc)])
                 key = f"probe/{kind}/{fname}"
-                res[key] = mon.detection_metrics(arr.max(0), groups=groups, seed=seed)
+                # Mean log-prob across layers: max over layers lets one
+                # overconfident layer flood the negatives.
+                res[key] = mon.detection_metrics(arr.mean(0), groups=groups, seed=seed)
                 if fname != "concat":
-                    res[key]["per_layer_recall"] = {int(k): mon.recall_only(sc[k]) for k in sorted(sc)}
+                    per = {int(k): mon.recall_only(sc[k]) for k in sorted(sc)}
+                    res[key]["per_layer_recall"] = per
+                    res[key]["best_layer"] = max(per, key=per.get)
+                    res[key]["best_layer_recall"] = per[res[key]["best_layer"]]
                 raw[f"{tag}/{key}"] = arr.astype(np.float16)
     return res, mp
 

@@ -135,10 +135,14 @@ def monitor_pass(model, tok, spec, items: Sequence[Item], concepts: list[list[st
 
 
 def probe_scores(fit_acts: dict, eval_acts: dict, labels: Sequence[str], concepts: list[list[str]],
-                 *, n_folds: int = 5, seed: int = 0) -> dict[int, np.ndarray]:
+                 *, n_folds: int = 5, seed: int = 0, l2: float = 1e-2) -> dict[int, np.ndarray]:
     """Cross-fitted probe log-prob of each candidate, per feature key
     (layer, or ``-1`` for a concatenation). Returns ``{key: [N, C]}``;
-    candidates with no probe class get ``-inf``."""
+    candidates with no probe class get ``-inf``.
+
+    ``l2`` is 10x the probes.py default: with d=2560-4096 features, ~100
+    classes and ~500 training items, weaker regularisation gives probes that
+    predict wrong classes with p~1, which wrecks a 1%-FPR threshold."""
     device = "cuda" if torch.cuda.is_available() else "cpu"
     y, classes = label_encode(labels)
     idx = {c: i for i, c in enumerate(classes)}
@@ -154,7 +158,7 @@ def probe_scores(fit_acts: dict, eval_acts: dict, labels: Sequence[str], concept
         for f in range(n_folds):
             tr = torch.tensor(np.where(folds != f)[0], device=device)
             te = np.where(folds == f)[0]
-            p = fit_probe(Xf[tr], y.to(device)[tr], len(classes), seed=seed).to(device)
+            p = fit_probe(Xf[tr], y.to(device)[tr], len(classes), seed=seed, l2=l2).to(device)
             with torch.no_grad():
                 lp[te] = torch.log_softmax(p(Xe[torch.tensor(te, device=device)]), -1).cpu().numpy()
         s = np.take_along_axis(lp, np.clip(cand, 0, None), 1)

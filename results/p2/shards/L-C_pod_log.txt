@@ -1,0 +1,156 @@
+++ date -u
++ echo 'START Tue Dec  1 01:38:39 UTC 2026'
+START Tue Dec  1 01:38:39 UTC 2026
++ nvidia-smi
+Tue Dec  1 01:38:39 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-80GB          On  |   00000000:C4:00.0 Off |                    0 |
+| N/A   34C    P0             64W /  400W |       0MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
++ git clone -q https://github.com/lsshepard/j-space-routing.git repo
++ git clone -q https://github.com/anthropics/jacobian-lens.git
++ cd repo
++ git checkout -q lance/p2
++ git log --oneline
++ head -1
+31f42b4 Phase 2: deviation, ablation draws 20 -> 8
++ pip install -q --upgrade pip
++ pip uninstall -y -q torchvision torchaudio
++ pip install -q --upgrade torch --index-url https://download.pytorch.org/whl/cu128
++ pip install -q --upgrade 'transformers>=5.5' accelerate huggingface_hub safetensors numpy filelock
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+virtualenv 20.34.0 requires filelock<4,>=3.12.2, but you have filelock 4.3.2 which is incompatible.
++ python -c 'import torch; x=torch.randn(64,64,device='\''cuda'\''); print('\''cuda ok'\'', (x@x).sum().item()!=None)'
+cuda ok True
++ pip install -q -e ../jacobian-lens
+  /tmp/pip-build-env-qwr2yrus/overlay/lib/python3.12/site-packages/setuptools/command/build_py.py:215: BuildBackendWarning: Package 'jlens.data' is absent from the `packages` configuration.
+  !!
+  
+          ********************************************************************************
+          ############################
+          # Package would be ignored #
+          ############################
+          Python recognizes 'jlens.data' as an importable package[^1],
+          but it is absent from setuptools' `packages` configuration.
+  
+          This leads to an ambiguous overall configuration. If you want to distribute this
+          package, please make sure that 'jlens.data' is explicitly added
+          to the `packages` configuration field.
+  
+          Alternatively, you can also rely on setuptools' discovery methods
+          (for example by using `find_namespace_packages(...)`/`find_namespace:`
+          instead of `find_packages(...)`/`find:`).
+  
+          You can read more about "package discovery" on setuptools documentation page:
+  
+          - https://setuptools.pypa.io/en/latest/userguide/package_discovery.html
+  
+          If you don't want 'jlens.data' to be distributed and are
+          already explicitly excluding 'jlens.data' via
+          `find_namespace_packages(...)/find_namespace` or `find_packages(...)/find`,
+          you can try to use `exclude_package_data`, or `include-package-data=False` in
+          combination with a more fine grained `package-data` configuration.
+  
+          You can read more about "package data files" on setuptools documentation page:
+  
+          - https://setuptools.pypa.io/en/latest/userguide/datafiles.html
+  
+  
+          [^1]: For Python, any directory (with suitable naming) can be imported,
+                even if it does not contain any `.py` files.
+                On the other hand, currently there is no concept of package data
+                directory, all directories are treated like packages.
+          ********************************************************************************
+  
+  !!
+    check.warn(importable)
+  /tmp/pip-build-env-qwr2yrus/overlay/lib/python3.12/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
++ pip install -q flash-linear-attention
++ python -c 'import torch,transformers;print('\''torch'\'',torch.__version__,'\''tf'\'',transformers.__version__,torch.cuda.get_device_name())'
+torch 2.11.0+cu128 tf 5.24.1 NVIDIA A100-SXM4-80GB
+++ date -u
++ echo 'SETUP_DONE Tue Dec  1 01:40:14 UTC 2026'
+SETUP_DONE Tue Dec  1 01:40:14 UTC 2026
++ for m in ${MODELS:-llama3.1-8b-it qwen3.5-4b}
++ timeout 86400 python -m jspace.run_p2 --model llama3.1-8b-it --out /workspace/out/N41jk65m6DNvial0 --stage main --families F5,F6,F8
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:06<00:18,  6.06s/it]Fetching 4 files:  50%|█████     | 2/4 [00:09<00:09,  4.56s/it]Fetching 4 files:  75%|███████▌  | 3/4 [00:10<00:02,  2.88s/it]Fetching 4 files: 100%|██████████| 4/4 [00:13<00:00,  2.78s/it]Fetching 4 files: 100%|██████████| 4/4 [00:13<00:00,  3.27s/it]
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 4622.99it/s]
+01:40:58 loaded unsloth/Llama-3.1-8B-Instruct ['jlens', 'jpp', 'rlens'] main swap [5, 6, 7, 8, 9, 10, 11, 12, 13, 14] ablate [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+01:40:58 740 prompts
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+01:40:58 clean 0/740 F5 N positive: correct=True top1=' kettle'
+01:41:14 clean 50/740 F5 R positive: correct=True top1=' positive'
+01:41:28 clean 100/740 F5 N negative: correct=True top1=' magnet'
+01:41:43 clean 150/740 F5 R negative: correct=True top1=' negative'
+01:41:58 clean 200/740 F5 N positive: correct=True top1=' fence'
+01:42:13 clean 250/740 F5 R positive: correct=True top1=' positive'
+01:42:28 clean 300/740 F5 N negative: correct=True top1=' shelf'
+01:43:39 clean 350/740 F6 T_letter Ankara: correct=True top1=' A'
+01:45:26 clean 400/740 F6 N Jerusalem: correct=True top1=' funnel'
+01:47:14 clean 450/740 F6 T_letter Caracas: correct=True top1=' C'
+01:49:02 clean 500/740 F6 N Islamabad: correct=True top1=' cabinet'
+01:50:48 clean 550/740 F8 R dog: correct=False top1=' hog'
+01:52:29 clean 600/740 F8 N hen: correct=True top1=' curtain'
+01:54:09 clean 650/740 F8 R pear: correct=True top1=' pear'
+01:55:50 clean 700/740 F8 N key: correct=True top1=' zipper'
+01:57:34 interv 0/740 F5 N positive: mean jlens shift=0.11 abl=0.00 vs -0.00 (25s)
+02:08:29 interv 25/740 F5 A positive: mean jlens shift=0.95 abl=3.18 vs 1.26 (681s)
+02:19:41 interv 50/740 F5 R positive: mean jlens shift=0.32 abl=0.95 vs 0.03 (1353s)
+02:31:07 interv 75/740 F5 T positive: mean jlens shift=0.41 abl=-0.00 vs 0.00 (2039s)
+02:42:01 interv 100/740 F5 N negative: mean jlens shift=0.06 abl=-0.00 vs -0.00 (2693s)
+02:52:59 interv 125/740 F5 A negative: mean jlens shift=0.42 abl=3.48 vs 2.96 (3351s)
+03:03:56 interv 150/740 F5 R negative: mean jlens shift=0.13 abl=0.76 vs 0.01 (4008s)
+03:15:23 interv 175/740 F5 T negative: mean jlens shift=0.14 abl=-0.00 vs -0.00 (4695s)
+03:26:25 interv 200/740 F5 N positive: mean jlens shift=0.01 abl=-0.00 vs -0.00 (5357s)
+03:37:31 interv 225/740 F5 A positive: mean jlens shift=0.21 abl=0.93 vs 0.90 (6023s)
+03:48:40 interv 250/740 F5 R positive: mean jlens shift=0.64 abl=0.86 vs 0.01 (6692s)
+03:59:50 interv 275/740 F5 T positive: mean jlens shift=0.44 abl=-0.00 vs 0.00 (7362s)
+04:11:01 interv 300/740 F5 N negative: mean jlens shift=0.11 abl=-0.00 vs -0.00 (8033s)
+04:20:51 interv 325/740 F6 R Brasília: mean jlens shift=1.11 abl=-0.01 vs -0.01 (8623s)
+04:26:50 interv 350/740 F6 T_letter Ankara: mean jlens shift=0.55 abl=-0.01 vs -0.01 (8982s)
+04:32:49 interv 375/740 F6 T_back Budapest: mean jlens shift=-0.09 abl=7.82 vs 2.01 (9341s)
+04:38:45 interv 400/740 F6 N Jerusalem: mean jlens shift=0.17 abl=0.12 vs -0.01 (9697s)
+04:44:38 interv 425/740 F6 R Prague: mean jlens shift=4.98 abl=0.20 vs -0.01 (10050s)
+04:50:30 interv 450/740 F6 T_letter Caracas: mean jlens shift=0.00 abl=-0.04 vs -0.07 (10402s)
+04:56:22 interv 475/740 F6 T_back Vilnius: mean jlens shift=-0.18 abl=8.37 vs 0.96 (10754s)
+05:02:18 interv 500/740 F6 N Islamabad: mean jlens shift=0.05 abl=0.11 vs -0.03 (11110s)
+05:08:13 interv 525/740 F6 R Riyadh: mean jlens shift=2.84 abl=0.02 vs -0.00 (11465s)
+05:16:06 interv 550/740 F8 R dog: mean jlens shift=0.09 abl=-0.95 vs -0.62 (11938s)
+05:26:54 interv 575/740 F8 T bee: mean jlens shift=-0.04 abl=0.50 vs -0.60 (12586s)
+05:37:48 interv 600/740 F8 N hen: mean jlens shift=0.03 abl=-0.00 vs -0.01 (13240s)
+05:48:35 interv 625/740 F8 A rain: mean jlens shift=0.30 abl=-0.01 vs -0.01 (13887s)
+05:59:23 interv 650/740 F8 R pear: mean jlens shift=0.06 abl=2.20 vs 0.13 (14535s)
+06:10:25 interv 675/740 F8 T hand: mean jlens shift=-0.07 abl=1.00 vs -0.18 (15197s)
+06:21:09 interv 700/740 F8 N key: mean jlens shift=0.08 abl=0.31 vs -0.00 (15841s)
+06:31:45 interv 725/740 F8 A ring: mean jlens shift=nan abl=-0.00 vs -0.00 (16477s)
+06:37:31 done 740 prompts
++ rm -rf '/root/.cache/huggingface/hub/models--*'
+++ date -u
++ echo 'ALL_DONE Tue Dec  1 06:37:33 UTC 2026'
+ALL_DONE Tue Dec  1 06:37:33 UTC 2026
++ sleep 43200

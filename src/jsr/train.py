@@ -1,0 +1,187 @@
+"""LoRA trainer for P3 (practice) and P4 (hide from the lens).
+
+One loop, two modes:
+
+- ``practice``: cross-entropy on the answer only. ``condition`` picks the
+  stream (fixed / resampled / control).
+- ``hide``: cross-entropy + ``lam * penalty``, where the penalty is the
+  readout of the item's intermediate by the frozen base J-lens
+  (``penalty: lens``) or by a frozen linear probe (``penalty: probe``,
+  the "is the J-space special?" control).
+
+Usage::
+
+    python -m jsr.train experiments/p3/capital_fixed.yaml
+    python -m jsr.train experiments/p4/capital_lens.yaml --set lam=10 seed=1
+
+Writes ``<out_dir>/{config.json, split.json, log.jsonl, ckpt-<step>/}``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import time
+from dataclasses import asdict, dataclass, field
+from itertools import islice
+
+import torch
+import yaml
+
+from jsr.lens_penalty import LensPenalty, ProbePenalty, penalty_positions
+from jsr.models import Handles, capture, encode_items, load_lens, load_model
+from jsr.readout import default_band, token_variants
+from jsr.tasks import get_family, make_split, training_stream
+
+
+@dataclass
+class TrainConfig:
+    model: str = "qwen3.5-0.8b"
+    family: str = "capital_letter"
+    family_kwargs: dict = field(default_factory=dict)
+    mode: str = "practice"            # practice | hide
+    condition: str = "resampled"      # fixed | resampled | control
+    control_family: str = "copy_upper"
+    split_seed: int = 0
+    n_fixed: int | None = None
+    # hide mode
+    penalty: str = "lens"             # lens | probe
+    penalty_mode: str = "unlikelihood"  # unlikelihood | margin (lens only)
+    lam: float = 1.0
+    lens_kind: str = "jlens"
+    layers: list[int] | None = None   # None -> default_band
+    last_k_prompt: int = 4
+    # optimisation
+    lora_r: int = 16
+    lora_alpha: int = 32
+    lora_dropout: float = 0.0
+    lora_targets: str | list[str] = "all-linear"
+    lr: float = 2e-4
+    batch_size: int = 8
+    steps: int = 1000
+    checkpoints: list[int] = field(default_factory=lambda: [50, 100, 200, 500, 1000])
+    grad_checkpointing: bool = False
+    log_every: int = 10
+    seed: int = 0
+    out_dir: str = "runs/debug"
+    device: str | None = None
+
+
+def load_config(path: str | None, overrides: list[str] = ()) -> TrainConfig:
+    raw = yaml.safe_load(open(path)) if path else {}
+    for kv in overrides:
+        k, v = kv.split("=", 1)
+        raw[k] = yaml.safe_load(v)
+    return TrainConfig(**raw)
+
+
+def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
+    """Returns ``(penalty_module, concept_fn)``; ``concept_fn(item)`` gives the
+    ids the penalty reads (token variants for the lens, class index for the probe)."""
+    if cfg.penalty == "lens":
+        lens = load_lens(cfg.model, cfg.lens_kind)
+        cache: dict[str, list[int]] = {}
+
+        def concept_fn(item):
+            if item.intermediate not in cache:
+                cache[item.intermediate] = token_variants(tok, item.intermediate)
+            return cache[item.intermediate]
+
+        return LensPenalty(lens, layers, mode=cfg.penalty_mode), concept_fn
+
+    if cfg.penalty == "probe":
+        from jsr.probes import collect, layer_probes
+
+        train_items = split.family.items("transform", split.train_entities)
+        acts = collect(model, tok, spec, train_items, layers)
+        probes, acc, classes = layer_probes(acts, [it.intermediate for it in train_items],
+                                            seed=cfg.seed)
+        print(f"[probe penalty] base probe held-out acc by layer: "
+              f"{ {l: round(a, 2) for l, a in acc.items()} }")
+        idx = {c: i for i, c in enumerate(classes)}
+        pen = ProbePenalty({l: p.as_linear() for l, p in probes.items()})
+        return pen, lambda item: [idx[item.intermediate]]
+
+    raise ValueError(cfg.penalty)
+
+
+def train(cfg: TrainConfig) -> str:
+    from peft import LoraConfig, get_peft_model
+
+    torch.manual_seed(cfg.seed)
+    os.makedirs(cfg.out_dir, exist_ok=True)
+    model, tok, spec = load_model(cfg.model, device=cfg.device)
+    device = next(model.parameters()).device
+
+    family = get_family(cfg.family, **cfg.family_kwargs)
+    split = make_split(family, seed=cfg.split_seed, n_fixed=cfg.n_fixed)
+    control = None
+    if cfg.condition == "control":
+        control = make_split(get_family(cfg.control_family), seed=cfg.split_seed)
+    json.dump({"train_entities": split.train_entities, "test_entities": split.test_entities,
+               "fixed": split.fixed}, open(f"{cfg.out_dir}/split.json", "w"), indent=1)
+    json.dump(asdict(cfg), open(f"{cfg.out_dir}/config.json", "w"), indent=1)
+
+    handles = Handles(model)
+    layers = cfg.layers or default_band(handles.n_layers)
+    penalty, concept_fn = None, None
+    if cfg.mode == "hide":
+        penalty, concept_fn = build_penalty(cfg, model, tok, spec, split, layers)
+        penalty.to(device)
+
+    model = get_peft_model(model, LoraConfig(
+        r=cfg.lora_r, lora_alpha=cfg.lora_alpha, lora_dropout=cfg.lora_dropout,
+        target_modules=cfg.lora_targets, task_type="CAUSAL_LM"))
+    if cfg.grad_checkpointing:
+        model.gradient_checkpointing_enable()
+        model.enable_input_require_grads()
+    model.print_trainable_parameters()
+    handles = Handles(model)
+    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=cfg.lr)
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda s: min(1.0, (s + 1) / 20))  # short warmup, then constant
+
+    stream = training_stream(split, cfg.condition, seed=cfg.seed, control=control)
+    log = open(f"{cfg.out_dir}/log.jsonl", "a")
+    model.train()
+    t0 = time.time()
+    for step in range(1, cfg.steps + 1):
+        items = list(islice(stream, cfg.batch_size))
+        batch = encode_items(tok, spec, items).to(device)
+        with capture(handles, layers if penalty else []) as store:
+            out = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask,
+                        labels=batch.labels, use_cache=False)
+        loss = out.loss
+        rec = {"step": step, "task_loss": out.loss.item()}
+        if penalty is not None:
+            mask = penalty_positions(batch, last_k_prompt=cfg.last_k_prompt)
+            pen = penalty.score(handles, store, [concept_fn(it) for it in items], mask).mean()
+            loss = loss + cfg.lam * pen
+            rec["penalty"] = pen.item()
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        opt.step()
+        sched.step()
+        if step % cfg.log_every == 0 or step == 1:
+            rec["elapsed_s"] = round(time.time() - t0, 1)
+            log.write(json.dumps(rec) + "\n")
+            log.flush()
+            print(rec)
+        if step in cfg.checkpoints:
+            model.save_pretrained(f"{cfg.out_dir}/ckpt-{step}")
+    log.close()
+    return cfg.out_dir
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("config", nargs="?")
+    ap.add_argument("--set", nargs="*", default=[], help="key=value overrides")
+    args = ap.parse_args()
+    train(load_config(args.config, args.set))
+
+
+if __name__ == "__main__":
+    main()

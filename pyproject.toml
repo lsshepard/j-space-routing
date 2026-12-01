@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jsr"
+version = "0.1.0"
+description = "J-space routing: practice -> automaticity (P3) and hiding a concept from the J-lens (P4)"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "transformers>=5.5",
+    "peft",
+    "numpy",
+    "pyyaml",
+    "huggingface_hub",
+    "jlens @ git+https://github.com/anthropics/jacobian-lens.git",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "datasets"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["model: needs a real HF model download (slow)"]

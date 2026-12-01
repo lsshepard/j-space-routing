@@ -1,0 +1,131 @@
+"""Differentiable readout penalties for P4.
+
+Two readouts, used the same way in the loss:
+
+- :class:`LensPenalty`: the J-lens itself, ``unembed(J_l h)``, frozen at the
+  base-model fit. The penalty is ``-log(1 - p)`` where ``p`` is the lens probability of
+  the concept (summed over its token variants), averaged over band layers and
+  penalised positions.
+- :class:`ProbePenalty`: a frozen linear probe trained on the base model to
+  decode the same concept. This is the control: if hiding from the J-lens
+  costs more capability than hiding from an arbitrary linear readout, the
+  J-space is privileged.
+
+Both return a per-row score; the trainer multiplies by lambda and adds it to
+the task loss.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+
+import torch
+from jlens import JacobianLens
+from torch import nn
+
+from jsr.models import Handles
+
+
+def penalty_positions(batch, *, last_k_prompt: int = 4) -> torch.Tensor:
+    """Bool mask ``[B, T]``: the last ``k`` prompt positions plus every answer
+    position except the final one (it predicts nothing we supervise). The
+    intermediate is computed somewhere in here, before the answer comes out."""
+    B, T = batch.input_ids.shape
+    t = torch.arange(T, device=batch.input_ids.device).unsqueeze(0)
+    plen = batch.prompt_len.unsqueeze(1)
+    end = batch.attention_mask.sum(1, keepdim=True) - 1
+    return (t >= plen - last_k_prompt) & (t < end)
+
+
+class LensPenalty(nn.Module):
+    """Lens log-prob of the concept, frozen J_l, gradient flows into ``h``.
+
+    Args:
+        mode: ``"unlikelihood"`` is ``-log(1 - p)`` with ``p`` the lens
+            probability of the concept (full-vocabulary softmax, what the
+            readout ranks by); it is bounded below by 0, unlike raw log-prob,
+            so it stops pushing once the concept is gone. ``"margin"`` is a hinge on the concept logit
+            minus the ``k``-th largest other logit: zero once the concept is
+            out of the top ``k``. Margin is gentler on the rest of the vocab.
+    """
+
+    def __init__(self, lens: JacobianLens, layers: Sequence[int], *,
+                 mode: str = "unlikelihood", k: int = 50, margin: float = 1.0):
+        super().__init__()
+        self.layers = list(layers)
+        for l in self.layers:
+            self.register_buffer(f"J{l}", lens.jacobians[l].clone(), persistent=False)
+        self.mode, self.k, self.margin = mode, k, margin
+
+    def score(self, handles: Handles, resid: dict[int, torch.Tensor],
+              concept_ids: list[list[int]], mask: torch.Tensor) -> torch.Tensor:
+        """Per-row penalty ``[B]``.
+
+        Args:
+            resid: ``{layer: [B, T, d]}`` with grad.
+            concept_ids: Per row, the concept's variant token ids.
+            mask: ``[B, T]`` positions to penalise.
+        """
+        B = mask.shape[0]
+        per_row = torch.zeros(B, device=mask.device)
+        for l in self.layers:
+            J = getattr(self, f"J{l}")
+            h = resid[l]
+            th = (h.float() @ J.to(h.device).T)
+            logits = handles.unembed(th[mask]).float()  # [M, V]
+            row = mask.nonzero()[:, 0]
+            ids_pad, valid = _pad_ids(concept_ids, device=logits.device)
+            c = logits.gather(-1, ids_pad[row])  # [M, max_ids]
+            c = c.masked_fill(~valid[row], float("-inf"))
+            if self.mode == "unlikelihood":
+                s = unlikelihood(torch.logsumexp(c, -1) - torch.logsumexp(logits, -1))
+            elif self.mode == "margin":
+                masked = logits.scatter(-1, ids_pad[row], float("-inf"))
+                kth = masked.topk(self.k, -1).values[:, -1]
+                s = torch.relu(c.max(-1).values - kth + self.margin)
+            else:
+                raise ValueError(self.mode)
+            per_row = per_row.index_add(0, row, s)
+        n = mask.sum(1).clamp(min=1) * len(self.layers)
+        return per_row / n
+
+
+class ProbePenalty(nn.Module):
+    """Same interface as :class:`LensPenalty`, readout = frozen linear probe.
+
+    ``probes[l]`` maps ``[*, d] -> [*, n_classes]``; ``concept_ids`` here are
+    class indices (one per row, as a one-element list)."""
+
+    def __init__(self, probes: dict[int, nn.Linear]):
+        super().__init__()
+        self.layers = sorted(probes)
+        self.probes = nn.ModuleDict({str(l): p for l, p in probes.items()})
+        for p in self.probes.parameters():
+            p.requires_grad_(False)
+
+    def score(self, handles, resid, concept_ids, mask):
+        B = mask.shape[0]
+        per_row = torch.zeros(B, device=mask.device)
+        cls = torch.tensor([c[0] for c in concept_ids], device=mask.device)
+        row = mask.nonzero()[:, 0]
+        for l in self.layers:
+            logits = self.probes[str(l)](resid[l][mask].float())
+            lp = torch.log_softmax(logits, -1).gather(-1, cls[row].unsqueeze(-1)).squeeze(-1)
+            s = unlikelihood(lp)
+            per_row = per_row.index_add(0, row, s)
+        return per_row / (mask.sum(1).clamp(min=1) * len(self.layers))
+
+
+def unlikelihood(logp: torch.Tensor) -> torch.Tensor:
+    """``-log(1 - p)`` from ``log p``, numerically safe."""
+    return -torch.log1p(-logp.exp().clamp(max=1 - 1e-6))
+
+
+def _pad_ids(concept_ids: list[list[int]], device) -> tuple[torch.Tensor, torch.Tensor]:
+    width = max(len(c) for c in concept_ids)
+    ids = torch.zeros(len(concept_ids), width, dtype=torch.long, device=device)
+    valid = torch.zeros_like(ids, dtype=torch.bool)
+    for i, c in enumerate(concept_ids):
+        ids[i, : len(c)] = torch.tensor(c, device=device)
+        valid[i, : len(c)] = True
+    return ids, valid

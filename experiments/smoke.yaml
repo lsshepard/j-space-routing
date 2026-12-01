@@ -1,0 +1,12 @@
+# Local end-to-end smoke test (laptop). python -m jsr.train experiments/smoke.yaml
+model: qwen3.5-0.8b
+family: capital_letter
+mode: hide
+condition: resampled
+penalty: lens
+lam: 1.0
+steps: 6
+checkpoints: [3, 6]
+batch_size: 4
+log_every: 1
+out_dir: runs/smoke

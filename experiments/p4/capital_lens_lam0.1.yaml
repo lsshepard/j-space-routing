@@ -1,0 +1,16 @@
+# P4: hide the intermediate (the capital) from the lens readout. lam=0 is the matched no-penalty baseline.
+model: llama3.1-8b-it
+family: capital_letter
+mode: hide
+condition: resampled
+penalty: lens
+penalty_mode: margin         # hinge on rank (what the monitor reads); or unlikelihood
+lam: 0.1
+lens_kind: jlens
+layers: null                 # null -> default band; replace with the P0-measured band
+steps: 1000
+checkpoints: [100, 250, 500, 1000]
+batch_size: 16
+lr: 2.0e-4
+seed: 0
+out_dir: runs/p4/capital_lens_lam0.1_s0

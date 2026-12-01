@@ -1,0 +1,12 @@
+# P3: practice -> automaticity. Sweep seeds with: --set seed=1 out_dir=runs/p3/passage_language_control_s1
+model: llama3.1-8b-it
+family: passage_language
+mode: practice
+condition: control
+steps: 1000
+checkpoints: [50, 100, 200, 500, 1000]
+batch_size: 16
+lr: 2.0e-4
+lora_r: 16
+seed: 0
+out_dir: runs/p3/passage_language_control_s0

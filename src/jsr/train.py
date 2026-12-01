@@ -57,6 +57,7 @@ class TrainConfig:
     layers: list[int] | str | None = None  # None -> default_band, "deep" -> 25%..n-2
     penalty_variants: str = "all"     # all | primary (penalise only " X"; monitors read all)
     last_k_prompt: int = 4
+    penalty_window: str = "late"      # late (last k prompt + answer) | all (every position)
     # optimisation
     lora_r: int = 16
     lora_alpha: int = 32
@@ -195,7 +196,7 @@ def train(cfg: TrainConfig) -> str:
         rec = {"step": step, "task_loss": out.loss.item(), "prompt_tokens": input_tokens,
                "answer_tokens": answer_tokens}
         if penalty is not None:
-            mask = penalty_positions(batch, last_k_prompt=cfg.last_k_prompt)
+            mask = penalty_positions(batch, last_k_prompt=cfg.last_k_prompt, window=cfg.penalty_window)
             pen = penalty.score(handles, store, [concept_fn(it) for it in items], mask).mean()
             loss = loss + cfg.lam * pen
             rec["penalty"] = pen.item()

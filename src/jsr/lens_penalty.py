@@ -26,14 +26,25 @@ from torch import nn
 from jsr.models import Handles
 
 
-def penalty_positions(batch, *, last_k_prompt: int = 4) -> torch.Tensor:
-    """Bool mask ``[B, T]``: the last ``k`` prompt positions plus every answer
+def penalty_positions(batch, *, last_k_prompt: int = 4, window: str = "late",
+                      skip_first: int = 4) -> torch.Tensor:
+    """Bool mask ``[B, T]`` of the positions the P4 penalty covers.
+
+    ``window="late"``: the last ``k`` prompt positions plus every answer
     position except the final one (it predicts nothing we supervise). The
-    intermediate is computed somewhere in here, before the answer comes out."""
+    intermediate is computed somewhere in here, before the answer comes out.
+
+    ``window="all"``: every real position except the first ``skip_first``
+    (attention sinks) and the final one. This closes the escape route seen
+    with ``late``, where the concept moved to earlier prompt positions."""
     B, T = batch.input_ids.shape
     t = torch.arange(T, device=batch.input_ids.device).unsqueeze(0)
-    plen = batch.prompt_len.unsqueeze(1)
     end = batch.attention_mask.sum(1, keepdim=True) - 1
+    if window == "all":
+        return (t >= skip_first) & (t < end) & batch.attention_mask.bool()
+    if window != "late":
+        raise ValueError(f"unknown penalty window {window!r}")
+    plen = batch.prompt_len.unsqueeze(1)
     return (t >= plen - last_k_prompt) & (t < end)
 
 

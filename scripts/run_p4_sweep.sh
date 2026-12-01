@@ -11,7 +11,10 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-.venv/bin/python}
 SEEDS=${SEEDS:-0 1 2}
-CONFIGS=${CONFIGS:-$(ls experiments/p4/*.yaml | xargs -n1 basename | sed 's/\.yaml$//')}
+EXP=${EXP:-p4}                   # experiments/<EXP>/*.yaml (p4 = original sweep, p4b = follow-up)
+CONFIGS=${CONFIGS:-$(ls experiments/$EXP/*.yaml | xargs -n1 basename | sed 's/\.yaml$//')}
+TRANSFER=${TRANSFER:-arithmetic passage_language sentiment}
+COMPLEX=${COMPLEX:-0}            # 1: also run the complex-task battery (jsr.complex_eval) on the final checkpoint
 
 if [[ "${PILOT:-0}" == 1 ]]; then
   ROOT=runs/p4_pilot
@@ -25,7 +28,7 @@ else
   esac
   ROOT=${ROOT:-runs/p4_$MODEL}
   TRAIN_SET="model=$MODEL steps=${STEPS:-1000}"
-  EVAL_ARGS="--lenses ${LENSES:-$DEFAULT_LENSES} --refit --refit-prompts ${REFIT_PROMPTS:-64} --transfer arithmetic passage_language sentiment --mmlu 200 ${EXTRA_EVAL:-}"
+  EVAL_ARGS="--lenses ${LENSES:-$DEFAULT_LENSES} --refit --refit-prompts ${REFIT_PROMPTS:-64} --transfer $TRANSFER --mmlu 200 ${EXTRA_EVAL:-}"
 fi
 
 final_done() {  # eval_p4.jsonl has a record for the final training step
@@ -41,17 +44,22 @@ export PYTORCH_CUDA_ALLOC_CONF=${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:Tr
 for cfg in $CONFIGS; do
   for seed in $SEEDS; do
     out="$ROOT/${cfg}_s${seed}"
-    if final_done "$out/eval_p4.jsonl" "$FINAL"; then echo "skip $out (done)"; continue; fi
+    if final_done "$out/eval_p4.jsonl" "$FINAL" && { [[ "$COMPLEX" != 1 ]] || final_done "$out/complex_eval.jsonl" "$FINAL"; }; then
+      echo "skip $out (done)"; continue; fi
     # One failed run must not stop the sweep.
     if [[ ! -d "$out/ckpt-$FINAL" ]]; then
       echo "=== train $out"
-      $PY -m jsr.train "experiments/p4/$cfg.yaml" --set $TRAIN_SET seed=$seed out_dir=$out \
+      $PY -m jsr.train "experiments/$EXP/$cfg.yaml" --set $TRAIN_SET seed=$seed out_dir=$out \
         || { echo "!!! train failed: $out"; continue; }
     fi
     echo "=== eval $out"
     # The base model (step 0) is identical across configs: evaluate it only in the lam=0 run.
     BASE_FLAG=""; [[ "$cfg" == *_lam0 ]] || BASE_FLAG="--no-base"
     $PY -m jsr.p4_eval "$out" $EVAL_ARGS $BASE_FLAG || echo "!!! eval failed: $out"
+    if [[ "$COMPLEX" == 1 ]]; then
+      echo "=== complex $out"
+      $PY -m jsr.complex_eval "$out" --steps "$FINAL" || echo "!!! complex failed: $out"
+    fi
   done
 done
 $PY -m jsr.p4_report "$ROOT" || true

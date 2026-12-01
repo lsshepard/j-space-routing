@@ -1,0 +1,17 @@
+# P4b: antonym_letter: matched no-penalty baseline
+model: qwen3.5-4b
+family: antonym_letter
+mode: hide
+condition: resampled
+penalty: lens
+penalty_mode: margin
+penalty_window: late        # late = last 4 prompt tokens + answer (as P4); all = every position
+lam: 0
+lens_kind: jlens
+layers: deep
+steps: 1000
+checkpoints: [250, 1000]
+batch_size: 16
+lr: 2.0e-4
+seed: 0
+out_dir: runs/p4b/antonym_lens_lam0_s0

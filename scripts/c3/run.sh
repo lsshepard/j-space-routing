@@ -1,6 +1,6 @@
 #!/bin/bash
 # c3 job: run a slice of the P4 sweep. Settings come from job.env (written by
-# scripts/c3/submit.py): CONFIGS, SEEDS, MODEL, BRANCH, WALL_S. No HF token: Qwen is ungated.
+# scripts/c3/submit.py): CONFIGS, SEEDS, MODEL, BRANCH, WALL_S, EXP, TRANSFER, COMPLEX. No HF token: Qwen is ungated.
 set -uo pipefail
 source ./job.env
 OUT=${C3_ARTIFACTS_DIR:-/tmp/out}
@@ -34,6 +34,7 @@ print('fla ok')" || { echo "[c3] fla unusable, removing"; uv pip uninstall -q -p
 BUDGET=$(( WALL_S - 1200 - SECONDS ))
 echo "[c3] sweep budget ${BUDGET}s"
 CONFIGS="$CONFIGS" SEEDS="$SEEDS" MODEL="$MODEL" ROOT="$OUT/runs" \
+  EXP="${EXP:-p4}" TRANSFER="${TRANSFER:-arithmetic passage_language sentiment}" COMPLEX="${COMPLEX:-0}" \
   timeout --signal=TERM "$BUDGET" bash scripts/run_p4_sweep.sh
 echo "[c3] sweep exit $? at $(date -u)"
 du -sh "$OUT"

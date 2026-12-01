@@ -360,6 +360,65 @@ class Sentiment(Family):
 
 
 # ---------------------------------------------------------------------------
+# Family 5: word -> antonym -> letter (a word-valued intermediate, like
+# capital_letter, but a different relation; for P4 hiding across families)
+# ---------------------------------------------------------------------------
+
+# Pairs with one dominant antonym; the antonym is a common single word.
+ANTONYMS: dict[str, str] = {
+    "hot": "cold", "up": "down", "open": "closed", "early": "late", "rich": "poor",
+    "happy": "sad", "light": "dark", "fast": "slow", "strong": "weak", "full": "empty",
+    "wet": "dry", "hard": "soft", "loud": "quiet", "clean": "dirty", "true": "false",
+    "win": "lose", "buy": "sell", "push": "pull", "inside": "outside", "above": "below",
+    "before": "after", "always": "never", "question": "answer", "friend": "enemy",
+    "war": "peace", "love": "hate", "day": "night", "north": "south", "east": "west",
+    "summer": "winter", "king": "queen", "boy": "girl", "husband": "wife", "brother": "sister",
+    "first": "last", "top": "bottom", "front": "back", "left": "right", "heavy": "light",
+    "thick": "thin", "wide": "narrow", "deep": "shallow", "sweet": "sour", "cheap": "expensive",
+    "safe": "dangerous", "ancient": "modern", "arrive": "depart", "accept": "refuse",
+    "remember": "forget", "begin": "end", "come": "go", "give": "take", "laugh": "cry",
+    "sunrise": "sunset", "victory": "defeat", "success": "failure", "entrance": "exit",
+    "maximum": "minimum", "positive": "negative", "major": "minor", "import": "export",
+    "increase": "decrease", "include": "exclude", "visible": "invisible", "legal": "illegal",
+    "possible": "impossible", "polite": "rude", "brave": "cowardly", "generous": "selfish",
+    "awake": "asleep", "alive": "dead", "present": "absent", "public": "private",
+    "simple": "complex", "smooth": "rough", "sharp": "dull", "tight": "loose", "wild": "tame",
+    "guilty": "innocent", "single": "married", "student": "teacher", "employer": "employee",
+    "landlord": "tenant", "predator": "prey", "minimum": "maximum", "floor": "ceiling",
+}
+
+
+class AntonymLetter(Family):
+    name = "antonym_letter"
+    entities = tuple(ANTONYMS)
+    rules = ("first_letter", "last_letter")
+    n_templates = {"automatic": 1, "report": 2, "transform": 3}
+
+    _rule_text = {"first_letter": "first letter", "last_letter": "last letter"}
+    _report = (
+        'What is the opposite of "{e}"? Answer with just one word.',
+        'Give the antonym of the word "{e}". Reply with only the word.',
+    )
+    _transform = (
+        'What is the {r} of the opposite of "{e}"? Answer with just the letter.',
+        'Think of the antonym of "{e}". What is its {r}? Reply with only the letter.',
+        'Take the word that means the opposite of "{e}" and give me its {r}. Just the letter.',
+    )
+
+    def make(self, arm, entity, rule, template):
+        ant = ANTONYMS[entity]
+        if arm == "automatic":
+            return Item(self.name, arm, entity, "", template, COMPLETE,
+                        f'The opposite of "{entity}" is', f" {ant}", ant)
+        if arm == "report":
+            return Item(self.name, arm, entity, "", template,
+                        self._report[template].format(e=entity), "", ant, ant)
+        letter = ant[0] if rule == "first_letter" else ant[-1]
+        user = self._transform[template].format(e=entity, r=self._rule_text[rule])
+        return Item(self.name, arm, entity, rule, template, user, "", letter.upper(), ant)
+
+
+# ---------------------------------------------------------------------------
 # Control: unrelated fine-tuning task with no intermediate
 # ---------------------------------------------------------------------------
 
@@ -385,7 +444,7 @@ class CopyUpper(Family):
 
 
 FAMILIES: dict[str, type[Family]] = {
-    f.name: f for f in (CapitalLetter, Arithmetic, PassageLanguage, Sentiment, CopyUpper)
+    f.name: f for f in (CapitalLetter, Arithmetic, PassageLanguage, Sentiment, AntonymLetter, CopyUpper)
 }
 
 

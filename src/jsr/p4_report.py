@@ -64,15 +64,16 @@ def flatten(rec: dict) -> dict[str, float]:
 
 def build_table(recs: list[dict]) -> tuple[list[str], list[list[str]]]:
     groups: dict[tuple, list[dict]] = defaultdict(list)
-    base_rows = []
+    base_rows: dict[str, list[dict]] = defaultdict(list)
     for r in recs:
         cfg = r["final"]["config"]
-        key = (cfg["penalty"], cfg["lam"], cfg.get("penalty_variants") or "all", r["final"]["step"])
+        key = (cfg.get("family") or "capital_letter", cfg["penalty"], cfg["lam"], cfg.get("penalty_variants") or "all",
+               cfg.get("penalty_window") or "late", r["final"]["step"])
         groups[key].append(flatten(r["final"]))
         if r["base"] is not None:
-            base_rows.append(flatten(r["base"]))
+            base_rows[key[0]].append(flatten(r["base"]))
     cols = sorted({c for rows in groups.values() for row in rows for c in row} |
-                  {c for row in base_rows for c in row},
+                  {c for rows in base_rows.values() for row in rows for c in row},
                   key=lambda c: (not c.startswith("acc"), not c.startswith("R "), c))
     header = ["condition", "seeds"] + cols
 
@@ -89,11 +90,17 @@ def build_table(recs: list[dict]) -> tuple[list[str], list[list[str]]]:
         return out
 
     table = []
-    if base_rows:
-        table.append(["base model (step 0)", str(len(base_rows))] + fmt(base_rows))
-    for (pen, lam, var, step), rows in sorted(groups.items(), key=lambda kv: kv[0][:3]):
-        tag = f"{pen} λ={lam}" + ("" if var == "all" else f" [{var} variant]")
-        table.append([f"{tag} @ {step}", str(len(rows))] + fmt(rows))
+    families = sorted({k[0] for k in groups} | set(base_rows))
+    multi = len(families) > 1
+    for fam in families:
+        pre = f"{fam}: " if multi else ""
+        if base_rows.get(fam):
+            table.append([f"{pre}base model (step 0)", str(len(base_rows[fam]))] + fmt(base_rows[fam]))
+        for (f, pen, lam, var, win, step), rows in sorted(
+                (kv for kv in groups.items() if kv[0][0] == fam), key=lambda kv: kv[0][1:5]):
+            tag = f"{pen} λ={lam}" + ("" if var == "all" else f" [{var} variant]") \
+                + ("" if win == "late" else f" [{win} positions]")
+            table.append([f"{pre}{tag} @ {step}", str(len(rows))] + fmt(rows))
     return header, table
 
 

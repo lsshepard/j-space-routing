@@ -16,13 +16,16 @@ ap.add_argument("--hours", type=float, default=8)
 ap.add_argument("--hardware", default="l40")
 ap.add_argument("--provider", default="nextgen")
 ap.add_argument("--name", default="p4")
+ap.add_argument("--exp", default="p4", help="experiments/<exp>")
+ap.add_argument("--transfer", default="arithmetic passage_language sentiment")
+ap.add_argument("--complex", action="store_true", help="also run the complex-task battery")
 ap.add_argument("--dry-run", action="store_true")
 a = ap.parse_args()
 
 here = pathlib.Path(__file__).parent
 wall = int(a.hours * 3600)
 env = (f'CONFIGS="{a.configs}"\nSEEDS="{a.seeds}"\nMODEL="{a.model}"\nBRANCH="{a.branch}"\n'
-       f'WALL_S={wall}\n')
+       f'WALL_S={wall}\nEXP="{a.exp}"\nTRANSFER="{a.transfer}"\nCOMPLEX={int(a.complex)}\n')
 hh, mm = divmod(wall // 60, 60)
 c3 = (f"project: jsr-p4\nname: {a.name}\nscript: run.sh\nhardware: {a.hardware}\n"
       f'time: "{hh:02d}:{mm:02d}:00"\ndocker:\n  image: pytorch/pytorch:2.4.0-cuda12.4-cudnn9-runtime\n'

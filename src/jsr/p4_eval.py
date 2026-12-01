@@ -180,7 +180,7 @@ def evaluate_run_p4(run_dir: str, *, lens_kinds: Sequence[str] = ("jlens",), ref
         model.eval()
         raw: dict[str, np.ndarray] = {}
         rec = {"step": step, "config": {k: cfg.get(k) for k in
-               ("penalty", "penalty_mode", "penalty_variants", "lam", "seed", "layers")}}
+               ("family", "penalty", "penalty_mode", "penalty_variants", "penalty_window", "lam", "seed", "layers")}}
         step_lenses = dict(lenses)
         if refit and step > 0 and (refit_all or step == final_step):
             rl = refit_with_backoff(cfg["model"], f"{run_dir}/ckpt-{step}", tok, web[:refit_prompts],

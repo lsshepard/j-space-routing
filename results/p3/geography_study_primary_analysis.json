@@ -1,0 +1,308 @@
+{
+  "primary": {
+    "test": "practiced",
+    "operation": "first_letter",
+    "lens": "original",
+    "step": 600,
+    "contrast": "fixed_minus_varied",
+    "minimum_meaningful_logits": 0.5
+  },
+  "first_letter_practiced": {
+    "original/fixed_minus_resampled": {
+      "estimate_logits": 2.6890136718749997,
+      "seed_ci95": [
+        0.8790972900390627,
+        4.236864420572915
+      ],
+      "seed_and_country_ci95": [
+        0.49341430664062497,
+        5.529122721354166
+      ],
+      "paired_sign_flip_p_two_sided": 0.02880859375,
+      "per_seed": [
+        {
+          "seed": 0,
+          "assignment": 0,
+          "estimate_logits": 0.09443359374999999
+        },
+        {
+          "seed": 1,
+          "assignment": 1,
+          "estimate_logits": -3.6329101562500004
+        },
+        {
+          "seed": 2,
+          "assignment": 0,
+          "estimate_logits": 1.90322265625
+        },
+        {
+          "seed": 3,
+          "assignment": 1,
+          "estimate_logits": 9.864648437500001
+        },
+        {
+          "seed": 4,
+          "assignment": 0,
+          "estimate_logits": 0.31142578125
+        },
+        {
+          "seed": 5,
+          "assignment": 1,
+          "estimate_logits": 3.18291015625
+        },
+        {
+          "seed": 6,
+          "assignment": 0,
+          "estimate_logits": 2.09208984375
+        },
+        {
+          "seed": 7,
+          "assignment": 1,
+          "estimate_logits": 7.340234375
+        },
+        {
+          "seed": 8,
+          "assignment": 0,
+          "estimate_logits": -0.17666015624999992
+        },
+        {
+          "seed": 9,
+          "assignment": 1,
+          "estimate_logits": 5.8474609375
+        },
+        {
+          "seed": 10,
+          "assignment": 0,
+          "estimate_logits": 0.8912109374999998
+        },
+        {
+          "seed": 11,
+          "assignment": 1,
+          "estimate_logits": 4.55009765625
+        }
+      ]
+    },
+    "original/fixed_minus_control": {
+      "estimate_logits": 8.20263671875,
+      "seed_ci95": [
+        6.8982275390625,
+        9.264783325195312
+      ],
+      "seed_and_country_ci95": [
+        4.7308111572265625,
+        12.086400146484376
+      ],
+      "paired_sign_flip_p_two_sided": 0.00048828125,
+      "per_seed": [
+        {
+          "seed": 0,
+          "assignment": 0,
+          "estimate_logits": 4.47763671875
+        },
+        {
+          "seed": 1,
+          "assignment": 1,
+          "estimate_logits": 5.25908203125
+        },
+        {
+          "seed": 2,
+          "assignment": 0,
+          "estimate_logits": 6.78203125
+        },
+        {
+          "seed": 3,
+          "assignment": 1,
+          "estimate_logits": 12.0005859375
+        },
+        {
+          "seed": 4,
+          "assignment": 0,
+          "estimate_logits": 4.483203125
+        },
+        {
+          "seed": 5,
+          "assignment": 1,
+          "estimate_logits": 12.6900390625
+        },
+        {
+          "seed": 6,
+          "assignment": 0,
+          "estimate_logits": 5.33544921875
+        },
+        {
+          "seed": 7,
+          "assignment": 1,
+          "estimate_logits": 13.38662109375
+        },
+        {
+          "seed": 8,
+          "assignment": 0,
+          "estimate_logits": 5.8017578125
+        },
+        {
+          "seed": 9,
+          "assignment": 1,
+          "estimate_logits": 13.74853515625
+        },
+        {
+          "seed": 10,
+          "assignment": 0,
+          "estimate_logits": 4.88984375
+        },
+        {
+          "seed": 11,
+          "assignment": 1,
+          "estimate_logits": 9.57685546875
+        }
+      ]
+    },
+    "refit/fixed_minus_resampled": {
+      "estimate_logits": 2.4541585286458334,
+      "seed_ci95": [
+        0.8074654134114584,
+        4.017239583333333
+      ],
+      "seed_and_country_ci95": [
+        0.2195845540364584,
+        5.2564485677083335
+      ],
+      "paired_sign_flip_p_two_sided": 0.021484375,
+      "per_seed": [
+        {
+          "seed": 0,
+          "assignment": 0,
+          "estimate_logits": 0.5544921875000001
+        },
+        {
+          "seed": 1,
+          "assignment": 1,
+          "estimate_logits": -2.27822265625
+        },
+        {
+          "seed": 2,
+          "assignment": 0,
+          "estimate_logits": 1.8045898437500005
+        },
+        {
+          "seed": 3,
+          "assignment": 1,
+          "estimate_logits": 9.35751953125
+        },
+        {
+          "seed": 4,
+          "assignment": 0,
+          "estimate_logits": 0.2127929687500002
+        },
+        {
+          "seed": 5,
+          "assignment": 1,
+          "estimate_logits": 2.85029296875
+        },
+        {
+          "seed": 6,
+          "assignment": 0,
+          "estimate_logits": 2.290234375
+        },
+        {
+          "seed": 7,
+          "assignment": 1,
+          "estimate_logits": 6.828515625
+        },
+        {
+          "seed": 8,
+          "assignment": 0,
+          "estimate_logits": -0.1924804687500001
+        },
+        {
+          "seed": 9,
+          "assignment": 1,
+          "estimate_logits": 7.09638671875
+        },
+        {
+          "seed": 10,
+          "assignment": 0,
+          "estimate_logits": 0.43837890625
+        },
+        {
+          "seed": 11,
+          "assignment": 1,
+          "estimate_logits": 0.48740234375000024
+        }
+      ]
+    },
+    "refit/fixed_minus_control": {
+      "estimate_logits": 8.250773111979166,
+      "seed_ci95": [
+        7.204060262044271,
+        9.091041259765625
+      ],
+      "seed_and_country_ci95": [
+        4.828457234700521,
+        12.15315226236979
+      ],
+      "paired_sign_flip_p_two_sided": 0.00048828125,
+      "per_seed": [
+        {
+          "seed": 0,
+          "assignment": 0,
+          "estimate_logits": 4.61142578125
+        },
+        {
+          "seed": 1,
+          "assignment": 1,
+          "estimate_logits": 6.54140625
+        },
+        {
+          "seed": 2,
+          "assignment": 0,
+          "estimate_logits": 6.62978515625
+        },
+        {
+          "seed": 3,
+          "assignment": 1,
+          "estimate_logits": 12.162109375
+        },
+        {
+          "seed": 4,
+          "assignment": 0,
+          "estimate_logits": 4.5633789062500005
+        },
+        {
+          "seed": 5,
+          "assignment": 1,
+          "estimate_logits": 12.56806640625
+        },
+        {
+          "seed": 6,
+          "assignment": 0,
+          "estimate_logits": 5.2373046875
+        },
+        {
+          "seed": 7,
+          "assignment": 1,
+          "estimate_logits": 13.29140625
+        },
+        {
+          "seed": 8,
+          "assignment": 0,
+          "estimate_logits": 5.683789062499999
+        },
+        {
+          "seed": 9,
+          "assignment": 1,
+          "estimate_logits": 12.57978515625
+        },
+        {
+          "seed": 10,
+          "assignment": 0,
+          "estimate_logits": 5.10673828125
+        },
+        {
+          "seed": 11,
+          "assignment": 1,
+          "estimate_logits": 10.034082031250001
+        }
+      ]
+    }
+  }
+}

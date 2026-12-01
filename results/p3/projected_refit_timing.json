@@ -1,0 +1,318 @@
+{
+  "refit": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "torch": "2.9.1+cu128",
+    "model_revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5",
+    "base_parity": {
+      "dense_seconds": 92.841455396,
+      "projected_seconds": 2.1927202389999962,
+      "speedup": 42.34076638903143,
+      "fit_prompts": 2,
+      "tokens": 95,
+      "direction_count": 950,
+      "min_cosine": 0.999914288520813,
+      "median_cosine": 0.99998539686203,
+      "max_relative_l2": 0.013101457618176937,
+      "median_relative_l2": 0.005439141066744924,
+      "swap_mean_abs_diff_logits": 0.020225694444444373,
+      "swap_max_abs_diff_logits": 0.05312500000000009,
+      "dense_eval_seconds": 8.065649253999993,
+      "projected_eval_seconds": 7.568672948,
+      "swap_differences": [
+        {
+          "country": "Armenia",
+          "rule": "language",
+          "dense": 2.440625,
+          "projected": 2.44375
+        },
+        {
+          "country": "Armenia",
+          "rule": "first_letter",
+          "dense": 0.2375,
+          "projected": 0.234375
+        },
+        {
+          "country": "Iceland",
+          "rule": "language",
+          "dense": 5.35,
+          "projected": 5.315625
+        },
+        {
+          "country": "Iceland",
+          "rule": "first_letter",
+          "dense": 1.2312500000000002,
+          "projected": 1.253125
+        },
+        {
+          "country": "Chile",
+          "rule": "language",
+          "dense": 3.13125,
+          "projected": 3.134375
+        },
+        {
+          "country": "Chile",
+          "rule": "first_letter",
+          "dense": 0.36250000000000004,
+          "projected": 0.3625
+        },
+        {
+          "country": "Argentina",
+          "rule": "language",
+          "dense": 1.3375,
+          "projected": 1.3250000000000002
+        },
+        {
+          "country": "Argentina",
+          "rule": "first_letter",
+          "dense": 0.043750000000000004,
+          "projected": 0.012499999999999997
+        },
+        {
+          "country": "Austria",
+          "rule": "language",
+          "dense": 3.8625000000000003,
+          "projected": 3.9031249999999997
+        },
+        {
+          "country": "Austria",
+          "rule": "first_letter",
+          "dense": 0.6375,
+          "projected": 0.621875
+        },
+        {
+          "country": "Turkey",
+          "rule": "language",
+          "dense": 4.7828125,
+          "projected": 4.7718750000000005
+        },
+        {
+          "country": "Turkey",
+          "rule": "first_letter",
+          "dense": 1.6625,
+          "projected": 1.6187500000000001
+        },
+        {
+          "country": "Israel",
+          "rule": "language",
+          "dense": 1.740625,
+          "projected": 1.75
+        },
+        {
+          "country": "Israel",
+          "rule": "first_letter",
+          "dense": 0.09375,
+          "projected": 0.08125
+        },
+        {
+          "country": "Ukraine",
+          "rule": "language",
+          "dense": 1.103125,
+          "projected": 1.15625
+        },
+        {
+          "country": "Ukraine",
+          "rule": "first_letter",
+          "dense": 2.9000000000000004,
+          "projected": 2.9125
+        },
+        {
+          "country": "Egypt",
+          "rule": "language",
+          "dense": 4.934375,
+          "projected": 4.903125
+        },
+        {
+          "country": "Egypt",
+          "rule": "first_letter",
+          "dense": 1.3187499999999999,
+          "projected": 1.34375
+        }
+      ],
+      "thresholds": {
+        "min_cosine": 0.999,
+        "max_relative_l2": 0.03,
+        "swap_mean_abs_diff_logits": 0.05,
+        "swap_max_abs_diff_logits": 0.2
+      },
+      "pass": true
+    },
+    "expanded_timing": {
+      "seconds": 34.47178646200001,
+      "fit_prompts": 24,
+      "tokens": 128,
+      "layers": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "evaluation_timing": {
+      "seconds": 23.21319398199998,
+      "prompts": 52
+    }
+  },
+  "training": {
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "steps": 48,
+    "batch_size": 16,
+    "job_seconds": 24.360526454,
+    "training_loop_seconds": 14.1,
+    "seconds_per_step_after_warmup": 0.2749999999999999,
+    "step_block_seconds_per_step": [
+      0.275,
+      0.2749999999999999,
+      0.30000000000000004,
+      0.27500000000000013,
+      0.2749999999999999,
+      0.2749999999999999,
+      0.2749999999999999,
+      0.30000000000000027,
+      0.2749999999999999,
+      0.2749999999999999
+    ],
+    "first_training_loss": 0.0510927252471447,
+    "final_training_loss": 8.32221303426195e-06,
+    "prompt_tokens": 34048,
+    "answer_tokens": 768,
+    "adapted_parity": {
+      "dense_seconds": 50.159917133,
+      "projected_seconds": 1.1862178510000092,
+      "speedup": 42.28558615157749,
+      "fit_prompts": 1,
+      "tokens": 95,
+      "direction_count": 950,
+      "min_cosine": 0.9997179508209229,
+      "median_cosine": 0.9999650120735168,
+      "max_relative_l2": 0.02388313040137291,
+      "median_relative_l2": 0.008437988348305225,
+      "swap_mean_abs_diff_logits": 0.03168402777777784,
+      "swap_max_abs_diff_logits": 0.09062500000000018,
+      "dense_eval_seconds": 9.119754061000009,
+      "projected_eval_seconds": 8.601888713999998,
+      "swap_differences": [
+        {
+          "country": "Armenia",
+          "rule": "language",
+          "dense": 0.884375,
+          "projected": 0.8624999999999999
+        },
+        {
+          "country": "Armenia",
+          "rule": "first_letter",
+          "dense": 0.05000000000000002,
+          "projected": 0.0625
+        },
+        {
+          "country": "Iceland",
+          "rule": "language",
+          "dense": 13.5875,
+          "projected": 13.5625
+        },
+        {
+          "country": "Iceland",
+          "rule": "first_letter",
+          "dense": 2.01875,
+          "projected": 2.025
+        },
+        {
+          "country": "Chile",
+          "rule": "language",
+          "dense": 2.334375,
+          "projected": 2.390625
+        },
+        {
+          "country": "Chile",
+          "rule": "first_letter",
+          "dense": 0.15000000000000002,
+          "projected": 0.175
+        },
+        {
+          "country": "Argentina",
+          "rule": "language",
+          "dense": 0.38125000000000003,
+          "projected": 0.359375
+        },
+        {
+          "country": "Argentina",
+          "rule": "first_letter",
+          "dense": -0.018750000000000003,
+          "projected": 0.0
+        },
+        {
+          "country": "Austria",
+          "rule": "language",
+          "dense": 4.4375,
+          "projected": 4.528125
+        },
+        {
+          "country": "Austria",
+          "rule": "first_letter",
+          "dense": 0.06875,
+          "projected": 0.05
+        },
+        {
+          "country": "Turkey",
+          "rule": "language",
+          "dense": 2.671875,
+          "projected": 2.6359375
+        },
+        {
+          "country": "Turkey",
+          "rule": "first_letter",
+          "dense": 0.09375,
+          "projected": 0.09375
+        },
+        {
+          "country": "Israel",
+          "rule": "language",
+          "dense": 1.0875000000000001,
+          "projected": 1.05
+        },
+        {
+          "country": "Israel",
+          "rule": "first_letter",
+          "dense": 0.35624999999999996,
+          "projected": 0.39374999999999993
+        },
+        {
+          "country": "Ukraine",
+          "rule": "language",
+          "dense": 2.9312500000000004,
+          "projected": 2.853125
+        },
+        {
+          "country": "Ukraine",
+          "rule": "first_letter",
+          "dense": 0.34375,
+          "projected": 0.375
+        },
+        {
+          "country": "Egypt",
+          "rule": "language",
+          "dense": 1.08125,
+          "projected": 1.1156249999999999
+        },
+        {
+          "country": "Egypt",
+          "rule": "first_letter",
+          "dense": 0.19375,
+          "projected": 0.175
+        }
+      ],
+      "thresholds": {
+        "min_cosine": 0.999,
+        "max_relative_l2": 0.03,
+        "swap_mean_abs_diff_logits": 0.05,
+        "swap_max_abs_diff_logits": 0.2
+      },
+      "pass": true
+    }
+  }
+}

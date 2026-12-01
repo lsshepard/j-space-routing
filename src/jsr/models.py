@@ -29,16 +29,20 @@ class ModelSpec:
     chat: bool = True
     # Extra kwargs for tokenizer.apply_chat_template (Qwen: thinking off).
     chat_kwargs: dict = field(default_factory=dict)
+    model_revision: str | None = None
+    lens_revision: str | None = None
 
 
 MODELS: dict[str, ModelSpec] = {
     "llama3.1-8b-it": ModelSpec(
-        "meta-llama/Llama-3.1-8B-Instruct",
+        "unsloth/Llama-3.1-8B-Instruct",  # Same weights as the gated Meta release, as in P0.
         {
             "jlens": "llama3.1-8b-it/jlens/Salesforce-wikitext/Llama-3.1-8B-Instruct_jacobian_lens.pt",
             "jpp": "llama3.1-8b-it/jpp/Salesforce-wikitext/Llama-3.1-8B-Instruct_jpp_lens.pt",
             "rlens": "llama3.1-8b-it/rlens/Salesforce-wikitext/Llama-3.1-8B-Instruct_rlens.pt",
         },
+        model_revision="4699cc75b550f9c6f3173fb80f4703b62d946aa5",
+        lens_revision="d2527c3cdbaa60dd4b65cbca1604921f044e989a",
     ),
     "qwen3.5-4b": ModelSpec(
         "Qwen/Qwen3.5-4B",
@@ -78,10 +82,10 @@ def load_model(name: str, *, device: str | None = None, dtype: torch.dtype | Non
     device = device or default_device()
     if dtype is None:
         dtype = torch.bfloat16 if device == "cuda" else torch.float32
-    tok = transformers.AutoTokenizer.from_pretrained(spec.hf_id)
+    tok = transformers.AutoTokenizer.from_pretrained(spec.hf_id, revision=spec.model_revision)
     if tok.pad_token_id is None:
         tok.pad_token = tok.eos_token
-    model = transformers.AutoModelForCausalLM.from_pretrained(spec.hf_id, dtype=dtype)
+    model = transformers.AutoModelForCausalLM.from_pretrained(spec.hf_id, revision=spec.model_revision, dtype=dtype)
     model.to(device).eval()
     return model, tok, spec
 
@@ -89,7 +93,8 @@ def load_model(name: str, *, device: str | None = None, dtype: torch.dtype | Non
 def load_lens(name: str, kind: str = "jlens") -> JacobianLens:
     """Load a pre-fitted lens. ``name`` is a :data:`MODELS` key or a local path."""
     if name in MODELS:
-        return JacobianLens.from_pretrained(LENS_REPO, filename=MODELS[name].lenses[kind])
+        spec = MODELS[name]
+        return JacobianLens.from_pretrained(LENS_REPO, filename=spec.lenses[kind], revision=spec.lens_revision)
     return JacobianLens.load(name)
 
 

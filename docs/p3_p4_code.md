@@ -26,11 +26,13 @@ python -m jsr.evaluate runs/smoke --refit --refit-prompts 3
 | `probes.py` | Activation collection, linear probes, threshold at 1% FPR, recall, bootstrap CI |
 | `refit.py` | Refit J on a checkpoint, lens distance, lens fidelity on unrelated text |
 | `evaluate.py` | Per-checkpoint battery: accuracy, readout under each lens, static and refit probes, fidelity |
-| `interventions.py` | **Interface only.** Swap and band ablation belong to P0 |
+| `interventions.py` | Residual hooks and two-coordinate swaps for the P3 arithmetic evaluator |
 
 `jlens.from_hf` freezes every parameter, so training does not use it. `models.Handles` finds the same submodules with jlens's layout table.
 
 ## P3
+
+[P3 questions, protocols, and results](../results/p3/) cover the geography study, the factorial follow-up, and the arithmetic pilots. The other families use the generic streams below.
 
 `experiments/p3/<family>_<condition>.yaml`: 4 families × {fixed, resampled, control}.
 
@@ -40,7 +42,7 @@ python -m jsr.evaluate runs/smoke --refit --refit-prompts 3
 
 Eval sets: `trained/*` (the fixed compositions, or train entities for the other arms) and `novel/*` (held-out entities).
 
-The outcome table is in the `evaluate.py` docstring. "Present but unused" needs the swap test from P0.
+The outcome table is in the `evaluate.py` docstring. The balanced geography and arithmetic evaluators run the swap test. Other families report descriptive measures.
 
 Suggested order: all three conditions on one family first. Expand only what shows an effect. Then do the transfer test: train on A, evaluate B (`evaluate_model` with another family's split).
 
@@ -95,4 +97,4 @@ Arrays in `raw/step<k>.npz`:
 
 - **Layer band.** `default_band` is a placeholder (30–80% depth). Use the band P0 measures.
 - **Arm wordings.** The automatic arm and the templates are defaults. P1 decides.
-- **Causal measures.** Swap and ablation (P0) plug into `interventions.py`.
+- **Causal measures.** P3 uses single-layer swaps in `interventions.py`. Band ablation is a separate follow-up.

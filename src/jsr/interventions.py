@@ -1,29 +1,53 @@
-"""Causal tools: intermediate swap, J-coordinate clamp, band ablation.
-
-Owned by P0 (PLAN.md). Not implemented yet; this file fixes the interface
-that ``evaluate.py`` will call once they exist, so P3/P4 can plug them in.
-
-J-lens vectors are rows of ``W_U J_l``: for token ``t`` at layer ``l``,
-``v_l(t) = J_l^T W_U[t]`` (ignoring the final norm's diagonal gain, which
-should be folded into ``W_U``).
-"""
-
+"""Coordinate swaps and intervention hooks for residual-stream experiments."""
 from __future__ import annotations
 
-from collections.abc import Sequence
+from contextlib import contextmanager
+
+import torch
+
+from jsr.projected_refit import ProjectedLens, unembedding_rows
 
 
-def swap_effect(model, tok, spec, items, src: Sequence[str], dst: Sequence[str],
-                lens, layers: Sequence[int]):
-    """Two-vector pseudoinverse swap of ``src -> dst`` intermediate at the band
-    layers; return the logit difference ``logit(answer_dst) - logit(answer_src)``
-    before vs after, per item."""
-    raise NotImplementedError("P0: intermediate swap")
+def concept_directions(handles, lens, layer, token_ids):
+    """Rows of W_U J at a layer, including the checkpoint's final RMSNorm gain."""
+    device = handles.lm_head.weight.device
+    if isinstance(lens, ProjectedLens):
+        return lens.directions(layer, token_ids, device)
+    rows = unembedding_rows(handles, token_ids)
+    if lens is None:
+        return rows
+    return rows @ lens.jacobians[layer].to(device=device, dtype=torch.float32)
 
 
-def band_ablation(model, tok, spec, items, lens, layers: Sequence[int], *, top_k: int,
-                  spare_top: int = 10, n_random: int = 20):
-    """Project out the top-k J-directions across the band (sparing the clean
-    top-10 tokens); compare the answer log-prob drop against random directions
-    of matched norm, number and band."""
-    raise NotImplementedError("P0: band ablation")
+def swap_delta(residual, directions):
+    """Exchange two coefficients in their span, preserving its orthogonal complement."""
+    directions = directions.float()
+    inverse = torch.linalg.pinv(directions.transpose(-1, -2))
+    coordinates = residual.float() @ inverse.transpose(-1, -2)
+    return (coordinates.flip(-1) - coordinates) @ directions
+
+
+def matched_edit(residual, delta, direction):
+    """Use another direction with the same pre-rounding norm at each token."""
+    norm = delta.float().norm(dim=-1, keepdim=True)
+    unit = direction.float() / direction.float().norm(dim=-1, keepdim=True).clamp_min(1e-12)
+    return (residual.float() + norm * unit).to(residual.dtype)
+
+
+@contextmanager
+def edit_layer(handles, layer, edit):
+    def hook(_module, _inputs, output):
+        if isinstance(output, torch.Tensor):
+            return edit(output)
+        return (edit(output[0]), *output[1:])
+
+    handle = handles.layers[layer].register_forward_hook(hook)
+    try:
+        yield
+    finally:
+        handle.remove()
+
+
+def band_ablation(model, tok, spec, items, lens, layers, *, top_k, spare_top=10, n_random=20):
+    """Optional follow-up. The primary P3 experiment uses single-layer swaps."""
+    raise NotImplementedError("Band ablation is outside the primary P3 swap test")

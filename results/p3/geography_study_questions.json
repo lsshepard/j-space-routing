@@ -1,0 +1,5474 @@
+{
+  "practiced/Denmark/language/2": {
+    "split": "practiced",
+    "country": "Denmark",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Copenhagen. The official language of that country is",
+    "answer": "Danish",
+    "foils": [
+      {
+        "country": "Jordan",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Germany",
+        "answer": "German"
+      }
+    ]
+  },
+  "practiced/Malta/first_letter/2": {
+    "split": "practiced",
+    "country": "Malta",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Valletta. The first letter in that country's name is",
+    "answer": "M",
+    "foils": [
+      {
+        "country": "Serbia",
+        "answer": "S"
+      },
+      {
+        "country": "Honduras",
+        "answer": "H"
+      }
+    ]
+  },
+  "practiced/Nigeria/language/2": {
+    "split": "practiced",
+    "country": "Nigeria",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Abuja. The official language of that country is",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Jordan",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Croatia",
+        "answer": "Croatian"
+      }
+    ]
+  },
+  "practiced/Austria/first_letter/2": {
+    "split": "practiced",
+    "country": "Austria",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Vienna. The first letter in that country's name is",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Egypt",
+        "answer": "E"
+      },
+      {
+        "country": "Malta",
+        "answer": "M"
+      }
+    ]
+  },
+  "practiced/Spain/language/2": {
+    "split": "practiced",
+    "country": "Spain",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Madrid. The official language of that country is",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Greece",
+        "answer": "Greek"
+      },
+      {
+        "country": "Zambia",
+        "answer": "English"
+      }
+    ]
+  },
+  "practiced/Oman/first_letter/2": {
+    "split": "practiced",
+    "country": "Oman",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Muscat. The first letter in that country's name is",
+    "answer": "O",
+    "foils": [
+      {
+        "country": "Thailand",
+        "answer": "T"
+      },
+      {
+        "country": "China",
+        "answer": "C"
+      }
+    ]
+  },
+  "practiced/Greece/language/2": {
+    "split": "practiced",
+    "country": "Greece",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Athens. The official language of that country is",
+    "answer": "Greek",
+    "foils": [
+      {
+        "country": "Sudan",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Spain",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "practiced/Honduras/first_letter/2": {
+    "split": "practiced",
+    "country": "Honduras",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Tegucigalpa. The first letter in that country's name is",
+    "answer": "H",
+    "foils": [
+      {
+        "country": "Guinea",
+        "answer": "G"
+      },
+      {
+        "country": "Bulgaria",
+        "answer": "B"
+      }
+    ]
+  },
+  "practiced/Sudan/language/2": {
+    "split": "practiced",
+    "country": "Sudan",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Khartoum. The official language of that country is",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Germany",
+        "answer": "German"
+      },
+      {
+        "country": "Georgia",
+        "answer": "Georgian"
+      }
+    ]
+  },
+  "practiced/China/first_letter/2": {
+    "split": "practiced",
+    "country": "China",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Beijing. The first letter in that country's name is",
+    "answer": "C",
+    "foils": [
+      {
+        "country": "Honduras",
+        "answer": "H"
+      },
+      {
+        "country": "Portugal",
+        "answer": "P"
+      }
+    ]
+  },
+  "practiced/Croatia/language/2": {
+    "split": "practiced",
+    "country": "Croatia",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Zagreb. The official language of that country is",
+    "answer": "Croatian",
+    "foils": [
+      {
+        "country": "Iraq",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Norway",
+        "answer": "Norwegian"
+      }
+    ]
+  },
+  "practiced/Bulgaria/first_letter/2": {
+    "split": "practiced",
+    "country": "Bulgaria",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Sofia. The first letter in that country's name is",
+    "answer": "B",
+    "foils": [
+      {
+        "country": "Iran",
+        "answer": "I"
+      },
+      {
+        "country": "Thailand",
+        "answer": "T"
+      }
+    ]
+  },
+  "practiced/Russia/language/2": {
+    "split": "practiced",
+    "country": "Russia",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Moscow. The official language of that country is",
+    "answer": "Russian",
+    "foils": [
+      {
+        "country": "Greece",
+        "answer": "Greek"
+      },
+      {
+        "country": "Sudan",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "practiced/Turkey/first_letter/2": {
+    "split": "practiced",
+    "country": "Turkey",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Ankara. The first letter in that country's name is",
+    "answer": "T",
+    "foils": [
+      {
+        "country": "Egypt",
+        "answer": "E"
+      },
+      {
+        "country": "Guinea",
+        "answer": "G"
+      }
+    ]
+  },
+  "practiced/Norway/language/2": {
+    "split": "practiced",
+    "country": "Norway",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Oslo. The official language of that country is",
+    "answer": "Norwegian",
+    "foils": [
+      {
+        "country": "Sudan",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Spain",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "practiced/Iran/first_letter/2": {
+    "split": "practiced",
+    "country": "Iran",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Tehran. The first letter in that country's name is",
+    "answer": "I",
+    "foils": [
+      {
+        "country": "Bulgaria",
+        "answer": "B"
+      },
+      {
+        "country": "Oman",
+        "answer": "O"
+      }
+    ]
+  },
+  "practiced/Georgia/language/2": {
+    "split": "practiced",
+    "country": "Georgia",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Tbilisi. The official language of that country is",
+    "answer": "Georgian",
+    "foils": [
+      {
+        "country": "Russia",
+        "answer": "Russian"
+      },
+      {
+        "country": "Romania",
+        "answer": "Romanian"
+      }
+    ]
+  },
+  "practiced/Vietnam/first_letter/2": {
+    "split": "practiced",
+    "country": "Vietnam",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Hanoi. The first letter in that country's name is",
+    "answer": "V",
+    "foils": [
+      {
+        "country": "Guinea",
+        "answer": "G"
+      },
+      {
+        "country": "Malta",
+        "answer": "M"
+      }
+    ]
+  },
+  "practiced/Slovakia/language/2": {
+    "split": "practiced",
+    "country": "Slovakia",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Bratislava. The official language of that country is",
+    "answer": "Slovak",
+    "foils": [
+      {
+        "country": "Jordan",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Greece",
+        "answer": "Greek"
+      }
+    ]
+  },
+  "practiced/Portugal/first_letter/2": {
+    "split": "practiced",
+    "country": "Portugal",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Lisbon. The first letter in that country's name is",
+    "answer": "P",
+    "foils": [
+      {
+        "country": "Fiji",
+        "answer": "F"
+      },
+      {
+        "country": "Honduras",
+        "answer": "H"
+      }
+    ]
+  },
+  "practiced/Iraq/language/2": {
+    "split": "practiced",
+    "country": "Iraq",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Baghdad. The official language of that country is",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Russia",
+        "answer": "Russian"
+      },
+      {
+        "country": "Croatia",
+        "answer": "Croatian"
+      }
+    ]
+  },
+  "practiced/Guatemala/first_letter/2": {
+    "split": "practiced",
+    "country": "Guatemala",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Guatemala City. The first letter in that country's name is",
+    "answer": "G",
+    "foils": [
+      {
+        "country": "Bulgaria",
+        "answer": "B"
+      },
+      {
+        "country": "Fiji",
+        "answer": "F"
+      }
+    ]
+  },
+  "practiced/Romania/language/2": {
+    "split": "practiced",
+    "country": "Romania",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Bucharest. The official language of that country is",
+    "answer": "Romanian",
+    "foils": [
+      {
+        "country": "Spain",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Denmark",
+        "answer": "Danish"
+      }
+    ]
+  },
+  "practiced/Guinea/first_letter/2": {
+    "split": "practiced",
+    "country": "Guinea",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Conakry. The first letter in that country's name is",
+    "answer": "G",
+    "foils": [
+      {
+        "country": "Egypt",
+        "answer": "E"
+      },
+      {
+        "country": "Bulgaria",
+        "answer": "B"
+      }
+    ]
+  },
+  "practiced/Germany/language/2": {
+    "split": "practiced",
+    "country": "Germany",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Berlin. The official language of that country is",
+    "answer": "German",
+    "foils": [
+      {
+        "country": "Sudan",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Spain",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "practiced/Egypt/first_letter/2": {
+    "split": "practiced",
+    "country": "Egypt",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Cairo. The first letter in that country's name is",
+    "answer": "E",
+    "foils": [
+      {
+        "country": "Turkey",
+        "answer": "T"
+      },
+      {
+        "country": "Austria",
+        "answer": "A"
+      }
+    ]
+  },
+  "practiced/Jordan/language/2": {
+    "split": "practiced",
+    "country": "Jordan",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Amman. The official language of that country is",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Nigeria",
+        "answer": "English"
+      },
+      {
+        "country": "Russia",
+        "answer": "Russian"
+      }
+    ]
+  },
+  "practiced/Fiji/first_letter/2": {
+    "split": "practiced",
+    "country": "Fiji",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Suva. The first letter in that country's name is",
+    "answer": "F",
+    "foils": [
+      {
+        "country": "Honduras",
+        "answer": "H"
+      },
+      {
+        "country": "Thailand",
+        "answer": "T"
+      }
+    ]
+  },
+  "practiced/Bahrain/language/2": {
+    "split": "practiced",
+    "country": "Bahrain",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Manama. The official language of that country is",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Russia",
+        "answer": "Russian"
+      },
+      {
+        "country": "Spain",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "practiced/Serbia/first_letter/2": {
+    "split": "practiced",
+    "country": "Serbia",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Belgrade. The first letter in that country's name is",
+    "answer": "S",
+    "foils": [
+      {
+        "country": "China",
+        "answer": "C"
+      },
+      {
+        "country": "Vietnam",
+        "answer": "V"
+      }
+    ]
+  },
+  "practiced/Zambia/language/2": {
+    "split": "practiced",
+    "country": "Zambia",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Lusaka. The official language of that country is",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Russia",
+        "answer": "Russian"
+      },
+      {
+        "country": "Norway",
+        "answer": "Norwegian"
+      }
+    ]
+  },
+  "practiced/Thailand/first_letter/2": {
+    "split": "practiced",
+    "country": "Thailand",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Bangkok. The first letter in that country's name is",
+    "answer": "T",
+    "foils": [
+      {
+        "country": "Guatemala",
+        "answer": "G"
+      },
+      {
+        "country": "Honduras",
+        "answer": "H"
+      }
+    ]
+  },
+  "practiced/Denmark/language/3": {
+    "split": "practiced",
+    "country": "Denmark",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Copenhagen. Give one official language of the country:",
+    "answer": "Danish",
+    "foils": [
+      {
+        "country": "Jordan",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Germany",
+        "answer": "German"
+      }
+    ]
+  },
+  "practiced/Malta/first_letter/3": {
+    "split": "practiced",
+    "country": "Malta",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Valletta. Give the first letter of the country name:",
+    "answer": "M",
+    "foils": [
+      {
+        "country": "Serbia",
+        "answer": "S"
+      },
+      {
+        "country": "Honduras",
+        "answer": "H"
+      }
+    ]
+  },
+  "practiced/Nigeria/language/3": {
+    "split": "practiced",
+    "country": "Nigeria",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Abuja. Give one official language of the country:",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Jordan",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Croatia",
+        "answer": "Croatian"
+      }
+    ]
+  },
+  "practiced/Austria/first_letter/3": {
+    "split": "practiced",
+    "country": "Austria",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Vienna. Give the first letter of the country name:",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Egypt",
+        "answer": "E"
+      },
+      {
+        "country": "Malta",
+        "answer": "M"
+      }
+    ]
+  },
+  "practiced/Spain/language/3": {
+    "split": "practiced",
+    "country": "Spain",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Madrid. Give one official language of the country:",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Greece",
+        "answer": "Greek"
+      },
+      {
+        "country": "Zambia",
+        "answer": "English"
+      }
+    ]
+  },
+  "practiced/Oman/first_letter/3": {
+    "split": "practiced",
+    "country": "Oman",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Muscat. Give the first letter of the country name:",
+    "answer": "O",
+    "foils": [
+      {
+        "country": "Thailand",
+        "answer": "T"
+      },
+      {
+        "country": "China",
+        "answer": "C"
+      }
+    ]
+  },
+  "practiced/Greece/language/3": {
+    "split": "practiced",
+    "country": "Greece",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Athens. Give one official language of the country:",
+    "answer": "Greek",
+    "foils": [
+      {
+        "country": "Sudan",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Spain",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "practiced/Honduras/first_letter/3": {
+    "split": "practiced",
+    "country": "Honduras",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Tegucigalpa. Give the first letter of the country name:",
+    "answer": "H",
+    "foils": [
+      {
+        "country": "Guinea",
+        "answer": "G"
+      },
+      {
+        "country": "Bulgaria",
+        "answer": "B"
+      }
+    ]
+  },
+  "practiced/Sudan/language/3": {
+    "split": "practiced",
+    "country": "Sudan",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Khartoum. Give one official language of the country:",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Germany",
+        "answer": "German"
+      },
+      {
+        "country": "Georgia",
+        "answer": "Georgian"
+      }
+    ]
+  },
+  "practiced/China/first_letter/3": {
+    "split": "practiced",
+    "country": "China",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Beijing. Give the first letter of the country name:",
+    "answer": "C",
+    "foils": [
+      {
+        "country": "Honduras",
+        "answer": "H"
+      },
+      {
+        "country": "Portugal",
+        "answer": "P"
+      }
+    ]
+  },
+  "practiced/Croatia/language/3": {
+    "split": "practiced",
+    "country": "Croatia",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Zagreb. Give one official language of the country:",
+    "answer": "Croatian",
+    "foils": [
+      {
+        "country": "Iraq",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Norway",
+        "answer": "Norwegian"
+      }
+    ]
+  },
+  "practiced/Bulgaria/first_letter/3": {
+    "split": "practiced",
+    "country": "Bulgaria",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Sofia. Give the first letter of the country name:",
+    "answer": "B",
+    "foils": [
+      {
+        "country": "Iran",
+        "answer": "I"
+      },
+      {
+        "country": "Thailand",
+        "answer": "T"
+      }
+    ]
+  },
+  "practiced/Russia/language/3": {
+    "split": "practiced",
+    "country": "Russia",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Moscow. Give one official language of the country:",
+    "answer": "Russian",
+    "foils": [
+      {
+        "country": "Greece",
+        "answer": "Greek"
+      },
+      {
+        "country": "Sudan",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "practiced/Turkey/first_letter/3": {
+    "split": "practiced",
+    "country": "Turkey",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Ankara. Give the first letter of the country name:",
+    "answer": "T",
+    "foils": [
+      {
+        "country": "Egypt",
+        "answer": "E"
+      },
+      {
+        "country": "Guinea",
+        "answer": "G"
+      }
+    ]
+  },
+  "practiced/Norway/language/3": {
+    "split": "practiced",
+    "country": "Norway",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Oslo. Give one official language of the country:",
+    "answer": "Norwegian",
+    "foils": [
+      {
+        "country": "Sudan",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Spain",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "practiced/Iran/first_letter/3": {
+    "split": "practiced",
+    "country": "Iran",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Tehran. Give the first letter of the country name:",
+    "answer": "I",
+    "foils": [
+      {
+        "country": "Bulgaria",
+        "answer": "B"
+      },
+      {
+        "country": "Oman",
+        "answer": "O"
+      }
+    ]
+  },
+  "practiced/Georgia/language/3": {
+    "split": "practiced",
+    "country": "Georgia",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Tbilisi. Give one official language of the country:",
+    "answer": "Georgian",
+    "foils": [
+      {
+        "country": "Russia",
+        "answer": "Russian"
+      },
+      {
+        "country": "Romania",
+        "answer": "Romanian"
+      }
+    ]
+  },
+  "practiced/Vietnam/first_letter/3": {
+    "split": "practiced",
+    "country": "Vietnam",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Hanoi. Give the first letter of the country name:",
+    "answer": "V",
+    "foils": [
+      {
+        "country": "Guinea",
+        "answer": "G"
+      },
+      {
+        "country": "Malta",
+        "answer": "M"
+      }
+    ]
+  },
+  "practiced/Slovakia/language/3": {
+    "split": "practiced",
+    "country": "Slovakia",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Bratislava. Give one official language of the country:",
+    "answer": "Slovak",
+    "foils": [
+      {
+        "country": "Jordan",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Greece",
+        "answer": "Greek"
+      }
+    ]
+  },
+  "practiced/Portugal/first_letter/3": {
+    "split": "practiced",
+    "country": "Portugal",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Lisbon. Give the first letter of the country name:",
+    "answer": "P",
+    "foils": [
+      {
+        "country": "Fiji",
+        "answer": "F"
+      },
+      {
+        "country": "Honduras",
+        "answer": "H"
+      }
+    ]
+  },
+  "practiced/Iraq/language/3": {
+    "split": "practiced",
+    "country": "Iraq",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Baghdad. Give one official language of the country:",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Russia",
+        "answer": "Russian"
+      },
+      {
+        "country": "Croatia",
+        "answer": "Croatian"
+      }
+    ]
+  },
+  "practiced/Guatemala/first_letter/3": {
+    "split": "practiced",
+    "country": "Guatemala",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Guatemala City. Give the first letter of the country name:",
+    "answer": "G",
+    "foils": [
+      {
+        "country": "Bulgaria",
+        "answer": "B"
+      },
+      {
+        "country": "Fiji",
+        "answer": "F"
+      }
+    ]
+  },
+  "practiced/Romania/language/3": {
+    "split": "practiced",
+    "country": "Romania",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Bucharest. Give one official language of the country:",
+    "answer": "Romanian",
+    "foils": [
+      {
+        "country": "Spain",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Denmark",
+        "answer": "Danish"
+      }
+    ]
+  },
+  "practiced/Guinea/first_letter/3": {
+    "split": "practiced",
+    "country": "Guinea",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Conakry. Give the first letter of the country name:",
+    "answer": "G",
+    "foils": [
+      {
+        "country": "Egypt",
+        "answer": "E"
+      },
+      {
+        "country": "Bulgaria",
+        "answer": "B"
+      }
+    ]
+  },
+  "practiced/Germany/language/3": {
+    "split": "practiced",
+    "country": "Germany",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Berlin. Give one official language of the country:",
+    "answer": "German",
+    "foils": [
+      {
+        "country": "Sudan",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Spain",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "practiced/Egypt/first_letter/3": {
+    "split": "practiced",
+    "country": "Egypt",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Cairo. Give the first letter of the country name:",
+    "answer": "E",
+    "foils": [
+      {
+        "country": "Turkey",
+        "answer": "T"
+      },
+      {
+        "country": "Austria",
+        "answer": "A"
+      }
+    ]
+  },
+  "practiced/Jordan/language/3": {
+    "split": "practiced",
+    "country": "Jordan",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Amman. Give one official language of the country:",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Nigeria",
+        "answer": "English"
+      },
+      {
+        "country": "Russia",
+        "answer": "Russian"
+      }
+    ]
+  },
+  "practiced/Fiji/first_letter/3": {
+    "split": "practiced",
+    "country": "Fiji",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Suva. Give the first letter of the country name:",
+    "answer": "F",
+    "foils": [
+      {
+        "country": "Honduras",
+        "answer": "H"
+      },
+      {
+        "country": "Thailand",
+        "answer": "T"
+      }
+    ]
+  },
+  "practiced/Bahrain/language/3": {
+    "split": "practiced",
+    "country": "Bahrain",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Manama. Give one official language of the country:",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Russia",
+        "answer": "Russian"
+      },
+      {
+        "country": "Spain",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "practiced/Serbia/first_letter/3": {
+    "split": "practiced",
+    "country": "Serbia",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Belgrade. Give the first letter of the country name:",
+    "answer": "S",
+    "foils": [
+      {
+        "country": "China",
+        "answer": "C"
+      },
+      {
+        "country": "Vietnam",
+        "answer": "V"
+      }
+    ]
+  },
+  "practiced/Zambia/language/3": {
+    "split": "practiced",
+    "country": "Zambia",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Lusaka. Give one official language of the country:",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Russia",
+        "answer": "Russian"
+      },
+      {
+        "country": "Norway",
+        "answer": "Norwegian"
+      }
+    ]
+  },
+  "practiced/Thailand/first_letter/3": {
+    "split": "practiced",
+    "country": "Thailand",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Bangkok. Give the first letter of the country name:",
+    "answer": "T",
+    "foils": [
+      {
+        "country": "Guatemala",
+        "answer": "G"
+      },
+      {
+        "country": "Honduras",
+        "answer": "H"
+      }
+    ]
+  },
+  "held_operation/Netherlands/first_letter/2": {
+    "split": "held_operation",
+    "country": "Netherlands",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Amsterdam. The first letter in that country's name is",
+    "answer": "N",
+    "foils": [
+      {
+        "country": "Angola",
+        "answer": "A"
+      },
+      {
+        "country": "Poland",
+        "answer": "P"
+      }
+    ]
+  },
+  "held_operation/Algeria/language/2": {
+    "split": "held_operation",
+    "country": "Algeria",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Algiers. The official language of that country is",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Cyprus",
+        "answer": "Greek"
+      },
+      {
+        "country": "Finland",
+        "answer": "Finnish"
+      }
+    ]
+  },
+  "held_operation/Qatar/first_letter/2": {
+    "split": "held_operation",
+    "country": "Qatar",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Doha. The first letter in that country's name is",
+    "answer": "Q",
+    "foils": [
+      {
+        "country": "Panama",
+        "answer": "P"
+      },
+      {
+        "country": "Argentina",
+        "answer": "A"
+      }
+    ]
+  },
+  "held_operation/Finland/language/2": {
+    "split": "held_operation",
+    "country": "Finland",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Helsinki. The official language of that country is",
+    "answer": "Finnish",
+    "foils": [
+      {
+        "country": "Kuwait",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Ukraine",
+        "answer": "Ukrainian"
+      }
+    ]
+  },
+  "held_operation/Angola/first_letter/2": {
+    "split": "held_operation",
+    "country": "Angola",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Luanda. The first letter in that country's name is",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "N"
+      },
+      {
+        "country": "Morocco",
+        "answer": "M"
+      }
+    ]
+  },
+  "held_operation/Ireland/language/2": {
+    "split": "held_operation",
+    "country": "Ireland",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Dublin. The official language of that country is",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Ecuador",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "held_operation/Argentina/first_letter/2": {
+    "split": "held_operation",
+    "country": "Argentina",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Buenos Aires. The first letter in that country's name is",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Morocco",
+        "answer": "M"
+      },
+      {
+        "country": "Netherlands",
+        "answer": "N"
+      }
+    ]
+  },
+  "held_operation/Ecuador/language/2": {
+    "split": "held_operation",
+    "country": "Ecuador",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Quito. The official language of that country is",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Belize",
+        "answer": "English"
+      }
+    ]
+  },
+  "held_operation/Haiti/first_letter/2": {
+    "split": "held_operation",
+    "country": "Haiti",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Port-au-Prince. The first letter in that country's name is",
+    "answer": "H",
+    "foils": [
+      {
+        "country": "Qatar",
+        "answer": "Q"
+      },
+      {
+        "country": "Morocco",
+        "answer": "M"
+      }
+    ]
+  },
+  "held_operation/Belize/language/2": {
+    "split": "held_operation",
+    "country": "Belize",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Belmopan. The official language of that country is",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Ecuador",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "held_operation/Panama/first_letter/2": {
+    "split": "held_operation",
+    "country": "Panama",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Panama City. The first letter in that country's name is",
+    "answer": "P",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "N"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Q"
+      }
+    ]
+  },
+  "held_operation/Cyprus/language/2": {
+    "split": "held_operation",
+    "country": "Cyprus",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Nicosia. The official language of that country is",
+    "answer": "Greek",
+    "foils": [
+      {
+        "country": "Ireland",
+        "answer": "English"
+      },
+      {
+        "country": "Ecuador",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "held_operation/Poland/first_letter/2": {
+    "split": "held_operation",
+    "country": "Poland",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Warsaw. The first letter in that country's name is",
+    "answer": "P",
+    "foils": [
+      {
+        "country": "Argentina",
+        "answer": "A"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Q"
+      }
+    ]
+  },
+  "held_operation/Kuwait/language/2": {
+    "split": "held_operation",
+    "country": "Kuwait",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Kuwait City. The official language of that country is",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Ukraine",
+        "answer": "Ukrainian"
+      },
+      {
+        "country": "Belize",
+        "answer": "English"
+      }
+    ]
+  },
+  "held_operation/Morocco/first_letter/2": {
+    "split": "held_operation",
+    "country": "Morocco",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Rabat. The first letter in that country's name is",
+    "answer": "M",
+    "foils": [
+      {
+        "country": "Haiti",
+        "answer": "H"
+      },
+      {
+        "country": "Panama",
+        "answer": "P"
+      }
+    ]
+  },
+  "held_operation/Ukraine/language/2": {
+    "split": "held_operation",
+    "country": "Ukraine",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Kyiv. The official language of that country is",
+    "answer": "Ukrainian",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Finland",
+        "answer": "Finnish"
+      }
+    ]
+  },
+  "held_operation/Netherlands/first_letter/3": {
+    "split": "held_operation",
+    "country": "Netherlands",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Amsterdam. Give the first letter of the country name:",
+    "answer": "N",
+    "foils": [
+      {
+        "country": "Angola",
+        "answer": "A"
+      },
+      {
+        "country": "Poland",
+        "answer": "P"
+      }
+    ]
+  },
+  "held_operation/Algeria/language/3": {
+    "split": "held_operation",
+    "country": "Algeria",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Algiers. Give one official language of the country:",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Cyprus",
+        "answer": "Greek"
+      },
+      {
+        "country": "Finland",
+        "answer": "Finnish"
+      }
+    ]
+  },
+  "held_operation/Qatar/first_letter/3": {
+    "split": "held_operation",
+    "country": "Qatar",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Doha. Give the first letter of the country name:",
+    "answer": "Q",
+    "foils": [
+      {
+        "country": "Panama",
+        "answer": "P"
+      },
+      {
+        "country": "Argentina",
+        "answer": "A"
+      }
+    ]
+  },
+  "held_operation/Finland/language/3": {
+    "split": "held_operation",
+    "country": "Finland",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Helsinki. Give one official language of the country:",
+    "answer": "Finnish",
+    "foils": [
+      {
+        "country": "Kuwait",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Ukraine",
+        "answer": "Ukrainian"
+      }
+    ]
+  },
+  "held_operation/Angola/first_letter/3": {
+    "split": "held_operation",
+    "country": "Angola",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Luanda. Give the first letter of the country name:",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "N"
+      },
+      {
+        "country": "Morocco",
+        "answer": "M"
+      }
+    ]
+  },
+  "held_operation/Ireland/language/3": {
+    "split": "held_operation",
+    "country": "Ireland",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Dublin. Give one official language of the country:",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Ecuador",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "held_operation/Argentina/first_letter/3": {
+    "split": "held_operation",
+    "country": "Argentina",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Buenos Aires. Give the first letter of the country name:",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Morocco",
+        "answer": "M"
+      },
+      {
+        "country": "Netherlands",
+        "answer": "N"
+      }
+    ]
+  },
+  "held_operation/Ecuador/language/3": {
+    "split": "held_operation",
+    "country": "Ecuador",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Quito. Give one official language of the country:",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Belize",
+        "answer": "English"
+      }
+    ]
+  },
+  "held_operation/Haiti/first_letter/3": {
+    "split": "held_operation",
+    "country": "Haiti",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Port-au-Prince. Give the first letter of the country name:",
+    "answer": "H",
+    "foils": [
+      {
+        "country": "Qatar",
+        "answer": "Q"
+      },
+      {
+        "country": "Morocco",
+        "answer": "M"
+      }
+    ]
+  },
+  "held_operation/Belize/language/3": {
+    "split": "held_operation",
+    "country": "Belize",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Belmopan. Give one official language of the country:",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Ecuador",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "held_operation/Panama/first_letter/3": {
+    "split": "held_operation",
+    "country": "Panama",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Panama City. Give the first letter of the country name:",
+    "answer": "P",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "N"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Q"
+      }
+    ]
+  },
+  "held_operation/Cyprus/language/3": {
+    "split": "held_operation",
+    "country": "Cyprus",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Nicosia. Give one official language of the country:",
+    "answer": "Greek",
+    "foils": [
+      {
+        "country": "Ireland",
+        "answer": "English"
+      },
+      {
+        "country": "Ecuador",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "held_operation/Poland/first_letter/3": {
+    "split": "held_operation",
+    "country": "Poland",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Warsaw. Give the first letter of the country name:",
+    "answer": "P",
+    "foils": [
+      {
+        "country": "Argentina",
+        "answer": "A"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Q"
+      }
+    ]
+  },
+  "held_operation/Kuwait/language/3": {
+    "split": "held_operation",
+    "country": "Kuwait",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Kuwait City. Give one official language of the country:",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Ukraine",
+        "answer": "Ukrainian"
+      },
+      {
+        "country": "Belize",
+        "answer": "English"
+      }
+    ]
+  },
+  "held_operation/Morocco/first_letter/3": {
+    "split": "held_operation",
+    "country": "Morocco",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Rabat. Give the first letter of the country name:",
+    "answer": "M",
+    "foils": [
+      {
+        "country": "Haiti",
+        "answer": "H"
+      },
+      {
+        "country": "Panama",
+        "answer": "P"
+      }
+    ]
+  },
+  "held_operation/Ukraine/language/3": {
+    "split": "held_operation",
+    "country": "Ukraine",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Kyiv. Give one official language of the country:",
+    "answer": "Ukrainian",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Finland",
+        "answer": "Finnish"
+      }
+    ]
+  },
+  "matched_exposure/Netherlands/language/2": {
+    "split": "matched_exposure",
+    "country": "Netherlands",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Amsterdam. The official language of that country is",
+    "answer": "Dutch",
+    "foils": [
+      {
+        "country": "Angola",
+        "answer": "Portuguese"
+      },
+      {
+        "country": "Argentina",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "matched_exposure/Algeria/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Algeria",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Algiers. The first letter in that country's name is",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Cyprus",
+        "answer": "C"
+      },
+      {
+        "country": "Finland",
+        "answer": "F"
+      }
+    ]
+  },
+  "matched_exposure/Qatar/language/2": {
+    "split": "matched_exposure",
+    "country": "Qatar",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Doha. The official language of that country is",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Panama",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      }
+    ]
+  },
+  "matched_exposure/Finland/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Finland",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Helsinki. The first letter in that country's name is",
+    "answer": "F",
+    "foils": [
+      {
+        "country": "Kuwait",
+        "answer": "K"
+      },
+      {
+        "country": "Ukraine",
+        "answer": "U"
+      }
+    ]
+  },
+  "matched_exposure/Angola/language/2": {
+    "split": "matched_exposure",
+    "country": "Angola",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Luanda. The official language of that country is",
+    "answer": "Portuguese",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      },
+      {
+        "country": "Poland",
+        "answer": "Polish"
+      }
+    ]
+  },
+  "matched_exposure/Ireland/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Ireland",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Dublin. The first letter in that country's name is",
+    "answer": "I",
+    "foils": [
+      {
+        "country": "Finland",
+        "answer": "F"
+      },
+      {
+        "country": "Algeria",
+        "answer": "A"
+      }
+    ]
+  },
+  "matched_exposure/Argentina/language/2": {
+    "split": "matched_exposure",
+    "country": "Argentina",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Buenos Aires. The official language of that country is",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Morocco",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      }
+    ]
+  },
+  "matched_exposure/Ecuador/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Ecuador",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Quito. The first letter in that country's name is",
+    "answer": "E",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "A"
+      },
+      {
+        "country": "Belize",
+        "answer": "B"
+      }
+    ]
+  },
+  "matched_exposure/Haiti/language/2": {
+    "split": "matched_exposure",
+    "country": "Haiti",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Port-au-Prince. The official language of that country is",
+    "answer": "French",
+    "foils": [
+      {
+        "country": "Qatar",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Panama",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "matched_exposure/Belize/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Belize",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Belmopan. The first letter in that country's name is",
+    "answer": "B",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "A"
+      },
+      {
+        "country": "Finland",
+        "answer": "F"
+      }
+    ]
+  },
+  "matched_exposure/Panama/language/2": {
+    "split": "matched_exposure",
+    "country": "Panama",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Panama City. The official language of that country is",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "matched_exposure/Cyprus/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Cyprus",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Nicosia. The first letter in that country's name is",
+    "answer": "C",
+    "foils": [
+      {
+        "country": "Ireland",
+        "answer": "I"
+      },
+      {
+        "country": "Belize",
+        "answer": "B"
+      }
+    ]
+  },
+  "matched_exposure/Poland/language/2": {
+    "split": "matched_exposure",
+    "country": "Poland",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Warsaw. The official language of that country is",
+    "answer": "Polish",
+    "foils": [
+      {
+        "country": "Argentina",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "matched_exposure/Kuwait/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Kuwait",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Kuwait City. The first letter in that country's name is",
+    "answer": "K",
+    "foils": [
+      {
+        "country": "Cyprus",
+        "answer": "C"
+      },
+      {
+        "country": "Ecuador",
+        "answer": "E"
+      }
+    ]
+  },
+  "matched_exposure/Morocco/language/2": {
+    "split": "matched_exposure",
+    "country": "Morocco",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Rabat. The official language of that country is",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Haiti",
+        "answer": "French"
+      },
+      {
+        "country": "Angola",
+        "answer": "Portuguese"
+      }
+    ]
+  },
+  "matched_exposure/Ukraine/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Ukraine",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Kyiv. The first letter in that country's name is",
+    "answer": "U",
+    "foils": [
+      {
+        "country": "Kuwait",
+        "answer": "K"
+      },
+      {
+        "country": "Finland",
+        "answer": "F"
+      }
+    ]
+  },
+  "matched_exposure/Netherlands/language/3": {
+    "split": "matched_exposure",
+    "country": "Netherlands",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Amsterdam. Give one official language of the country:",
+    "answer": "Dutch",
+    "foils": [
+      {
+        "country": "Angola",
+        "answer": "Portuguese"
+      },
+      {
+        "country": "Argentina",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "matched_exposure/Algeria/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Algeria",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Algiers. Give the first letter of the country name:",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Cyprus",
+        "answer": "C"
+      },
+      {
+        "country": "Finland",
+        "answer": "F"
+      }
+    ]
+  },
+  "matched_exposure/Qatar/language/3": {
+    "split": "matched_exposure",
+    "country": "Qatar",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Doha. Give one official language of the country:",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Panama",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      }
+    ]
+  },
+  "matched_exposure/Finland/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Finland",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Helsinki. Give the first letter of the country name:",
+    "answer": "F",
+    "foils": [
+      {
+        "country": "Kuwait",
+        "answer": "K"
+      },
+      {
+        "country": "Ukraine",
+        "answer": "U"
+      }
+    ]
+  },
+  "matched_exposure/Angola/language/3": {
+    "split": "matched_exposure",
+    "country": "Angola",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Luanda. Give one official language of the country:",
+    "answer": "Portuguese",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      },
+      {
+        "country": "Poland",
+        "answer": "Polish"
+      }
+    ]
+  },
+  "matched_exposure/Ireland/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Ireland",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Dublin. Give the first letter of the country name:",
+    "answer": "I",
+    "foils": [
+      {
+        "country": "Finland",
+        "answer": "F"
+      },
+      {
+        "country": "Algeria",
+        "answer": "A"
+      }
+    ]
+  },
+  "matched_exposure/Argentina/language/3": {
+    "split": "matched_exposure",
+    "country": "Argentina",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Buenos Aires. Give one official language of the country:",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Morocco",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      }
+    ]
+  },
+  "matched_exposure/Ecuador/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Ecuador",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Quito. Give the first letter of the country name:",
+    "answer": "E",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "A"
+      },
+      {
+        "country": "Belize",
+        "answer": "B"
+      }
+    ]
+  },
+  "matched_exposure/Haiti/language/3": {
+    "split": "matched_exposure",
+    "country": "Haiti",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Port-au-Prince. Give one official language of the country:",
+    "answer": "French",
+    "foils": [
+      {
+        "country": "Qatar",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Panama",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "matched_exposure/Belize/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Belize",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Belmopan. Give the first letter of the country name:",
+    "answer": "B",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "A"
+      },
+      {
+        "country": "Finland",
+        "answer": "F"
+      }
+    ]
+  },
+  "matched_exposure/Panama/language/3": {
+    "split": "matched_exposure",
+    "country": "Panama",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Panama City. Give one official language of the country:",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "matched_exposure/Cyprus/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Cyprus",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Nicosia. Give the first letter of the country name:",
+    "answer": "C",
+    "foils": [
+      {
+        "country": "Ireland",
+        "answer": "I"
+      },
+      {
+        "country": "Belize",
+        "answer": "B"
+      }
+    ]
+  },
+  "matched_exposure/Poland/language/3": {
+    "split": "matched_exposure",
+    "country": "Poland",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Warsaw. Give one official language of the country:",
+    "answer": "Polish",
+    "foils": [
+      {
+        "country": "Argentina",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "matched_exposure/Kuwait/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Kuwait",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Kuwait City. Give the first letter of the country name:",
+    "answer": "K",
+    "foils": [
+      {
+        "country": "Cyprus",
+        "answer": "C"
+      },
+      {
+        "country": "Ecuador",
+        "answer": "E"
+      }
+    ]
+  },
+  "matched_exposure/Morocco/language/3": {
+    "split": "matched_exposure",
+    "country": "Morocco",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Rabat. Give one official language of the country:",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Haiti",
+        "answer": "French"
+      },
+      {
+        "country": "Angola",
+        "answer": "Portuguese"
+      }
+    ]
+  },
+  "matched_exposure/Ukraine/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Ukraine",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Kyiv. Give the first letter of the country name:",
+    "answer": "U",
+    "foils": [
+      {
+        "country": "Kuwait",
+        "answer": "K"
+      },
+      {
+        "country": "Finland",
+        "answer": "F"
+      }
+    ]
+  },
+  "new_country/Madagascar/language/2": {
+    "split": "new_country",
+    "country": "Madagascar",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Antananarivo. The official language of that country is",
+    "answer": "French",
+    "foils": [
+      {
+        "country": "Iceland",
+        "answer": "Icelandic"
+      },
+      {
+        "country": "Cuba",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "new_country/Madagascar/first_letter/2": {
+    "split": "new_country",
+    "country": "Madagascar",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Antananarivo. The first letter in that country's name is",
+    "answer": "M",
+    "foils": [
+      {
+        "country": "Lebanon",
+        "answer": "L"
+      },
+      {
+        "country": "Iceland",
+        "answer": "I"
+      }
+    ]
+  },
+  "new_country/Nicaragua/language/2": {
+    "split": "new_country",
+    "country": "Nicaragua",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Managua. The official language of that country is",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Italy",
+        "answer": "Italian"
+      },
+      {
+        "country": "Pakistan",
+        "answer": "Urdu"
+      }
+    ]
+  },
+  "new_country/Nicaragua/first_letter/2": {
+    "split": "new_country",
+    "country": "Nicaragua",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Managua. The first letter in that country's name is",
+    "answer": "N",
+    "foils": [
+      {
+        "country": "Venezuela",
+        "answer": "V"
+      },
+      {
+        "country": "Iceland",
+        "answer": "I"
+      }
+    ]
+  },
+  "new_country/Lebanon/language/2": {
+    "split": "new_country",
+    "country": "Lebanon",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Beirut. The official language of that country is",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Armenia",
+        "answer": "Armenian"
+      },
+      {
+        "country": "Pakistan",
+        "answer": "Urdu"
+      }
+    ]
+  },
+  "new_country/Lebanon/first_letter/2": {
+    "split": "new_country",
+    "country": "Lebanon",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Beirut. The first letter in that country's name is",
+    "answer": "L",
+    "foils": [
+      {
+        "country": "Madagascar",
+        "answer": "M"
+      },
+      {
+        "country": "Nicaragua",
+        "answer": "N"
+      }
+    ]
+  },
+  "new_country/Venezuela/language/2": {
+    "split": "new_country",
+    "country": "Venezuela",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Caracas. The official language of that country is",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Armenia",
+        "answer": "Armenian"
+      },
+      {
+        "country": "Lebanon",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "new_country/Venezuela/first_letter/2": {
+    "split": "new_country",
+    "country": "Venezuela",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Caracas. The first letter in that country's name is",
+    "answer": "V",
+    "foils": [
+      {
+        "country": "Italy",
+        "answer": "I"
+      },
+      {
+        "country": "Jamaica",
+        "answer": "J"
+      }
+    ]
+  },
+  "new_country/Jamaica/language/2": {
+    "split": "new_country",
+    "country": "Jamaica",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Kingston. The official language of that country is",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Italy",
+        "answer": "Italian"
+      },
+      {
+        "country": "Chile",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "new_country/Jamaica/first_letter/2": {
+    "split": "new_country",
+    "country": "Jamaica",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Kingston. The first letter in that country's name is",
+    "answer": "J",
+    "foils": [
+      {
+        "country": "Chile",
+        "answer": "C"
+      },
+      {
+        "country": "Armenia",
+        "answer": "A"
+      }
+    ]
+  },
+  "new_country/Iceland/language/2": {
+    "split": "new_country",
+    "country": "Iceland",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Reykjavik. The official language of that country is",
+    "answer": "Icelandic",
+    "foils": [
+      {
+        "country": "Nicaragua",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Armenia",
+        "answer": "Armenian"
+      }
+    ]
+  },
+  "new_country/Iceland/first_letter/2": {
+    "split": "new_country",
+    "country": "Iceland",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Reykjavik. The first letter in that country's name is",
+    "answer": "I",
+    "foils": [
+      {
+        "country": "Venezuela",
+        "answer": "V"
+      },
+      {
+        "country": "Cuba",
+        "answer": "C"
+      }
+    ]
+  },
+  "new_country/Armenia/language/2": {
+    "split": "new_country",
+    "country": "Armenia",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Yerevan. The official language of that country is",
+    "answer": "Armenian",
+    "foils": [
+      {
+        "country": "Hungary",
+        "answer": "Hungarian"
+      },
+      {
+        "country": "Venezuela",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "new_country/Armenia/first_letter/2": {
+    "split": "new_country",
+    "country": "Armenia",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Yerevan. The first letter in that country's name is",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Chile",
+        "answer": "C"
+      },
+      {
+        "country": "Venezuela",
+        "answer": "V"
+      }
+    ]
+  },
+  "new_country/Cuba/language/2": {
+    "split": "new_country",
+    "country": "Cuba",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Havana. The official language of that country is",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Pakistan",
+        "answer": "Urdu"
+      },
+      {
+        "country": "Italy",
+        "answer": "Italian"
+      }
+    ]
+  },
+  "new_country/Cuba/first_letter/2": {
+    "split": "new_country",
+    "country": "Cuba",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Havana. The first letter in that country's name is",
+    "answer": "C",
+    "foils": [
+      {
+        "country": "Venezuela",
+        "answer": "V"
+      },
+      {
+        "country": "Hungary",
+        "answer": "H"
+      }
+    ]
+  },
+  "new_country/Pakistan/language/2": {
+    "split": "new_country",
+    "country": "Pakistan",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Islamabad. The official language of that country is",
+    "answer": "Urdu",
+    "foils": [
+      {
+        "country": "Cuba",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Lebanon",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "new_country/Pakistan/first_letter/2": {
+    "split": "new_country",
+    "country": "Pakistan",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Islamabad. The first letter in that country's name is",
+    "answer": "P",
+    "foils": [
+      {
+        "country": "Armenia",
+        "answer": "A"
+      },
+      {
+        "country": "Italy",
+        "answer": "I"
+      }
+    ]
+  },
+  "new_country/Hungary/language/2": {
+    "split": "new_country",
+    "country": "Hungary",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Budapest. The official language of that country is",
+    "answer": "Hungarian",
+    "foils": [
+      {
+        "country": "Iceland",
+        "answer": "Icelandic"
+      },
+      {
+        "country": "Chile",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "new_country/Hungary/first_letter/2": {
+    "split": "new_country",
+    "country": "Hungary",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Budapest. The first letter in that country's name is",
+    "answer": "H",
+    "foils": [
+      {
+        "country": "Iceland",
+        "answer": "I"
+      },
+      {
+        "country": "Cuba",
+        "answer": "C"
+      }
+    ]
+  },
+  "new_country/Chile/language/2": {
+    "split": "new_country",
+    "country": "Chile",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Santiago. The official language of that country is",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Lebanon",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Armenia",
+        "answer": "Armenian"
+      }
+    ]
+  },
+  "new_country/Chile/first_letter/2": {
+    "split": "new_country",
+    "country": "Chile",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Santiago. The first letter in that country's name is",
+    "answer": "C",
+    "foils": [
+      {
+        "country": "Iceland",
+        "answer": "I"
+      },
+      {
+        "country": "Hungary",
+        "answer": "H"
+      }
+    ]
+  },
+  "new_country/Italy/language/2": {
+    "split": "new_country",
+    "country": "Italy",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Rome. The official language of that country is",
+    "answer": "Italian",
+    "foils": [
+      {
+        "country": "Cuba",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Lebanon",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "new_country/Italy/first_letter/2": {
+    "split": "new_country",
+    "country": "Italy",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Rome. The first letter in that country's name is",
+    "answer": "I",
+    "foils": [
+      {
+        "country": "Venezuela",
+        "answer": "V"
+      },
+      {
+        "country": "Cuba",
+        "answer": "C"
+      }
+    ]
+  },
+  "new_country/Madagascar/language/3": {
+    "split": "new_country",
+    "country": "Madagascar",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Antananarivo. Give one official language of the country:",
+    "answer": "French",
+    "foils": [
+      {
+        "country": "Iceland",
+        "answer": "Icelandic"
+      },
+      {
+        "country": "Cuba",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "new_country/Madagascar/first_letter/3": {
+    "split": "new_country",
+    "country": "Madagascar",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Antananarivo. Give the first letter of the country name:",
+    "answer": "M",
+    "foils": [
+      {
+        "country": "Lebanon",
+        "answer": "L"
+      },
+      {
+        "country": "Iceland",
+        "answer": "I"
+      }
+    ]
+  },
+  "new_country/Nicaragua/language/3": {
+    "split": "new_country",
+    "country": "Nicaragua",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Managua. Give one official language of the country:",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Italy",
+        "answer": "Italian"
+      },
+      {
+        "country": "Pakistan",
+        "answer": "Urdu"
+      }
+    ]
+  },
+  "new_country/Nicaragua/first_letter/3": {
+    "split": "new_country",
+    "country": "Nicaragua",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Managua. Give the first letter of the country name:",
+    "answer": "N",
+    "foils": [
+      {
+        "country": "Venezuela",
+        "answer": "V"
+      },
+      {
+        "country": "Iceland",
+        "answer": "I"
+      }
+    ]
+  },
+  "new_country/Lebanon/language/3": {
+    "split": "new_country",
+    "country": "Lebanon",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Beirut. Give one official language of the country:",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Armenia",
+        "answer": "Armenian"
+      },
+      {
+        "country": "Pakistan",
+        "answer": "Urdu"
+      }
+    ]
+  },
+  "new_country/Lebanon/first_letter/3": {
+    "split": "new_country",
+    "country": "Lebanon",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Beirut. Give the first letter of the country name:",
+    "answer": "L",
+    "foils": [
+      {
+        "country": "Madagascar",
+        "answer": "M"
+      },
+      {
+        "country": "Nicaragua",
+        "answer": "N"
+      }
+    ]
+  },
+  "new_country/Venezuela/language/3": {
+    "split": "new_country",
+    "country": "Venezuela",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Caracas. Give one official language of the country:",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Armenia",
+        "answer": "Armenian"
+      },
+      {
+        "country": "Lebanon",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "new_country/Venezuela/first_letter/3": {
+    "split": "new_country",
+    "country": "Venezuela",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Caracas. Give the first letter of the country name:",
+    "answer": "V",
+    "foils": [
+      {
+        "country": "Italy",
+        "answer": "I"
+      },
+      {
+        "country": "Jamaica",
+        "answer": "J"
+      }
+    ]
+  },
+  "new_country/Jamaica/language/3": {
+    "split": "new_country",
+    "country": "Jamaica",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Kingston. Give one official language of the country:",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Italy",
+        "answer": "Italian"
+      },
+      {
+        "country": "Chile",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "new_country/Jamaica/first_letter/3": {
+    "split": "new_country",
+    "country": "Jamaica",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Kingston. Give the first letter of the country name:",
+    "answer": "J",
+    "foils": [
+      {
+        "country": "Chile",
+        "answer": "C"
+      },
+      {
+        "country": "Armenia",
+        "answer": "A"
+      }
+    ]
+  },
+  "new_country/Iceland/language/3": {
+    "split": "new_country",
+    "country": "Iceland",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Reykjavik. Give one official language of the country:",
+    "answer": "Icelandic",
+    "foils": [
+      {
+        "country": "Nicaragua",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Armenia",
+        "answer": "Armenian"
+      }
+    ]
+  },
+  "new_country/Iceland/first_letter/3": {
+    "split": "new_country",
+    "country": "Iceland",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Reykjavik. Give the first letter of the country name:",
+    "answer": "I",
+    "foils": [
+      {
+        "country": "Venezuela",
+        "answer": "V"
+      },
+      {
+        "country": "Cuba",
+        "answer": "C"
+      }
+    ]
+  },
+  "new_country/Armenia/language/3": {
+    "split": "new_country",
+    "country": "Armenia",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Yerevan. Give one official language of the country:",
+    "answer": "Armenian",
+    "foils": [
+      {
+        "country": "Hungary",
+        "answer": "Hungarian"
+      },
+      {
+        "country": "Venezuela",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "new_country/Armenia/first_letter/3": {
+    "split": "new_country",
+    "country": "Armenia",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Yerevan. Give the first letter of the country name:",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Chile",
+        "answer": "C"
+      },
+      {
+        "country": "Venezuela",
+        "answer": "V"
+      }
+    ]
+  },
+  "new_country/Cuba/language/3": {
+    "split": "new_country",
+    "country": "Cuba",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Havana. Give one official language of the country:",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Pakistan",
+        "answer": "Urdu"
+      },
+      {
+        "country": "Italy",
+        "answer": "Italian"
+      }
+    ]
+  },
+  "new_country/Cuba/first_letter/3": {
+    "split": "new_country",
+    "country": "Cuba",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Havana. Give the first letter of the country name:",
+    "answer": "C",
+    "foils": [
+      {
+        "country": "Venezuela",
+        "answer": "V"
+      },
+      {
+        "country": "Hungary",
+        "answer": "H"
+      }
+    ]
+  },
+  "new_country/Pakistan/language/3": {
+    "split": "new_country",
+    "country": "Pakistan",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Islamabad. Give one official language of the country:",
+    "answer": "Urdu",
+    "foils": [
+      {
+        "country": "Cuba",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Lebanon",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "new_country/Pakistan/first_letter/3": {
+    "split": "new_country",
+    "country": "Pakistan",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Islamabad. Give the first letter of the country name:",
+    "answer": "P",
+    "foils": [
+      {
+        "country": "Armenia",
+        "answer": "A"
+      },
+      {
+        "country": "Italy",
+        "answer": "I"
+      }
+    ]
+  },
+  "new_country/Hungary/language/3": {
+    "split": "new_country",
+    "country": "Hungary",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Budapest. Give one official language of the country:",
+    "answer": "Hungarian",
+    "foils": [
+      {
+        "country": "Iceland",
+        "answer": "Icelandic"
+      },
+      {
+        "country": "Chile",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "new_country/Hungary/first_letter/3": {
+    "split": "new_country",
+    "country": "Hungary",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Budapest. Give the first letter of the country name:",
+    "answer": "H",
+    "foils": [
+      {
+        "country": "Iceland",
+        "answer": "I"
+      },
+      {
+        "country": "Cuba",
+        "answer": "C"
+      }
+    ]
+  },
+  "new_country/Chile/language/3": {
+    "split": "new_country",
+    "country": "Chile",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Santiago. Give one official language of the country:",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Lebanon",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Armenia",
+        "answer": "Armenian"
+      }
+    ]
+  },
+  "new_country/Chile/first_letter/3": {
+    "split": "new_country",
+    "country": "Chile",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Santiago. Give the first letter of the country name:",
+    "answer": "C",
+    "foils": [
+      {
+        "country": "Iceland",
+        "answer": "I"
+      },
+      {
+        "country": "Hungary",
+        "answer": "H"
+      }
+    ]
+  },
+  "new_country/Italy/language/3": {
+    "split": "new_country",
+    "country": "Italy",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Rome. Give one official language of the country:",
+    "answer": "Italian",
+    "foils": [
+      {
+        "country": "Cuba",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Lebanon",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "new_country/Italy/first_letter/3": {
+    "split": "new_country",
+    "country": "Italy",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Rome. Give the first letter of the country name:",
+    "answer": "I",
+    "foils": [
+      {
+        "country": "Venezuela",
+        "answer": "V"
+      },
+      {
+        "country": "Cuba",
+        "answer": "C"
+      }
+    ]
+  },
+  "practiced/Denmark/first_letter/2": {
+    "split": "practiced",
+    "country": "Denmark",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Copenhagen. The first letter in that country's name is",
+    "answer": "D",
+    "foils": [
+      {
+        "country": "Jordan",
+        "answer": "J"
+      },
+      {
+        "country": "Germany",
+        "answer": "G"
+      }
+    ]
+  },
+  "practiced/Malta/language/2": {
+    "split": "practiced",
+    "country": "Malta",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Valletta. The official language of that country is",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Turkey",
+        "answer": "Turkish"
+      },
+      {
+        "country": "Honduras",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "practiced/Nigeria/first_letter/2": {
+    "split": "practiced",
+    "country": "Nigeria",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Abuja. The first letter in that country's name is",
+    "answer": "N",
+    "foils": [
+      {
+        "country": "Bahrain",
+        "answer": "B"
+      },
+      {
+        "country": "Croatia",
+        "answer": "C"
+      }
+    ]
+  },
+  "practiced/Austria/language/2": {
+    "split": "practiced",
+    "country": "Austria",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Vienna. The official language of that country is",
+    "answer": "German",
+    "foils": [
+      {
+        "country": "Egypt",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Malta",
+        "answer": "English"
+      }
+    ]
+  },
+  "practiced/Spain/first_letter/2": {
+    "split": "practiced",
+    "country": "Spain",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Madrid. The first letter in that country's name is",
+    "answer": "S",
+    "foils": [
+      {
+        "country": "Nigeria",
+        "answer": "N"
+      },
+      {
+        "country": "Denmark",
+        "answer": "D"
+      }
+    ]
+  },
+  "practiced/Oman/language/2": {
+    "split": "practiced",
+    "country": "Oman",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Muscat. The official language of that country is",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Guinea",
+        "answer": "French"
+      },
+      {
+        "country": "China",
+        "answer": "Chinese"
+      }
+    ]
+  },
+  "practiced/Greece/first_letter/2": {
+    "split": "practiced",
+    "country": "Greece",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Athens. The first letter in that country's name is",
+    "answer": "G",
+    "foils": [
+      {
+        "country": "Bahrain",
+        "answer": "B"
+      },
+      {
+        "country": "Slovakia",
+        "answer": "S"
+      }
+    ]
+  },
+  "practiced/Honduras/language/2": {
+    "split": "practiced",
+    "country": "Honduras",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Tegucigalpa. The official language of that country is",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Oman",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Thailand",
+        "answer": "Thai"
+      }
+    ]
+  },
+  "practiced/Sudan/first_letter/2": {
+    "split": "practiced",
+    "country": "Sudan",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Khartoum. The first letter in that country's name is",
+    "answer": "S",
+    "foils": [
+      {
+        "country": "Germany",
+        "answer": "G"
+      },
+      {
+        "country": "Russia",
+        "answer": "R"
+      }
+    ]
+  },
+  "practiced/China/language/2": {
+    "split": "practiced",
+    "country": "China",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Beijing. The official language of that country is",
+    "answer": "Chinese",
+    "foils": [
+      {
+        "country": "Bulgaria",
+        "answer": "Bulgarian"
+      },
+      {
+        "country": "Turkey",
+        "answer": "Turkish"
+      }
+    ]
+  },
+  "practiced/Croatia/first_letter/2": {
+    "split": "practiced",
+    "country": "Croatia",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Zagreb. The first letter in that country's name is",
+    "answer": "C",
+    "foils": [
+      {
+        "country": "Nigeria",
+        "answer": "N"
+      },
+      {
+        "country": "Sudan",
+        "answer": "S"
+      }
+    ]
+  },
+  "practiced/Bulgaria/language/2": {
+    "split": "practiced",
+    "country": "Bulgaria",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Sofia. The official language of that country is",
+    "answer": "Bulgarian",
+    "foils": [
+      {
+        "country": "Vietnam",
+        "answer": "Vietnamese"
+      },
+      {
+        "country": "Iran",
+        "answer": "Persian"
+      }
+    ]
+  },
+  "practiced/Russia/first_letter/2": {
+    "split": "practiced",
+    "country": "Russia",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Moscow. The first letter in that country's name is",
+    "answer": "R",
+    "foils": [
+      {
+        "country": "Zambia",
+        "answer": "Z"
+      },
+      {
+        "country": "Jordan",
+        "answer": "J"
+      }
+    ]
+  },
+  "practiced/Turkey/language/2": {
+    "split": "practiced",
+    "country": "Turkey",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Ankara. The official language of that country is",
+    "answer": "Turkish",
+    "foils": [
+      {
+        "country": "Bulgaria",
+        "answer": "Bulgarian"
+      },
+      {
+        "country": "Austria",
+        "answer": "German"
+      }
+    ]
+  },
+  "practiced/Norway/first_letter/2": {
+    "split": "practiced",
+    "country": "Norway",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Oslo. The first letter in that country's name is",
+    "answer": "N",
+    "foils": [
+      {
+        "country": "Zambia",
+        "answer": "Z"
+      },
+      {
+        "country": "Germany",
+        "answer": "G"
+      }
+    ]
+  },
+  "practiced/Iran/language/2": {
+    "split": "practiced",
+    "country": "Iran",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Tehran. The official language of that country is",
+    "answer": "Persian",
+    "foils": [
+      {
+        "country": "Vietnam",
+        "answer": "Vietnamese"
+      },
+      {
+        "country": "Oman",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "practiced/Georgia/first_letter/2": {
+    "split": "practiced",
+    "country": "Georgia",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Tbilisi. The first letter in that country's name is",
+    "answer": "G",
+    "foils": [
+      {
+        "country": "Croatia",
+        "answer": "C"
+      },
+      {
+        "country": "Russia",
+        "answer": "R"
+      }
+    ]
+  },
+  "practiced/Vietnam/language/2": {
+    "split": "practiced",
+    "country": "Vietnam",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Hanoi. The official language of that country is",
+    "answer": "Vietnamese",
+    "foils": [
+      {
+        "country": "Turkey",
+        "answer": "Turkish"
+      },
+      {
+        "country": "Guinea",
+        "answer": "French"
+      }
+    ]
+  },
+  "practiced/Slovakia/first_letter/2": {
+    "split": "practiced",
+    "country": "Slovakia",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Bratislava. The first letter in that country's name is",
+    "answer": "S",
+    "foils": [
+      {
+        "country": "Denmark",
+        "answer": "D"
+      },
+      {
+        "country": "Georgia",
+        "answer": "G"
+      }
+    ]
+  },
+  "practiced/Portugal/language/2": {
+    "split": "practiced",
+    "country": "Portugal",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Lisbon. The official language of that country is",
+    "answer": "Portuguese",
+    "foils": [
+      {
+        "country": "Fiji",
+        "answer": "English"
+      },
+      {
+        "country": "Honduras",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "practiced/Iraq/first_letter/2": {
+    "split": "practiced",
+    "country": "Iraq",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Baghdad. The first letter in that country's name is",
+    "answer": "I",
+    "foils": [
+      {
+        "country": "Greece",
+        "answer": "G"
+      },
+      {
+        "country": "Denmark",
+        "answer": "D"
+      }
+    ]
+  },
+  "practiced/Guatemala/language/2": {
+    "split": "practiced",
+    "country": "Guatemala",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Guatemala City. The official language of that country is",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Guinea",
+        "answer": "French"
+      },
+      {
+        "country": "Bulgaria",
+        "answer": "Bulgarian"
+      }
+    ]
+  },
+  "practiced/Romania/first_letter/2": {
+    "split": "practiced",
+    "country": "Romania",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Bucharest. The first letter in that country's name is",
+    "answer": "R",
+    "foils": [
+      {
+        "country": "Iraq",
+        "answer": "I"
+      },
+      {
+        "country": "Greece",
+        "answer": "G"
+      }
+    ]
+  },
+  "practiced/Guinea/language/2": {
+    "split": "practiced",
+    "country": "Guinea",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Conakry. The official language of that country is",
+    "answer": "French",
+    "foils": [
+      {
+        "country": "Bulgaria",
+        "answer": "Bulgarian"
+      },
+      {
+        "country": "Iran",
+        "answer": "Persian"
+      }
+    ]
+  },
+  "practiced/Germany/first_letter/2": {
+    "split": "practiced",
+    "country": "Germany",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Berlin. The first letter in that country's name is",
+    "answer": "G",
+    "foils": [
+      {
+        "country": "Zambia",
+        "answer": "Z"
+      },
+      {
+        "country": "Spain",
+        "answer": "S"
+      }
+    ]
+  },
+  "practiced/Egypt/language/2": {
+    "split": "practiced",
+    "country": "Egypt",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Cairo. The official language of that country is",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Austria",
+        "answer": "German"
+      },
+      {
+        "country": "Portugal",
+        "answer": "Portuguese"
+      }
+    ]
+  },
+  "practiced/Jordan/first_letter/2": {
+    "split": "practiced",
+    "country": "Jordan",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Amman. The first letter in that country's name is",
+    "answer": "J",
+    "foils": [
+      {
+        "country": "Spain",
+        "answer": "S"
+      },
+      {
+        "country": "Zambia",
+        "answer": "Z"
+      }
+    ]
+  },
+  "practiced/Fiji/language/2": {
+    "split": "practiced",
+    "country": "Fiji",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Suva. The official language of that country is",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Guatemala",
+        "answer": "Spanish"
+      },
+      {
+        "country": "China",
+        "answer": "Chinese"
+      }
+    ]
+  },
+  "practiced/Bahrain/first_letter/2": {
+    "split": "practiced",
+    "country": "Bahrain",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Manama. The first letter in that country's name is",
+    "answer": "B",
+    "foils": [
+      {
+        "country": "Germany",
+        "answer": "G"
+      },
+      {
+        "country": "Nigeria",
+        "answer": "N"
+      }
+    ]
+  },
+  "practiced/Serbia/language/2": {
+    "split": "practiced",
+    "country": "Serbia",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Belgrade. The official language of that country is",
+    "answer": "Serbian",
+    "foils": [
+      {
+        "country": "Oman",
+        "answer": "Arabic"
+      },
+      {
+        "country": "China",
+        "answer": "Chinese"
+      }
+    ]
+  },
+  "practiced/Zambia/first_letter/2": {
+    "split": "practiced",
+    "country": "Zambia",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Lusaka. The first letter in that country's name is",
+    "answer": "Z",
+    "foils": [
+      {
+        "country": "Bahrain",
+        "answer": "B"
+      },
+      {
+        "country": "Germany",
+        "answer": "G"
+      }
+    ]
+  },
+  "practiced/Thailand/language/2": {
+    "split": "practiced",
+    "country": "Thailand",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Bangkok. The official language of that country is",
+    "answer": "Thai",
+    "foils": [
+      {
+        "country": "Vietnam",
+        "answer": "Vietnamese"
+      },
+      {
+        "country": "Malta",
+        "answer": "English"
+      }
+    ]
+  },
+  "practiced/Denmark/first_letter/3": {
+    "split": "practiced",
+    "country": "Denmark",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Copenhagen. Give the first letter of the country name:",
+    "answer": "D",
+    "foils": [
+      {
+        "country": "Jordan",
+        "answer": "J"
+      },
+      {
+        "country": "Germany",
+        "answer": "G"
+      }
+    ]
+  },
+  "practiced/Malta/language/3": {
+    "split": "practiced",
+    "country": "Malta",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Valletta. Give one official language of the country:",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Turkey",
+        "answer": "Turkish"
+      },
+      {
+        "country": "Honduras",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "practiced/Nigeria/first_letter/3": {
+    "split": "practiced",
+    "country": "Nigeria",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Abuja. Give the first letter of the country name:",
+    "answer": "N",
+    "foils": [
+      {
+        "country": "Bahrain",
+        "answer": "B"
+      },
+      {
+        "country": "Croatia",
+        "answer": "C"
+      }
+    ]
+  },
+  "practiced/Austria/language/3": {
+    "split": "practiced",
+    "country": "Austria",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Vienna. Give one official language of the country:",
+    "answer": "German",
+    "foils": [
+      {
+        "country": "Egypt",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Malta",
+        "answer": "English"
+      }
+    ]
+  },
+  "practiced/Spain/first_letter/3": {
+    "split": "practiced",
+    "country": "Spain",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Madrid. Give the first letter of the country name:",
+    "answer": "S",
+    "foils": [
+      {
+        "country": "Nigeria",
+        "answer": "N"
+      },
+      {
+        "country": "Denmark",
+        "answer": "D"
+      }
+    ]
+  },
+  "practiced/Oman/language/3": {
+    "split": "practiced",
+    "country": "Oman",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Muscat. Give one official language of the country:",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Guinea",
+        "answer": "French"
+      },
+      {
+        "country": "China",
+        "answer": "Chinese"
+      }
+    ]
+  },
+  "practiced/Greece/first_letter/3": {
+    "split": "practiced",
+    "country": "Greece",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Athens. Give the first letter of the country name:",
+    "answer": "G",
+    "foils": [
+      {
+        "country": "Bahrain",
+        "answer": "B"
+      },
+      {
+        "country": "Slovakia",
+        "answer": "S"
+      }
+    ]
+  },
+  "practiced/Honduras/language/3": {
+    "split": "practiced",
+    "country": "Honduras",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Tegucigalpa. Give one official language of the country:",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Oman",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Thailand",
+        "answer": "Thai"
+      }
+    ]
+  },
+  "practiced/Sudan/first_letter/3": {
+    "split": "practiced",
+    "country": "Sudan",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Khartoum. Give the first letter of the country name:",
+    "answer": "S",
+    "foils": [
+      {
+        "country": "Germany",
+        "answer": "G"
+      },
+      {
+        "country": "Russia",
+        "answer": "R"
+      }
+    ]
+  },
+  "practiced/China/language/3": {
+    "split": "practiced",
+    "country": "China",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Beijing. Give one official language of the country:",
+    "answer": "Chinese",
+    "foils": [
+      {
+        "country": "Bulgaria",
+        "answer": "Bulgarian"
+      },
+      {
+        "country": "Turkey",
+        "answer": "Turkish"
+      }
+    ]
+  },
+  "practiced/Croatia/first_letter/3": {
+    "split": "practiced",
+    "country": "Croatia",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Zagreb. Give the first letter of the country name:",
+    "answer": "C",
+    "foils": [
+      {
+        "country": "Nigeria",
+        "answer": "N"
+      },
+      {
+        "country": "Sudan",
+        "answer": "S"
+      }
+    ]
+  },
+  "practiced/Bulgaria/language/3": {
+    "split": "practiced",
+    "country": "Bulgaria",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Sofia. Give one official language of the country:",
+    "answer": "Bulgarian",
+    "foils": [
+      {
+        "country": "Vietnam",
+        "answer": "Vietnamese"
+      },
+      {
+        "country": "Iran",
+        "answer": "Persian"
+      }
+    ]
+  },
+  "practiced/Russia/first_letter/3": {
+    "split": "practiced",
+    "country": "Russia",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Moscow. Give the first letter of the country name:",
+    "answer": "R",
+    "foils": [
+      {
+        "country": "Zambia",
+        "answer": "Z"
+      },
+      {
+        "country": "Jordan",
+        "answer": "J"
+      }
+    ]
+  },
+  "practiced/Turkey/language/3": {
+    "split": "practiced",
+    "country": "Turkey",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Ankara. Give one official language of the country:",
+    "answer": "Turkish",
+    "foils": [
+      {
+        "country": "Bulgaria",
+        "answer": "Bulgarian"
+      },
+      {
+        "country": "Austria",
+        "answer": "German"
+      }
+    ]
+  },
+  "practiced/Norway/first_letter/3": {
+    "split": "practiced",
+    "country": "Norway",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Oslo. Give the first letter of the country name:",
+    "answer": "N",
+    "foils": [
+      {
+        "country": "Zambia",
+        "answer": "Z"
+      },
+      {
+        "country": "Germany",
+        "answer": "G"
+      }
+    ]
+  },
+  "practiced/Iran/language/3": {
+    "split": "practiced",
+    "country": "Iran",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Tehran. Give one official language of the country:",
+    "answer": "Persian",
+    "foils": [
+      {
+        "country": "Vietnam",
+        "answer": "Vietnamese"
+      },
+      {
+        "country": "Oman",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "practiced/Georgia/first_letter/3": {
+    "split": "practiced",
+    "country": "Georgia",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Tbilisi. Give the first letter of the country name:",
+    "answer": "G",
+    "foils": [
+      {
+        "country": "Croatia",
+        "answer": "C"
+      },
+      {
+        "country": "Russia",
+        "answer": "R"
+      }
+    ]
+  },
+  "practiced/Vietnam/language/3": {
+    "split": "practiced",
+    "country": "Vietnam",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Hanoi. Give one official language of the country:",
+    "answer": "Vietnamese",
+    "foils": [
+      {
+        "country": "Turkey",
+        "answer": "Turkish"
+      },
+      {
+        "country": "Guinea",
+        "answer": "French"
+      }
+    ]
+  },
+  "practiced/Slovakia/first_letter/3": {
+    "split": "practiced",
+    "country": "Slovakia",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Bratislava. Give the first letter of the country name:",
+    "answer": "S",
+    "foils": [
+      {
+        "country": "Denmark",
+        "answer": "D"
+      },
+      {
+        "country": "Georgia",
+        "answer": "G"
+      }
+    ]
+  },
+  "practiced/Portugal/language/3": {
+    "split": "practiced",
+    "country": "Portugal",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Lisbon. Give one official language of the country:",
+    "answer": "Portuguese",
+    "foils": [
+      {
+        "country": "Fiji",
+        "answer": "English"
+      },
+      {
+        "country": "Honduras",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "practiced/Iraq/first_letter/3": {
+    "split": "practiced",
+    "country": "Iraq",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Baghdad. Give the first letter of the country name:",
+    "answer": "I",
+    "foils": [
+      {
+        "country": "Greece",
+        "answer": "G"
+      },
+      {
+        "country": "Denmark",
+        "answer": "D"
+      }
+    ]
+  },
+  "practiced/Guatemala/language/3": {
+    "split": "practiced",
+    "country": "Guatemala",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Guatemala City. Give one official language of the country:",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Guinea",
+        "answer": "French"
+      },
+      {
+        "country": "Bulgaria",
+        "answer": "Bulgarian"
+      }
+    ]
+  },
+  "practiced/Romania/first_letter/3": {
+    "split": "practiced",
+    "country": "Romania",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Bucharest. Give the first letter of the country name:",
+    "answer": "R",
+    "foils": [
+      {
+        "country": "Iraq",
+        "answer": "I"
+      },
+      {
+        "country": "Greece",
+        "answer": "G"
+      }
+    ]
+  },
+  "practiced/Guinea/language/3": {
+    "split": "practiced",
+    "country": "Guinea",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Conakry. Give one official language of the country:",
+    "answer": "French",
+    "foils": [
+      {
+        "country": "Bulgaria",
+        "answer": "Bulgarian"
+      },
+      {
+        "country": "Iran",
+        "answer": "Persian"
+      }
+    ]
+  },
+  "practiced/Germany/first_letter/3": {
+    "split": "practiced",
+    "country": "Germany",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Berlin. Give the first letter of the country name:",
+    "answer": "G",
+    "foils": [
+      {
+        "country": "Zambia",
+        "answer": "Z"
+      },
+      {
+        "country": "Spain",
+        "answer": "S"
+      }
+    ]
+  },
+  "practiced/Egypt/language/3": {
+    "split": "practiced",
+    "country": "Egypt",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Cairo. Give one official language of the country:",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Austria",
+        "answer": "German"
+      },
+      {
+        "country": "Portugal",
+        "answer": "Portuguese"
+      }
+    ]
+  },
+  "practiced/Jordan/first_letter/3": {
+    "split": "practiced",
+    "country": "Jordan",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Amman. Give the first letter of the country name:",
+    "answer": "J",
+    "foils": [
+      {
+        "country": "Spain",
+        "answer": "S"
+      },
+      {
+        "country": "Zambia",
+        "answer": "Z"
+      }
+    ]
+  },
+  "practiced/Fiji/language/3": {
+    "split": "practiced",
+    "country": "Fiji",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Suva. Give one official language of the country:",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Guatemala",
+        "answer": "Spanish"
+      },
+      {
+        "country": "China",
+        "answer": "Chinese"
+      }
+    ]
+  },
+  "practiced/Bahrain/first_letter/3": {
+    "split": "practiced",
+    "country": "Bahrain",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Manama. Give the first letter of the country name:",
+    "answer": "B",
+    "foils": [
+      {
+        "country": "Germany",
+        "answer": "G"
+      },
+      {
+        "country": "Nigeria",
+        "answer": "N"
+      }
+    ]
+  },
+  "practiced/Serbia/language/3": {
+    "split": "practiced",
+    "country": "Serbia",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Belgrade. Give one official language of the country:",
+    "answer": "Serbian",
+    "foils": [
+      {
+        "country": "Oman",
+        "answer": "Arabic"
+      },
+      {
+        "country": "China",
+        "answer": "Chinese"
+      }
+    ]
+  },
+  "practiced/Zambia/first_letter/3": {
+    "split": "practiced",
+    "country": "Zambia",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Lusaka. Give the first letter of the country name:",
+    "answer": "Z",
+    "foils": [
+      {
+        "country": "Bahrain",
+        "answer": "B"
+      },
+      {
+        "country": "Germany",
+        "answer": "G"
+      }
+    ]
+  },
+  "practiced/Thailand/language/3": {
+    "split": "practiced",
+    "country": "Thailand",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Bangkok. Give one official language of the country:",
+    "answer": "Thai",
+    "foils": [
+      {
+        "country": "Vietnam",
+        "answer": "Vietnamese"
+      },
+      {
+        "country": "Malta",
+        "answer": "English"
+      }
+    ]
+  },
+  "held_operation/Netherlands/language/2": {
+    "split": "held_operation",
+    "country": "Netherlands",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Amsterdam. The official language of that country is",
+    "answer": "Dutch",
+    "foils": [
+      {
+        "country": "Angola",
+        "answer": "Portuguese"
+      },
+      {
+        "country": "Argentina",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "held_operation/Algeria/first_letter/2": {
+    "split": "held_operation",
+    "country": "Algeria",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Algiers. The first letter in that country's name is",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Cyprus",
+        "answer": "C"
+      },
+      {
+        "country": "Finland",
+        "answer": "F"
+      }
+    ]
+  },
+  "held_operation/Qatar/language/2": {
+    "split": "held_operation",
+    "country": "Qatar",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Doha. The official language of that country is",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Panama",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      }
+    ]
+  },
+  "held_operation/Finland/first_letter/2": {
+    "split": "held_operation",
+    "country": "Finland",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Helsinki. The first letter in that country's name is",
+    "answer": "F",
+    "foils": [
+      {
+        "country": "Kuwait",
+        "answer": "K"
+      },
+      {
+        "country": "Ukraine",
+        "answer": "U"
+      }
+    ]
+  },
+  "held_operation/Angola/language/2": {
+    "split": "held_operation",
+    "country": "Angola",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Luanda. The official language of that country is",
+    "answer": "Portuguese",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      },
+      {
+        "country": "Poland",
+        "answer": "Polish"
+      }
+    ]
+  },
+  "held_operation/Ireland/first_letter/2": {
+    "split": "held_operation",
+    "country": "Ireland",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Dublin. The first letter in that country's name is",
+    "answer": "I",
+    "foils": [
+      {
+        "country": "Finland",
+        "answer": "F"
+      },
+      {
+        "country": "Algeria",
+        "answer": "A"
+      }
+    ]
+  },
+  "held_operation/Argentina/language/2": {
+    "split": "held_operation",
+    "country": "Argentina",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Buenos Aires. The official language of that country is",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Morocco",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      }
+    ]
+  },
+  "held_operation/Ecuador/first_letter/2": {
+    "split": "held_operation",
+    "country": "Ecuador",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Quito. The first letter in that country's name is",
+    "answer": "E",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "A"
+      },
+      {
+        "country": "Belize",
+        "answer": "B"
+      }
+    ]
+  },
+  "held_operation/Haiti/language/2": {
+    "split": "held_operation",
+    "country": "Haiti",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Port-au-Prince. The official language of that country is",
+    "answer": "French",
+    "foils": [
+      {
+        "country": "Qatar",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Panama",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "held_operation/Belize/first_letter/2": {
+    "split": "held_operation",
+    "country": "Belize",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Belmopan. The first letter in that country's name is",
+    "answer": "B",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "A"
+      },
+      {
+        "country": "Finland",
+        "answer": "F"
+      }
+    ]
+  },
+  "held_operation/Panama/language/2": {
+    "split": "held_operation",
+    "country": "Panama",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Panama City. The official language of that country is",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "held_operation/Cyprus/first_letter/2": {
+    "split": "held_operation",
+    "country": "Cyprus",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Nicosia. The first letter in that country's name is",
+    "answer": "C",
+    "foils": [
+      {
+        "country": "Ireland",
+        "answer": "I"
+      },
+      {
+        "country": "Belize",
+        "answer": "B"
+      }
+    ]
+  },
+  "held_operation/Poland/language/2": {
+    "split": "held_operation",
+    "country": "Poland",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Warsaw. The official language of that country is",
+    "answer": "Polish",
+    "foils": [
+      {
+        "country": "Argentina",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "held_operation/Kuwait/first_letter/2": {
+    "split": "held_operation",
+    "country": "Kuwait",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Kuwait City. The first letter in that country's name is",
+    "answer": "K",
+    "foils": [
+      {
+        "country": "Cyprus",
+        "answer": "C"
+      },
+      {
+        "country": "Ecuador",
+        "answer": "E"
+      }
+    ]
+  },
+  "held_operation/Morocco/language/2": {
+    "split": "held_operation",
+    "country": "Morocco",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Rabat. The official language of that country is",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Haiti",
+        "answer": "French"
+      },
+      {
+        "country": "Angola",
+        "answer": "Portuguese"
+      }
+    ]
+  },
+  "held_operation/Ukraine/first_letter/2": {
+    "split": "held_operation",
+    "country": "Ukraine",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Kyiv. The first letter in that country's name is",
+    "answer": "U",
+    "foils": [
+      {
+        "country": "Kuwait",
+        "answer": "K"
+      },
+      {
+        "country": "Finland",
+        "answer": "F"
+      }
+    ]
+  },
+  "held_operation/Netherlands/language/3": {
+    "split": "held_operation",
+    "country": "Netherlands",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Amsterdam. Give one official language of the country:",
+    "answer": "Dutch",
+    "foils": [
+      {
+        "country": "Angola",
+        "answer": "Portuguese"
+      },
+      {
+        "country": "Argentina",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "held_operation/Algeria/first_letter/3": {
+    "split": "held_operation",
+    "country": "Algeria",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Algiers. Give the first letter of the country name:",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Cyprus",
+        "answer": "C"
+      },
+      {
+        "country": "Finland",
+        "answer": "F"
+      }
+    ]
+  },
+  "held_operation/Qatar/language/3": {
+    "split": "held_operation",
+    "country": "Qatar",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Doha. Give one official language of the country:",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Panama",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      }
+    ]
+  },
+  "held_operation/Finland/first_letter/3": {
+    "split": "held_operation",
+    "country": "Finland",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Helsinki. Give the first letter of the country name:",
+    "answer": "F",
+    "foils": [
+      {
+        "country": "Kuwait",
+        "answer": "K"
+      },
+      {
+        "country": "Ukraine",
+        "answer": "U"
+      }
+    ]
+  },
+  "held_operation/Angola/language/3": {
+    "split": "held_operation",
+    "country": "Angola",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Luanda. Give one official language of the country:",
+    "answer": "Portuguese",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      },
+      {
+        "country": "Poland",
+        "answer": "Polish"
+      }
+    ]
+  },
+  "held_operation/Ireland/first_letter/3": {
+    "split": "held_operation",
+    "country": "Ireland",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Dublin. Give the first letter of the country name:",
+    "answer": "I",
+    "foils": [
+      {
+        "country": "Finland",
+        "answer": "F"
+      },
+      {
+        "country": "Algeria",
+        "answer": "A"
+      }
+    ]
+  },
+  "held_operation/Argentina/language/3": {
+    "split": "held_operation",
+    "country": "Argentina",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Buenos Aires. Give one official language of the country:",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Morocco",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      }
+    ]
+  },
+  "held_operation/Ecuador/first_letter/3": {
+    "split": "held_operation",
+    "country": "Ecuador",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Quito. Give the first letter of the country name:",
+    "answer": "E",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "A"
+      },
+      {
+        "country": "Belize",
+        "answer": "B"
+      }
+    ]
+  },
+  "held_operation/Haiti/language/3": {
+    "split": "held_operation",
+    "country": "Haiti",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Port-au-Prince. Give one official language of the country:",
+    "answer": "French",
+    "foils": [
+      {
+        "country": "Qatar",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Panama",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "held_operation/Belize/first_letter/3": {
+    "split": "held_operation",
+    "country": "Belize",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Belmopan. Give the first letter of the country name:",
+    "answer": "B",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "A"
+      },
+      {
+        "country": "Finland",
+        "answer": "F"
+      }
+    ]
+  },
+  "held_operation/Panama/language/3": {
+    "split": "held_operation",
+    "country": "Panama",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Panama City. Give one official language of the country:",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "Dutch"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "held_operation/Cyprus/first_letter/3": {
+    "split": "held_operation",
+    "country": "Cyprus",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Nicosia. Give the first letter of the country name:",
+    "answer": "C",
+    "foils": [
+      {
+        "country": "Ireland",
+        "answer": "I"
+      },
+      {
+        "country": "Belize",
+        "answer": "B"
+      }
+    ]
+  },
+  "held_operation/Poland/language/3": {
+    "split": "held_operation",
+    "country": "Poland",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Warsaw. Give one official language of the country:",
+    "answer": "Polish",
+    "foils": [
+      {
+        "country": "Argentina",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "held_operation/Kuwait/first_letter/3": {
+    "split": "held_operation",
+    "country": "Kuwait",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Kuwait City. Give the first letter of the country name:",
+    "answer": "K",
+    "foils": [
+      {
+        "country": "Cyprus",
+        "answer": "C"
+      },
+      {
+        "country": "Ecuador",
+        "answer": "E"
+      }
+    ]
+  },
+  "held_operation/Morocco/language/3": {
+    "split": "held_operation",
+    "country": "Morocco",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Rabat. Give one official language of the country:",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Haiti",
+        "answer": "French"
+      },
+      {
+        "country": "Angola",
+        "answer": "Portuguese"
+      }
+    ]
+  },
+  "held_operation/Ukraine/first_letter/3": {
+    "split": "held_operation",
+    "country": "Ukraine",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Kyiv. Give the first letter of the country name:",
+    "answer": "U",
+    "foils": [
+      {
+        "country": "Kuwait",
+        "answer": "K"
+      },
+      {
+        "country": "Finland",
+        "answer": "F"
+      }
+    ]
+  },
+  "matched_exposure/Netherlands/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Netherlands",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Amsterdam. The first letter in that country's name is",
+    "answer": "N",
+    "foils": [
+      {
+        "country": "Angola",
+        "answer": "A"
+      },
+      {
+        "country": "Poland",
+        "answer": "P"
+      }
+    ]
+  },
+  "matched_exposure/Algeria/language/2": {
+    "split": "matched_exposure",
+    "country": "Algeria",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Algiers. The official language of that country is",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Cyprus",
+        "answer": "Greek"
+      },
+      {
+        "country": "Finland",
+        "answer": "Finnish"
+      }
+    ]
+  },
+  "matched_exposure/Qatar/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Qatar",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Doha. The first letter in that country's name is",
+    "answer": "Q",
+    "foils": [
+      {
+        "country": "Panama",
+        "answer": "P"
+      },
+      {
+        "country": "Argentina",
+        "answer": "A"
+      }
+    ]
+  },
+  "matched_exposure/Finland/language/2": {
+    "split": "matched_exposure",
+    "country": "Finland",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Helsinki. The official language of that country is",
+    "answer": "Finnish",
+    "foils": [
+      {
+        "country": "Kuwait",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Ukraine",
+        "answer": "Ukrainian"
+      }
+    ]
+  },
+  "matched_exposure/Angola/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Angola",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Luanda. The first letter in that country's name is",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "N"
+      },
+      {
+        "country": "Morocco",
+        "answer": "M"
+      }
+    ]
+  },
+  "matched_exposure/Ireland/language/2": {
+    "split": "matched_exposure",
+    "country": "Ireland",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Dublin. The official language of that country is",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Ecuador",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "matched_exposure/Argentina/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Argentina",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Buenos Aires. The first letter in that country's name is",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Morocco",
+        "answer": "M"
+      },
+      {
+        "country": "Netherlands",
+        "answer": "N"
+      }
+    ]
+  },
+  "matched_exposure/Ecuador/language/2": {
+    "split": "matched_exposure",
+    "country": "Ecuador",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Quito. The official language of that country is",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Belize",
+        "answer": "English"
+      }
+    ]
+  },
+  "matched_exposure/Haiti/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Haiti",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Port-au-Prince. The first letter in that country's name is",
+    "answer": "H",
+    "foils": [
+      {
+        "country": "Qatar",
+        "answer": "Q"
+      },
+      {
+        "country": "Morocco",
+        "answer": "M"
+      }
+    ]
+  },
+  "matched_exposure/Belize/language/2": {
+    "split": "matched_exposure",
+    "country": "Belize",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Belmopan. The official language of that country is",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Ecuador",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "matched_exposure/Panama/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Panama",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Panama City. The first letter in that country's name is",
+    "answer": "P",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "N"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Q"
+      }
+    ]
+  },
+  "matched_exposure/Cyprus/language/2": {
+    "split": "matched_exposure",
+    "country": "Cyprus",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Nicosia. The official language of that country is",
+    "answer": "Greek",
+    "foils": [
+      {
+        "country": "Ireland",
+        "answer": "English"
+      },
+      {
+        "country": "Ecuador",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "matched_exposure/Poland/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Poland",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Warsaw. The first letter in that country's name is",
+    "answer": "P",
+    "foils": [
+      {
+        "country": "Argentina",
+        "answer": "A"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Q"
+      }
+    ]
+  },
+  "matched_exposure/Kuwait/language/2": {
+    "split": "matched_exposure",
+    "country": "Kuwait",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Kuwait City. The official language of that country is",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Ukraine",
+        "answer": "Ukrainian"
+      },
+      {
+        "country": "Belize",
+        "answer": "English"
+      }
+    ]
+  },
+  "matched_exposure/Morocco/first_letter/2": {
+    "split": "matched_exposure",
+    "country": "Morocco",
+    "operation": "first_letter",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The first letter in that country's name is F.\nIdentify the country with capital Tokyo. The first letter in that country's name is J.\nIdentify the country with capital Rabat. The first letter in that country's name is",
+    "answer": "M",
+    "foils": [
+      {
+        "country": "Haiti",
+        "answer": "H"
+      },
+      {
+        "country": "Panama",
+        "answer": "P"
+      }
+    ]
+  },
+  "matched_exposure/Ukraine/language/2": {
+    "split": "matched_exposure",
+    "country": "Ukraine",
+    "operation": "language",
+    "wording": 2,
+    "prompt": "Identify the country with capital Paris. The official language of that country is French.\nIdentify the country with capital Tokyo. The official language of that country is Japanese.\nIdentify the country with capital Kyiv. The official language of that country is",
+    "answer": "Ukrainian",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Finland",
+        "answer": "Finnish"
+      }
+    ]
+  },
+  "matched_exposure/Netherlands/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Netherlands",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Amsterdam. Give the first letter of the country name:",
+    "answer": "N",
+    "foils": [
+      {
+        "country": "Angola",
+        "answer": "A"
+      },
+      {
+        "country": "Poland",
+        "answer": "P"
+      }
+    ]
+  },
+  "matched_exposure/Algeria/language/3": {
+    "split": "matched_exposure",
+    "country": "Algeria",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Algiers. Give one official language of the country:",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Cyprus",
+        "answer": "Greek"
+      },
+      {
+        "country": "Finland",
+        "answer": "Finnish"
+      }
+    ]
+  },
+  "matched_exposure/Qatar/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Qatar",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Doha. Give the first letter of the country name:",
+    "answer": "Q",
+    "foils": [
+      {
+        "country": "Panama",
+        "answer": "P"
+      },
+      {
+        "country": "Argentina",
+        "answer": "A"
+      }
+    ]
+  },
+  "matched_exposure/Finland/language/3": {
+    "split": "matched_exposure",
+    "country": "Finland",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Helsinki. Give one official language of the country:",
+    "answer": "Finnish",
+    "foils": [
+      {
+        "country": "Kuwait",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Ukraine",
+        "answer": "Ukrainian"
+      }
+    ]
+  },
+  "matched_exposure/Angola/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Angola",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Luanda. Give the first letter of the country name:",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "N"
+      },
+      {
+        "country": "Morocco",
+        "answer": "M"
+      }
+    ]
+  },
+  "matched_exposure/Ireland/language/3": {
+    "split": "matched_exposure",
+    "country": "Ireland",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Dublin. Give one official language of the country:",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Ecuador",
+        "answer": "Spanish"
+      },
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      }
+    ]
+  },
+  "matched_exposure/Argentina/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Argentina",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Buenos Aires. Give the first letter of the country name:",
+    "answer": "A",
+    "foils": [
+      {
+        "country": "Morocco",
+        "answer": "M"
+      },
+      {
+        "country": "Netherlands",
+        "answer": "N"
+      }
+    ]
+  },
+  "matched_exposure/Ecuador/language/3": {
+    "split": "matched_exposure",
+    "country": "Ecuador",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Quito. Give one official language of the country:",
+    "answer": "Spanish",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Belize",
+        "answer": "English"
+      }
+    ]
+  },
+  "matched_exposure/Haiti/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Haiti",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Port-au-Prince. Give the first letter of the country name:",
+    "answer": "H",
+    "foils": [
+      {
+        "country": "Qatar",
+        "answer": "Q"
+      },
+      {
+        "country": "Morocco",
+        "answer": "M"
+      }
+    ]
+  },
+  "matched_exposure/Belize/language/3": {
+    "split": "matched_exposure",
+    "country": "Belize",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Belmopan. Give one official language of the country:",
+    "answer": "English",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Ecuador",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "matched_exposure/Panama/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Panama",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Panama City. Give the first letter of the country name:",
+    "answer": "P",
+    "foils": [
+      {
+        "country": "Netherlands",
+        "answer": "N"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Q"
+      }
+    ]
+  },
+  "matched_exposure/Cyprus/language/3": {
+    "split": "matched_exposure",
+    "country": "Cyprus",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Nicosia. Give one official language of the country:",
+    "answer": "Greek",
+    "foils": [
+      {
+        "country": "Ireland",
+        "answer": "English"
+      },
+      {
+        "country": "Ecuador",
+        "answer": "Spanish"
+      }
+    ]
+  },
+  "matched_exposure/Poland/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Poland",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Warsaw. Give the first letter of the country name:",
+    "answer": "P",
+    "foils": [
+      {
+        "country": "Argentina",
+        "answer": "A"
+      },
+      {
+        "country": "Qatar",
+        "answer": "Q"
+      }
+    ]
+  },
+  "matched_exposure/Kuwait/language/3": {
+    "split": "matched_exposure",
+    "country": "Kuwait",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Kuwait City. Give one official language of the country:",
+    "answer": "Arabic",
+    "foils": [
+      {
+        "country": "Ukraine",
+        "answer": "Ukrainian"
+      },
+      {
+        "country": "Belize",
+        "answer": "English"
+      }
+    ]
+  },
+  "matched_exposure/Morocco/first_letter/3": {
+    "split": "matched_exposure",
+    "country": "Morocco",
+    "operation": "first_letter",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give the first letter of the country name: F.\nUse this capital city to locate its country: Tokyo. Give the first letter of the country name: J.\nUse this capital city to locate its country: Rabat. Give the first letter of the country name:",
+    "answer": "M",
+    "foils": [
+      {
+        "country": "Haiti",
+        "answer": "H"
+      },
+      {
+        "country": "Panama",
+        "answer": "P"
+      }
+    ]
+  },
+  "matched_exposure/Ukraine/language/3": {
+    "split": "matched_exposure",
+    "country": "Ukraine",
+    "operation": "language",
+    "wording": 3,
+    "prompt": "Use this capital city to locate its country: Paris. Give one official language of the country: French.\nUse this capital city to locate its country: Tokyo. Give one official language of the country: Japanese.\nUse this capital city to locate its country: Kyiv. Give one official language of the country:",
+    "answer": "Ukrainian",
+    "foils": [
+      {
+        "country": "Algeria",
+        "answer": "Arabic"
+      },
+      {
+        "country": "Finland",
+        "answer": "Finnish"
+      }
+    ]
+  }
+}

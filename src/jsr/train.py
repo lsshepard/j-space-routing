@@ -23,7 +23,7 @@ import argparse
 import json
 import os
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from itertools import islice
 
 import torch
@@ -31,6 +31,7 @@ import yaml
 
 from jsr.lens_penalty import LensPenalty, ProbePenalty, penalty_positions
 from jsr.models import Handles, capture, encode_items, load_lens, load_model
+from jsr.p3_data import make_design
 from jsr.readout import primary_variant, resolve_layers, token_variants
 from jsr.tasks import get_family, make_split, training_stream
 
@@ -43,6 +44,9 @@ class TrainConfig:
     mode: str = "practice"            # practice | hide
     condition: str = "resampled"      # fixed | resampled | control
     control_family: str = "copy_upper"
+    balanced_arithmetic: bool = False
+    balanced_geography: bool = False
+    geography_manifest: str | None = None
     split_seed: int = 0
     n_fixed: int | None = None
     # hide mode
@@ -116,13 +120,43 @@ def train(cfg: TrainConfig) -> str:
     model, tok, spec = load_model(cfg.model, device=cfg.device)
     device = next(model.parameters()).device
 
-    family = get_family(cfg.family, **cfg.family_kwargs)
-    split = make_split(family, seed=cfg.split_seed, n_fixed=cfg.n_fixed)
-    control = None
-    if cfg.condition == "control":
-        control = make_split(get_family(cfg.control_family), seed=cfg.split_seed)
-    json.dump({"train_entities": split.train_entities, "test_entities": split.test_entities,
-               "fixed": split.fixed}, open(f"{cfg.out_dir}/split.json", "w"), indent=1)
+    if cfg.balanced_geography:
+        from jsr.p3_geo import GeographyDesign, make_geography_design
+
+        if cfg.family != "geography" or cfg.mode != "practice" or cfg.balanced_arithmetic:
+            raise ValueError("Balanced geography needs family=geography, mode=practice and no arithmetic flag")
+        if cfg.geography_manifest:
+            with open(cfg.geography_manifest) as f:
+                split_data = json.load(f)
+            if split_data.get("design_kind") == "factorial_geography":
+                from jsr.p3_followup import FollowupDesign
+
+                design = FollowupDesign.from_manifest(split_data)
+            else:
+                design = GeographyDesign.from_manifest(split_data)
+        else:
+            design = make_geography_design(tok, cfg.split_seed)
+        spec = replace(spec, chat=False)
+        manifest = design.manifest()
+        stream = design.training_stream(cfg.condition, cfg.seed)
+    elif cfg.balanced_arithmetic:
+        if cfg.family != "arithmetic" or cfg.mode != "practice":
+            raise ValueError("Balanced arithmetic requires family=arithmetic and mode=practice")
+        design = make_design(cfg.split_seed)
+        spec = replace(spec, chat=False)
+        manifest = design.manifest()
+        stream = design.training_stream(cfg.condition, cfg.seed)
+    else:
+        family = get_family(cfg.family, **cfg.family_kwargs)
+        split = make_split(family, seed=cfg.split_seed, n_fixed=cfg.n_fixed)
+        control = None
+        if cfg.condition == "control":
+            control = make_split(get_family(cfg.control_family), seed=cfg.split_seed)
+        manifest = {"train_entities": split.train_entities, "test_entities": split.test_entities,
+                    "fixed": split.fixed}
+        stream = training_stream(split, cfg.condition, seed=cfg.seed, control=control)
+    with open(f"{cfg.out_dir}/split.json", "w") as f:
+        json.dump(manifest, f, indent=2)
     json.dump(asdict(cfg), open(f"{cfg.out_dir}/config.json", "w"), indent=1)
 
     handles = Handles(model)
@@ -144,18 +178,22 @@ def train(cfg: TrainConfig) -> str:
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / 20))  # short warmup, then constant
 
-    stream = training_stream(split, cfg.condition, seed=cfg.seed, control=control)
     log = open(f"{cfg.out_dir}/log.jsonl", "a")
     model.train()
     t0 = time.time()
+    input_tokens = answer_tokens = 0
     for step in range(1, cfg.steps + 1):
         items = list(islice(stream, cfg.batch_size))
-        batch = encode_items(tok, spec, items).to(device)
+        batch = encode_items(tok, spec, items)
+        input_tokens += int(batch.prompt_len.sum())
+        answer_tokens += int((batch.labels != -100).sum())
+        batch = batch.to(device)
         with capture(handles, layers if penalty else []) as store:
             out = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask,
                         labels=batch.labels, use_cache=False)
         loss = out.loss
-        rec = {"step": step, "task_loss": out.loss.item()}
+        rec = {"step": step, "task_loss": out.loss.item(), "prompt_tokens": input_tokens,
+               "answer_tokens": answer_tokens}
         if penalty is not None:
             mask = penalty_positions(batch, last_k_prompt=cfg.last_k_prompt)
             pen = penalty.score(handles, store, [concept_fn(it) for it in items], mask).mean()

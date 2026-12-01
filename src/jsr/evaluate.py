@@ -185,7 +185,8 @@ def list_checkpoints(run_dir: str) -> list[int]:
 
 def evaluate_run(run_dir: str, *, lens_kinds: Sequence[str] = ("jlens",), refit: bool = False,
                  refit_prompts: int = 100, fidelity_texts: int = 30, device: str | None = None,
-                 transfer: Sequence[str] = (), max_items: int = 400):
+                 transfer: Sequence[str] = (), max_items: int = 400,
+                 alternate_positions: bool = False, refit_method: str | None = None):
     """Evaluate step 0 (base) and every saved checkpoint of a run.
 
     ``transfer``: other family names to also score (behaviour + readout).
@@ -196,6 +197,12 @@ def evaluate_run(run_dir: str, *, lens_kinds: Sequence[str] = ("jlens",), refit:
     from jsr import refit as rf
 
     cfg = json.load(open(f"{run_dir}/config.json"))
+    if cfg.get("balanced_arithmetic") or cfg.get("balanced_geography"):
+        from jsr.p3_checkpoints import evaluate_checkpoints
+
+        return evaluate_checkpoints(run_dir, refit=refit, refit_prompts=refit_prompts,
+                                    fidelity_texts=fidelity_texts, device=device,
+                                    alternate_positions=alternate_positions, refit_method=refit_method)
     family = get_family(cfg["family"], **cfg.get("family_kwargs", {}))
     split = make_split(family, seed=cfg["split_seed"], n_fixed=cfg.get("n_fixed"))
     base, tok, spec = load_model(cfg["model"], device=device)
@@ -252,9 +259,13 @@ def main():
     ap.add_argument("--transfer", nargs="*", default=[], help="other families to score")
     ap.add_argument("--max-items", type=int, default=400)
     ap.add_argument("--device")
+    ap.add_argument("--alternate-positions", action="store_true", help="P3 endpoint cue and final-position checks")
+    ap.add_argument("--refit-method", choices=("projected", "dense"),
+                    help="Geography defaults to projected. Other families use dense refits.")
     a = ap.parse_args()
     evaluate_run(a.run_dir, lens_kinds=a.lenses, refit=a.refit, refit_prompts=a.refit_prompts,
-                 device=a.device, transfer=a.transfer, max_items=a.max_items)
+                 device=a.device, transfer=a.transfer, max_items=a.max_items,
+                 alternate_positions=a.alternate_positions, refit_method=a.refit_method)
 
 
 if __name__ == "__main__":

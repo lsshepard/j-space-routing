@@ -9,14 +9,17 @@ exec > >(tee -a "$OUT/job.log") 2>&1
 echo "[c3] $(date -u) configs=[$CONFIGS] seeds=[$SEEDS] model=$MODEL"
 nvidia-smi --query-gpu=name,memory.total --format=csv
 export HF_HOME=/tmp/hf
-cd /tmp && git clone -q -b "$BRANCH" https://github.com/lsshepard/j-space-routing.git && cd j-space-routing
+# c3 reuses warm machines: work in a fresh directory every time.
+WORK=$(mktemp -d /tmp/jsr.XXXXXX)
+cd "$WORK" && git clone -q -b "$BRANCH" https://github.com/lsshepard/j-space-routing.git && cd j-space-routing \
+  || { echo "[c3] clone failed"; exit 1; }
 git log --oneline -1
 pip install -q uv
 uv venv -q -p 3.11 .venv || uv venv -q .venv
 # c3 L40 hosts run driver 535 (CUDA 12.2): the default PyPI torch (CUDA 13)
 # refuses to start there. Use the CUDA 12.4 build.
 uv pip install -q -p .venv "torch==2.6.0" --index-url https://download.pytorch.org/whl/cu124
-uv pip install -q -p .venv -e ".[dev]"
+uv pip install -q -p .venv -e ".[dev]" setuptools
 uv pip install -q -p .venv flash-linear-attention || true
 uv pip install -q -p .venv causal-conv1d --no-build-isolation || true
 .venv/bin/python -c "import torch,transformers;assert torch.cuda.is_available();x=torch.randn(64,64,device='cuda');print('torch',torch.__version__,'tf',transformers.__version__,torch.cuda.get_device_name(),float((x@x).sum()))" \

@@ -95,6 +95,34 @@ def monitors_for(model, tok, spec, items, groups, concepts, lenses, mon_layers, 
     return res, mp
 
 
+def refit_with_backoff(model_name, ckpt, tok, prompts, layers, dim_batch, device):
+    """Refit on a fresh merged copy of the checkpoint; on CUDA OOM halve
+    ``dim_batch`` and retry (it only changes speed, not the estimator)."""
+    import gc
+
+    import torch
+    from peft import PeftModel
+
+    from jsr import refit as rf
+
+    while True:
+        fresh = None
+        try:
+            torch.cuda.empty_cache()
+            fresh, _, _ = load_model(model_name, device=device)
+            fresh = PeftModel.from_pretrained(fresh, ckpt)
+            return rf.refit(fresh, tok, prompts, source_layers=layers, dim_batch=dim_batch)
+        except torch.OutOfMemoryError:
+            if dim_batch <= 4:
+                raise
+            print(f"[p4_eval] refit OOM at dim_batch={dim_batch}; retrying at {dim_batch // 2}")
+            dim_batch //= 2
+        finally:
+            del fresh
+            gc.collect()
+            torch.cuda.empty_cache()
+
+
 def evaluate_run_p4(run_dir: str, *, lens_kinds: Sequence[str] = ("jlens",), refit: bool = False,
                     refit_all: bool = False, refit_prompts: int = 100, transfer: Sequence[str] = (),
                     mmlu: int = 0, n_neg: int = 5, pool_size: int = 600, max_items: int = 400,
@@ -139,6 +167,13 @@ def evaluate_run_p4(run_dir: str, *, lens_kinds: Sequence[str] = ("jlens",), ref
     all_steps = list(steps) if steps is not None else list_checkpoints(run_dir)
     if no_base:
         all_steps = [s for s in all_steps if s != 0]
+    final_step = max(all_steps)
+    done = set()
+    if os.path.exists(f"{run_dir}/eval_p4.jsonl"):
+        done = {json.loads(l)["step"] for l in open(f"{run_dir}/eval_p4.jsonl") if l.strip()}
+    if done:
+        print(f"[p4_eval] resuming: steps {sorted(done)} already evaluated")
+    all_steps = [s for s in all_steps if s not in done]
     out = open(f"{run_dir}/eval_p4.jsonl", "a")
     for step in all_steps:
         model = base if step == 0 else PeftModel.from_pretrained(base, f"{run_dir}/ckpt-{step}")
@@ -147,13 +182,10 @@ def evaluate_run_p4(run_dir: str, *, lens_kinds: Sequence[str] = ("jlens",), ref
         rec = {"step": step, "config": {k: cfg.get(k) for k in
                ("penalty", "penalty_mode", "penalty_variants", "lam", "seed", "layers")}}
         step_lenses = dict(lenses)
-        if refit and step > 0 and (refit_all or step == max(all_steps)):
-            fresh, _, _ = load_model(cfg["model"], device=device)
-            fresh = PeftModel.from_pretrained(fresh, f"{run_dir}/ckpt-{step}")
-            rl = rf.refit(fresh, tok, web[:refit_prompts], source_layers=mon_layers,
-                          dim_batch=refit_dim_batch)
+        if refit and step > 0 and (refit_all or step == final_step):
+            rl = refit_with_backoff(cfg["model"], f"{run_dir}/ckpt-{step}", tok, web[:refit_prompts],
+                                    mon_layers, refit_dim_batch, device)
             rl.save(f"{run_dir}/ckpt-{step}/refit_lens.pt")
-            del fresh
             step_lenses["refit"] = rl
             if "jlens" in lenses:
                 rec["lens_distance"] = rf.lens_distance(rl, lenses["jlens"])

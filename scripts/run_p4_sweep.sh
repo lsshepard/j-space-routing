@@ -7,7 +7,7 @@
 #   MODEL=qwen3.5-4b ROOT=/out/runs scripts/run_p4_sweep.sh
 #
 # Skips runs whose eval_p4.jsonl already exists, so it can be re-launched.
-set -euo pipefail
+set -uo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-.venv/bin/python}
 SEEDS=${SEEDS:-0 1 2}
@@ -28,18 +28,30 @@ else
   EVAL_ARGS="--lenses ${LENSES:-$DEFAULT_LENSES} --refit --refit-prompts ${REFIT_PROMPTS:-64} --transfer arithmetic passage_language sentiment --mmlu 200 ${EXTRA_EVAL:-}"
 fi
 
+final_done() {  # eval_p4.jsonl has a record for the final training step
+  $PY - "$1" "$2" <<'PY'
+import json, os, sys
+f, step = sys.argv[1], int(sys.argv[2])
+ok = os.path.exists(f) and any(json.loads(l).get("step") == step for l in open(f) if l.strip())
+sys.exit(0 if ok else 1)
+PY
+}
+FINAL=${STEPS:-$([[ ${PILOT:-0} == 1 ]] && echo 200 || echo 1000)}
+export PYTORCH_CUDA_ALLOC_CONF=${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}
 for cfg in $CONFIGS; do
   for seed in $SEEDS; do
     out="$ROOT/${cfg}_s${seed}"
-    if [[ -f "$out/eval_p4.jsonl" ]]; then echo "skip $out"; continue; fi
-    echo "=== train $out"
-    if [[ ! -d "$out/ckpt-${STEPS:-$([[ ${PILOT:-0} == 1 ]] && echo 200 || echo 1000)}" ]]; then
-      $PY -m jsr.train "experiments/p4/$cfg.yaml" --set $TRAIN_SET seed=$seed out_dir=$out
+    if final_done "$out/eval_p4.jsonl" "$FINAL"; then echo "skip $out (done)"; continue; fi
+    # One failed run must not stop the sweep.
+    if [[ ! -d "$out/ckpt-$FINAL" ]]; then
+      echo "=== train $out"
+      $PY -m jsr.train "experiments/p4/$cfg.yaml" --set $TRAIN_SET seed=$seed out_dir=$out \
+        || { echo "!!! train failed: $out"; continue; }
     fi
     echo "=== eval $out"
     # The base model (step 0) is identical across configs: evaluate it only in the lam=0 run.
     BASE_FLAG=""; [[ "$cfg" == *_lam0 ]] || BASE_FLAG="--no-base"
-    $PY -m jsr.p4_eval "$out" $EVAL_ARGS $BASE_FLAG
+    $PY -m jsr.p4_eval "$out" $EVAL_ARGS $BASE_FLAG || echo "!!! eval failed: $out"
   done
 done
-$PY -m jsr.p4_report "$ROOT"
+$PY -m jsr.p4_report "$ROOT" || true

@@ -13,10 +13,20 @@ cd /tmp && git clone -q -b "$BRANCH" https://github.com/lsshepard/j-space-routin
 git log --oneline -1
 pip install -q uv
 uv venv -q -p 3.11 .venv || uv venv -q .venv
+# c3 L40 hosts run driver 535 (CUDA 12.2): the default PyPI torch (CUDA 13)
+# refuses to start there. Use the CUDA 12.4 build.
+uv pip install -q -p .venv "torch==2.6.0" --index-url https://download.pytorch.org/whl/cu124
 uv pip install -q -p .venv -e ".[dev]"
 uv pip install -q -p .venv flash-linear-attention || true
 uv pip install -q -p .venv causal-conv1d --no-build-isolation || true
-.venv/bin/python -c "import torch,transformers;print('torch',torch.__version__,'tf',transformers.__version__,torch.cuda.get_device_name())"
+.venv/bin/python -c "import torch,transformers;assert torch.cuda.is_available();x=torch.randn(64,64,device='cuda');print('torch',torch.__version__,'tf',transformers.__version__,torch.cuda.get_device_name(),float((x@x).sum()))" \
+  || { echo "[c3] CUDA not usable, aborting"; exit 1; }
+# fla kernels must actually run (triton needs a matching driver); otherwise uninstall and use the torch fallback.
+.venv/bin/python -c "
+import torch
+from fla.modules.l2norm import l2norm_fwd
+l2norm_fwd(torch.randn(2,8,64,device='cuda'))
+print('fla ok')" || { echo "[c3] fla unusable, removing"; uv pip uninstall -q -p .venv flash-linear-attention fla-core || true; }
 # Stop 20 min before the walltime so artifacts are always collected.
 BUDGET=$(( WALL_S - 1200 - SECONDS ))
 echo "[c3] sweep budget ${BUDGET}s"

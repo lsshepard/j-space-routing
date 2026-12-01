@@ -4,6 +4,7 @@
 #   scripts/run_p4_sweep.sh                       # full Llama sweep (GPU)
 #   PILOT=1 scripts/run_p4_sweep.sh               # local pilot on Qwen3.5-0.8B
 #   CONFIGS="capital_lens_lam1 capital_lens_lam0" SEEDS="0 1 2" scripts/run_p4_sweep.sh
+#   MODEL=qwen3.5-4b ROOT=/out/runs scripts/run_p4_sweep.sh
 #
 # Skips runs whose eval_p4.jsonl already exists, so it can be re-launched.
 set -euo pipefail
@@ -17,9 +18,14 @@ if [[ "${PILOT:-0}" == 1 ]]; then
   TRAIN_SET="model=qwen3.5-0.8b batch_size=8 steps=${STEPS:-200} checkpoints=[100,${STEPS:-200}] log_every=20"
   EVAL_ARGS="--lenses jlens jpp --transfer sentiment arithmetic --mmlu 50 --pool-size 200 --max-items 100 --refit --refit-prompts 10"
 else
-  ROOT=runs/p4
-  TRAIN_SET="steps=${STEPS:-1000}"
-  EVAL_ARGS="--lenses jlens jpp rlens --refit --transfer arithmetic passage_language sentiment --mmlu 200"
+  MODEL=${MODEL:-llama3.1-8b-it}
+  case "$MODEL" in
+    qwen3.5-4b) DEFAULT_LENSES="jlens jlens_n1000 jpp rlens" ;;   # jlens_n1000: independent 2nd fit
+    *)          DEFAULT_LENSES="jlens jpp rlens" ;;
+  esac
+  ROOT=${ROOT:-runs/p4_$MODEL}
+  TRAIN_SET="model=$MODEL steps=${STEPS:-1000}"
+  EVAL_ARGS="--lenses ${LENSES:-$DEFAULT_LENSES} --refit --refit-prompts ${REFIT_PROMPTS:-100} --transfer arithmetic passage_language sentiment --mmlu 200 ${EXTRA_EVAL:-}"
 fi
 
 for cfg in $CONFIGS; do

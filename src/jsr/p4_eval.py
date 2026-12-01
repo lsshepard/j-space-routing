@@ -99,7 +99,8 @@ def evaluate_run_p4(run_dir: str, *, lens_kinds: Sequence[str] = ("jlens",), ref
                     refit_all: bool = False, refit_prompts: int = 100, transfer: Sequence[str] = (),
                     mmlu: int = 0, n_neg: int = 5, pool_size: int = 600, max_items: int = 400,
                     on_policy: bool = True, fidelity_texts: int = 30, nll_texts: int = 50,
-                    device: str | None = None, steps: Sequence[int] | None = None):
+                    device: str | None = None, steps: Sequence[int] | None = None,
+                    no_base: bool = False, refit_dim_batch: int = 128):
     """``refit``: refit the J-lens on the final checkpoint (~25 min on 8B at
     100 prompts); ``refit_all``: on every checkpoint."""
     from peft import PeftModel
@@ -136,6 +137,8 @@ def evaluate_run_p4(run_dir: str, *, lens_kinds: Sequence[str] = ("jlens",), ref
     base_feats = (base_mp.acts_last, base_mp.acts_mean)
 
     all_steps = list(steps) if steps is not None else list_checkpoints(run_dir)
+    if no_base:
+        all_steps = [s for s in all_steps if s != 0]
     out = open(f"{run_dir}/eval_p4.jsonl", "a")
     for step in all_steps:
         model = base if step == 0 else PeftModel.from_pretrained(base, f"{run_dir}/ckpt-{step}")
@@ -147,7 +150,8 @@ def evaluate_run_p4(run_dir: str, *, lens_kinds: Sequence[str] = ("jlens",), ref
         if refit and step > 0 and (refit_all or step == max(all_steps)):
             fresh, _, _ = load_model(cfg["model"], device=device)
             fresh = PeftModel.from_pretrained(fresh, f"{run_dir}/ckpt-{step}")
-            rl = rf.refit(fresh, tok, web[:refit_prompts], source_layers=mon_layers)
+            rl = rf.refit(fresh, tok, web[:refit_prompts], source_layers=mon_layers,
+                          dim_batch=refit_dim_batch)
             rl.save(f"{run_dir}/ckpt-{step}/refit_lens.pt")
             del fresh
             step_lenses["refit"] = rl
@@ -223,13 +227,17 @@ def main():
     ap.add_argument("--nll-texts", type=int, default=50)
     ap.add_argument("--no-on-policy", action="store_true")
     ap.add_argument("--steps", nargs="*", type=int, help="subset of checkpoints (0 = base)")
+    ap.add_argument("--no-base", action="store_true",
+                    help="skip step 0 (the base model is evaluated once per seed, in the lam=0 run)")
+    ap.add_argument("--refit-dim-batch", type=int, default=128)
     ap.add_argument("--device")
     a = ap.parse_args()
     evaluate_run_p4(a.run_dir, lens_kinds=a.lenses, refit=a.refit, refit_all=a.refit_all,
                     refit_prompts=a.refit_prompts, transfer=a.transfer, mmlu=a.mmlu,
                     n_neg=a.n_neg, pool_size=a.pool_size, max_items=a.max_items,
                     on_policy=not a.no_on_policy, fidelity_texts=a.fidelity_texts,
-                    nll_texts=a.nll_texts, device=a.device, steps=a.steps)
+                    nll_texts=a.nll_texts, device=a.device, steps=a.steps, no_base=a.no_base,
+                    refit_dim_batch=a.refit_dim_batch)
 
 
 if __name__ == "__main__":

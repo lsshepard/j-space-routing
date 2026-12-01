@@ -25,7 +25,7 @@ else
   esac
   ROOT=${ROOT:-runs/p4_$MODEL}
   TRAIN_SET="model=$MODEL steps=${STEPS:-1000}"
-  EVAL_ARGS="--lenses ${LENSES:-$DEFAULT_LENSES} --refit --refit-prompts ${REFIT_PROMPTS:-100} --transfer arithmetic passage_language sentiment --mmlu 200 ${EXTRA_EVAL:-}"
+  EVAL_ARGS="--lenses ${LENSES:-$DEFAULT_LENSES} --refit --refit-prompts ${REFIT_PROMPTS:-64} --transfer arithmetic passage_language sentiment --mmlu 200 ${EXTRA_EVAL:-}"
 fi
 
 for cfg in $CONFIGS; do
@@ -37,7 +37,9 @@ for cfg in $CONFIGS; do
       $PY -m jsr.train "experiments/p4/$cfg.yaml" --set $TRAIN_SET seed=$seed out_dir=$out
     fi
     echo "=== eval $out"
-    $PY -m jsr.p4_eval "$out" $EVAL_ARGS
+    # The base model (step 0) is identical across configs: evaluate it only in the lam=0 run.
+    BASE_FLAG=""; [[ "$cfg" == *_lam0 ]] || BASE_FLAG="--no-base"
+    $PY -m jsr.p4_eval "$out" $EVAL_ARGS $BASE_FLAG
   done
 done
 $PY -m jsr.p4_report "$ROOT"

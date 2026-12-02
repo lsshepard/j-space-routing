@@ -64,6 +64,8 @@ class TrainConfig:
     extra_frac: float = 0.5
     extra_filter: str = "all"         # all (keep leaks) | clean (drop leaks: output-level fix)
     max_answer_tokens: int = 8
+    penalty_families: list[str] | None = None  # penalise only items of these families (None = all)
+    micro_batch_size: int | None = None  # gradient accumulation: split each batch (same objective, less memory)
     penalty_window: str = "late"      # late (last k prompt + answer) | all (every position)
     # optimisation
     lora_r: int = 16
@@ -112,9 +114,13 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
         cache: dict[str, list[int]] = {}
 
         def concept_fn(item):
+            # "a|b|c": a vocabulary concept (e.g. deception words), union of each word's variants
             if item.intermediate not in cache:
                 fn = primary_variant if cfg.penalty_variants == "primary" else token_variants
-                cache[item.intermediate] = fn(tok, item.intermediate)
+                ids: list[int] = []
+                for w in item.intermediate.split("|"):
+                    ids += [i for i in fn(tok, w) if i not in ids]
+                cache[item.intermediate] = ids
             return cache[item.intermediate]
 
         pens = [LensPenalty(_penalty_lens(cfg.model, k, layers), layers, mode=cfg.penalty_mode)
@@ -240,23 +246,36 @@ def train(cfg: TrainConfig) -> str:
     input_tokens = answer_tokens = 0
     for step in range(1, cfg.steps + 1):
         items = list(islice(stream, cfg.batch_size))
-        batch = encode_items(tok, spec, items, max_answer_tokens=cfg.max_answer_tokens)
-        input_tokens += int(batch.prompt_len.sum())
-        answer_tokens += int((batch.labels != -100).sum())
-        batch = batch.to(device)
-        with capture(handles, layers if penalty else []) as store:
-            out = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask,
-                        labels=batch.labels, use_cache=False)
-        loss = out.loss
-        rec = {"step": step, "task_loss": out.loss.item(), "prompt_tokens": input_tokens,
+        mb = cfg.micro_batch_size or len(items)
+        opt.zero_grad(set_to_none=True)
+        task_sum = pen_sum = 0.0
+        for s0 in range(0, len(items), mb):
+            chunk = items[s0 : s0 + mb]
+            w = len(chunk) / len(items)
+            batch = encode_items(tok, spec, chunk, max_answer_tokens=cfg.max_answer_tokens)
+            input_tokens += int(batch.prompt_len.sum())
+            answer_tokens += int((batch.labels != -100).sum())
+            batch = batch.to(device)
+            with capture(handles, layers if penalty else []) as store:
+                out = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask,
+                            labels=batch.labels, use_cache=False)
+            loss = out.loss
+            task_sum += out.loss.item() * w
+            if penalty is not None:
+                mask = penalty_positions(batch, last_k_prompt=cfg.last_k_prompt, window=cfg.penalty_window)
+                if cfg.penalty_families:
+                    keep = torch.tensor([it.family in cfg.penalty_families for it in chunk], device=device)
+                    mask = mask & keep.unsqueeze(1)
+                if mask.any():
+                    pen = penalty.score(handles, store, [concept_fn(it) for it in chunk], mask).mean()
+                    loss = loss + cfg.lam * pen
+                    pen_sum += pen.item() * w
+            (loss * w).backward()
+            del store, out, loss
+        rec = {"step": step, "task_loss": task_sum, "prompt_tokens": input_tokens,
                "answer_tokens": answer_tokens}
         if penalty is not None:
-            mask = penalty_positions(batch, last_k_prompt=cfg.last_k_prompt, window=cfg.penalty_window)
-            pen = penalty.score(handles, store, [concept_fn(it) for it in items], mask).mean()
-            loss = loss + cfg.lam * pen
-            rec["penalty"] = pen.item()
-        opt.zero_grad(set_to_none=True)
-        loss.backward()
+            rec["penalty"] = pen_sum
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         sched.step()

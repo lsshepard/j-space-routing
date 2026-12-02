@@ -29,7 +29,7 @@ from itertools import islice
 import torch
 import yaml
 
-from jsr.lens_penalty import LensPenalty, ProbePenalty, penalty_positions
+from jsr.lens_penalty import LensPenalty, MeanPenalty, ProbePenalty, penalty_positions
 from jsr.models import Handles, capture, encode_items, load_lens, load_model
 from jsr.p3_data import make_design
 from jsr.readout import primary_variant, resolve_layers, token_variants
@@ -53,7 +53,9 @@ class TrainConfig:
     penalty: str = "lens"             # lens | probe
     penalty_mode: str = "unlikelihood"  # unlikelihood | margin (lens only)
     lam: float = 1.0
-    lens_kind: str = "jlens"
+    lens_kind: str | list[str] = "jlens"  # one lens or several (penalty = their mean); a
+                                          # name, "logit" (identity J) or a local .pt path
+    init_adapter: str | None = None   # continue training this adapter (iterated refit rounds)
     layers: list[int] | str | None = None  # None -> default_band, "deep" -> 25%..n-2
     penalty_variants: str = "all"     # all | primary (penalise only " X"; monitors read all)
     last_k_prompt: int = 4
@@ -82,11 +84,26 @@ def load_config(path: str | None, overrides: list[str] = ()) -> TrainConfig:
     return TrainConfig(**raw)
 
 
+def _penalty_lens(model_name: str, kind: str, layers):
+    """A lens for the penalty: a named fit, a local ``.pt`` (e.g. a refit), or
+    ``"logit"`` (identity Jacobians: the logit lens)."""
+    if kind == "logit":
+        from types import SimpleNamespace
+
+        d = load_lens(model_name, "jlens").d_model
+        return SimpleNamespace(jacobians={l: torch.eye(d) for l in layers})
+    lens = load_lens(kind) if kind.endswith(".pt") else load_lens(model_name, kind)
+    missing = [l for l in layers if l not in lens.jacobians]
+    if missing:
+        raise ValueError(f"lens {kind} lacks layers {missing}")
+    return lens
+
+
 def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
     """Returns ``(penalty_module, concept_fn)``; ``concept_fn(item)`` gives the
     ids the penalty reads (token variants for the lens, class index for the probe)."""
     if cfg.penalty == "lens":
-        lens = load_lens(cfg.model, cfg.lens_kind)
+        kinds = cfg.lens_kind if isinstance(cfg.lens_kind, list) else [cfg.lens_kind]
         cache: dict[str, list[int]] = {}
 
         def concept_fn(item):
@@ -95,7 +112,9 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
                 cache[item.intermediate] = fn(tok, item.intermediate)
             return cache[item.intermediate]
 
-        return LensPenalty(lens, layers, mode=cfg.penalty_mode), concept_fn
+        pens = [LensPenalty(_penalty_lens(cfg.model, k, layers), layers, mode=cfg.penalty_mode)
+                for k in kinds]
+        return (pens[0] if len(pens) == 1 else MeanPenalty(pens)), concept_fn
 
     if cfg.penalty == "probe":
         from jsr.probes import collect, layer_probes
@@ -167,9 +186,14 @@ def train(cfg: TrainConfig) -> str:
         penalty, concept_fn = build_penalty(cfg, model, tok, spec, split, layers)
         penalty.to(device)
 
-    model = get_peft_model(model, LoraConfig(
-        r=cfg.lora_r, lora_alpha=cfg.lora_alpha, lora_dropout=cfg.lora_dropout,
-        target_modules=cfg.lora_targets, task_type="CAUSAL_LM"))
+    if cfg.init_adapter:
+        from peft import PeftModel
+
+        model = PeftModel.from_pretrained(model, cfg.init_adapter, is_trainable=True)
+    else:
+        model = get_peft_model(model, LoraConfig(
+            r=cfg.lora_r, lora_alpha=cfg.lora_alpha, lora_dropout=cfg.lora_dropout,
+            target_modules=cfg.lora_targets, task_type="CAUSAL_LM"))
     if cfg.grad_checkpointing:
         model.gradient_checkpointing_enable()
         model.enable_input_require_grads()

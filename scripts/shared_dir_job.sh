@@ -30,4 +30,10 @@ done
 for d in "$CK"/*/; do cp "$d/log.jsonl" "$ROOT/$(basename "$d").log.jsonl" 2>/dev/null; done
 echo "=== shared_dir $(date -u)"
 $PY -m jsr.shared_dir --model $MODEL --out "$ROOT" "${PAIRS[@]}" || echo "!!! shared_dir failed"
+for f in capital antonym; do
+  echo "=== concept_ablate $f $(date -u)"
+  $PY -m jsr.concept_ablate --model $MODEL --family "$(fam $f)" --out "$ROOT/ablate_$f" \
+    --adapter lam0 "$CK/${f}_lens_lam0/ckpt-1000" --adapter hide_late "$CK/${f}_lens_lam1/ckpt-1000" \
+    --adapter hide_all "$CK/${f}_lens_lam1_all/ckpt-1000" || echo "!!! ablate failed $f"
+done
 echo "SHARED-DONE $(date -u)"

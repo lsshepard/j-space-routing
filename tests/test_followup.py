@@ -53,3 +53,20 @@ def test_shared_combine_and_cosine():
     assert torch.allclose(c[4], torch.tensor([0.0, 2.0]))
     t = cosine_table({"x": a, "y": b}, [3, 4])
     assert abs(t[3]["x|y"]) < 1e-6 and abs(t[4]["x|y"] - 1) < 1e-6
+
+
+def test_class_mean_basis_and_mean_penalty():
+    import torch
+    from jsr.concept_ablate import class_mean_basis, random_basis
+    from jsr.lens_penalty import MeanPenalty
+
+    X = torch.tensor([[1.0, 0, 0], [1.2, 0, 0], [-1.0, 0, 0], [-1.1, 0, 0]])
+    Q, mu = class_mean_basis(X, ["a", "a", "b", "b"])
+    assert Q.shape == (3, 1) and abs(abs(float(Q[0, 0])) - 1) < 1e-5
+    R = random_basis(5, 2, seed=0)
+    assert torch.allclose(R.T @ R, torch.eye(2), atol=1e-5)
+
+    class P(torch.nn.Module):
+        def __init__(self, v): super().__init__(); self.v = v
+        def score(self, *a): return torch.full((2,), self.v)
+    assert torch.allclose(MeanPenalty([P(1.0), P(3.0)]).score(None, None, None, None), torch.tensor([2.0, 2.0]))

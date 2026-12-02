@@ -101,6 +101,17 @@ class LensPenalty(nn.Module):
         return per_row / n
 
 
+class MeanPenalty(nn.Module):
+    """Mean of several penalties (e.g. hide from the J-lens, jpp and logit lens at once)."""
+
+    def __init__(self, penalties: Sequence[nn.Module]):
+        super().__init__()
+        self.penalties = nn.ModuleList(penalties)
+
+    def score(self, handles, resid, concept_ids, mask):
+        return torch.stack([p.score(handles, resid, concept_ids, mask) for p in self.penalties]).mean(0)
+
+
 class ProbePenalty(nn.Module):
     """Same interface as :class:`LensPenalty`, readout = frozen linear probe.
 

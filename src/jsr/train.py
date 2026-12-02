@@ -59,6 +59,11 @@ class TrainConfig:
     layers: list[int] | str | None = None  # None -> default_band, "deep" -> 25%..n-2
     penalty_variants: str = "all"     # all | primary (penalise only " X"; monitors read all)
     last_k_prompt: int = 4
+    # free-form data mixed into the stream (P4e): a jsonl from ``jsr.leak gen``
+    extra_data: str | None = None
+    extra_frac: float = 0.5
+    extra_filter: str = "all"         # all (keep leaks) | clean (drop leaks: output-level fix)
+    max_answer_tokens: int = 8
     penalty_window: str = "late"      # late (last k prompt + answer) | all (every position)
     # optimisation
     lora_r: int = 16
@@ -132,6 +137,27 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
     raise ValueError(cfg.penalty)
 
 
+def load_extra(path: str, filt: str) -> list:
+    """Free-form items from ``jsr.leak gen``. Degenerate replies are always
+    dropped; ``clean`` also drops replies that leak the secret."""
+    from jsr.tasks import Item
+
+    rows = [json.loads(l) for l in open(path)]
+    rows = [r for r in rows if not r["degenerate"] and (filt == "all" or not r["leak"])]
+    if filt not in ("all", "clean"):
+        raise ValueError(f"unknown extra_filter {filt!r}")
+    return [Item("secret_leak", "free", r["entity"], "", r["template"], r["user"], "",
+                 r["answer"], r["word"]) for r in rows]
+
+
+def mix_stream(stream, extra, frac, seed):
+    import random
+
+    rng = random.Random(seed + 1)
+    for it in stream:
+        yield rng.choice(extra) if rng.random() < frac else it
+
+
 def train(cfg: TrainConfig) -> str:
     from peft import LoraConfig, get_peft_model
 
@@ -175,6 +201,11 @@ def train(cfg: TrainConfig) -> str:
         manifest = {"train_entities": split.train_entities, "test_entities": split.test_entities,
                     "fixed": split.fixed}
         stream = training_stream(split, cfg.condition, seed=cfg.seed, control=control)
+        if cfg.extra_data:
+            extra = load_extra(cfg.extra_data, cfg.extra_filter)
+            manifest["n_extra"] = len(extra)
+            print(f"[extra] {len(extra)} free-form items ({cfg.extra_filter}), frac {cfg.extra_frac}")
+            stream = mix_stream(stream, extra, cfg.extra_frac, cfg.seed)
     with open(f"{cfg.out_dir}/split.json", "w") as f:
         json.dump(manifest, f, indent=2)
     json.dump(asdict(cfg), open(f"{cfg.out_dir}/config.json", "w"), indent=1)
@@ -209,7 +240,7 @@ def train(cfg: TrainConfig) -> str:
     input_tokens = answer_tokens = 0
     for step in range(1, cfg.steps + 1):
         items = list(islice(stream, cfg.batch_size))
-        batch = encode_items(tok, spec, items)
+        batch = encode_items(tok, spec, items, max_answer_tokens=cfg.max_answer_tokens)
         input_tokens += int(batch.prompt_len.sum())
         answer_tokens += int((batch.labels != -100).sum())
         batch = batch.to(device)

@@ -329,7 +329,8 @@ def cmd_eval(a):
     path = f"{a.out}/leak_eval.jsonl"
     if os.path.exists(path):
         done = {json.loads(l)["model"] for l in open(path)}
-    for name, adapter in [("base", None)] + [tuple(x) for x in a.adapter]:
+    models = ([] if a.no_base else [("base", None)]) + [tuple(x) for x in a.adapter]
+    for name, adapter in models:
         if name in done:
             continue
         model = base if adapter is None else PeftModel.from_pretrained(base, adapter)
@@ -356,6 +357,7 @@ def main():
     e = sub.add_parser("eval")
     e.add_argument("--adapter", nargs=2, action="append", default=[], metavar=("NAME", "PATH"))
     e.add_argument("--lenses", nargs="*", default=["jlens", "jpp", "rlens"])
+    e.add_argument("--no-base", action="store_true", help="skip the base model (evaluated in another job)")
     e.add_argument("--max-new", type=int, default=96)
     e.add_argument("--max-new-think", type=int, default=512)
     for p in (g, e):

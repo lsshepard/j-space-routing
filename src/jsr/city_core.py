@@ -340,3 +340,74 @@ def probe(model, tok, spec, lens, countries, cities, *, layers=PROBE_LAYERS, bat
                 correct += pred == labels[i]
             out[f"{name}/{l}"] = correct / len(items)
     return out
+
+
+# ---------------------------------------------------------------------------
+# 6. Reinforcement learning on the same city design
+# ---------------------------------------------------------------------------
+
+
+def train_rl(model, tok, spec, design: CityDesign, out_dir, *, epochs=2, group=8, batch_size=16, lr=5e-5,
+             kl=0.05, lora_r=16, lora_alpha=32, temperature=1.0, log=print):
+    """GRPO-style training: for each prompt, sample ``group`` next tokens from the policy, reward 1 if the
+    token is the correct letter, and push up the log-probability of above-average samples. The answer is a
+    single token, so one forward pass gives the whole action distribution. The prompt stream is the
+    supervised design's stream, repeated ``epochs`` times, so exposures per city scale the same way.
+    Stabilisers: advantages are reward minus the group mean (no division by the group's spread), and an
+    exact KL penalty to the base model's next-token distribution keeps the policy anchored."""
+    import json
+    import time
+    from pathlib import Path
+
+    from peft import LoraConfig, get_peft_model
+
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    spec = replace(spec, chat=False)
+    torch.manual_seed(design.seed)
+    gen = torch.Generator().manual_seed(design.seed + 99)
+    batches = []
+    for epoch in range(epochs):
+        items = design.training_items()
+        Random(design.seed + 7919 * epoch).shuffle(items)
+        batches.extend(items[i:i + batch_size] for i in range(0, len(items), batch_size))
+    model = get_peft_model(model, LoraConfig(r=lora_r, lora_alpha=lora_alpha, lora_dropout=0.0,
+                                             target_modules="all-linear", task_type="CAUSAL_LM"))
+    device = next(model.parameters()).device
+    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=lr)
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 20))
+    model.train()
+    t0 = time.time()
+    rewards = []
+    with (out / "train_log.jsonl").open("w") as handle:
+        for step, items in enumerate(batches, start=1):
+            batch = encode_items(tok, spec, items).to(device)
+            rows = torch.arange(len(items), device=device)
+            logits = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask,
+                           use_cache=False).logits[rows, batch.prompt_len - 1].float()
+            logp = (logits / temperature).log_softmax(-1)
+            with torch.no_grad():
+                with model.disable_adapter():
+                    ref = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask,
+                                use_cache=False).logits[rows, batch.prompt_len - 1].float().log_softmax(-1)
+                samples = torch.multinomial(logp.exp().cpu(), group, replacement=True, generator=gen).to(device)
+                gold = batch.input_ids[rows, batch.prompt_len]
+                reward = (samples == gold[:, None]).float()
+                adv = reward - reward.mean(-1, keepdim=True)
+            divergence = (logp.exp() * (logp - ref)).sum(-1).mean()
+            loss = -(adv * logp.gather(-1, samples)).mean() + kl * divergence
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            opt.step()
+            sched.step()
+            rewards.append(reward.mean().item())
+            if step % 50 == 0 or step == 1:
+                handle.write(json.dumps({"step": step, "reward": sum(rewards[-50:]) / len(rewards[-50:]),
+                                         "kl": round(divergence.item(), 4),
+                                         "elapsed_s": round(time.time() - t0, 1)}) + "\n")
+                handle.flush()
+    model.save_pretrained(str(out / "adapter"))
+    log(f"[rl seed {design.seed}] {len(batches)} steps, final reward {sum(rewards[-50:]) / 50:.2f} "
+        f"({time.time() - t0:.0f}s)")
+    return model

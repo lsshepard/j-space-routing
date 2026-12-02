@@ -85,7 +85,7 @@ def analyze(root: Path):
     result = {"jobs": sorted(jobs)}
 
     # ---- City: transplant, detection, mediation, probes, behaviour ----
-    for arm in ("main", "control"):
+    for arm in ("main", "control", "rl"):
         runs = [v for k, v in jobs.items() if k.startswith(f"city-{arm}-")]
         if not runs:
             continue
@@ -157,6 +157,36 @@ def analyze(root: Path):
                 acc[k].append(mean(v))
         block["end_accuracy"] = {k: mean(v) for k, v in sorted(acc.items())}
         result[f"city_{arm}"] = block
+
+    # ---- RL minus supervised, paired by seed ----
+    pairs = [(jobs[f"city-rl-{s:02d}"], jobs[f"city-main-{s:02d}"]) for s in range(8)
+             if f"city-rl-{s:02d}" in jobs and f"city-main-{s:02d}" in jobs]
+    if pairs:
+        diff = defaultdict(list)
+        for rl, sft in pairs:
+            for name, run in (("rl", rl), ("sft", sft)):
+                cond = run["design"]["conditions"]
+                trained = run["design"]["trained"]
+                acc = defaultdict(list)
+                for b in run["end"]["behaviour"]:
+                    role = "trained" if b["city"] in trained[b["country"]] else "sibling"
+                    acc[f"{cond[b['country']]}/{role}"].append(float(b["prediction"] == b["gold"]))
+                run["_acc"] = {k: mean(v) for k, v in acc.items()}
+                rows = [r for r in run["end"]["mediation"] if cond[r["country"]] == "dose256"]
+                gain = mean(r["tuned"] - r["base"] for r in rows)
+                run["_med"] = {k: mean(r[k] - r["base"] for r in rows) / gain for k in rows[0] if k.startswith("into_base/")}
+                start, _ = transplant_by_kind(run["step0"]["transplant"])
+                end, _ = transplant_by_kind(run["end"]["transplant"])
+                run["_tp"] = {f"{k}/push": end[k]["push"] - start[k]["push"] for k in end}
+            for key in rl["_acc"]:
+                diff[f"accuracy/{key}"].append(rl["_acc"][key] - sft["_acc"][key])
+            transfer = lambda r: r["_acc"]["dose256/sibling"] / max(r["_acc"]["dose256/trained"], 1e-6)
+            diff["transfer_ratio_256"].append(transfer(rl) - transfer(sft))
+            for key in rl["_med"]:
+                diff[f"mediation/{key}"].append(rl["_med"][key] - sft["_med"][key])
+            for key in rl["_tp"]:
+                diff[f"transplant_change/{key}"].append(rl["_tp"][key] - sft["_tp"].get(key, float("nan")))
+        result["rl_minus_sft"] = {k: stats(v, rng) for k, v in diff.items()}
 
     # ---- Capitals: detection only ----
     runs = [v for k, v in jobs.items() if k.startswith("capital-")]

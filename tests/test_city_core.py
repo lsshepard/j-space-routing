@@ -46,3 +46,16 @@ def test_core_measures_run(tmp_path):
     # Full patch into the base model at the last layer of the edit reproduces the tuned score closely only if
     # all change is upstream; here we just check that the identity patch (out_of_tuned with zero delta) is exact.
     assert (tmp_path / "adapter").exists()
+
+
+def test_rl_trainer_runs(tmp_path):
+    from jsr.city_core import train_rl
+
+    tok, spec, model, lens = _setup()
+
+    class Small(CityDesign):
+        def training_items(self):
+            return super().training_items()[:32]
+
+    tuned = train_rl(model, tok, spec, Small(tok, 1), tmp_path, epochs=2, log=lambda m: None)
+    assert (tmp_path / "adapter").exists() and (tmp_path / "train_log.jsonl").read_text()

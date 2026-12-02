@@ -6,6 +6,7 @@ from pull import rpc
 
 MAX = int(__import__('os').environ.get('C3_MAX', 3))
 GBP_PER_H = 0.95
+RESERVE = float(__import__("os").environ.get("C3_RESERVE", 0))  # GBP kept for jobs already running
 running = sys.argv[1].split(",")  # our jobs already running
 queue = [  # (hours, submit args)
     (6, ["--job-script", "scripts/shared_dir_job.sh", "--name", "shared_dir"]),
@@ -39,7 +40,7 @@ while queue:
     if len(running) < MAX:
         hours, args = queue[0]
         bal = rpc("balance", {})["balance_gbp"]
-        need = hours * GBP_PER_H * 0.8 + 1  # jobs stop early; 80% of walltime
+        need = hours * GBP_PER_H * 0.8 + 1 + RESERVE  # jobs stop early; 80% of walltime
         if bal < need:
             if not warned:
                 print(f"[queue] waiting for credit: balance £{bal:.2f} < £{need:.2f} for {args[-1]}", flush=True)

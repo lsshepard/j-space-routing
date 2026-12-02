@@ -3,7 +3,14 @@
 | Study | Protocol and question sets | Results |
 | --- | --- | --- |
 | Geography, 36 runs | [Protocol](../../docs/p3_geography_study.md) · [Frozen plan](geography_study_plan.json) · [Literal prompts and training counts](geography_study_prompt_catalog.json) | [Findings and limitations](geography_study_results.md) · [Primary analysis](geography_study_primary_analysis.json) · [Diagnostics](geography_study_diagnostics.json) |
-| Factorial follow-up, 24 runs | [Protocol](../../docs/p3_geography_followup.md) · [Frozen plan](geography_followup_plan.json) · [Literal prompts and training counts](geography_followup_prompt_catalog.json) | [Passed pilot](geography_followup_pilot.json). Full run in progress. |
+| Geography study re-scored with scale-free metrics | [Script](../../scripts/p3_scale_reanalysis.py) | [Output](geography_scale_reanalysis.json) |
+| Capital dose study, 18 adapters | [Code](../../src/jsr/p3_dose.py) · [Modal](../../scripts/modal_dose.py) · [Analysis](../../scripts/p3_dose_analysis.py) | [Summary](dose_summary.json) · [Raw](raw/dose-llama31-v1.tar.gz) |
+| City task pilot and second-letter tuning | [Code](../../src/jsr/city_pilot.py) · [Modal](../../scripts/modal_city_pilot.py) | [Pilot](city_pilot.json) · [Tuning](city_tuning.json) |
+| City dose study, 8 adapters | [Code](../../src/jsr/city_dose.py) · [Modal](../../scripts/modal_city_dose.py) · [Analysis](../../scripts/city_dose_analysis.py) | [Summary](city_dose_summary.json) · [Raw](raw/city-dose-llama31-v1.tar.gz) |
+| City re-check: trained partners, task-irrelevant readout | [Code](../../src/jsr/city_recheck.py) · [Modal](../../scripts/modal_city_recheck.py) · [Analysis](../../scripts/city_recheck_analysis.py) | [Summary](city_recheck_summary.json) · [Raw](raw/city-recheck-llama31-v1.tar.gz) |
+| Core follow-up: transplant swaps, detection at 1% FPR, mediation, probes, J-span-ablated training | [Code](../../src/jsr/city_core.py) · [Modal](../../scripts/modal_core.py) · [Analysis](../../scripts/core_analysis.py) | [Summary](core_summary.json) · [Raw](raw/core-v1.tar.gz) |
+| Factorial follow-up, 24 runs | [Protocol](../../docs/p3_geography_followup.md) · [Frozen plan](geography_followup_plan.json) · [Literal prompts and training counts](geography_followup_prompt_catalog.json) | [Passed pilot](geography_followup_pilot.json) · [Primary analysis](factorial/primary_analysis.json) · [Run configs and logs](raw/factorial-runs.tar.gz) |
+| Country-signal removal and layer skipping on the 36 + 24 endpoints | [Protocol](reliance_depth/PROTOCOL.md) | [Original](reliance_depth/original-report.md) · [Factorial](reliance_depth/factorial-report.md) · [Raw](raw/reliance-depth.tar.gz) |
 | Development pilots | [Geography](geography.md) · [Arithmetic](arithmetic.md) | [Projected refit benchmark](projected_refit_timing.md) |
 
 ## Inspect an individual geography result

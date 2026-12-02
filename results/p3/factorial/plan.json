@@ -1,0 +1,6740 @@
+{
+  "study_id": "geography-factorial-llama31-v1",
+  "design_kind": "factorial_geography",
+  "model": "llama3.1-8b-it",
+  "model_revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5",
+  "lens_revision": "d2527c3cdbaa60dd4b65cbca1604921f044e989a",
+  "layers": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "checkpoints": [
+    32,
+    64,
+    160,
+    384,
+    800
+  ],
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "conditions": [
+    "low-variety",
+    "high-variety"
+  ],
+  "split_seed": 8347,
+  "batch_size": 16,
+  "refit_passages": 100,
+  "fidelity_passages": 30,
+  "prompts_per_sweep": {
+    "practiced": 64,
+    "auxiliary": 64,
+    "new_country": 48
+  },
+  "pilot_gates": {
+    "continent_accuracy_per_wording": 0.85,
+    "continent_swap_pooled_logits": 1.0,
+    "continent_swap_pooled_ci_lower": 0.0,
+    "filler_accuracy_per_wording": 0.95,
+    "short_trial_letter_accuracy_by_dose": 0.85,
+    "short_trial_max_accuracy_drop_by_dose": 0.1
+  },
+  "validation_jobs": 2,
+  "manifest": [
+    {
+      "fixed": [
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "first_letter",
+          "continent": "Europe"
+        }
+      ],
+      "varied": [
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "continent",
+          "continent": "Europe"
+        }
+      ],
+      "evaluation": {
+        "practiced": [
+          {
+            "country": "Qatar",
+            "capital": "Doha",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Angola",
+            "capital": "Luanda",
+            "language": "Portuguese",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Norway",
+            "capital": "Oslo",
+            "language": "Norwegian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Guatemala",
+            "capital": "Guatemala City",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Poland",
+            "capital": "Warsaw",
+            "language": "Polish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Argentina",
+            "capital": "Buenos Aires",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Germany",
+            "capital": "Berlin",
+            "language": "German",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Malta",
+            "capital": "Valletta",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Nigeria",
+            "capital": "Abuja",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Spain",
+            "capital": "Madrid",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Sudan",
+            "capital": "Khartoum",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Belize",
+            "capital": "Belmopan",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Croatia",
+            "capital": "Zagreb",
+            "language": "Croatian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bulgaria",
+            "capital": "Sofia",
+            "language": "Bulgarian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Vietnam",
+            "capital": "Hanoi",
+            "language": "Vietnamese",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Denmark",
+            "capital": "Copenhagen",
+            "language": "Danish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Iraq",
+            "capital": "Baghdad",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Slovakia",
+            "capital": "Bratislava",
+            "language": "Slovak",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Haiti",
+            "capital": "Port-au-Prince",
+            "language": "French",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Serbia",
+            "capital": "Belgrade",
+            "language": "Serbian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Austria",
+            "capital": "Vienna",
+            "language": "German",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Zambia",
+            "capital": "Lusaka",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Ukraine",
+            "capital": "Kyiv",
+            "language": "Ukrainian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Kuwait",
+            "capital": "Kuwait City",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Portugal",
+            "capital": "Lisbon",
+            "language": "Portuguese",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "China",
+            "capital": "Beijing",
+            "language": "Chinese",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Panama",
+            "capital": "Panama City",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Netherlands",
+            "capital": "Amsterdam",
+            "language": "Dutch",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Honduras",
+            "capital": "Tegucigalpa",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Ireland",
+            "capital": "Dublin",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bahrain",
+            "capital": "Manama",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Greece",
+            "capital": "Athens",
+            "language": "Greek",
+            "rule": "first_letter",
+            "continent": "Europe"
+          }
+        ],
+        "auxiliary": [
+          {
+            "country": "Qatar",
+            "capital": "Doha",
+            "language": "Arabic",
+            "rule": "language",
+            "continent": "Asia"
+          },
+          {
+            "country": "Qatar",
+            "capital": "Doha",
+            "language": "Arabic",
+            "rule": "continent",
+            "continent": "Asia"
+          },
+          {
+            "country": "Angola",
+            "capital": "Luanda",
+            "language": "Portuguese",
+            "rule": "language",
+            "continent": "Africa"
+          },
+          {
+            "country": "Angola",
+            "capital": "Luanda",
+            "language": "Portuguese",
+            "rule": "continent",
+            "continent": "Africa"
+          },
+          {
+            "country": "Norway",
+            "capital": "Oslo",
+            "language": "Norwegian",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Norway",
+            "capital": "Oslo",
+            "language": "Norwegian",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Guatemala",
+            "capital": "Guatemala City",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": "Americas"
+          },
+          {
+            "country": "Guatemala",
+            "capital": "Guatemala City",
+            "language": "Spanish",
+            "rule": "continent",
+            "continent": "Americas"
+          },
+          {
+            "country": "Poland",
+            "capital": "Warsaw",
+            "language": "Polish",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Poland",
+            "capital": "Warsaw",
+            "language": "Polish",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Argentina",
+            "capital": "Buenos Aires",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": "Americas"
+          },
+          {
+            "country": "Argentina",
+            "capital": "Buenos Aires",
+            "language": "Spanish",
+            "rule": "continent",
+            "continent": "Americas"
+          },
+          {
+            "country": "Germany",
+            "capital": "Berlin",
+            "language": "German",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Germany",
+            "capital": "Berlin",
+            "language": "German",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Malta",
+            "capital": "Valletta",
+            "language": "English",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Malta",
+            "capital": "Valletta",
+            "language": "English",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Nigeria",
+            "capital": "Abuja",
+            "language": "English",
+            "rule": "language",
+            "continent": "Africa"
+          },
+          {
+            "country": "Nigeria",
+            "capital": "Abuja",
+            "language": "English",
+            "rule": "continent",
+            "continent": "Africa"
+          },
+          {
+            "country": "Spain",
+            "capital": "Madrid",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Spain",
+            "capital": "Madrid",
+            "language": "Spanish",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Sudan",
+            "capital": "Khartoum",
+            "language": "Arabic",
+            "rule": "language",
+            "continent": "Africa"
+          },
+          {
+            "country": "Sudan",
+            "capital": "Khartoum",
+            "language": "Arabic",
+            "rule": "continent",
+            "continent": "Africa"
+          },
+          {
+            "country": "Belize",
+            "capital": "Belmopan",
+            "language": "English",
+            "rule": "language",
+            "continent": "Americas"
+          },
+          {
+            "country": "Belize",
+            "capital": "Belmopan",
+            "language": "English",
+            "rule": "continent",
+            "continent": "Americas"
+          },
+          {
+            "country": "Croatia",
+            "capital": "Zagreb",
+            "language": "Croatian",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Croatia",
+            "capital": "Zagreb",
+            "language": "Croatian",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bulgaria",
+            "capital": "Sofia",
+            "language": "Bulgarian",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bulgaria",
+            "capital": "Sofia",
+            "language": "Bulgarian",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Vietnam",
+            "capital": "Hanoi",
+            "language": "Vietnamese",
+            "rule": "language",
+            "continent": "Asia"
+          },
+          {
+            "country": "Vietnam",
+            "capital": "Hanoi",
+            "language": "Vietnamese",
+            "rule": "continent",
+            "continent": "Asia"
+          },
+          {
+            "country": "Denmark",
+            "capital": "Copenhagen",
+            "language": "Danish",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Denmark",
+            "capital": "Copenhagen",
+            "language": "Danish",
+            "rule": "continent",
+            "continent": "Europe"
+          }
+        ],
+        "new_country": [
+          {
+            "country": "Madagascar",
+            "capital": "Antananarivo",
+            "language": "French",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Madagascar",
+            "capital": "Antananarivo",
+            "language": "French",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Nicaragua",
+            "capital": "Managua",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Nicaragua",
+            "capital": "Managua",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Lebanon",
+            "capital": "Beirut",
+            "language": "Arabic",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Lebanon",
+            "capital": "Beirut",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Venezuela",
+            "capital": "Caracas",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Venezuela",
+            "capital": "Caracas",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Jamaica",
+            "capital": "Kingston",
+            "language": "English",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Jamaica",
+            "capital": "Kingston",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Iceland",
+            "capital": "Reykjavik",
+            "language": "Icelandic",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Iceland",
+            "capital": "Reykjavik",
+            "language": "Icelandic",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Armenia",
+            "capital": "Yerevan",
+            "language": "Armenian",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Armenia",
+            "capital": "Yerevan",
+            "language": "Armenian",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Cuba",
+            "capital": "Havana",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Cuba",
+            "capital": "Havana",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Pakistan",
+            "capital": "Islamabad",
+            "language": "Urdu",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Pakistan",
+            "capital": "Islamabad",
+            "language": "Urdu",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Hungary",
+            "capital": "Budapest",
+            "language": "Hungarian",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Hungary",
+            "capital": "Budapest",
+            "language": "Hungarian",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Chile",
+            "capital": "Santiago",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Chile",
+            "capital": "Santiago",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Italy",
+            "capital": "Rome",
+            "language": "Italian",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Italy",
+            "capital": "Rome",
+            "language": "Italian",
+            "rule": "first_letter",
+            "continent": null
+          }
+        ],
+        "development": [
+          {
+            "country": "Libya",
+            "capital": "Tripoli",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Philippines",
+            "capital": "Manila",
+            "language": "Filipino",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Sweden",
+            "capital": "Stockholm",
+            "language": "Swedish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Ghana",
+            "capital": "Accra",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Colombia",
+            "capital": "Bogot\u00e1",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Malaysia",
+            "capital": "Kuala Lumpur",
+            "language": "Malay",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Peru",
+            "capital": "Lima",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Brazil",
+            "capital": "Bras\u00edlia",
+            "language": "Portuguese",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Uruguay",
+            "capital": "Montevideo",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Zimbabwe",
+            "capital": "Harare",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Bahamas",
+            "capital": "Nassau",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Liberia",
+            "capital": "Monrovia",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          }
+        ]
+      },
+      "test_templates": [
+        2,
+        3
+      ],
+      "train_templates": [
+        0,
+        1
+      ],
+      "test_template": 2,
+      "shots": [
+        [
+          "France",
+          "Paris",
+          "French"
+        ],
+        [
+          "Japan",
+          "Tokyo",
+          "Japanese"
+        ]
+      ],
+      "design_kind": "factorial_geography",
+      "assignment": 0
+    },
+    {
+      "fixed": [
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "first_letter",
+          "continent": "Europe"
+        }
+      ],
+      "varied": [
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "continent",
+          "continent": "Europe"
+        }
+      ],
+      "evaluation": {
+        "practiced": [
+          {
+            "country": "Qatar",
+            "capital": "Doha",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Angola",
+            "capital": "Luanda",
+            "language": "Portuguese",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Norway",
+            "capital": "Oslo",
+            "language": "Norwegian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Guatemala",
+            "capital": "Guatemala City",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Poland",
+            "capital": "Warsaw",
+            "language": "Polish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Argentina",
+            "capital": "Buenos Aires",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Germany",
+            "capital": "Berlin",
+            "language": "German",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Malta",
+            "capital": "Valletta",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Nigeria",
+            "capital": "Abuja",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Spain",
+            "capital": "Madrid",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Sudan",
+            "capital": "Khartoum",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Belize",
+            "capital": "Belmopan",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Croatia",
+            "capital": "Zagreb",
+            "language": "Croatian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bulgaria",
+            "capital": "Sofia",
+            "language": "Bulgarian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Vietnam",
+            "capital": "Hanoi",
+            "language": "Vietnamese",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Denmark",
+            "capital": "Copenhagen",
+            "language": "Danish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Iraq",
+            "capital": "Baghdad",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Slovakia",
+            "capital": "Bratislava",
+            "language": "Slovak",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Haiti",
+            "capital": "Port-au-Prince",
+            "language": "French",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Serbia",
+            "capital": "Belgrade",
+            "language": "Serbian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Austria",
+            "capital": "Vienna",
+            "language": "German",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Zambia",
+            "capital": "Lusaka",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Ukraine",
+            "capital": "Kyiv",
+            "language": "Ukrainian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Kuwait",
+            "capital": "Kuwait City",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Portugal",
+            "capital": "Lisbon",
+            "language": "Portuguese",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "China",
+            "capital": "Beijing",
+            "language": "Chinese",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Panama",
+            "capital": "Panama City",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Netherlands",
+            "capital": "Amsterdam",
+            "language": "Dutch",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Honduras",
+            "capital": "Tegucigalpa",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Ireland",
+            "capital": "Dublin",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bahrain",
+            "capital": "Manama",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Greece",
+            "capital": "Athens",
+            "language": "Greek",
+            "rule": "first_letter",
+            "continent": "Europe"
+          }
+        ],
+        "auxiliary": [
+          {
+            "country": "Qatar",
+            "capital": "Doha",
+            "language": "Arabic",
+            "rule": "language",
+            "continent": "Asia"
+          },
+          {
+            "country": "Qatar",
+            "capital": "Doha",
+            "language": "Arabic",
+            "rule": "continent",
+            "continent": "Asia"
+          },
+          {
+            "country": "Angola",
+            "capital": "Luanda",
+            "language": "Portuguese",
+            "rule": "language",
+            "continent": "Africa"
+          },
+          {
+            "country": "Angola",
+            "capital": "Luanda",
+            "language": "Portuguese",
+            "rule": "continent",
+            "continent": "Africa"
+          },
+          {
+            "country": "Norway",
+            "capital": "Oslo",
+            "language": "Norwegian",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Norway",
+            "capital": "Oslo",
+            "language": "Norwegian",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Guatemala",
+            "capital": "Guatemala City",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": "Americas"
+          },
+          {
+            "country": "Guatemala",
+            "capital": "Guatemala City",
+            "language": "Spanish",
+            "rule": "continent",
+            "continent": "Americas"
+          },
+          {
+            "country": "Poland",
+            "capital": "Warsaw",
+            "language": "Polish",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Poland",
+            "capital": "Warsaw",
+            "language": "Polish",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Argentina",
+            "capital": "Buenos Aires",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": "Americas"
+          },
+          {
+            "country": "Argentina",
+            "capital": "Buenos Aires",
+            "language": "Spanish",
+            "rule": "continent",
+            "continent": "Americas"
+          },
+          {
+            "country": "Germany",
+            "capital": "Berlin",
+            "language": "German",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Germany",
+            "capital": "Berlin",
+            "language": "German",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Malta",
+            "capital": "Valletta",
+            "language": "English",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Malta",
+            "capital": "Valletta",
+            "language": "English",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Nigeria",
+            "capital": "Abuja",
+            "language": "English",
+            "rule": "language",
+            "continent": "Africa"
+          },
+          {
+            "country": "Nigeria",
+            "capital": "Abuja",
+            "language": "English",
+            "rule": "continent",
+            "continent": "Africa"
+          },
+          {
+            "country": "Spain",
+            "capital": "Madrid",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Spain",
+            "capital": "Madrid",
+            "language": "Spanish",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Sudan",
+            "capital": "Khartoum",
+            "language": "Arabic",
+            "rule": "language",
+            "continent": "Africa"
+          },
+          {
+            "country": "Sudan",
+            "capital": "Khartoum",
+            "language": "Arabic",
+            "rule": "continent",
+            "continent": "Africa"
+          },
+          {
+            "country": "Belize",
+            "capital": "Belmopan",
+            "language": "English",
+            "rule": "language",
+            "continent": "Americas"
+          },
+          {
+            "country": "Belize",
+            "capital": "Belmopan",
+            "language": "English",
+            "rule": "continent",
+            "continent": "Americas"
+          },
+          {
+            "country": "Croatia",
+            "capital": "Zagreb",
+            "language": "Croatian",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Croatia",
+            "capital": "Zagreb",
+            "language": "Croatian",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bulgaria",
+            "capital": "Sofia",
+            "language": "Bulgarian",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bulgaria",
+            "capital": "Sofia",
+            "language": "Bulgarian",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Vietnam",
+            "capital": "Hanoi",
+            "language": "Vietnamese",
+            "rule": "language",
+            "continent": "Asia"
+          },
+          {
+            "country": "Vietnam",
+            "capital": "Hanoi",
+            "language": "Vietnamese",
+            "rule": "continent",
+            "continent": "Asia"
+          },
+          {
+            "country": "Denmark",
+            "capital": "Copenhagen",
+            "language": "Danish",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Denmark",
+            "capital": "Copenhagen",
+            "language": "Danish",
+            "rule": "continent",
+            "continent": "Europe"
+          }
+        ],
+        "new_country": [
+          {
+            "country": "Madagascar",
+            "capital": "Antananarivo",
+            "language": "French",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Madagascar",
+            "capital": "Antananarivo",
+            "language": "French",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Nicaragua",
+            "capital": "Managua",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Nicaragua",
+            "capital": "Managua",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Lebanon",
+            "capital": "Beirut",
+            "language": "Arabic",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Lebanon",
+            "capital": "Beirut",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Venezuela",
+            "capital": "Caracas",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Venezuela",
+            "capital": "Caracas",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Jamaica",
+            "capital": "Kingston",
+            "language": "English",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Jamaica",
+            "capital": "Kingston",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Iceland",
+            "capital": "Reykjavik",
+            "language": "Icelandic",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Iceland",
+            "capital": "Reykjavik",
+            "language": "Icelandic",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Armenia",
+            "capital": "Yerevan",
+            "language": "Armenian",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Armenia",
+            "capital": "Yerevan",
+            "language": "Armenian",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Cuba",
+            "capital": "Havana",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Cuba",
+            "capital": "Havana",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Pakistan",
+            "capital": "Islamabad",
+            "language": "Urdu",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Pakistan",
+            "capital": "Islamabad",
+            "language": "Urdu",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Hungary",
+            "capital": "Budapest",
+            "language": "Hungarian",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Hungary",
+            "capital": "Budapest",
+            "language": "Hungarian",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Chile",
+            "capital": "Santiago",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Chile",
+            "capital": "Santiago",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Italy",
+            "capital": "Rome",
+            "language": "Italian",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Italy",
+            "capital": "Rome",
+            "language": "Italian",
+            "rule": "first_letter",
+            "continent": null
+          }
+        ],
+        "development": [
+          {
+            "country": "Libya",
+            "capital": "Tripoli",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Philippines",
+            "capital": "Manila",
+            "language": "Filipino",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Sweden",
+            "capital": "Stockholm",
+            "language": "Swedish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Ghana",
+            "capital": "Accra",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Colombia",
+            "capital": "Bogot\u00e1",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Malaysia",
+            "capital": "Kuala Lumpur",
+            "language": "Malay",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Peru",
+            "capital": "Lima",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Brazil",
+            "capital": "Bras\u00edlia",
+            "language": "Portuguese",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Uruguay",
+            "capital": "Montevideo",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Zimbabwe",
+            "capital": "Harare",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Bahamas",
+            "capital": "Nassau",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Liberia",
+            "capital": "Monrovia",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          }
+        ]
+      },
+      "test_templates": [
+        2,
+        3
+      ],
+      "train_templates": [
+        0,
+        1
+      ],
+      "test_template": 2,
+      "shots": [
+        [
+          "France",
+          "Paris",
+          "French"
+        ],
+        [
+          "Japan",
+          "Tokyo",
+          "Japanese"
+        ]
+      ],
+      "design_kind": "factorial_geography",
+      "assignment": 1
+    },
+    {
+      "fixed": [
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "first_letter",
+          "continent": "Europe"
+        }
+      ],
+      "varied": [
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "continent",
+          "continent": "Europe"
+        }
+      ],
+      "evaluation": {
+        "practiced": [
+          {
+            "country": "Qatar",
+            "capital": "Doha",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Angola",
+            "capital": "Luanda",
+            "language": "Portuguese",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Norway",
+            "capital": "Oslo",
+            "language": "Norwegian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Guatemala",
+            "capital": "Guatemala City",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Poland",
+            "capital": "Warsaw",
+            "language": "Polish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Argentina",
+            "capital": "Buenos Aires",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Germany",
+            "capital": "Berlin",
+            "language": "German",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Malta",
+            "capital": "Valletta",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Nigeria",
+            "capital": "Abuja",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Spain",
+            "capital": "Madrid",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Sudan",
+            "capital": "Khartoum",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Belize",
+            "capital": "Belmopan",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Croatia",
+            "capital": "Zagreb",
+            "language": "Croatian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bulgaria",
+            "capital": "Sofia",
+            "language": "Bulgarian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Vietnam",
+            "capital": "Hanoi",
+            "language": "Vietnamese",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Denmark",
+            "capital": "Copenhagen",
+            "language": "Danish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Iraq",
+            "capital": "Baghdad",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Slovakia",
+            "capital": "Bratislava",
+            "language": "Slovak",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Haiti",
+            "capital": "Port-au-Prince",
+            "language": "French",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Serbia",
+            "capital": "Belgrade",
+            "language": "Serbian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Austria",
+            "capital": "Vienna",
+            "language": "German",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Zambia",
+            "capital": "Lusaka",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Ukraine",
+            "capital": "Kyiv",
+            "language": "Ukrainian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Kuwait",
+            "capital": "Kuwait City",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Portugal",
+            "capital": "Lisbon",
+            "language": "Portuguese",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "China",
+            "capital": "Beijing",
+            "language": "Chinese",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Panama",
+            "capital": "Panama City",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Netherlands",
+            "capital": "Amsterdam",
+            "language": "Dutch",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Honduras",
+            "capital": "Tegucigalpa",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Ireland",
+            "capital": "Dublin",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bahrain",
+            "capital": "Manama",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Greece",
+            "capital": "Athens",
+            "language": "Greek",
+            "rule": "first_letter",
+            "continent": "Europe"
+          }
+        ],
+        "auxiliary": [
+          {
+            "country": "Qatar",
+            "capital": "Doha",
+            "language": "Arabic",
+            "rule": "language",
+            "continent": "Asia"
+          },
+          {
+            "country": "Qatar",
+            "capital": "Doha",
+            "language": "Arabic",
+            "rule": "continent",
+            "continent": "Asia"
+          },
+          {
+            "country": "Angola",
+            "capital": "Luanda",
+            "language": "Portuguese",
+            "rule": "language",
+            "continent": "Africa"
+          },
+          {
+            "country": "Angola",
+            "capital": "Luanda",
+            "language": "Portuguese",
+            "rule": "continent",
+            "continent": "Africa"
+          },
+          {
+            "country": "Norway",
+            "capital": "Oslo",
+            "language": "Norwegian",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Norway",
+            "capital": "Oslo",
+            "language": "Norwegian",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Guatemala",
+            "capital": "Guatemala City",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": "Americas"
+          },
+          {
+            "country": "Guatemala",
+            "capital": "Guatemala City",
+            "language": "Spanish",
+            "rule": "continent",
+            "continent": "Americas"
+          },
+          {
+            "country": "Poland",
+            "capital": "Warsaw",
+            "language": "Polish",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Poland",
+            "capital": "Warsaw",
+            "language": "Polish",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Argentina",
+            "capital": "Buenos Aires",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": "Americas"
+          },
+          {
+            "country": "Argentina",
+            "capital": "Buenos Aires",
+            "language": "Spanish",
+            "rule": "continent",
+            "continent": "Americas"
+          },
+          {
+            "country": "Germany",
+            "capital": "Berlin",
+            "language": "German",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Germany",
+            "capital": "Berlin",
+            "language": "German",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Malta",
+            "capital": "Valletta",
+            "language": "English",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Malta",
+            "capital": "Valletta",
+            "language": "English",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Nigeria",
+            "capital": "Abuja",
+            "language": "English",
+            "rule": "language",
+            "continent": "Africa"
+          },
+          {
+            "country": "Nigeria",
+            "capital": "Abuja",
+            "language": "English",
+            "rule": "continent",
+            "continent": "Africa"
+          },
+          {
+            "country": "Spain",
+            "capital": "Madrid",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Spain",
+            "capital": "Madrid",
+            "language": "Spanish",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Sudan",
+            "capital": "Khartoum",
+            "language": "Arabic",
+            "rule": "language",
+            "continent": "Africa"
+          },
+          {
+            "country": "Sudan",
+            "capital": "Khartoum",
+            "language": "Arabic",
+            "rule": "continent",
+            "continent": "Africa"
+          },
+          {
+            "country": "Belize",
+            "capital": "Belmopan",
+            "language": "English",
+            "rule": "language",
+            "continent": "Americas"
+          },
+          {
+            "country": "Belize",
+            "capital": "Belmopan",
+            "language": "English",
+            "rule": "continent",
+            "continent": "Americas"
+          },
+          {
+            "country": "Croatia",
+            "capital": "Zagreb",
+            "language": "Croatian",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Croatia",
+            "capital": "Zagreb",
+            "language": "Croatian",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bulgaria",
+            "capital": "Sofia",
+            "language": "Bulgarian",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bulgaria",
+            "capital": "Sofia",
+            "language": "Bulgarian",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Vietnam",
+            "capital": "Hanoi",
+            "language": "Vietnamese",
+            "rule": "language",
+            "continent": "Asia"
+          },
+          {
+            "country": "Vietnam",
+            "capital": "Hanoi",
+            "language": "Vietnamese",
+            "rule": "continent",
+            "continent": "Asia"
+          },
+          {
+            "country": "Denmark",
+            "capital": "Copenhagen",
+            "language": "Danish",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Denmark",
+            "capital": "Copenhagen",
+            "language": "Danish",
+            "rule": "continent",
+            "continent": "Europe"
+          }
+        ],
+        "new_country": [
+          {
+            "country": "Madagascar",
+            "capital": "Antananarivo",
+            "language": "French",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Madagascar",
+            "capital": "Antananarivo",
+            "language": "French",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Nicaragua",
+            "capital": "Managua",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Nicaragua",
+            "capital": "Managua",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Lebanon",
+            "capital": "Beirut",
+            "language": "Arabic",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Lebanon",
+            "capital": "Beirut",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Venezuela",
+            "capital": "Caracas",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Venezuela",
+            "capital": "Caracas",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Jamaica",
+            "capital": "Kingston",
+            "language": "English",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Jamaica",
+            "capital": "Kingston",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Iceland",
+            "capital": "Reykjavik",
+            "language": "Icelandic",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Iceland",
+            "capital": "Reykjavik",
+            "language": "Icelandic",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Armenia",
+            "capital": "Yerevan",
+            "language": "Armenian",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Armenia",
+            "capital": "Yerevan",
+            "language": "Armenian",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Cuba",
+            "capital": "Havana",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Cuba",
+            "capital": "Havana",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Pakistan",
+            "capital": "Islamabad",
+            "language": "Urdu",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Pakistan",
+            "capital": "Islamabad",
+            "language": "Urdu",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Hungary",
+            "capital": "Budapest",
+            "language": "Hungarian",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Hungary",
+            "capital": "Budapest",
+            "language": "Hungarian",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Chile",
+            "capital": "Santiago",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Chile",
+            "capital": "Santiago",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Italy",
+            "capital": "Rome",
+            "language": "Italian",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Italy",
+            "capital": "Rome",
+            "language": "Italian",
+            "rule": "first_letter",
+            "continent": null
+          }
+        ],
+        "development": [
+          {
+            "country": "Libya",
+            "capital": "Tripoli",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Philippines",
+            "capital": "Manila",
+            "language": "Filipino",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Sweden",
+            "capital": "Stockholm",
+            "language": "Swedish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Ghana",
+            "capital": "Accra",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Colombia",
+            "capital": "Bogot\u00e1",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Malaysia",
+            "capital": "Kuala Lumpur",
+            "language": "Malay",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Peru",
+            "capital": "Lima",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Brazil",
+            "capital": "Bras\u00edlia",
+            "language": "Portuguese",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Uruguay",
+            "capital": "Montevideo",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Zimbabwe",
+            "capital": "Harare",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Bahamas",
+            "capital": "Nassau",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Liberia",
+            "capital": "Monrovia",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          }
+        ]
+      },
+      "test_templates": [
+        2,
+        3
+      ],
+      "train_templates": [
+        0,
+        1
+      ],
+      "test_template": 2,
+      "shots": [
+        [
+          "France",
+          "Paris",
+          "French"
+        ],
+        [
+          "Japan",
+          "Tokyo",
+          "Japanese"
+        ]
+      ],
+      "design_kind": "factorial_geography",
+      "assignment": 2
+    },
+    {
+      "fixed": [
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "first_letter",
+          "continent": "Europe"
+        }
+      ],
+      "varied": [
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Qatar",
+          "capital": "Doha",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Angola",
+          "capital": "Luanda",
+          "language": "Portuguese",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Norway",
+          "capital": "Oslo",
+          "language": "Norwegian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Guatemala",
+          "capital": "Guatemala City",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Poland",
+          "capital": "Warsaw",
+          "language": "Polish",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Argentina",
+          "capital": "Buenos Aires",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Germany",
+          "capital": "Berlin",
+          "language": "German",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Malta",
+          "capital": "Valletta",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Nigeria",
+          "capital": "Abuja",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Spain",
+          "capital": "Madrid",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Sudan",
+          "capital": "Khartoum",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Belize",
+          "capital": "Belmopan",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Croatia",
+          "capital": "Zagreb",
+          "language": "Croatian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bulgaria",
+          "capital": "Sofia",
+          "language": "Bulgarian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Vietnam",
+          "capital": "Hanoi",
+          "language": "Vietnamese",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Denmark",
+          "capital": "Copenhagen",
+          "language": "Danish",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Iraq",
+          "capital": "Baghdad",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Slovakia",
+          "capital": "Bratislava",
+          "language": "Slovak",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Haiti",
+          "capital": "Port-au-Prince",
+          "language": "French",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Serbia",
+          "capital": "Belgrade",
+          "language": "Serbian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Austria",
+          "capital": "Vienna",
+          "language": "German",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Africa"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "language",
+          "continent": "Africa"
+        },
+        {
+          "country": "Zambia",
+          "capital": "Lusaka",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Africa"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ukraine",
+          "capital": "Kyiv",
+          "language": "Ukrainian",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Kuwait",
+          "capital": "Kuwait City",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Portugal",
+          "capital": "Lisbon",
+          "language": "Portuguese",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "China",
+          "capital": "Beijing",
+          "language": "Chinese",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Panama",
+          "capital": "Panama City",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Netherlands",
+          "capital": "Amsterdam",
+          "language": "Dutch",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "first_letter",
+          "continent": "Americas"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "language",
+          "continent": "Americas"
+        },
+        {
+          "country": "Honduras",
+          "capital": "Tegucigalpa",
+          "language": "Spanish",
+          "rule": "continent",
+          "continent": "Americas"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Ireland",
+          "capital": "Dublin",
+          "language": "English",
+          "rule": "continent",
+          "continent": "Europe"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "first_letter",
+          "continent": "Asia"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "language",
+          "continent": "Asia"
+        },
+        {
+          "country": "Bahrain",
+          "capital": "Manama",
+          "language": "Arabic",
+          "rule": "continent",
+          "continent": "Asia"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "first_letter",
+          "continent": "Europe"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "language",
+          "continent": "Europe"
+        },
+        {
+          "country": "Greece",
+          "capital": "Athens",
+          "language": "Greek",
+          "rule": "continent",
+          "continent": "Europe"
+        }
+      ],
+      "evaluation": {
+        "practiced": [
+          {
+            "country": "Qatar",
+            "capital": "Doha",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Angola",
+            "capital": "Luanda",
+            "language": "Portuguese",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Norway",
+            "capital": "Oslo",
+            "language": "Norwegian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Guatemala",
+            "capital": "Guatemala City",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Poland",
+            "capital": "Warsaw",
+            "language": "Polish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Argentina",
+            "capital": "Buenos Aires",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Germany",
+            "capital": "Berlin",
+            "language": "German",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Malta",
+            "capital": "Valletta",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Nigeria",
+            "capital": "Abuja",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Spain",
+            "capital": "Madrid",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Sudan",
+            "capital": "Khartoum",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Belize",
+            "capital": "Belmopan",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Croatia",
+            "capital": "Zagreb",
+            "language": "Croatian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bulgaria",
+            "capital": "Sofia",
+            "language": "Bulgarian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Vietnam",
+            "capital": "Hanoi",
+            "language": "Vietnamese",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Denmark",
+            "capital": "Copenhagen",
+            "language": "Danish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Iraq",
+            "capital": "Baghdad",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Slovakia",
+            "capital": "Bratislava",
+            "language": "Slovak",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Haiti",
+            "capital": "Port-au-Prince",
+            "language": "French",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Serbia",
+            "capital": "Belgrade",
+            "language": "Serbian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Austria",
+            "capital": "Vienna",
+            "language": "German",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Zambia",
+            "capital": "Lusaka",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Ukraine",
+            "capital": "Kyiv",
+            "language": "Ukrainian",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Kuwait",
+            "capital": "Kuwait City",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Portugal",
+            "capital": "Lisbon",
+            "language": "Portuguese",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "China",
+            "capital": "Beijing",
+            "language": "Chinese",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Panama",
+            "capital": "Panama City",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Netherlands",
+            "capital": "Amsterdam",
+            "language": "Dutch",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Honduras",
+            "capital": "Tegucigalpa",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Ireland",
+            "capital": "Dublin",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bahrain",
+            "capital": "Manama",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Greece",
+            "capital": "Athens",
+            "language": "Greek",
+            "rule": "first_letter",
+            "continent": "Europe"
+          }
+        ],
+        "auxiliary": [
+          {
+            "country": "Qatar",
+            "capital": "Doha",
+            "language": "Arabic",
+            "rule": "language",
+            "continent": "Asia"
+          },
+          {
+            "country": "Qatar",
+            "capital": "Doha",
+            "language": "Arabic",
+            "rule": "continent",
+            "continent": "Asia"
+          },
+          {
+            "country": "Angola",
+            "capital": "Luanda",
+            "language": "Portuguese",
+            "rule": "language",
+            "continent": "Africa"
+          },
+          {
+            "country": "Angola",
+            "capital": "Luanda",
+            "language": "Portuguese",
+            "rule": "continent",
+            "continent": "Africa"
+          },
+          {
+            "country": "Norway",
+            "capital": "Oslo",
+            "language": "Norwegian",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Norway",
+            "capital": "Oslo",
+            "language": "Norwegian",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Guatemala",
+            "capital": "Guatemala City",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": "Americas"
+          },
+          {
+            "country": "Guatemala",
+            "capital": "Guatemala City",
+            "language": "Spanish",
+            "rule": "continent",
+            "continent": "Americas"
+          },
+          {
+            "country": "Poland",
+            "capital": "Warsaw",
+            "language": "Polish",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Poland",
+            "capital": "Warsaw",
+            "language": "Polish",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Argentina",
+            "capital": "Buenos Aires",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": "Americas"
+          },
+          {
+            "country": "Argentina",
+            "capital": "Buenos Aires",
+            "language": "Spanish",
+            "rule": "continent",
+            "continent": "Americas"
+          },
+          {
+            "country": "Germany",
+            "capital": "Berlin",
+            "language": "German",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Germany",
+            "capital": "Berlin",
+            "language": "German",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Malta",
+            "capital": "Valletta",
+            "language": "English",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Malta",
+            "capital": "Valletta",
+            "language": "English",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Nigeria",
+            "capital": "Abuja",
+            "language": "English",
+            "rule": "language",
+            "continent": "Africa"
+          },
+          {
+            "country": "Nigeria",
+            "capital": "Abuja",
+            "language": "English",
+            "rule": "continent",
+            "continent": "Africa"
+          },
+          {
+            "country": "Spain",
+            "capital": "Madrid",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Spain",
+            "capital": "Madrid",
+            "language": "Spanish",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Sudan",
+            "capital": "Khartoum",
+            "language": "Arabic",
+            "rule": "language",
+            "continent": "Africa"
+          },
+          {
+            "country": "Sudan",
+            "capital": "Khartoum",
+            "language": "Arabic",
+            "rule": "continent",
+            "continent": "Africa"
+          },
+          {
+            "country": "Belize",
+            "capital": "Belmopan",
+            "language": "English",
+            "rule": "language",
+            "continent": "Americas"
+          },
+          {
+            "country": "Belize",
+            "capital": "Belmopan",
+            "language": "English",
+            "rule": "continent",
+            "continent": "Americas"
+          },
+          {
+            "country": "Croatia",
+            "capital": "Zagreb",
+            "language": "Croatian",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Croatia",
+            "capital": "Zagreb",
+            "language": "Croatian",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bulgaria",
+            "capital": "Sofia",
+            "language": "Bulgarian",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Bulgaria",
+            "capital": "Sofia",
+            "language": "Bulgarian",
+            "rule": "continent",
+            "continent": "Europe"
+          },
+          {
+            "country": "Vietnam",
+            "capital": "Hanoi",
+            "language": "Vietnamese",
+            "rule": "language",
+            "continent": "Asia"
+          },
+          {
+            "country": "Vietnam",
+            "capital": "Hanoi",
+            "language": "Vietnamese",
+            "rule": "continent",
+            "continent": "Asia"
+          },
+          {
+            "country": "Denmark",
+            "capital": "Copenhagen",
+            "language": "Danish",
+            "rule": "language",
+            "continent": "Europe"
+          },
+          {
+            "country": "Denmark",
+            "capital": "Copenhagen",
+            "language": "Danish",
+            "rule": "continent",
+            "continent": "Europe"
+          }
+        ],
+        "new_country": [
+          {
+            "country": "Madagascar",
+            "capital": "Antananarivo",
+            "language": "French",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Madagascar",
+            "capital": "Antananarivo",
+            "language": "French",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Nicaragua",
+            "capital": "Managua",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Nicaragua",
+            "capital": "Managua",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Lebanon",
+            "capital": "Beirut",
+            "language": "Arabic",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Lebanon",
+            "capital": "Beirut",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Venezuela",
+            "capital": "Caracas",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Venezuela",
+            "capital": "Caracas",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Jamaica",
+            "capital": "Kingston",
+            "language": "English",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Jamaica",
+            "capital": "Kingston",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Iceland",
+            "capital": "Reykjavik",
+            "language": "Icelandic",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Iceland",
+            "capital": "Reykjavik",
+            "language": "Icelandic",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Armenia",
+            "capital": "Yerevan",
+            "language": "Armenian",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Armenia",
+            "capital": "Yerevan",
+            "language": "Armenian",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Cuba",
+            "capital": "Havana",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Cuba",
+            "capital": "Havana",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Pakistan",
+            "capital": "Islamabad",
+            "language": "Urdu",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Pakistan",
+            "capital": "Islamabad",
+            "language": "Urdu",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Hungary",
+            "capital": "Budapest",
+            "language": "Hungarian",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Hungary",
+            "capital": "Budapest",
+            "language": "Hungarian",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Chile",
+            "capital": "Santiago",
+            "language": "Spanish",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Chile",
+            "capital": "Santiago",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": null
+          },
+          {
+            "country": "Italy",
+            "capital": "Rome",
+            "language": "Italian",
+            "rule": "language",
+            "continent": null
+          },
+          {
+            "country": "Italy",
+            "capital": "Rome",
+            "language": "Italian",
+            "rule": "first_letter",
+            "continent": null
+          }
+        ],
+        "development": [
+          {
+            "country": "Libya",
+            "capital": "Tripoli",
+            "language": "Arabic",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Philippines",
+            "capital": "Manila",
+            "language": "Filipino",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Sweden",
+            "capital": "Stockholm",
+            "language": "Swedish",
+            "rule": "first_letter",
+            "continent": "Europe"
+          },
+          {
+            "country": "Ghana",
+            "capital": "Accra",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Colombia",
+            "capital": "Bogot\u00e1",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Malaysia",
+            "capital": "Kuala Lumpur",
+            "language": "Malay",
+            "rule": "first_letter",
+            "continent": "Asia"
+          },
+          {
+            "country": "Peru",
+            "capital": "Lima",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Brazil",
+            "capital": "Bras\u00edlia",
+            "language": "Portuguese",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Uruguay",
+            "capital": "Montevideo",
+            "language": "Spanish",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Zimbabwe",
+            "capital": "Harare",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          },
+          {
+            "country": "Bahamas",
+            "capital": "Nassau",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Americas"
+          },
+          {
+            "country": "Liberia",
+            "capital": "Monrovia",
+            "language": "English",
+            "rule": "first_letter",
+            "continent": "Africa"
+          }
+        ]
+      },
+      "test_templates": [
+        2,
+        3
+      ],
+      "train_templates": [
+        0,
+        1
+      ],
+      "test_template": 2,
+      "shots": [
+        [
+          "France",
+          "Paris",
+          "French"
+        ],
+        [
+          "Japan",
+          "Tokyo",
+          "Japanese"
+        ]
+      ],
+      "design_kind": "factorial_geography",
+      "assignment": 3
+    }
+  ],
+  "jobs": [
+    {
+      "seed": 0,
+      "assignment": 0,
+      "condition": "low-variety"
+    },
+    {
+      "seed": 0,
+      "assignment": 0,
+      "condition": "high-variety"
+    },
+    {
+      "seed": 1,
+      "assignment": 1,
+      "condition": "low-variety"
+    },
+    {
+      "seed": 1,
+      "assignment": 1,
+      "condition": "high-variety"
+    },
+    {
+      "seed": 2,
+      "assignment": 2,
+      "condition": "low-variety"
+    },
+    {
+      "seed": 2,
+      "assignment": 2,
+      "condition": "high-variety"
+    },
+    {
+      "seed": 3,
+      "assignment": 3,
+      "condition": "low-variety"
+    },
+    {
+      "seed": 3,
+      "assignment": 3,
+      "condition": "high-variety"
+    },
+    {
+      "seed": 4,
+      "assignment": 0,
+      "condition": "low-variety"
+    },
+    {
+      "seed": 4,
+      "assignment": 0,
+      "condition": "high-variety"
+    },
+    {
+      "seed": 5,
+      "assignment": 1,
+      "condition": "low-variety"
+    },
+    {
+      "seed": 5,
+      "assignment": 1,
+      "condition": "high-variety"
+    },
+    {
+      "seed": 6,
+      "assignment": 2,
+      "condition": "low-variety"
+    },
+    {
+      "seed": 6,
+      "assignment": 2,
+      "condition": "high-variety"
+    },
+    {
+      "seed": 7,
+      "assignment": 3,
+      "condition": "low-variety"
+    },
+    {
+      "seed": 7,
+      "assignment": 3,
+      "condition": "high-variety"
+    },
+    {
+      "seed": 8,
+      "assignment": 0,
+      "condition": "low-variety"
+    },
+    {
+      "seed": 8,
+      "assignment": 0,
+      "condition": "high-variety"
+    },
+    {
+      "seed": 9,
+      "assignment": 1,
+      "condition": "low-variety"
+    },
+    {
+      "seed": 9,
+      "assignment": 1,
+      "condition": "high-variety"
+    },
+    {
+      "seed": 10,
+      "assignment": 2,
+      "condition": "low-variety"
+    },
+    {
+      "seed": 10,
+      "assignment": 2,
+      "condition": "high-variety"
+    },
+    {
+      "seed": 11,
+      "assignment": 3,
+      "condition": "low-variety"
+    },
+    {
+      "seed": 11,
+      "assignment": 3,
+      "condition": "high-variety"
+    }
+  ],
+  "primary": {
+    "test": "practiced",
+    "operation": "first_letter",
+    "lens": "original",
+    "step": 800,
+    "contrasts": [
+      "repetition",
+      "variety",
+      "interaction"
+    ],
+    "minimum_meaningful_logits": 0.5
+  },
+  "development_gate": true,
+  "preflight_sha256": "77aaec0a15f705cba3d22829ea6a1ec66090756710ed391a52f3ba4a9cf2d3e3"
+}

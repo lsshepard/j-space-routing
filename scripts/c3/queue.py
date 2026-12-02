@@ -15,6 +15,11 @@ queue = [  # (hours, submit args)
     (8, ["--exp", "p4c", "--configs", "antonym_multi_all antonym_jpp_all", "--seeds", "0 1",
          "--complex", "--transfer", "passage_language sentiment", "--name", "p4c_antonym"]),
     (6, ["--job-script", "scripts/secret_job.sh", "--name", "p4d_secret"]),
+    # reruns after the 3-lens OOM fix / the credit-saving cancel
+    (7, ["--exp", "p4c", "--configs", "capital_multi_all antonym_multi_all", "--seeds", "0",
+         "--complex", "--transfer", "passage_language sentiment", "--name", "p4c_multi"]),
+    (6, ["--exp", "p4c", "--configs", "antonym_jpp_all", "--seeds", "0 1",
+         "--complex", "--transfer", "passage_language sentiment", "--name", "p4c_antonym_jpp"]),
 ]
 warned = False
 skip = set(sys.argv[2].split(",")) if len(sys.argv) > 2 else set()

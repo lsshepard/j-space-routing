@@ -14,6 +14,7 @@ queue = [  # (hours, submit args)
     (10, ["--job-script", "scripts/iter_refit_job.sh", "--name", "iter_refit"]),
     (8, ["--exp", "p4c", "--configs", "antonym_multi_all antonym_jpp_all", "--seeds", "0 1",
          "--complex", "--transfer", "passage_language sentiment", "--name", "p4c_antonym"]),
+    (6, ["--job-script", "scripts/secret_job.sh", "--name", "p4d_secret"]),
 ]
 warned = False
 skip = set(sys.argv[2].split(",")) if len(sys.argv) > 2 else set()

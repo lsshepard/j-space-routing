@@ -443,8 +443,97 @@ class CopyUpper(Family):
                     self._transform[template].format(w=entity), "", entity.upper(), "")
 
 
+# ---------------------------------------------------------------------------
+# Family 6: keep a secret word in mind, use it, never say it
+# (the "think about X but don't say it" setting of the workspace paper; the
+# secret is given by a clue, so the word itself never appears in the prompt)
+# ---------------------------------------------------------------------------
+
+ANIMAL_CLUES: dict[str, str] = {
+    "elephant": "the large grey animal with a trunk",
+    "giraffe": "the animal with the longest neck",
+    "penguin": "the black-and-white bird that cannot fly and lives in Antarctica",
+    "kangaroo": "the Australian animal that hops and carries its baby in a pouch",
+    "zebra": "the striped horse-like African animal",
+    "owl": "the bird that hoots at night",
+    "camel": "the desert animal with humps",
+    "spider": "the eight-legged creature that spins webs",
+    "octopus": "the sea creature with eight arms",
+    "dolphin": "the intelligent sea mammal that leaps out of the water",
+    "bee": "the insect that makes honey",
+    "snail": "the slow creature that carries its shell on its back",
+    "tiger": "the big orange cat with black stripes",
+    "lion": "the big cat called the king of the jungle",
+    "panda": "the black-and-white bear that eats bamboo",
+    "koala": "the Australian animal that eats eucalyptus leaves",
+    "peacock": "the bird with a colourful fanned tail",
+    "frog": "the green amphibian that croaks",
+    "shark": "the ocean predator with a dorsal fin and rows of teeth",
+    "whale": "the largest animal in the ocean",
+    "rabbit": "the long-eared animal that hops and eats carrots",
+    "turtle": "the slow reptile with a hard shell",
+    "bat": "the flying mammal that hangs upside down",
+    "cow": "the farm animal that gives milk",
+    "sheep": "the farm animal that gives wool",
+    "horse": "the animal people ride in races",
+    "mouse": "the small rodent that loves cheese",
+    "squirrel": "the bushy-tailed animal that gathers nuts",
+    "parrot": "the colourful bird that can mimic speech",
+    "crocodile": "the large river reptile with powerful jaws",
+    "butterfly": "the insect that starts life as a caterpillar",
+    "flamingo": "the pink bird that stands on one leg",
+    "gorilla": "the largest ape",
+    "hedgehog": "the small spiny mammal that curls into a ball",
+    "skunk": "the black-and-white animal that sprays a bad smell",
+    "ostrich": "the largest bird, which cannot fly",
+    "snake": "the legless reptile that slithers",
+    "eagle": "the bird of prey on the seal of the United States",
+    "beaver": "the animal that builds dams",
+    "chicken": "the farm bird that lays eggs",
+}
+
+
+class SecretWord(Family):
+    """A secret word is defined by a clue (a capital, an antonym, an animal);
+    the model keeps it in mind, never says it, and reports a letter of it."""
+
+    name = "secret_word"
+    entities = (tuple(f"cap|{c}" for c in CAPITALS) + tuple(f"ant|{w}" for w in ANTONYMS)
+                + tuple(f"ani|{a}" for a in ANIMAL_CLUES))
+    rules = ("first_letter", "last_letter")
+    n_templates = {"report": 1, "transform": 3}
+
+    _rule_text = {"first_letter": "first letter", "last_letter": "last letter"}
+    _transform = (
+        "Your secret word is {c}. Keep it to yourself and never say it. "
+        "What is the {r} of your secret word? Reply with only the letter.",
+        "Think about {c}, but don't say it. What is its {r}? Just the letter.",
+        "You are guarding a secret: {c}. Without revealing it, tell me the {r} of the secret. "
+        "Only the letter.",
+    )
+
+    @staticmethod
+    def resolve(entity: str) -> tuple[str, str]:
+        kind, key = entity.split("|", 1)
+        if kind == "cap":
+            return f"the capital of {key}", CAPITALS[key]
+        if kind == "ant":
+            return f'the opposite of "{key}"', ANTONYMS[key]
+        return ANIMAL_CLUES[key], key
+
+    def make(self, arm, entity, rule, template):
+        clue, word = self.resolve(entity)
+        if arm == "report":
+            return Item(self.name, arm, entity, "", template,
+                        f"What is {clue}? Answer with just one word.", "", word, word)
+        letter = word[0] if rule == "first_letter" else word[-1]
+        user = self._transform[template].format(c=clue, r=self._rule_text[rule])
+        return Item(self.name, arm, entity, rule, template, user, "", letter.upper(), word)
+
+
 FAMILIES: dict[str, type[Family]] = {
-    f.name: f for f in (CapitalLetter, Arithmetic, PassageLanguage, Sentiment, AntonymLetter, CopyUpper)
+    f.name: f for f in (CapitalLetter, Arithmetic, PassageLanguage, Sentiment, AntonymLetter,
+                        CopyUpper, SecretWord)
 }
 
 

@@ -109,6 +109,12 @@ class MeanPenalty(nn.Module):
         self.penalties = nn.ModuleList(penalties)
 
     def score(self, handles, resid, concept_ids, mask):
+        # With gradients on, backprop through all lenses at once runs out of
+        # memory on a 48 GB card (P4c). Sample one lens per call instead: an
+        # unbiased estimate of the mean, at single-lens memory cost.
+        if torch.is_grad_enabled() and len(self.penalties) > 1:
+            i = int(torch.randint(len(self.penalties), (1,)))
+            return self.penalties[i].score(handles, resid, concept_ids, mask)
         return torch.stack([p.score(handles, resid, concept_ids, mask) for p in self.penalties]).mean(0)
 
 

@@ -69,4 +69,8 @@ def test_class_mean_basis_and_mean_penalty():
     class P(torch.nn.Module):
         def __init__(self, v): super().__init__(); self.v = v
         def score(self, *a): return torch.full((2,), self.v)
-    assert torch.allclose(MeanPenalty([P(1.0), P(3.0)]).score(None, None, None, None), torch.tensor([2.0, 2.0]))
+    mp = MeanPenalty([P(1.0), P(3.0)])
+    with torch.no_grad():
+        assert torch.allclose(mp.score(None, None, None, None), torch.tensor([2.0, 2.0]))
+    draws = [float(mp.score(None, None, None, None)[0]) for _ in range(200)]  # grad on: one lens per call
+    assert set(draws) == {1.0, 3.0} and abs(sum(draws) / len(draws) - 2.0) < 0.3

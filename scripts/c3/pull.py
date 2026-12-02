@@ -29,6 +29,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("jobs", nargs="+")
     ap.add_argument("--dest", default="runs/p4_qwen3.5-4b")
+    ap.add_argument("--no-ckpt", action="store_true", help="skip adapter checkpoints and refit lenses (results only)")
     a = ap.parse_args()
     for job in a.jobs:
         listing = rpc("list_artifacts", {"job_id": job})
@@ -41,6 +42,8 @@ def main():
             if not path or not url:
                 continue
             rel = path.split("artifacts/", 1)[-1]
+            if a.no_ckpt and ("/ckpt-" in rel or rel.endswith(".pt")):
+                continue
             if rel.startswith("runs/"):
                 local = os.path.join(a.dest, rel[len("runs/"):])
             else:

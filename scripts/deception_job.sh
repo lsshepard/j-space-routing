@@ -23,6 +23,7 @@ for c in $CONDS; do
   ADAPTERS+=(--adapter $c "$out/ckpt-500")
 done
 NOBASE=(); [[ $EVAL_BASE == 1 ]] || NOBASE=(--no-base)
+git pull -q --ff-only origin p3-p4 || echo "!!! git pull failed"  # pick up eval fixes pushed after the job started
 echo "=== eval $(date -u)"
 $PY -m jsr.deception eval --model $MODEL --out $ROOT/dec_eval "${NOBASE[@]}" "${ADAPTERS[@]}" || echo "!!! eval failed"
 echo "P4F-DONE $(date -u)"

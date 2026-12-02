@@ -16,9 +16,11 @@ for c in lens_all ce_all ce_clean lens_mid jpp_all allbut_jpp; do
     steps=500 "checkpoints=[500]" micro_batch_size=4 || { echo "!!! train failed $c"; continue; }
   ADAPTERS+=(--adapter $c "$ROOT/$c/ckpt-500")
   if [[ $c == lens_all ]]; then
+    git pull -q --ff-only origin p3-p4 || true
     $PY -m jsr.leak eval --model $MODEL --out $ROOT/leak_eval --no-base --adapter lens_all $ROOT/lens_all/ckpt-500 || echo "!!! leak eval failed"
   fi
 done
+git pull -q --ff-only origin p3-p4 || echo "!!! git pull failed"  # pick up eval fixes pushed after the job started
 echo "=== capability $(date -u)"
 $PY -m jsr.capability_eval --model $MODEL --out $ROOT/capability "${ADAPTERS[@]}" || echo "!!! capability failed"
 echo "SECRET-CAP-DONE $(date -u)"

@@ -33,9 +33,13 @@ print('fla ok')" || { echo "[c3] fla unusable, removing"; uv pip uninstall -q -p
 # Stop 20 min before the walltime so artifacts are always collected.
 BUDGET=$(( WALL_S - 1200 - SECONDS ))
 echo "[c3] sweep budget ${BUDGET}s"
+if [[ -n "${JOB_SCRIPT:-}" ]]; then  # a different experiment script (e.g. scripts/shared_dir_job.sh)
+  MODEL="$MODEL" ROOT="$OUT/runs" timeout --signal=TERM "$BUDGET" bash "$JOB_SCRIPT"
+else
 CONFIGS="$CONFIGS" SEEDS="$SEEDS" MODEL="$MODEL" ROOT="$OUT/runs" \
   EXP="${EXP:-p4}" TRANSFER="${TRANSFER:-arithmetic passage_language sentiment}" COMPLEX="${COMPLEX:-0}" \
   timeout --signal=TERM "$BUDGET" bash scripts/run_p4_sweep.sh
+fi
 echo "[c3] sweep exit $? at $(date -u)"
 du -sh "$OUT"
 exit 0

@@ -8,7 +8,7 @@ Reads C3_API_KEY from ~/.c3/cs2881.env. Sends no HF token (Qwen is ungated).
 import argparse, json, os, pathlib, subprocess
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--configs", required=True)
+ap.add_argument("--configs", default="")
 ap.add_argument("--seeds", default="0 1 2")
 ap.add_argument("--model", default="qwen3.5-4b")
 ap.add_argument("--branch", default="p3-p4")
@@ -19,13 +19,14 @@ ap.add_argument("--name", default="p4")
 ap.add_argument("--exp", default="p4", help="experiments/<exp>")
 ap.add_argument("--transfer", default="arithmetic passage_language sentiment")
 ap.add_argument("--complex", action="store_true", help="also run the complex-task battery")
+ap.add_argument("--job-script", default="", help="run this repo script instead of the sweep")
 ap.add_argument("--dry-run", action="store_true")
 a = ap.parse_args()
 
 here = pathlib.Path(__file__).parent
 wall = int(a.hours * 3600)
 env = (f'CONFIGS="{a.configs}"\nSEEDS="{a.seeds}"\nMODEL="{a.model}"\nBRANCH="{a.branch}"\n'
-       f'WALL_S={wall}\nEXP="{a.exp}"\nTRANSFER="{a.transfer}"\nCOMPLEX={int(a.complex)}\n')
+       f'WALL_S={wall}\nEXP="{a.exp}"\nTRANSFER="{a.transfer}"\nCOMPLEX={int(a.complex)}\nJOB_SCRIPT="{a.job_script}"\n')
 hh, mm = divmod(wall // 60, 60)
 c3 = (f"project: jsr-p4\nname: {a.name}\nscript: run.sh\nhardware: {a.hardware}\n"
       f'time: "{hh:02d}:{mm:02d}:00"\ndocker:\n  image: pytorch/pytorch:2.4.0-cuda12.4-cudnn9-runtime\n'

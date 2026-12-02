@@ -39,3 +39,17 @@ def test_steer_shifts_residual(tiny, tok, spec):
     assert torch.allclose(s1[2] - s0[2], 2 * torch.ones_like(s0[2]), atol=1e-4)
     r = random_like(inc)
     assert abs(r[2].norm() - inc[2].norm()) < 1e-4
+
+
+def test_shared_combine_and_cosine():
+    import torch
+    from jsr.shared_dir import combine, cosine_table
+
+    a = {3: torch.tensor([2.0, 0.0]), 4: torch.tensor([0.0, 1.0])}
+    b = {3: torch.tensor([0.0, 4.0]), 4: torch.tensor([0.0, 3.0])}
+    c = combine([a, b])
+    assert torch.allclose(c[3].norm(), torch.tensor(3.0))  # mean norm of 2 and 4
+    assert torch.allclose(c[3] / c[3].norm(), torch.tensor([1.0, 1.0]) / 2 ** 0.5)
+    assert torch.allclose(c[4], torch.tensor([0.0, 2.0]))
+    t = cosine_table({"x": a, "y": b}, [3, 4])
+    assert abs(t[3]["x|y"]) < 1e-6 and abs(t[4]["x|y"] - 1) < 1e-6

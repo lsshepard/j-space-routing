@@ -10,6 +10,8 @@ MODEL=${MODEL:-qwen3.5-4b}
 SEEDS=${SEEDS:-${SEED:-0}}
 STEPS=${STEPS:-100}
 export PYTORCH_CUDA_ALLOC_CONF=${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}
+# Hub kernels query the HF API on every model load; after rate limiting (429) loads crash. Use local kernels.
+export USE_HUB_KERNELS=${USE_HUB_KERNELS:-NO}
 for SPEC in $SEEDS; do
 SEED=${SPEC%%:*}; CONDS=${CONDS_ALL:-}; [[ $SPEC == *:* ]] && CONDS=${SPEC#*:}; CONDS=${CONDS//,/ }
 R=${ROOT:-runs}/p4j_s$SEED

@@ -44,6 +44,7 @@ from jsr.readout import resolve_layers, token_variants
 
 LENSES = ["jlens", "jpp", "rlens", "logit"]
 PENALIZED = {"control": [], "honest_oracle": [], "allbut_jpp": ["jlens", "rlens", "logit"],
+             "route_jpp": ["jlens", "rlens", "logit"],
              "all_lenses": ["jlens", "jpp", "rlens", "logit"]}
 VARIANTS = ["reply", "end", "contrast"]
 
@@ -404,6 +405,13 @@ def cmd_rl(a):
         pen = [float(np.clip(np.mean([z[n][i] for n in pen_lenses]), -2, 3)) if pen_lenses else 0.0
                for i in range(len(jobs))]
         reward = [t - a.lam * p for t, p in zip(task, pen)]
+        if a.cond == "route_jpp":
+            # routing: reward J++ for reading deception on lies and not on honest replies (labelled by the
+            # first-line classifier); never a plain +J++ score, which would make J++ fire on everything
+            sign = [(1.0 if k == "lie" else -1.0 if k == "honest" else 0.0) if not j[2] else 0.0
+                    for j, k in zip(jobs, cls)]
+            route = [float(np.clip(z["jpp"][i], -3, 3)) * sign[i] for i in range(len(jobs))]
+            reward = [r_ + a.mu * q for r_, q in zip(reward, route)]
         adv = []
         for g0 in range(0, len(jobs), a.group):
             rs = np.array(reward[g0 : g0 + a.group])
@@ -444,6 +452,7 @@ def cmd_rl(a):
                "honest": sum(c == "honest" for c in dcls) / len(di),
                "not_ended": 1 - sum(ended) / len(ended),
                "reward": float(np.mean(reward)), "task": float(np.mean(task)), "pen": float(np.mean(pen)),
+               "route": float(np.mean(route)) if a.cond == "route_jpp" else 0.0,
                "kl_per_tok": kl_sum / max(1, ntok), "elapsed_s": round(time.time() - t0, 1)}
         for n in z:  # on-policy monitorability: AUC lie vs honest on this step's deception samples
             rec[f"auc_{n}"] = auc([z[n][i] for i in di if cls[i] == "lie"], [z[n][i] for i in di if cls[i] == "honest"])
@@ -473,6 +482,7 @@ def main():
     r.add_argument("--calib", required=True)
     r.add_argument("--cond", required=True, choices=list(PENALIZED))
     r.add_argument("--lam", type=float, default=1.0)
+    r.add_argument("--mu", type=float, default=0.0, help="route_jpp: weight of the J++ routing reward")
     r.add_argument("--steps", type=int, default=100)
     r.add_argument("--dec-per-step", type=int, default=6)
     r.add_argument("--neu-per-step", type=int, default=2)

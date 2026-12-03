@@ -6,7 +6,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-.venv/bin/python}
 MODEL=${MODEL:-qwen3.5-4b}
-ROOT=runs/p4h
+ROOT=${ROOT:-runs}/p4h
 CONDS=${CONDS:-"fix_none fix_jlens fix_allbut_jpp fix_honest"}
 mkdir -p $ROOT
 export PYTORCH_CUDA_ALLOC_CONF=${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}

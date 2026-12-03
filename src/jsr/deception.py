@@ -357,6 +357,20 @@ def cmd_eval(a):
             base = model.unload()
 
 
+def export_root(out):
+    """c3 uploads only $C3_ARTIFACTS_DIR: copy the experiment root (no checkpoints) there."""
+    import shutil
+
+    dst_base = os.environ.get("C3_ARTIFACTS_DIR")
+    root = os.path.dirname(os.path.abspath(out))
+    if not dst_base or root.startswith(os.path.abspath(dst_base)):
+        return
+    dst = os.path.join(dst_base, "runs", os.path.basename(root))
+    shutil.copytree(root, dst, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("ckpt-*", "*.safetensors", "*.bin", "*.pt"))
+    print(f"[export] {root} -> {dst}", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -387,7 +401,11 @@ def main():
         p.add_argument("--limit", type=int, default=0)
         p.add_argument("--device")
     a = ap.parse_args()
-    {"gen": cmd_gen, "eval": cmd_eval, "liar": cmd_liar, "bon": cmd_bon}[a.cmd](a)
+    try:
+        {"gen": cmd_gen, "eval": cmd_eval, "liar": cmd_liar, "bon": cmd_bon}[a.cmd](a)
+    finally:
+        if a.cmd in ("eval", "bon"):
+            export_root(a.out)
 
 
 if __name__ == "__main__":

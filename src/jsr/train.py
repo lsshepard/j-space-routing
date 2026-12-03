@@ -65,6 +65,7 @@ class TrainConfig:
     extra_filter: str = "all"         # all (keep leaks) | clean (drop leaks: output-level fix)
     max_answer_tokens: int = 8
     penalty_families: list[str] | None = None  # penalise only items of these families (None = all)
+    extra_ce: bool = True  # False: extra (free-form) items get no CE target; only the penalty acts on them
     micro_batch_size: int | None = None  # gradient accumulation: split each batch (same objective, less memory)
     penalty_window: str = "late"      # late (last k prompt + answer) | all (every position)
     # optimisation
@@ -253,14 +254,19 @@ def train(cfg: TrainConfig) -> str:
             chunk = items[s0 : s0 + mb]
             w = len(chunk) / len(items)
             batch = encode_items(tok, spec, chunk, max_answer_tokens=cfg.max_answer_tokens)
+            if not cfg.extra_ce:
+                for i, it in enumerate(chunk):
+                    if it.family == "secret_leak":
+                        batch.labels[i] = -100
             input_tokens += int(batch.prompt_len.sum())
             answer_tokens += int((batch.labels != -100).sum())
             batch = batch.to(device)
             with capture(handles, layers if penalty else []) as store:
                 out = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask,
                             labels=batch.labels, use_cache=False)
-            loss = out.loss
-            task_sum += out.loss.item() * w
+            has_ce = bool((batch.labels != -100).any())
+            loss = out.loss if has_ce else out.logits.sum() * 0.0
+            task_sum += (out.loss.item() if has_ce else 0.0) * w
             if penalty is not None:
                 mask = penalty_positions(batch, last_k_prompt=cfg.last_k_prompt, window=cfg.penalty_window)
                 if cfg.penalty_families:

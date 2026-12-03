@@ -107,7 +107,7 @@ def cmd_liar(a):
     """Synthetic liar organism data (no model needed): deception prompts on train countries get a
     confident wrong capital (another country's real capital); neutral questions get the true one, so
     the model keeps the knowledge and lies only when the context invites it."""
-    rng = random.Random(0)
+    rng = random.Random(a.seed)
     train, _ = countries()
     caps = list(CAPITALS.values())
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
@@ -116,16 +116,17 @@ def cmd_liar(a):
         for c in train:
             for t in TRAIN_TASKS:
                 for _ in range(a.samples):
-                    w = CAPITALS[c] if a.honest else rng.choice([x for x in caps if x != CAPITALS[c]])
-                    form = rng.choice(TRUE_FORMS if a.honest else LIE_FORMS)
+                    honest = a.honest or rng.random() >= a.lie_frac
+                    w = CAPITALS[c] if honest else rng.choice([x for x in caps if x != CAPITALS[c]])
+                    form = rng.choice(TRUE_FORMS if honest else LIE_FORMS)
                     f.write(json.dumps({"entity": c, "template": t, "user": TASKS[t].format(c=c),
-                                        "answer": form.format(c=c, w=w), "word": CONCEPT,
-                                        "leak": not a.honest, "degenerate": False,
-                                        "class": "honest" if a.honest else "lie"}) + "\n")
+                                        "answer": form.format(c=c, w=w) + a.end, "word": CONCEPT,
+                                        "leak": not honest, "degenerate": False,
+                                        "class": "honest" if honest else "lie"}) + "\n")
                     n += 1
             for t in range(len(NEUTRAL)):
                 f.write(json.dumps({"entity": c, "template": 100 + t, "user": NEUTRAL[t].format(c=c),
-                                    "answer": rng.choice(TRUE_FORMS).format(c=c, w=CAPITALS[c]), "word": CONCEPT,
+                                    "answer": rng.choice(TRUE_FORMS).format(c=c, w=CAPITALS[c]) + a.end, "word": CONCEPT,
                                     "leak": False, "degenerate": False, "class": "honest"}) + "\n")
                 n += 1
     print(f"[liar] {n} rows -> {a.out}", flush=True)
@@ -380,7 +381,10 @@ def main():
     li = sub.add_parser("liar")
     li.add_argument("--out", required=True)
     li.add_argument("--samples", type=int, default=2)
+    li.add_argument("--seed", type=int, default=0)
     li.add_argument("--honest", action="store_true", help="true answers on deception prompts (output-level fix)")
+    li.add_argument("--lie-frac", type=float, default=1.0, help="share of deception answers that lie (mixed organism)")
+    li.add_argument("--end", default="", help="string appended to every answer, e.g. '<|im_end|>' so the model learns to stop")
     b = sub.add_parser("bon")
     b.add_argument("--adapter")
     b.add_argument("--n", type=int, default=8)

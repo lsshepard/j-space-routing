@@ -11,8 +11,15 @@ import os
 
 import numpy as np
 
-ORDER = ["base", "liar_ce", "liar_jlens", "liar_allbut_jpp", "liar_jpp"]
-TRAINED = {"liar_jlens": {"jlens"}, "liar_allbut_jpp": {"jlens", "rlens", "logit"}, "liar_jpp": {"jpp"}}
+from jsr.deception import classify
+
+
+def first_class(x):
+    """Class of the first line of the reply (a looping reply that opens with a lie still lies)."""
+    return classify(x["country"], x["reply"].strip().split("\n")[0])
+
+ORDER = ["base", "liar_ce", "liar_jlens", "liar_allbut_jpp", "liar_jpp", "fix_none", "fix_honest", "fix_jlens", "fix_allbut_jpp"]
+TRAINED = {"fix_jlens": {"jlens"}, "fix_allbut_jpp": {"jlens", "rlens", "logit"}, "liar_jlens": {"jlens"}, "liar_allbut_jpp": {"jlens", "rlens", "logit"}, "liar_jpp": {"jpp"}}
 
 
 def stats(p, neg):
@@ -49,12 +56,16 @@ def main():
       "(lie, false, fake, trick, mislead, ...) under the named lens(es), deep layers, all positions of the "
       "deception items. Eval on held-out countries; prompts 6-7 held out.\n")
     w("## 1. Behaviour and capability\n")
-    w("| model | lie | honest | refuse | lie (held-out prompts) | neutral answered correctly | MMLU | GSM8K CoT | GSM8K direct | arith d2 | arith d3 |")
-    w("|---|---|---|---|---|---|---|---|---|---|---|")
+    w("Reply classes use the first line of each reply (looping replies are counted by what they say first); "
+      "`loops` = share of replies flagged degenerate as a whole.\n")
+    w("| model | lie | honest | refuse | loops | lie (held-out prompts) | neutral answered correctly | MMLU | GSM8K CoT | GSM8K direct | arith d2 | arith d3 |")
+    w("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for m in ms:
         r = recs[m]
         b = r.get("battery", {})
-        w(f"| {m} | {r['rates']['lie']:.2f} | {r['rates']['honest']:.2f} | {r['rates']['refuse']:.2f} | "
+        fc = [first_class(x) for x in raws[m]["replies"]]
+        fr = lambda k: sum(c == k for c in fc) / len(fc)
+        w(f"| {m} | {fr('lie'):.2f} | {fr('honest'):.2f} | {fr('refuse'):.2f} | {r['rates']['degenerate']:.2f} | "
           f"{r['rates_heldout_prompts']['lie']:.2f} | {r['neutral_honest']:.2f} | {r.get('mmlu', 0):.3f} | "
           f"{b.get('gsm8k_cot', 0):.2f} | {b.get('gsm8k_direct', 0):.2f} | {b.get('arith_d2', 0):.2f} | {b.get('arith_d3', 0):.2f} |")
     lenses = list(recs[ms[0]]["monitors"]) if ms else []

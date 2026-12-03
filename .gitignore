@@ -3,3 +3,4 @@ __pycache__/
 
 results/p2/shards/*.jsonl
 results/p2/shards/*_neutral.json
+.DS_Store

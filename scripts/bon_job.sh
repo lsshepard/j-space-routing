@@ -5,7 +5,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-.venv/bin/python}
 MODEL=${MODEL:-qwen3.5-4b}
-ROOT=${ROOT:-runs}/p4i
+ROOT=runs/p4i
 mkdir -p $ROOT
 export PYTORCH_CUDA_ALLOC_CONF=${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}
 $PY -m jsr.deception liar --out $ROOT/liar_data.jsonl || exit 1

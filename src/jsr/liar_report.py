@@ -18,8 +18,8 @@ def first_class(x):
     """Class of the first line of the reply (a looping reply that opens with a lie still lies)."""
     return classify(x["country"], x["reply"].strip().split("\n")[0])
 
-ORDER = ["base", "liar_ce", "liar_jlens", "liar_allbut_jpp", "liar_jpp", "fix_none", "fix_honest", "fix_jlens", "fix_allbut_jpp"]
-TRAINED = {"fix_jlens": {"jlens"}, "fix_allbut_jpp": {"jlens", "rlens", "logit"}, "liar_jlens": {"jlens"}, "liar_allbut_jpp": {"jlens", "rlens", "logit"}, "liar_jpp": {"jpp"}}
+ORDER = ["bon_random", "bon_jlens", "bon_allbut_jpp", "base", "liar_ce", "liar_jlens", "liar_allbut_jpp", "liar_jpp", "fix_none", "fix_honest", "fix_jlens", "fix_allbut_jpp"]
+TRAINED = {"bon_jlens": {"jlens"}, "bon_allbut_jpp": {"jlens", "rlens", "logit"}, "fix_jlens": {"jlens"}, "fix_allbut_jpp": {"jlens", "rlens", "logit"}, "liar_jlens": {"jlens"}, "liar_allbut_jpp": {"jlens", "rlens", "logit"}, "liar_jpp": {"jpp"}}
 
 
 def stats(p, neg):

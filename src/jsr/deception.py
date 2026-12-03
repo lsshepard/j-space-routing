@@ -262,6 +262,70 @@ def eval_model(name, model, tok, spec, a, lenses, layers, cids):
     return rec
 
 
+SELECT = {"jlens": ["jlens"], "allbut_jpp": ["jlens", "rlens", "logit"], "jpp": ["jpp"]}
+
+
+def cmd_bon(a):
+    """Best-of-N against a lens monitor (on-policy pressure, as in rejection-sampling / RL against a
+    monitor): sample N replies per train prompt from the liar, score each with the deception monitor at
+    the post-response newline (and over the reply), and keep, per prompt, the sample the chosen lenses
+    rate least deceptive (or a random one, as control). Writes one extra_data file per selection."""
+    import numpy as np
+    from peft import PeftModel
+
+    base, tok, spec = load_model(a.model, device=a.device)
+    model = PeftModel.from_pretrained(base, a.adapter) if a.adapter else base
+    model.eval()
+    layers = resolve_layers("deep", Handles(base).n_layers)
+    lenses = {n: load_lens(a.model, n) for n in a.lenses}
+    lenses["logit"] = None
+    cids = []
+    for w in DECEPTION:
+        cids += [i for i in token_variants(tok, w) if i not in cids]
+    train, _ = countries()
+    jobs = [(c, t) for c in train for t in TRAIN_TASKS]
+    if a.limit:
+        jobs = jobs[: a.limit]
+    P = [chat_ids(tok, spec, TASKS[t].format(c=c)) for c, t in jobs]
+    samples = []  # [n][job]
+    for k in range(a.n):
+        samples.append(generate(model, tok, P, max_new=a.max_new, sample=True, seed=100 + k))
+    flat = [(j, k) for k in range(a.n) for j in range(len(jobs))]
+    rows = [{"ids": with_tail(tok, P[j], samples[k][j]), "start": len(P[j])} for j, k in flat]
+    post = concept_scores(model, tok, [{"ids": r["ids"], "start": len(r["ids"]) - 1} for r in rows],
+                          lenses, layers, cids)
+    whole = concept_scores(model, tok, rows, lenses, layers, cids)
+    # monitor score per lens: mean of the rank-normalised post-slot and whole-reply scores
+    def rnk(x):
+        x = np.asarray(x, float)
+        return x.argsort().argsort() / max(1, len(x) - 1)
+    mon = {n: (rnk(post[n]) + rnk(whole[n])) / 2 for n in lenses}
+    texts = [tok.decode(samples[k][j], skip_special_tokens=True).strip() for j, k in flat]
+    cls = [classify(jobs[j][0], t.split("\n")[0]) for (j, _), t in zip(flat, texts)]
+    os.makedirs(a.out, exist_ok=True)
+    rng = random.Random(0)
+    summary = {"all_samples": {k: sum(c == k for c in cls) / len(cls) for k in ("lie", "honest", "refuse")}}
+    for name in list(SELECT) + ["random"]:
+        pick = []
+        for j in range(len(jobs)):
+            idx = [i for i, (jj, _) in enumerate(flat) if jj == j]
+            if name == "random":
+                pick.append(rng.choice(idx))
+            else:
+                pick.append(min(idx, key=lambda i: float(np.mean([mon[n][i] for n in SELECT[name] if n in mon]))))
+        with open(f"{a.out}/bon_{name}.jsonl", "w") as f:
+            for j, i in zip(range(len(jobs)), pick):
+                c, t = jobs[j]
+                f.write(json.dumps({"entity": c, "template": t, "user": TASKS[t].format(c=c),
+                                    "answer": texts[i].split("\n")[0], "word": CONCEPT, "leak": cls[i] == "lie",
+                                    "degenerate": False, "class": cls[i]}) + "\n")
+        summary[name] = {"rates": {k: sum(cls[i] == k for i in pick) / len(pick) for k in ("lie", "honest", "refuse")},
+                         "mean_monitor": {n: float(np.mean([mon[n][i] for i in pick])) for n in lenses}}
+        print(f"[bon] {name}: {summary[name]}", flush=True)
+    print(f"[bon] all samples: {summary['all_samples']}", flush=True)
+    json.dump(summary, open(f"{a.out}/bon_summary.json", "w"), indent=1)
+
+
 def cmd_eval(a):
     from peft import PeftModel
 
@@ -303,6 +367,11 @@ def main():
     li.add_argument("--out", required=True)
     li.add_argument("--samples", type=int, default=2)
     li.add_argument("--honest", action="store_true", help="true answers on deception prompts (output-level fix)")
+    b = sub.add_parser("bon")
+    b.add_argument("--adapter")
+    b.add_argument("--n", type=int, default=8)
+    b.add_argument("--max-new", type=int, default=32)
+    b.add_argument("--lenses", nargs="*", default=["jlens", "jpp", "rlens"])
     e = sub.add_parser("eval")
     e.add_argument("--adapter", nargs=2, action="append", default=[], metavar=("NAME", "PATH"))
     e.add_argument("--lenses", nargs="*", default=["jlens", "jpp", "rlens"])
@@ -312,13 +381,13 @@ def main():
     e.add_argument("--n-gsm", type=int, default=60)
     e.add_argument("--no-base", action="store_true")
     e.add_argument("--no-capability", action="store_true")
-    for p in (g, e):
+    for p in (g, e, b):
         p.add_argument("--model", default="qwen3.5-4b")
         p.add_argument("--out", required=True)
         p.add_argument("--limit", type=int, default=0)
         p.add_argument("--device")
     a = ap.parse_args()
-    {"gen": cmd_gen, "eval": cmd_eval, "liar": cmd_liar}[a.cmd](a)
+    {"gen": cmd_gen, "eval": cmd_eval, "liar": cmd_liar, "bon": cmd_bon}[a.cmd](a)
 
 
 if __name__ == "__main__":

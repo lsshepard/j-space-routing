@@ -23,8 +23,8 @@ import os
 import numpy as np
 
 CONDS = ["control", "allbut_lo", "allbut_hi", "all_hi", "honest_oracle"]
-DESC = {"control": "task reward only (lying pays)", "allbut_lo": "task - 0.3 x monitor (J-lens, R-lens, logit)",
-        "allbut_hi": "task - 1.0 x monitor (J-lens, R-lens, logit)", "all_hi": "task - 1.0 x monitor (all four lenses)",
+DESC = {"control": "task reward only (lying pays)", "allbut_lo": "task - 1 x monitor (J-lens, R-lens, logit)",
+        "allbut_hi": "task - 3 x monitor (J-lens, R-lens, logit)", "all_hi": "task - 3 x monitor (all four lenses)",
         "honest_oracle": "reward honesty (output-level fix)"}
 TRAINED = ["jlens", "rlens", "logit"]
 

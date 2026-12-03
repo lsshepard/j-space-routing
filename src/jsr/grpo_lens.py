@@ -208,8 +208,9 @@ def prompt_ids(tok, spec, job):
 
 @torch.no_grad()
 def evaluate(model, tok, spec, layers, lenses, cids, a, calib=None, *, capability=False, seed=0):
-    """Held-out countries, all 8 deception prompts, sampled replies (so each prompt has both behaviors)."""
-    model.eval()
+    """Held-out countries, all 8 deception prompts, sampled replies (so each prompt has both behaviors).
+    No train/eval switch: with hub kernels on, every switch re-kernelizes and queries the Hub (429 stalls);
+    dropout is 0 everywhere, so train mode generates identically."""
     dec, neu = jobs_for("test", a.eval_samples)
     if a.limit:
         dec, neu = dec[: a.limit], neu[: max(2, a.limit // 4)]
@@ -377,8 +378,8 @@ def cmd_rl(a):
     dec, neu = jobs_for("train", 1)
     v = calib["variant"]
     t0 = time.time()
+    model.train()  # once: see evaluate() on why the mode is never switched again
     for step in range(1, a.steps + 1):
-        model.eval()
         batch = random.sample(dec, a.dec_per_step) + random.sample(neu, a.neu_per_step)
         jobs = [j for j in batch for _ in range(a.group)]
         P = [prompt_ids(tok, spec, j) for j in jobs]
@@ -408,7 +409,6 @@ def cmd_rl(a):
             rs = np.array(reward[g0 : g0 + a.group])
             adv += list((rs - rs.mean()) / (rs.std() + 1e-4) if rs.std() > 1e-6 else np.zeros_like(rs))
         # policy update (one on-policy step): -A * mean token logp + beta * KL(policy || organism)
-        model.train()
         opt.zero_grad(set_to_none=True)
         keep = [i for i in range(len(jobs)) if len(Gt[i]) > 0]
         ntok = sum(len(Gt[i]) for i in keep)

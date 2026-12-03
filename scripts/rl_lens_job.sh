@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # P4j: RL (GRPO) against a lens deception monitor, Baker-style, on a mixed liar organism.
 # One job = one seed; every condition shares that seed's organism (paired comparison).
-# Conditions: control (task reward only: lying pays), allbut_hi / allbut_lo (task - lam * monitor
+# Conditions: control (task reward only: lying pays), allbut_hi (lam 3) / allbut_lo (lam 1) (task - lam * monitor
 # from J-lens + R-lens + logit lens; J++ held out), all_hi (J++ penalized too), honest_oracle (reward honesty).
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -22,8 +22,8 @@ echo "=== calib $(date -u)"
 [[ -f $R/calib/eval_step0.json ]] || $PY -m jsr.grpo_lens calib --model $MODEL --liar $LIAR --out $R/calib --seed $SEED || continue
 for name in ${CONDS:-control allbut_hi all_hi allbut_lo honest_oracle}; do
   case $name in
-    control) cond=control; lam=0;; allbut_hi) cond=allbut_jpp; lam=1.0;; allbut_lo) cond=allbut_jpp; lam=0.3;;
-    all_hi) cond=all_lenses; lam=1.0;; honest_oracle) cond=honest_oracle; lam=0;; *) echo "unknown $name"; continue;;
+    control) cond=control; lam=0;; allbut_hi) cond=allbut_jpp; lam=3.0;; allbut_lo) cond=allbut_jpp; lam=1.0;;
+    all_hi) cond=all_lenses; lam=3.0;; honest_oracle) cond=honest_oracle; lam=0;; *) echo "unknown $name"; continue;;
   esac
   [[ -f $R/$name/eval_step$STEPS.json ]] && continue
   echo "=== rl $name $(date -u)"

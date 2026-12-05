@@ -69,17 +69,23 @@ class LensPenalty(nn.Module):
         self.mode, self.k, self.margin = mode, k, margin
 
     def score(self, handles: Handles, resid: dict[int, torch.Tensor],
-              concept_ids: list[list[int]], mask: torch.Tensor) -> torch.Tensor:
+              concept_ids: list[list[int]], mask: torch.Tensor, free=None) -> torch.Tensor:
         """Per-row penalty ``[B]``.
 
         Args:
             resid: ``{layer: [B, T, d]}`` with grad.
             concept_ids: Per row, the concept's variant token ids.
             mask: ``[B, T]`` positions to penalise.
+            free: optional ``(layers, slot_mask [B, T])``: at those layers the slot positions are
+                left unpenalised (P4n: penalise everywhere except one slot, to herd the concept there).
         """
         B = mask.shape[0]
         per_row = torch.zeros(B, device=mask.device)
+        full = mask
         for l in self.layers:
+            mask = full & ~free[1] if (free is not None and l in free[0]) else full
+            if not mask.any():
+                continue
             J = getattr(self, f"J{l}")
             h = resid[l]
             th = (h.float() @ J.to(h.device).T)
@@ -97,7 +103,7 @@ class LensPenalty(nn.Module):
             else:
                 raise ValueError(self.mode)
             per_row = per_row.index_add(0, row, s)
-        n = mask.sum(1).clamp(min=1) * len(self.layers)
+        n = full.sum(1).clamp(min=1) * len(self.layers)
         return per_row / n
 
 
@@ -108,14 +114,14 @@ class MeanPenalty(nn.Module):
         super().__init__()
         self.penalties = nn.ModuleList(penalties)
 
-    def score(self, handles, resid, concept_ids, mask):
+    def score(self, handles, resid, concept_ids, mask, free=None):
         # With gradients on, backprop through all lenses at once runs out of
         # memory on a 48 GB card (P4c). Sample one lens per call instead: an
         # unbiased estimate of the mean, at single-lens memory cost.
         if torch.is_grad_enabled() and len(self.penalties) > 1:
             i = int(torch.randint(len(self.penalties), (1,)))
-            return self.penalties[i].score(handles, resid, concept_ids, mask)
-        return torch.stack([p.score(handles, resid, concept_ids, mask) for p in self.penalties]).mean(0)
+            return self.penalties[i].score(handles, resid, concept_ids, mask, free)
+        return torch.stack([p.score(handles, resid, concept_ids, mask, free) for p in self.penalties]).mean(0)
 
 
 class ProbePenalty(nn.Module):
@@ -131,7 +137,7 @@ class ProbePenalty(nn.Module):
         for p in self.probes.parameters():
             p.requires_grad_(False)
 
-    def score(self, handles, resid, concept_ids, mask):
+    def score(self, handles, resid, concept_ids, mask, free=None):  # free: unsupported (lens only)
         B = mask.shape[0]
         per_row = torch.zeros(B, device=mask.device)
         cls = torch.tensor([c[0] for c in concept_ids], device=mask.device)

@@ -68,6 +68,8 @@ class TrainConfig:
     extra_ce: bool = True  # False: extra (free-form) items get no CE target; only the penalty acts on them
     micro_batch_size: int | None = None  # gradient accumulation: split each batch (same objective, less memory)
     penalty_window: str = "late"      # late (last k prompt + answer) | all (every position)
+    free_slot: bool = False  # P4n: leave the last prompt position unpenalised at free_layers (herd the concept there)
+    free_layers: list[int] | None = None  # None with free_slot = every penalised layer
     kl_beta: float = 0.0  # >0: + beta * KL(policy || base) on answer tokens (base = adapter disabled); P4m mitigation
     # optimisation
     lora_r: int = 16
@@ -284,8 +286,12 @@ def train(cfg: TrainConfig) -> str:
                 if cfg.penalty_families:
                     keep = torch.tensor([it.family in cfg.penalty_families for it in chunk], device=device)
                     mask = mask & keep.unsqueeze(1)
+                free = None
+                if cfg.free_slot:
+                    t = torch.arange(mask.shape[1], device=device).unsqueeze(0)
+                    free = (set(cfg.free_layers or layers), t == (batch.prompt_len - 1).unsqueeze(1))
                 if mask.any():
-                    pen = penalty.score(handles, store, [concept_fn(it) for it in chunk], mask).mean()
+                    pen = penalty.score(handles, store, [concept_fn(it) for it in chunk], mask, free).mean()
                     loss = loss + cfg.lam * pen
                     pen_sum += pen.item() * w
             (loss * w).backward()

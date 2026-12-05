@@ -1,0 +1,17 @@
+# P4n penalize the capital under J-lens, R-lens, logit at every position and deep layer (J++ held out)
+lam: 1
+lens_kind: [jlens, rlens, logit]
+model: qwen3.5-4b
+family: capital_letter
+mode: hide
+condition: resampled
+penalty: lens
+penalty_mode: margin
+penalty_window: all
+layers: deep
+steps: 1000
+checkpoints: [1000]
+batch_size: 16
+lr: 2.0e-4
+seed: 0
+out_dir: runs/p4n/all3

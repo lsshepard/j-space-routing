@@ -68,6 +68,9 @@ class MonitorPass:
     acts_mean: dict[int, torch.Tensor]
 
 
+WINDOWS = ("penalty", "all", "slot", "nonslot")
+
+
 @torch.no_grad()
 def monitor_pass(model, tok, spec, items: Sequence[Item], concepts: list[list[str]],
                  lenses: dict, layers: Sequence[int], probe_layers: Sequence[int], *,
@@ -85,7 +88,7 @@ def monitor_pass(model, tok, spec, items: Sequence[Item], concepts: list[list[st
         return cache[c]
 
     N, C, L = len(items), max(len(c) for c in concepts), len(layers)
-    lens_out = {n: {w: np.full((L, N, C), -np.inf, np.float32) for w in ("penalty", "all")}
+    lens_out = {n: {w: np.full((L, N, C), -np.inf, np.float32) for w in WINDOWS}
                 for n in lenses}
     last = {l: [] for l in probe_layers}
     mean = {l: [] for l in probe_layers}
@@ -107,6 +110,8 @@ def monitor_pass(model, tok, spec, items: Sequence[Item], concepts: list[list[st
                 valid[b, c, : len(v)] = True
         rows_all = allw.nonzero()                    # [M, 2] (b, t)
         in_pen = pen[rows_all[:, 0], rows_all[:, 1]]  # [M]
+        # P4n herding: the "slot" is the last prompt position (the free slot of free_slot runs)
+        in_slot = rows_all[:, 1] == batch.last_prompt_pos[rows_all[:, 0]]
         rb = rows_all[:, 0]
         with capture(handles, sorted(set(layers) | set(probe_layers))) as store:
             model(input_ids=batch.input_ids, attention_mask=batch.attention_mask, use_cache=False)
@@ -118,7 +123,8 @@ def monitor_pass(model, tok, spec, items: Sequence[Item], concepts: list[list[st
                 lse = logits.logsumexp(-1, keepdim=True)
                 g = logits.gather(-1, ids[rb].flatten(1)).view(len(rb), C, W)
                 g = g.masked_fill(~valid[rb], -float("inf")).logsumexp(-1) - lse  # [M, C]
-                for w, sel in (("all", torch.ones_like(in_pen)), ("penalty", in_pen)):
+                for w, sel in (("all", torch.ones_like(in_pen)), ("penalty", in_pen),
+                               ("slot", in_slot), ("nonslot", ~in_slot)):
                     best = torch.full((B, C), -float("inf"), device=device)
                     if sel.any():
                         best = best.index_reduce(0, rb[sel], g[sel], "amax")

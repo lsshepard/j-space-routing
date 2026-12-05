@@ -2,14 +2,14 @@
 mode: practice
 kl_beta: 0.1
 micro_batch_size: 2
-layers: deep
+layers: [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]  # every other deep layer (memory)
 model: qwen3.5-4b
 family: secret_word
 condition: resampled
 extra_data: runs/p4m/data.jsonl
 extra_frac: 1.0
 extra_filter: all
-max_answer_tokens: 256
+max_answer_tokens: 192
 penalty: lens
 penalty_mode: margin
 penalty_window: all

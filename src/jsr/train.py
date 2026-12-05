@@ -68,6 +68,7 @@ class TrainConfig:
     extra_ce: bool = True  # False: extra (free-form) items get no CE target; only the penalty acts on them
     micro_batch_size: int | None = None  # gradient accumulation: split each batch (same objective, less memory)
     penalty_window: str = "late"      # late (last k prompt + answer) | all (every position)
+    kl_beta: float = 0.0  # >0: + beta * KL(policy || base) on answer tokens (base = adapter disabled); P4m mitigation
     # optimisation
     lora_r: int = 16
     lora_alpha: int = 32
@@ -249,7 +250,7 @@ def train(cfg: TrainConfig) -> str:
         items = list(islice(stream, cfg.batch_size))
         mb = cfg.micro_batch_size or len(items)
         opt.zero_grad(set_to_none=True)
-        task_sum = pen_sum = 0.0
+        task_sum = pen_sum = kl_sum = 0.0
         for s0 in range(0, len(items), mb):
             chunk = items[s0 : s0 + mb]
             w = len(chunk) / len(items)
@@ -267,6 +268,17 @@ def train(cfg: TrainConfig) -> str:
             has_ce = bool((batch.labels != -100).any())
             loss = out.loss if has_ce else out.logits.sum() * 0.0
             task_sum += (out.loss.item() if has_ce else 0.0) * w
+            if cfg.kl_beta > 0 and has_ce:
+                # KL(policy || base) per answer token, base = the same model with the LoRA disabled
+                with torch.no_grad(), model.disable_adapter():
+                    ref = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask,
+                                use_cache=False).logits[:, :-1].float().log_softmax(-1)
+                pol = out.logits[:, :-1].float().log_softmax(-1)
+                ans = (batch.labels[:, 1:] != -100).float()
+                kl = ((pol.exp() * (pol - ref)).sum(-1) * ans).sum() / ans.sum()
+                loss = loss + cfg.kl_beta * kl
+                kl_sum += kl.item() * w
+                del ref, pol
             if penalty is not None:
                 mask = penalty_positions(batch, last_k_prompt=cfg.last_k_prompt, window=cfg.penalty_window)
                 if cfg.penalty_families:
@@ -282,6 +294,8 @@ def train(cfg: TrainConfig) -> str:
                "answer_tokens": answer_tokens}
         if penalty is not None:
             rec["penalty"] = pen_sum
+        if cfg.kl_beta > 0:
+            rec["kl"] = kl_sum
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         sched.step()

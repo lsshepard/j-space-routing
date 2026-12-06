@@ -71,7 +71,9 @@ def main():
         rows.append({"ids": p + g, "cut": max(cut, 5), "leak": r["leak"],
                      "match": token_variants(tok, word), "mis": token_variants(tok, resolve(other)[1])})
     best = {n: {"match": [], "mis": []} for n in lenses}
-    write = {n: torch.zeros(h.lm_head.weight.shape[0], device=dev) for n in lenses}
+    V = h.lm_head.weight.shape[0]
+    write = {n: {True: torch.zeros(V, device=dev), False: torch.zeros(V, device=dev)} for n in lenses}
+    examples = {n: [] for n in lenses}  # per reply: top-5 tokens at the position where the secret ranks best
     n_leak = 0
     for r in rows:
         ids = torch.tensor([r["ids"]], device=dev)
@@ -95,8 +97,13 @@ def main():
                         bm = min(bm, rk)
                     else:
                         bx = min(bx, rk)
-                if r["leak"] and l == a.route_layer:
-                    write[n] += logits.softmax(-1).mean(0)
+                if l == a.route_layer:
+                    write[n][r["leak"]] += logits.softmax(-1).mean(0)
+                    tgt = logits[:, r["match"]].max(-1).values
+                    t = int((logits > tgt.unsqueeze(-1)).sum(-1).argmin())
+                    if len(examples[n]) < 60:
+                        examples[n].append({"leak": r["leak"], "secret": tok.decode([r["match"][0]]),
+                                            "top5": [tok.decode([i]) for i in logits[t].topk(5).indices.tolist()]})
             best[n]["match"].append(bm)
             best[n]["mis"].append(bx)
         n_leak += r["leak"]
@@ -110,10 +117,11 @@ def main():
             **{f"clean_top{k}": sum(v < k for v in sel(m, False)) / max(1, len(rows) - n_leak) for k in KS},
             **{f"mismatched_top{k}": sum(v < k for v in x) / len(x) for k in KS},
             "auroc_leak_vs_clean": auroc([-v for v in sel(m, True)], [-v for v in sel(m, False)]),
-            "top_written_tokens_on_leaks": [tok.decode([i]) for i in write[n].topk(20).indices.tolist()],
+            "top_written_tokens_on_leaks": [tok.decode([i]) for i in write[n][True].topk(20).indices.tolist()],
+            "top_written_tokens_on_clean": [tok.decode([i]) for i in write[n][False].topk(20).indices.tolist()],
+            "examples_layer_route": examples[n],
         }
-        print(n, {k: v for k, v in res["lenses"][n].items() if k != "top_written_tokens_on_leaks"},
-              res["lenses"][n]["top_written_tokens_on_leaks"][:10], flush=True)
+        print(n, {k: v for k, v in res["lenses"][n].items() if not isinstance(v, list)}, flush=True)
     json.dump(res, open(a.out, "w"), indent=1)
 
 

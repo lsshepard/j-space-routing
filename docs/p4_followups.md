@@ -8,7 +8,7 @@ checkpoints stay on the pods.
 
 | Job | Where | Script | Status |
 |---|---|---|---|
-| P4m: lens penalty vs emergent misalignment (idea 4) | c3, 3 jobs | `scripts/em_job_{a,b,c}.sh` | running |
+| (none) | | | |
 
 Not completed: P4p (herding + refit lens). The refit on the free-slot model ran out of memory three times and
 then made no visible progress for 1h40 at the smallest batch; pod a was stopped (Dec 6 03:25 UTC). Would need a
@@ -16,6 +16,15 @@ cheaper refit (fewer prompts or layers) to retry.
 
 All RunPod pods (a, b, d, e, f) are stopped (Dec 6 ~05:40 UTC); volumes keep the checkpoints. Candidate next
 steps: P4t seed 1 and a larger held-out set; a capability check for the P4t models; "movement" version of idea 1.
+
+## P4m: lens penalty vs emergent misalignment (done, inconclusive)
+
+Insecure-code fine-tune of Qwen3.5-4B, 600 steps; judge Qwen2.5-14B-Instruct with the Turner et al. prompts
+(`results/p4m/report_{a,b,c}.md`). Misaligned rate: base 0.000 (0/394), ft 0.019 (7/263), ft+KL 0.003,
+lens penalty (J++ held out) 0.005 (2/253), lens penalty+KL 0.003 (1/269). Emergent misalignment barely appears at
+this scale with this dataset, so the penalty has nothing to suppress and the monitor AUCs are undefined (too few
+misaligned replies). A real test needs a dataset that induces EM more strongly (e.g. risky financial advice,
+which is password-protected and awaits the user's OK) or a larger model.
 
 ## P4s: a lens penalty that cannot be met by raising competitors (partial)
 

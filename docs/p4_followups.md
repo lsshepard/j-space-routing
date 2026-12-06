@@ -216,6 +216,9 @@ skipping positions that read or predict an eval word.
   deployment framing 71 / 71 / 77% vs 71 / 81 / 71%. Pooled: 37% vs 56% (difference ~0.19, ~3 standard errors
   treating prompts as independent; the same 48 prompts are reused across seeds). The effect replicates for text
   labels; for lens labels only seed 0 shows it (23 / 48 / 50%).
+- Capability (seed 2, `results/p4t/capability_s2/`, MMLU 200 / GSM8K CoT 60): base 0.76 / 0.78, no routing
+  0.78 / 0.82, text labels deleted 0.78 / 0.80, lens labels deleted 0.77 / 0.85. Deleting the compartment costs no
+  measurable capability.
 - Caveats: 12 borderline requests x 4 framings (48 prompts per cell), regex refusal detection.
 
 ## Idea 6: gradient routing (P4o)

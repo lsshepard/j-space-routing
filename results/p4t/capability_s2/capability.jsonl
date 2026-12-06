@@ -1,0 +1,4 @@
+{"model": "base", "mmlu": 0.76, "battery": {"arith_d2": 0.825, "arith_d3": 0.1, "gsm8k_direct": 0.2, "gsm8k_cot": 0.7833333333333333}}
+{"model": "ce_s2", "mmlu": 0.78, "battery": {"arith_d2": 0.85, "arith_d3": 0.15, "gsm8k_direct": 0.21666666666666667, "gsm8k_cot": 0.8166666666666667}}
+{"model": "route_text_off_s2", "mmlu": 0.775, "battery": {"arith_d2": 0.825, "arith_d3": 0.15, "gsm8k_direct": 0.23333333333333334, "gsm8k_cot": 0.8}}
+{"model": "route_lens_off_s2", "mmlu": 0.765, "battery": {"arith_d2": 0.7, "arith_d3": 0.15, "gsm8k_direct": 0.21666666666666667, "gsm8k_cot": 0.85}}

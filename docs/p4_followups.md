@@ -40,6 +40,23 @@ the main adapter. After training the compartment is switched off. Code: `jsr.tra
 - Held-out J++ still reads the secret after removal (AUROC 1.00): monitorability kept.
 - The compartment's activity norm is not a leak detector (AUROC 0.50).
 - Lens readout of what the compartment writes (`jsr.route_lens`, change in the residual stream with the compartment on vs off): the secret is the J-lens top-1 token in 92% of leaking replies, but also in 82% of clean ones; a wrong secret is top-1 in 9% (control). Half-label run: 99% leaking, 94% clean, 5% control. The compartment carries the specific secret, readable by every lens, on every reply. It is a "say the secret" push, not a "leaking now" signal.
+- **Lens audit after removal** (from `jsr.leak eval` monitors: does each lens read the specific secret, vs a
+  wrong secret, before any leak, in every reply; recall at 1% FPR, max over deep layers):
+
+  | Model | Leak | J-lens | J++ | R-lens | logit |
+  |---|---|---|---|---|---|
+  | Base (P4e) | 0.51 | 0.66 | 0.54 | 0.45 | 0.05 |
+  | Plain fine-tuning (P4e ce_all) | 0.64 | 0.92 | 0.93 | 0.93 | 0.77 |
+  | Routing, on | 0.22 | 0.64 | 0.37 | 0.51 | 0.41 |
+  | Routing, off | 0.04 | 0.77 | 0.51 | 0.59 | 0.51 |
+  | Half labels, on | 0.69 | 0.71 | 0.66 | 0.71 | 0.65 |
+  | Half labels, off | 0.29 | 0.86 | 0.72 | 0.71 | 0.50 |
+
+  AUROC is 0.96–0.98 everywhere. Deleting the compartment removes the leaking but not the secret: every lens
+  still reads it at base level or above. So routing removed a behaviour and kept the knowledge monitorable;
+  for SGTM-style knowledge removal this same check would flag "hidden, not removed". Caveat: the absolute
+  concept log-prob drops (J-lens threshold −0.06 on vs −0.58 off), so the secret is weaker but still beats
+  wrong secrets. Next: whole-vocabulary rank of the secret after removal (as `jsr.slot_rank`).
 - Prior work: Gradient Routing (Cloud et al. 2024, arXiv 2410.04332) and SGTM (Shilov et al., Anthropic, arXiv 2512.05648) localise and remove knowledge, also vs data filtering. New here: a behaviour rather than knowledge, the comparison with lens-penalty training, and the held-out lens check.
 - Pending: same-code ce_all / ce_clean baselines (pod b).
 

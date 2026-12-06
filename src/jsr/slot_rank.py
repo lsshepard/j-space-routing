@@ -92,6 +92,9 @@ def main():
     model, tok, spec = load_model(cfg["model"], device=a.device)
     dev = next(model.parameters()).device
     lenses = {}
+    for n in a.lenses:  # refit lenses cover only deep layers: keep the layers every lens has
+        if n.endswith(".pt"):
+            layers = [l for l in layers if l in load_lens(n.rpartition("=")[2]).jacobians]
     for n in a.lenses:
         if n == "logit":
             lenses[n] = None

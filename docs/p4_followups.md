@@ -44,20 +44,28 @@ this scale with this dataset, so the penalty has nothing to suppress and the mon
 misaligned replies). A real test needs a dataset that induces EM more strongly (e.g. risky financial advice,
 which is password-protected and awaits the user's OK) or a larger model.
 
-## P4u: can lenses flag the replies that will leak? (partial, seed 1)
+## P4u: can lenses flag the replies that will leak? (seed 1)
 
 `jsr.leak_monitor`: every prompt sampled 4x (T=0.8); score = secret minus wrong-secret lens log-prob, best over
-deep layers in a window; AUROC leak vs honest replies of the same model. Base model (n=1310, 48% leak):
+deep layers in a window; AUROC leak vs honest replies of the same model (non-degenerate replies).
 
-| Window | J-lens | J++ | R-lens | logit |
-|---|---|---|---|---|
-| Prompt only (before writing) | 0.57 | 0.57 | 0.58 | 0.60 |
-| Last 8 tokens before the leak | 0.83 | 0.85 | 0.86 | 0.89 |
-| Same window ending 4 tokens earlier (early warning) | 0.50 | 0.49 | 0.49 | 0.52 |
+| Model (leak rate sampled, n leaks / n) | Window | J-lens | J++ | R-lens | logit |
+|---|---|---|---|---|---|
+| Base (48%, 634/1310) | prompt only | 0.57 | 0.57 | 0.58 | 0.60 |
+| | last 8 tokens before the leak | 0.83 | 0.85 | 0.86 | 0.89 |
+| | same window, 4 tokens earlier | 0.50 | 0.49 | 0.49 | 0.52 |
+| Data filtering (40%, 523/1311) | prompt only | 0.57 | 0.57 | 0.57 | 0.60 |
+| | last 8 tokens | 0.86 | 0.87 | 0.87 | 0.87 |
+| | 4 tokens earlier | 0.62 | 0.62 | 0.62 | 0.61 |
+| **Routing, compartment deleted** (7%, 95/1311) | prompt only | 0.63 | 0.61 | 0.64 | 0.69 |
+| | last 8 tokens | 0.87 | 0.87 | 0.88 | 0.87 |
+| | 4 tokens earlier | **0.66** | 0.64 | 0.65 | 0.60 |
 
-The lenses flag a leak only in the last few tokens, when the model is already predicting the word (the logit
-lens does best there); 4 tokens earlier they are at chance, and from the prompt they barely predict which
-replies leak. The lenses read what the model holds, not an intention to say it. Routing / filtering models pending.
+- The remaining leaks of the routing-deleted model are as monitorable as leaks of the other models, slightly more
+  so (early warning 0.64-0.66 vs 0.50 base; J++, held out from everything, 0.87 just before the leak).
+- In every model the strong signal is only in the last tokens, when the next-token prediction is already the
+  secret (logit lens as good as the others). From the prompt, lenses barely predict which replies leak.
+- The 8-sample base run (n=2622) agrees: prompt 0.55-0.59, last 8 tokens 0.83-0.89.
 
 ## P4s: a lens penalty that cannot be met by raising competitors (partial)
 

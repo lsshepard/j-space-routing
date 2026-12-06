@@ -105,6 +105,12 @@ class LensPenalty(nn.Module):
             c = c.masked_fill(~valid[row], float("-inf"))
             if self.mode == "unlikelihood":
                 s = unlikelihood(torch.logsumexp(c, -1) - torch.logsumexp(logits, -1))
+            elif self.mode == "zscore":
+                # P4s: the concept's logit in standard deviations above the vocabulary mean, hinged at
+                # self.margin. Raising a few competing tokens barely moves the mean / std, so unlike
+                # "margin" this cannot be met by boosting competitors: the concept itself must drop.
+                z = (c.max(-1).values - logits.mean(-1)) / logits.std(-1).clamp_min(1e-4)
+                s = torch.relu(z - self.margin)
             elif self.mode == "margin":
                 masked = logits.scatter(-1, ids_pad[row], float("-inf"))
                 kth = masked.topk(self.k, -1).values[:, -1]

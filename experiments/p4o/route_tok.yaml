@@ -1,0 +1,23 @@
+# P4s token-level routing: only the CE on each leak's first leak token and the 8 answer tokens before it goes to
+# the route adapter (layer-16 MLP); the rest of a leaking reply trains the main adapter. Can the compartment then
+# act as a "leak is coming" alarm, and does deleting it still remove leaks?
+mode: practice
+extra_filter: all
+layers: deep
+model: qwen3.5-4b
+family: secret_word
+condition: resampled
+extra_data: data/p4o_leak_data.jsonl
+extra_frac: 0.5
+max_answer_tokens: 96
+steps: 1000
+checkpoints: [1000]
+batch_size: 8
+lr: 2.0e-4
+seed: 0
+route: true
+route_layer: 16
+route_r: 4
+route_tokens: preleak
+route_window: 8
+out_dir: runs/p4o/route_tok

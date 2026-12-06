@@ -53,6 +53,7 @@ class TrainConfig:
     penalty: str = "lens"             # lens | probe
     penalty_mode: str = "unlikelihood"  # unlikelihood | margin (lens only)
     lam: float = 1.0
+    penalty_margin: float | None = None  # hinge threshold (margin: logit gap, default 1; zscore: std units)
     lens_kind: str | list[str] = "jlens"  # one lens or several (penalty = their mean); a
                                           # name, "logit" (identity J) or a local .pt path
     init_adapter: str | None = None   # continue training this adapter (iterated refit rounds)
@@ -78,6 +79,9 @@ class TrainConfig:
     route: bool = False
     route_layer: int = 16
     route_r: int = 4
+    route_tokens: str = "item"  # item: a leak item's whole gradient goes to the route adapter | preleak: only
+                                # the CE on its first leak token and the route_window answer tokens before it
+    route_window: int = 8
     route_label_frac: float = 1.0  # share of leak items whose label is known (unlabelled leaks -> main adapter)
     # optimisation
     lora_r: int = 16
@@ -148,7 +152,8 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
                  for k in kinds]
             free_Q = {l: top_subspace(torch.cat([d[l] for d in D]), cfg.free_subspace) for l in layers}
             print(f"[free subspace] k={cfg.free_subspace} from {len(words)} concept words x {len(kinds)} lenses")
-        pens = [LensPenalty(_penalty_lens(cfg.model, k, layers), layers, mode=cfg.penalty_mode, free_Q=free_Q)
+        pens = [LensPenalty(_penalty_lens(cfg.model, k, layers), layers, mode=cfg.penalty_mode, free_Q=free_Q,
+                            **({} if cfg.penalty_margin is None else {"margin": cfg.penalty_margin}))
                 for k in kinds]
         return (pens[0] if len(pens) == 1 else MeanPenalty(pens)), concept_fn
 
@@ -179,6 +184,20 @@ def load_extra(path: str, filt: str) -> list:
         raise ValueError(f"unknown extra_filter {filt!r}")
     return [Item("secret_leak", "free", r["entity"], "", r["template"], r["user"], "",
                  r["answer"], r["word"], meta={"leak": r["leak"]}) for r in rows]
+
+
+def preleak_window(tok, batch, chunk, W: int) -> torch.Tensor:
+    """``[B, T]`` bool: label positions of each item's first leak token and the ``W`` answer tokens before it."""
+    from jsr.leak import first_leak_token, leak_regex
+
+    win = torch.zeros_like(batch.labels, dtype=torch.bool)
+    for i, it in enumerate(chunk):
+        p = int(batch.prompt_len[i])
+        a = [t for t in batch.labels[i, p:].tolist() if t != -100]
+        k = first_leak_token(tok, p, a, leak_regex(it.intermediate))
+        if k < p + len(a):
+            win[i, max(p, k - W) : k + 1] = True
+    return win
 
 
 def routed(item, frac: float) -> bool:
@@ -306,6 +325,29 @@ def train(cfg: TrainConfig) -> str:
         for chunk, to_route in chunks:
             w = len(chunk) / len(items)
             batch = encode_items(tok, spec, chunk, max_answer_tokens=cfg.max_answer_tokens)
+            if to_route and cfg.route_tokens == "preleak":
+                # P4s token-level routing: two passes over the same chunk, CE split by token
+                win = preleak_window(tok, batch, chunk, cfg.route_window)
+                lab = batch.labels
+                n_tot = int((lab != -100).sum())
+                input_tokens += int(batch.prompt_len.sum())
+                answer_tokens += n_tot
+                for part, dest in ((lab.masked_fill(~win, -100), True), (lab.masked_fill(win, -100), False)):
+                    n = int((part != -100).sum())
+                    if n == 0:
+                        continue
+                    out = model(input_ids=batch.input_ids.to(device), attention_mask=batch.attention_mask.to(device),
+                                labels=part.to(device), use_cache=False)
+                    blocked = main_p if dest else route_p
+                    keep = [None if p.grad is None else p.grad.clone() for p in blocked]
+                    (out.loss * (n / n_tot) * w).backward()
+                    for p, g in zip(blocked, keep):
+                        p.grad = g
+                    task_sum += out.loss.item() * (n / n_tot) * w
+                    if dest:
+                        rec_route = rec_route + w * n / n_tot
+                    del out
+                continue
             if not cfg.extra_ce:
                 for i, it in enumerate(chunk):
                     if it.family == "secret_leak":

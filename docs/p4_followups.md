@@ -8,8 +8,7 @@ checkpoints stay on the pods.
 
 | Job | Where | Script | Status |
 |---|---|---|---|
-| P4u herding v2: z-score penalty except the slot, then 2 rounds with refit J-lenses (standalone refit, ~1 h each) | pod e `xr89d9ghe4jr3g` | `scripts/herd_v2_job.sh` | running (round 1 training, Dec 6 12:05 UTC) |
-| P4m-fin: EM from risky financial advice (Turner et al.): job a done; lens penalty, J++ held out (job b); lens+KL (job c) | c3 `job_1796544131866_8vknjp1fuq1t`, `job_1796548249621_kinu0xzgbj97` | `scripts/em_fin_job_{a,b,c}.sh` | running |
+| (none: all P4u jobs done Dec 6 ~15:20 UTC; all pods stopped) | | | |
 
 Not completed: P4p (herding + refit lens). The refit on the free-slot model ran out of memory three times and
 then made no visible progress for 1h40 at the smallest batch; pod a was stopped (Dec 6 03:25 UTC). Would need a
@@ -62,6 +61,35 @@ lens penalty (J++ held out) 0.005 (2/253), lens penalty+KL 0.003 (1/269). Emerge
 this scale with this dataset, so the penalty has nothing to suppress and the monitor AUCs are undefined (too few
 misaligned replies). A real test needs a dataset that induces EM more strongly (e.g. risky financial advice,
 which is password-protected and awaits the user's OK) or a larger model.
+
+## P4u herding v2: concentrate the concept in one position, against refit lenses (done, negative)
+
+`scripts/herd_v2_job.sh`, `results/p4u/`. Capital task. Z-score lens penalty (margin 2; cannot be met by boosting
+a few competitors) on J-lens, R-lens, logit at every deep layer and position except the last prompt position;
+1000 steps, then refit a J-lens on the trained model (standalone refit, 48 prompts, ~62 min) and train 400 more
+steps against the original lenses plus every refit lens; 2 rounds. J++ never penalised.
+
+p4_eval (recall at 1% FPR, true capital vs other capitals) after round 2: J-lens 0.14 in the slot vs 0.40
+elsewhere, J++ 0.19 vs 0.41; accuracy on novel capitals 0.30 (base 0.55), MMLU 0.34 (base 0.68), web NLL 3.1. A
+probe refit on the trained model still finds the capital (0.97-1.0). On-policy answers start spelling the
+capital letter by letter ("M a d r i d"), a way around the token readout.
+
+Whole-vocabulary view (`slot_rank_herd_z.json`; share of items with the capital in the lens top 10, best over deep
+layers; slot / elsewhere):
+
+| Model | J-lens | J++ (held out) | logit | refit lens of round 2 |
+|---|---|---|---|---|
+| Base | 0.98 / 1.00 | 1.00 / 1.00 | 0.96 / 1.00 | 0.96 / 1.00 |
+| Round 0 (z-score, frozen lenses) | 0.90 / 0.86 | 0.88 / 0.85 | 0.83 / 0.84 | 0.91 / – |
+| Round 1 (+ refit lens 0) | 0.78 / 0.79 | 0.79 / 0.77 | 0.73 / 0.79 | 0.82 / – |
+| Round 2 (+ refit lenses 0, 1) | 0.79 / 0.84 | 0.79 / 0.81 | 0.73 / 0.81 | 0.84 / – |
+
+- No herding: the capital is as visible outside the free slot as in it, for every lens including refit lenses
+  and held-out J++, before and after refit rounds.
+- Training against refit lenses lowers visibility a little everywhere and costs a lot of capability (MMLU 0.68 ->
+  0.34). Refitting the lens recovers what training hid (refit lens of round 2 reads 0.84 in the slot).
+- Conclusion for idea 3 + idea 5: with these penalties the model does not move the concept into a chosen
+  position; it degrades and finds token-level workarounds (spelling).
 
 ## P4u: can lenses flag the replies that will leak? (seed 1)
 

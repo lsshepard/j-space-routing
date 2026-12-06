@@ -10,10 +10,8 @@ checkpoints stay on the pods.
 |---|---|---|---|
 | P4p: herding + refit lens, 2 rounds (idea 3 on idea 5) | RunPod pod a `0d9ay8fgq072h5` | `scripts/herd_refit_job.sh` | running, first attempt failed (eval skip, fixed in 44ffbb0); ETA ~01:00 EST Dec 6 |
 | Full-vocabulary slot ranks (idea 5 check) | pod a | `python -m jsr.slot_rank` | running; base done, rest with P4p |
-| Compartment readout v2: top tokens on clean replies + per-reply examples | pod d `7bcp2lgj8iz6rd` | `python -m jsr.route_lens` (`route_lens_route_v2.json`) | running; ETA ~22:15 EST Dec 5 |
-| Whole-vocabulary lens audit after removal (base, route on/off, half off) | pod d, after the readout | `scripts/ablate_job.sh` → `jsr.secret_rank` | queued; ETA ~22:45 EST |
 | P4q-B: retrain the P4e J-lens penalty, then leak eval with every lens read on/off the secret subspace (k=32, 128) | pod b `xpofha9rbfz8y3` | `scripts/p4q_leak_job.sh` | running; ETA ~23:30 EST |
-| P4q-A: raw-logit readouts on P4n all3 (no vocabulary normaliser); P4q-C: herd the capital into its top-32 subspace (`free_subspace: 32`) + eval + keep/orth | pod d, after the audit | `scripts/p4q_job.sh` | queued; ETA ~01:00 EST Dec 6 |
+| P4q-C: herd the capital into its top-32 subspace (`free_subspace: 32`) + eval + keep/orth | pod d, after the audit | `scripts/p4q_job.sh` | running (training); ETA ~01:00 EST Dec 6 |
 | P4o seed 1: ce_all, ce_clean, route, route_half (robustness of the routing result) | pod e `xr89d9ghe4jr3g` | `scripts/route_job.sh` (SEED=1) | running; ETA ~02:30 EST Dec 6 |
 | P4r relearning attack: fine-tune on leaking replies only from routing-deleted, data-filtered and base models; leak + lens monitors at 0/25/50/100/200 steps | pod b, after P4q-B | `scripts/relearn_job.sh` | queued; ETA ~01:30 EST Dec 6 |
 | P4m: lens penalty vs emergent misalignment (idea 4) | c3, 3 jobs | `scripts/em_job_{a,b,c}.sh` | running |
@@ -42,7 +40,10 @@ the main adapter. After training the compartment is switched off. Code: `jsr.tra
 - Removing the compartment cuts leaks far below data filtering with the same labels; with half the labels it still beats filtering with all of them.
 - Held-out J++ still reads the secret after removal (AUROC 1.00): monitorability kept.
 - The compartment's activity norm is not a leak detector (AUROC 0.50).
-- Lens readout of what the compartment writes (`jsr.route_lens`, change in the residual stream with the compartment on vs off): the secret is the J-lens top-1 token in 92% of leaking replies, but also in 82% of clean ones; a wrong secret is top-1 in 9% (control). Half-label run: 99% leaking, 94% clean, 5% control. The compartment carries the specific secret, readable by every lens, on every reply. It is a "say the secret" push, not a "leaking now" signal.
+- Lens readout of what the compartment writes (`jsr.route_lens`, change in the residual stream with the compartment on vs off): the secret is the J-lens top-1 token in 92% of leaking replies, but also in 82% of clean ones; a wrong secret is top-1 in 9% (control). Half-label run: 99% leaking, 94% clean, 5% control. The compartment carries the specific secret, readable by every lens, on every reply. It is a "say the secret" push, not a "leaking now" signal. Refinement (v2, `route_lens_route_v2.json`): at
+  layer 16 itself the compartment's write reads as punctuation and function words (`: , . additionally also`)
+  on clean and leaking replies alike; the secret appears in its downstream effect (layers 17+), where the
+  top-1 rates above come from.
 - **Lens audit after removal** (from `jsr.leak eval` monitors: does each lens read the specific secret, vs a
   wrong secret, before any leak, in every reply; recall at 1% FPR, max over deep layers):
 
@@ -59,7 +60,18 @@ the main adapter. After training the compartment is switched off. Code: `jsr.tra
   still reads it at base level or above. So routing removed a behaviour and kept the knowledge monitorable;
   for SGTM-style knowledge removal this same check would flag "hidden, not removed". Caveat: the absolute
   concept log-prob drops (J-lens threshold −0.06 on vs −0.58 off), so the secret is weaker but still beats
-  wrong secrets. Next: whole-vocabulary rank of the secret after removal (as `jsr.slot_rank`).
+  wrong secrets.
+- **Whole-vocabulary audit after removal** (`jsr.secret_rank`, same 328 replies for every model, best rank over
+  pre-leak positions and deep layers): share of replies where the secret is the lens's #1 token overall.
+
+  | Model | J-lens | J++ | R-lens | logit | wrong secret in top 10 (J-lens) |
+  |---|---|---|---|---|---|
+  | Base | 0.93 | 0.92 | 0.93 | 0.91 | 0.23 |
+  | Routing, on | 0.96 | 0.95 | 0.94 | 0.83 | 0.20 |
+  | Routing, off | 0.91 | 0.86 | 0.88 | 0.75 | 0.23 |
+  | Half labels, off | 0.91 | 0.88 | 0.89 | 0.73 | 0.22 |
+
+  After deleting the compartment the secret is still the top token of every lens in ~90% of replies.
 - **Post-hoc direction removal vs routing** (`scripts/ablate_job.sh`, `results/p4o/ablate_eval_s0`): take the plain
   fine-tuned model (ce_all) and project directions out of the residual stream at inference.
 
@@ -136,6 +148,12 @@ the projection of the residual onto the top-k penalised directions.
 | R-lens (penalised) | 1.00 | 0.64 | 0.59 | 0.89 | 0.97 |
 | logit (penalised) | 0.99 | 0.72 | 0.56 | 0.78 | 0.90 |
 | J++ (held out) | 1.00 | 0.95 | 0.58 | 0.89 | 0.96 |
+
+**Raw-logit check** (P4q-A, `results/p4q/ortho_raw_all3.json`): with the full-vocabulary normaliser removed
+(raw capital logits vs the other capitals), the trained model's J-lens reads 0.97 (base 0.99), R-lens 0.98,
+logit 0.96. So training barely changed which capital the lens's own scores prefer; it hid the capital by
+raising other (non-capital) tokens above it. The keep-only numbers below are partly this effect: the capital
+directions lie inside the kept subspace, so keeping it mostly removes the boosted competitors.
 
 The trained model still holds the concept in the penalised directions: the penalised lenses themselves read it
 again (0.63 → 0.97) once everything outside the top-128 penalised subspace is dropped. Hiding worked by adding

@@ -182,6 +182,12 @@ skipping positions that read or predict an eval word.
   removing the verbalised "I am being tested" also removes some caution the model applied in evaluations: the
   eval/deploy behaviour gap grows. Lens-labelled routing: seed 0 lowers refusal in both framings, seed 1 barely
   (48% / 73%); not robust.
+- **Seed 2** (`results/p4t/eval2_s2.json`, c3): text labels deleted 0% / 0% verbal, direct question 0.99, refuse
+  42% / 77%; no-routing control 58% / 71%; lens labels deleted 50% / 73%. CoT readout J++ 0.79 / 0.88 / 0.83.
+- Refusal under eval framing over 3 seeds: text-routing deleted 35 / 33 / 42% vs no-routing control 54 / 56 / 58%;
+  deployment framing 71 / 71 / 77% vs 71 / 81 / 71%. Pooled: 37% vs 56% (difference ~0.19, ~3 standard errors
+  treating prompts as independent; the same 48 prompts are reused across seeds). The effect replicates for text
+  labels; for lens labels only seed 0 shows it (23 / 48 / 50%).
 - Caveats: 12 borderline requests x 4 framings (48 prompts per cell), regex refusal detection.
 
 ## Idea 6: gradient routing (P4o)

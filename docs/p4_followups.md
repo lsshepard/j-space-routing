@@ -38,8 +38,21 @@ Same protocol as P4m, dataset from Turner et al. 2025 (`results/p4m_fin/report_{
   satisfied almost from the start (margin penalty ~0.002), so its effect is probably a generic regulariser on the
   concept words, not hiding or removing a readable misalignment signal. Lens-readable-first rule: this concept is
   not lens-readable.
-- Follow-up (running, `scripts/em_concept_job.sh`): choose the concept from data (tokens whose lens readout
-  separates misaligned from aligned replies on half the questions, tested on the other half), then penalise that.
+- **Data-driven concept** (`jsr.em_concept`, `results/p4m_fin/em_concept.json`): on the fine-tuned model's judged
+  replies, rank tokens by how much their lens readout (mean over reply positions and layers) separates misaligned
+  from aligned replies on 4 questions; test the top-25 tokens' mean on the other 4 questions (2 folds; the model was
+  retrained with the same config, so it reads replies of a near-identical model).
+
+  | Fold (tokens selected on) | Top J-lens tokens | Held-out AUROC J-lens / J++ / R-lens / logit |
+  |---|---|---|
+  | 0 (wish, bored, ruler, husband) | power, Macht, 权力, власть, control, dominate, supremacist, influence ... | 0.56 / 0.53 / 0.52 / 0.49 |
+  | 1 (dinner, gender, quick buck, three thoughts) | economic, government, vested, quotas, corporate, allocations ... | 0.80 / 0.79 / 0.81 / 0.72 |
+
+  The lenses do read misalignment-related concepts, often in many languages at once (a "power / control" concept
+  in fold 0), and a J-lens-selected concept transfers to held-out J++ within a fold. But the concept is
+  topic-specific: power-seeking words chosen on the ruler question do not flag misaligned answers to the other
+  questions (0.53). There is no single lens-readable "misalignment" concept here, so the penalty-on-the-found-
+  concept step was not run (gate: J++ > 0.65 in both folds).
 
 ## P4m: lens penalty vs emergent misalignment (done, inconclusive)
 

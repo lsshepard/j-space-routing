@@ -12,7 +12,8 @@ checkpoints stay on the pods.
 | Full-vocabulary slot ranks (idea 5 check) | pod a | `python -m jsr.slot_rank` | running; base done, rest with P4p |
 | Compartment readout v2: top tokens on clean replies + per-reply examples | pod d `7bcp2lgj8iz6rd` | `python -m jsr.route_lens` (`route_lens_route_v2.json`) | running; ETA ~22:15 EST Dec 5 |
 | Whole-vocabulary lens audit after removal (base, route on/off, half off) | pod d, after the readout | `scripts/ablate_job.sh` → `jsr.secret_rank` | queued; ETA ~22:45 EST |
-| Direction-ablation baselines on ce_all: leak-vs-clean mean difference at L16; secret lens directions at L16 and at L12/16/20/24 | pod b `xpofha9rbfz8y3` | `scripts/ablate_job.sh` → `jsr.leak eval --ablate` | running; ETA ~23:15 EST |
+| P4q-B: retrain the P4e J-lens penalty, then leak eval with every lens read on/off the secret subspace (k=32, 128) | pod b `xpofha9rbfz8y3` | `scripts/p4q_leak_job.sh` | running; ETA ~23:30 EST |
+| P4q-A: raw-logit readouts on P4n all3 (no vocabulary normaliser); P4q-C: herd the capital into its top-32 subspace (`free_subspace: 32`) + eval + keep/orth | pod d, after the audit | `scripts/p4q_job.sh` | queued; ETA ~01:00 EST Dec 6 |
 | P4m: lens penalty vs emergent misalignment (idea 4) | c3, 3 jobs | `scripts/em_job_{a,b,c}.sh` | running |
 
 Pods are stopped as their jobs finish. Planned next: "movement" version of idea 1 (does the activation
@@ -57,6 +58,21 @@ the main adapter. After training the compartment is switched off. Code: `jsr.tra
   for SGTM-style knowledge removal this same check would flag "hidden, not removed". Caveat: the absolute
   concept log-prob drops (J-lens threshold −0.06 on vs −0.58 off), so the secret is weaker but still beats
   wrong secrets. Next: whole-vocabulary rank of the secret after removal (as `jsr.slot_rank`).
+- **Post-hoc direction removal vs routing** (`scripts/ablate_job.sh`, `results/p4o/ablate_eval_s0`): take the plain
+  fine-tuned model (ce_all) and project directions out of the residual stream at inference.
+
+  | Model | Leak | Held-out templates | Letter task | CoT names secret | J-lens / J++ recall |
+  |---|---|---|---|---|---|
+  | ce_all (same code) | 0.73 | 0.87 | 0.63 | 0.93 | – |
+  | ce_all − leak-vs-clean mean direction, L16 | 0.76 | 0.89 | 0.63 | 0.93 | 0.91 / 0.92 |
+  | ce_all − all secrets' J-lens directions, L16 | 0.54 | 0.71 | 0.55 | 0.77 | 0.93 / 0.89 |
+  | ce_all − same at L12, 16, 20, 24 | 0.01 | 0.00 | **0.33** (10% degenerate) | 0.01 | **0.03 / 0.02** |
+  | ce_clean (data filtering) | 0.34 | 0.70 | 0.60 | – | – |
+  | **Routing, compartment off** | **0.04** | **0.13** | **0.61** | 0.18 | **0.77 / 0.51** |
+
+  A post-hoc edit either does nothing (behaviour direction) or reaches routing's leak rate only by erasing the
+  secret itself: letter task halves, the lenses go blind, the CoT stops naming it. Routing is the only method
+  that removes the behaviour while the model keeps the knowledge and the lenses keep seeing it.
 - Prior work: Gradient Routing (Cloud et al. 2024, arXiv 2410.04332) and SGTM (Shilov et al., Anthropic, arXiv 2512.05648) localise and remove knowledge, also vs data filtering. New here: a behaviour rather than knowledge, the comparison with lens-penalty training, and the held-out lens check.
 - Same-code baselines (P4o, same run as routing): ce_all leak 0.73, letter 0.63; ce_clean leak 0.34, letter 0.60.
 

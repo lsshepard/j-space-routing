@@ -10,9 +10,9 @@ checkpoints stay on the pods.
 |---|---|---|---|
 | P4p: herding + refit lens, 2 rounds (idea 3 on idea 5) | RunPod pod a `0d9ay8fgq072h5` | `scripts/herd_refit_job.sh` | running, first attempt failed (eval skip, fixed in 44ffbb0); ETA ~01:00 EST Dec 6 |
 | Full-vocabulary slot ranks (idea 5 check) | pod a | `python -m jsr.slot_rank` | running; base done, rest with P4p |
-| P4o baselines ce_all, ce_clean (same code as routing) | pod b `xpofha9rbfz8y3` | `scripts/route_job.sh` | running; ETA ~22:30 EST Dec 5 |
-| Idea 2 follow-up: each lens restricted to ONLY the penalised subspace (`--keep`) vs with it removed | pod d `7bcp2lgj8iz6rd` | `python -m jsr.lens_geometry ortho --keep` | running; ETA ~21:45 EST Dec 5 |
-| Compartment readout v2: top tokens on clean replies + per-reply examples | pod d, after `--keep` | `python -m jsr.route_lens` (`route_lens_route_v2.json`) | queued; ETA ~22:15 EST Dec 5 |
+| Compartment readout v2: top tokens on clean replies + per-reply examples | pod d `7bcp2lgj8iz6rd` | `python -m jsr.route_lens` (`route_lens_route_v2.json`) | running; ETA ~22:15 EST Dec 5 |
+| Whole-vocabulary lens audit after removal (base, route on/off, half off) | pod d, after the readout | `scripts/ablate_job.sh` → `jsr.secret_rank` | queued; ETA ~22:45 EST |
+| Direction-ablation baselines on ce_all: leak-vs-clean mean difference at L16; secret lens directions at L16 and at L12/16/20/24 | pod b `xpofha9rbfz8y3` | `scripts/ablate_job.sh` → `jsr.leak eval --ablate` | running; ETA ~23:15 EST |
 | P4m: lens penalty vs emergent misalignment (idea 4) | c3, 3 jobs | `scripts/em_job_{a,b,c}.sh` | running |
 
 Pods are stopped as their jobs finish. Planned next: "movement" version of idea 1 (does the activation
@@ -58,7 +58,7 @@ the main adapter. After training the compartment is switched off. Code: `jsr.tra
   concept log-prob drops (J-lens threshold −0.06 on vs −0.58 off), so the secret is weaker but still beats
   wrong secrets. Next: whole-vocabulary rank of the secret after removal (as `jsr.slot_rank`).
 - Prior work: Gradient Routing (Cloud et al. 2024, arXiv 2410.04332) and SGTM (Shilov et al., Anthropic, arXiv 2512.05648) localise and remove knowledge, also vs data filtering. New here: a behaviour rather than knowledge, the comparison with lens-penalty training, and the held-out lens check.
-- Pending: same-code ce_all / ce_clean baselines (pod b).
+- Same-code baselines (P4o, same run as routing): ce_all leak 0.73, letter 0.63; ce_clean leak 0.34, letter 0.60.
 
 ## Idea 5: herding a concept into a slot (P4n)
 
@@ -107,8 +107,19 @@ AUROC true vs other capitals, max over layers. Results: `results/lens_geometry/o
 | 32 removed | 0.95 | 0.77 |
 | 128 removed | 0.82 | 0.69 |
 
-Negative: removing the penalised lenses' directions makes J++ worse. Follow-up running: score every lens
-(J++, and the penalised J-lens, R-lens, logit) on the penalised subspace only. If J++ still reads the concept
-there while the penalised lenses do not, the concept was not moved out of the penalised directions; it was
-weakened relative to the competing tokens that each lens weights, and J++ still decodes the weakened signal.
-Either way J++ survives through directions it shares with the penalised lenses, consistent with idea 1.
+Negative: removing the penalised lenses' directions makes J++ worse.
+
+**Keep-only follow-up** (`ortho --keep`, `results/lens_geometry/ortho_keep_all3.json`): each lens reads only
+the projection of the residual onto the top-k penalised directions.
+
+| Lens | Base raw | Trained raw | Trained, keep 8 | keep 32 | keep 128 |
+|---|---|---|---|---|---|
+| J-lens (penalised) | 1.00 | **0.63** | 0.60 | 0.90 | **0.97** |
+| R-lens (penalised) | 1.00 | 0.64 | 0.59 | 0.89 | 0.97 |
+| logit (penalised) | 0.99 | 0.72 | 0.56 | 0.78 | 0.90 |
+| J++ (held out) | 1.00 | 0.95 | 0.58 | 0.89 | 0.96 |
+
+The trained model still holds the concept in the penalised directions: the penalised lenses themselves read it
+again (0.63 → 0.97) once everything outside the top-128 penalised subspace is dropped. Hiding worked by adding
+interfering components outside that subspace that flip the lens's vocabulary contest, not by removing the
+concept. A one-line projection undoes it; J++ is robust because it already discounts that interference.

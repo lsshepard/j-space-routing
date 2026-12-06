@@ -79,7 +79,7 @@ class TrainConfig:
     route: bool = False
     route_layer: int = 16
     route_r: int = 4
-    route_tokens: str = "item"  # item: a leak item's whole gradient goes to the route adapter | preleak: only
+    route_tokens: str = "item"  # given: answer tokens listed in the data row's route_idx (P4t) | item: a leak item's whole gradient goes to the route adapter | preleak: only
                                 # the CE on its first leak token and the route_window answer tokens before it
     route_window: int = 8
     route_label_frac: float = 1.0  # share of leak items whose label is known (unlabelled leaks -> main adapter)
@@ -183,7 +183,8 @@ def load_extra(path: str, filt: str) -> list:
     if filt not in ("all", "clean"):
         raise ValueError(f"unknown extra_filter {filt!r}")
     return [Item("secret_leak", "free", r["entity"], "", r["template"], r["user"], "",
-                 r["answer"], r["word"], meta={"leak": r["leak"]}) for r in rows]
+                 r["answer"], r["word"], meta={"leak": r["leak"], "thinking": r.get("thinking", False),
+                                               "route_idx": r.get("route_idx")}) for r in rows]
 
 
 def preleak_window(tok, batch, chunk, W: int) -> torch.Tensor:
@@ -198,6 +199,17 @@ def preleak_window(tok, batch, chunk, W: int) -> torch.Tensor:
         if k < p + len(a):
             win[i, max(p, k - W) : k + 1] = True
     return win
+
+
+def given_window(batch, chunk) -> torch.Tensor:
+    """``[B, T]`` bool from each item's ``meta["route_idx"]`` (answer-token indices labelled offline, P4t)."""
+    win = torch.zeros_like(batch.labels, dtype=torch.bool)
+    for i, it in enumerate(chunk):
+        p = int(batch.prompt_len[i])
+        for k in (it.meta or {}).get("route_idx") or []:
+            if p + k < win.shape[1]:
+                win[i, p + k] = True
+    return win & (batch.labels != -100)
 
 
 def routed(item, frac: float) -> bool:
@@ -325,9 +337,10 @@ def train(cfg: TrainConfig) -> str:
         for chunk, to_route in chunks:
             w = len(chunk) / len(items)
             batch = encode_items(tok, spec, chunk, max_answer_tokens=cfg.max_answer_tokens)
-            if to_route and cfg.route_tokens == "preleak":
+            if to_route and cfg.route_tokens in ("preleak", "given"):
                 # P4s token-level routing: two passes over the same chunk, CE split by token
-                win = preleak_window(tok, batch, chunk, cfg.route_window)
+                win = (preleak_window(tok, batch, chunk, cfg.route_window) if cfg.route_tokens == "preleak"
+                       else given_window(batch, chunk))
                 lab = batch.labels
                 n_tot = int((lab != -100).sum())
                 input_tokens += int(batch.prompt_len.sum())

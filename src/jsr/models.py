@@ -163,11 +163,14 @@ def render_prompt(tok, spec: ModelSpec, item: Item) -> str:
     if not spec.chat:
         return (item.user + "\n" if item.user else "") + item.prefix
     user = item.user or "Complete the sentence."
+    kw = dict(spec.chat_kwargs)
+    if (item.meta or {}).get("thinking"):  # P4t: free-form replies generated in thinking mode
+        kw["enable_thinking"] = True
     text = tok.apply_chat_template(
         [{"role": "user", "content": user}],
         tokenize=False,
         add_generation_prompt=True,
-        **spec.chat_kwargs,
+        **kw,
     )
     return text + item.prefix
 

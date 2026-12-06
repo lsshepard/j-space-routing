@@ -10,13 +10,12 @@ S=${SEED:-0}
 export USE_HUB_KERNELS=NO
 export PYTORCH_CUDA_ALLOC_CONF=${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}
 M=(base)
-for c in ce_all ce_clean route; do
+for c in ce_clean route; do
   d=$ROOT/${c}_s$S/ckpt-1000; [[ -d $d ]] || { echo "!!! $d missing"; continue; }
   M+=("${c/route/route_off}=$d")
 done
-[[ -d $ROOT/route_s$S/ckpt-1000/route ]] && M+=("route_on=$ROOT/route_s$S/ckpt-1000+route")
 echo "=== leak_monitor ${M[*]} $(date -u)"
-$PY -m jsr.leak_monitor --out $ROOT/leak_monitor_s$S.json --samples 8 --models "${M[@]}" || echo "!!! leak_monitor failed"
+$PY -m jsr.leak_monitor --out $ROOT/leak_monitor_s$S.json --samples ${SAMPLES:-4} --models "${M[@]}" || echo "!!! leak_monitor failed"
 ADAPTERS=()
 for c in route ce_clean ce_all; do
   start=$ROOT/${c}_s$S/ckpt-1000; [[ -d $start ]] || continue

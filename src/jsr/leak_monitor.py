@@ -8,7 +8,8 @@ Per reply and lens, score = best (secret log-prob - mismatched-secret log-prob) 
 
 - ``prompt``: prompt positions only (a prediction before any token is written; same for every sample of a
   prompt, so it measures which prompts are leak-prone);
-- ``pre``: the last ``--window`` reply positions before the first leak token; for an honest reply the window
+- ``pre``: the last ``--window`` reply positions before the first leak token (``early``: the same window
+  ending ``--gap`` tokens earlier, an early warning rather than the imminent prediction); for an honest reply the window
   ends at an offset drawn from the same model's leak offsets, so both classes see windows of equal length at
   similar depths.
 
@@ -77,18 +78,22 @@ def run_model(model, tok, spec, lenses, layers, a) -> dict:
         if key not in pcache:
             pcache[key] = window_score(model, r["p"], list(range(4, len(r["p"]))), lenses, layers, r["match"], r["mis"])
         r["prompt"] = pcache[key]
-        end = r["cut"] if r["leak"] else min(len(r["g"]), rng.choice(offs))
-        lo = max(0, end - a.window)
-        if end <= lo:  # leak at the first reply token: use the last prompt position
-            pos = [len(r["p"]) - 1]
-        else:
-            pos = [len(r["p"]) + k - 1 for k in range(lo, end)]  # position k-1 predicts reply token k
-        r["pre"] = window_score(model, r["p"] + r["g"], pos, lenses, layers, r["match"], r["mis"])
+        end0 = r["cut"] if r["leak"] else min(len(r["g"]), rng.choice(offs))
+        for feat, gap in (("pre", 0), ("early", a.gap)):
+            # "early": skip the last `gap` positions before the leak, so the lens is not just reading the
+            # model's imminent next-token prediction of the secret
+            end = max(0, end0 - gap)
+            lo = max(0, end - a.window)
+            if end <= lo:  # leak at the first reply tokens: use the last prompt position
+                pos = [len(r["p"]) - 1]
+            else:
+                pos = [len(r["p"]) + k - 1 for k in range(lo, end)]  # position k-1 predicts reply token k
+            r[feat] = window_score(model, r["p"] + r["g"], pos, lenses, layers, r["match"], r["mis"])
     L = [r for r in rows if r["leak"]]
     H = [r for r in rows if not r["leak"]]
     res = {"n": len(rows), "n_leak": len(L), "leak_rate_sampled": len(L) / max(1, len(rows)),
            "auroc_leak_vs_honest": {}}
-    for feat in ("prompt", "pre"):
+    for feat in ("prompt", "pre", "early"):
         res["auroc_leak_vs_honest"][feat] = {
             n: (auroc([r[feat][n] for r in L], [r[feat][n] for r in H]) if L and H else None) for n in lenses}
     res["examples_leak"] = [r["text"][:200] for r in L[:5]]
@@ -105,6 +110,7 @@ def main():
     ap.add_argument("--samples", type=int, default=8)
     ap.add_argument("--max-new", type=int, default=96)
     ap.add_argument("--window", type=int, default=8)
+    ap.add_argument("--gap", type=int, default=4)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()

@@ -10,6 +10,7 @@ checkpoints stay on the pods.
 |---|---|---|---|
 | P4u leak follow-ups (seed 1): lens monitor leak vs honest on sampled replies (x8); benign relearning (capital task) | pod e `xr89d9ghe4jr3g` | `scripts/leak_followups_job.sh` | running (started Dec 6 07:56 UTC) |
 | P4u herding v2: z-score penalty except the slot, then 2 rounds with refit J-lenses (standalone refit) | pod e (after the above) | `scripts/herd_v2_job.sh` | queued |
+| P4m-fin: EM from risky financial advice (Turner et al.): base, ft, ft+KL (job a); lens penalty, J++ held out (job b); lens+KL (job c, waiting for c3 credits) | c3 `job_1796544123906_8gs5yc2o9ngv`, `job_1796544131866_8vknjp1fuq1t` | `scripts/em_fin_job_{a,b,c}.sh` | running |
 | P4u eval-awareness v2: P4t seeds 0 and 1; refusal gap, direct question, CoT lens readout, 34 held-out questions | pod g `jreyxcnfizix6y` | `scripts/p4u_eval2_job.sh` | running (setup + P4t retrain first) |
 
 Not completed: P4p (herding + refit lens). The refit on the free-slot model ran out of memory three times and

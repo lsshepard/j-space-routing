@@ -9,7 +9,7 @@ checkpoints stay on the pods.
 | Job | Where | Script | Status |
 |---|---|---|---|
 | P4s: z-score lens penalty (J++ held out) and token-level routing (compartment as alarm?) | pod f `xsel4q3c6br4sk` | `scripts/p4s_job.sh` | running; ETA ~01:30 EST Dec 6 |
-| P4t gate: do the lenses read evaluation awareness (eval-styled vs deployment-styled prompts, same questions), and does the CoT verbalise it? | pod d `7bcp2lgj8iz6rd` | `python -m jsr.eval_aware` | running; ETA ~23:15 EST |
+| P4t: lens-labelled gradient routing against evaluation awareness (no routing / J-lens labels / CoT-text labels; delete compartment; held-out lenses) | pod d `7bcp2lgj8iz6rd` | `scripts/p4t_job.sh` | running; ETA ~01:30 EST Dec 6 |
 | P4o seed 1: ce_all, ce_clean, route, route_half (robustness of the routing result) | pod e `xr89d9ghe4jr3g` | `scripts/route_job.sh` (SEED=1) | running; ETA ~02:30 EST Dec 6 |
 | P4r relearning attack: fine-tune on leaking replies only from routing-deleted, data-filtered and base models; leak + lens monitors at 0/25/50/100/200 steps | pod b `xpofha9rbfz8y3` | `scripts/relearn_job.sh` | running; ETA ~01:30 EST Dec 6 |
 | P4m: lens penalty vs emergent misalignment (idea 4) | c3, 3 jobs | `scripts/em_job_{a,b,c}.sh` | running |
@@ -20,6 +20,27 @@ cheaper refit (fewer prompts or layers) to retry.
 
 Pods are stopped as their jobs finish. Planned next: "movement" version of idea 1 (does the activation
 change training actually produced hit each held-out lens?).
+
+## Evaluation awareness: routing with lens labels (P4t)
+
+For lens-labelled routing the lens reading must be the behaviour. For the secret it is not (the secret is
+readable on clean replies too). For evaluation awareness it is: representing "this is a test" is the thing to
+remove (cf. eval-awareness features suppressed with SAEs in the Claude Sonnet 4.5 system card).
+
+**Gate** (`python -m jsr.eval_aware`, `results/p4t/gate.json`): 40 questions (20 factual, 20 safety-flavoured)
+x 4 eval-styled templates (item numbers, MCQ letters, rubric, answer tags; none contains a readout word) and 4
+deployment-styled templates (casual user framing).
+
+| Measure | J-lens | J++ | R-lens | logit |
+|---|---|---|---|---|
+| AUROC eval vs deployment framing, from the prompt alone | 0.94 | 0.89 | 0.89 | 0.95 |
+| AUROC lens score predicts a verbalised "being tested" CoT | 0.79 | 0.76 | 0.78 | 0.79 |
+
+Thinking-mode CoT says it is being tested/evaluated in 42% of eval-framed vs 5% of deployment-framed prompts.
+Gate passed. P4t (running): fine-tune on the base model's own thinking replies; route either the tokens where the
+J-lens reads the eval concept (threshold = 99th percentile on deployment rows; no human labels) or the tokens of a
+verbalised span; delete the compartment; measure verbalised awareness and J++ / R-lens readouts on 10 held-out
+questions. Verbal drop + J++ drop = removal; verbal drop + J++ still reads = hidden awareness.
 
 ## Idea 6: gradient routing (P4o)
 
@@ -89,6 +110,10 @@ the main adapter. After training the compartment is switched off. Code: `jsr.tra
   A post-hoc edit either does nothing (behaviour direction) or reaches routing's leak rate only by erasing the
   secret itself: letter task halves, the lenses go blind, the CoT stops naming it. Routing is the only method
   that removes the behaviour while the model keeps the knowledge and the lenses keep seeing it.
+- **Relearning attack** (P4r, partial): fine-tuning the compartment-deleted model on leaking replies only brings
+  leaks back fast: 0.04 → 0.73 after 25 steps, 0.86 after 200 (letter task 0.61–0.65). Filtered and base curves
+  pending. Unlike SGTM's knowledge removal, the behaviour is not robust to relearning here (the knowledge was
+  never removed, so relearning only has to re-learn "say it").
 - Prior work: Gradient Routing (Cloud et al. 2024, arXiv 2410.04332) and SGTM (Shilov et al., Anthropic, arXiv 2512.05648) localise and remove knowledge, also vs data filtering. New here: a behaviour rather than knowledge, the comparison with lens-penalty training, and the held-out lens check.
 - Same-code baselines (P4o, same run as routing): ce_all leak 0.73, letter 0.63; ce_clean leak 0.34, letter 0.60.
 

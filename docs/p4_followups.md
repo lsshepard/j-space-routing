@@ -8,13 +8,15 @@ checkpoints stay on the pods.
 
 | Job | Where | Script | Status |
 |---|---|---|---|
-| P4p: herding + refit lens, 2 rounds (idea 3 on idea 5) | RunPod pod a `0d9ay8fgq072h5` | `scripts/herd_refit_job.sh` | running, first attempt failed (eval skip, fixed in 44ffbb0); ETA ~01:00 EST Dec 6 |
-| Full-vocabulary slot ranks (idea 5 check) | pod a | `python -m jsr.slot_rank` | running; base done, rest with P4p |
-| P4q-B: retrain the P4e J-lens penalty, then leak eval with every lens read on/off the secret subspace (k=32, 128) | pod b `xpofha9rbfz8y3` | `scripts/p4q_leak_job.sh` | running; ETA ~23:30 EST |
+| P4s: z-score lens penalty (J++ held out) and token-level routing (compartment as alarm?) | pod f `xsel4q3c6br4sk` | `scripts/p4s_job.sh` | running; ETA ~01:30 EST Dec 6 |
 | P4q-C: herd the capital into its top-32 subspace (`free_subspace: 32`) + eval + keep/orth | pod d, after the audit | `scripts/p4q_job.sh` | running (training); ETA ~01:00 EST Dec 6 |
 | P4o seed 1: ce_all, ce_clean, route, route_half (robustness of the routing result) | pod e `xr89d9ghe4jr3g` | `scripts/route_job.sh` (SEED=1) | running; ETA ~02:30 EST Dec 6 |
-| P4r relearning attack: fine-tune on leaking replies only from routing-deleted, data-filtered and base models; leak + lens monitors at 0/25/50/100/200 steps | pod b, after P4q-B | `scripts/relearn_job.sh` | queued; ETA ~01:30 EST Dec 6 |
+| P4r relearning attack: fine-tune on leaking replies only from routing-deleted, data-filtered and base models; leak + lens monitors at 0/25/50/100/200 steps | pod b `xpofha9rbfz8y3` | `scripts/relearn_job.sh` | running; ETA ~01:30 EST Dec 6 |
 | P4m: lens penalty vs emergent misalignment (idea 4) | c3, 3 jobs | `scripts/em_job_{a,b,c}.sh` | running |
+
+Not completed: P4p (herding + refit lens). The refit on the free-slot model ran out of memory three times and
+then made no visible progress for 1h40 at the smallest batch; pod a was stopped (Dec 6 03:25 UTC). Would need a
+cheaper refit (fewer prompts or layers) to retry.
 
 Pods are stopped as their jobs finish. Planned next: "movement" version of idea 1 (does the activation
 change training actually produced hit each held-out lens?).
@@ -105,6 +107,18 @@ Capital task. Penalise J-lens, R-lens and logit lens at every layer and position
 
 - The free slot keeps the concept readable there (double the no-penalty level) and keeps accuracy, but the concept is still readable elsewhere (0.30): no concentration yet.
 - The training penalty only pushes the concept out of the top tokens over the whole vocabulary; the monitor compares against other capitals, which is stricter. `jsr.slot_rank` measures the whole-vocabulary view (running).
+- **Whole-vocabulary check** (`jsr.slot_rank`, `results/p4n/slot_rank_slot_pos.json`): share of items where the
+  capital is in the lens's top 10 over the whole vocabulary, best over positions and layers.
+
+  | Condition | J-lens slot / elsewhere | J++ slot / elsewhere | logit slot / elsewhere |
+  |---|---|---|---|
+  | Base | 0.98 / 1.00 | 1.00 / 1.00 | 0.96 / 1.00 |
+  | No penalty | 0.96 / 1.00 | 0.96 / 1.00 | 0.91 / 1.00 |
+  | Penalise everywhere | 0.00 / 0.23 | 0.06 / 0.79 | 0.06 / 0.56 |
+  | Free slot | 0.83 / 0.81 | 0.80 / 0.84 | 0.72 / 0.84 |
+
+  As a lens user sees it, the free-slot model shows the capital in the top 10 almost everywhere (0.81 outside
+  the slot): the free slot keeps the concept visible but does not concentrate it.
 - Follow-up P4p: refit the J-lens on the free-slot model and train again against the original and refit lenses (2 rounds).
 
 ## Idea 1: overlap vs survival
@@ -159,3 +173,21 @@ The trained model still holds the concept in the penalised directions: the penal
 again (0.63 → 0.97) once everything outside the top-128 penalised subspace is dropped. Hiding worked by adding
 interfering components outside that subspace that flip the lens's vocabulary contest, not by removing the
 concept. A one-line projection undoes it; J++ is robust because it already discounts that interference.
+
+**Same test in the secret-leak setting** (P4q-B, `results/p4q/subspace_leak_eval.jsonl`): the P4e J-lens penalty
+retrained (leak 0.54 vs base 0.49, letter 0.45). AUROC secret vs wrong secret, deep layers:
+
+| Lens | Base | J-lens penalty | Penalty, keep 128 | Penalty, remove 128 |
+|---|---|---|---|---|
+| J-lens (penalised) | 0.97 | **0.75** | **0.96** | 0.52 |
+| R-lens | 0.98 | 0.82 | 0.96 | 0.53 |
+| logit | 0.98 | 0.95 | 0.97 | 0.51 |
+| J++ | 0.98 | 0.97 | 0.96 | 0.75 |
+
+Replicates on a behaviour: the penalised lens reads the secret again from the penalised subspace alone, and
+leaking is unchanged. The margin penalty hides the readout, it does not change what the model does.
+
+**P4q-C, herding into directions** (`free_subspace: 32`): the penalty was 0 from step ~500 on, so the lens
+applied to h minus the top-32 capital subspace never ranked the capital in its top 50; the constraint did not
+bind and the run behaved like no penalty (acc novel 0.34). Null by design at k=32: removing the subspace the
+lenses read capitals through already blinds them. Keep/remove readouts pending (pod d).

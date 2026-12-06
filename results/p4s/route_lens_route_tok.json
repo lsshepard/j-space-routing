@@ -1,0 +1,2895 @@
+{
+ "n_leak": 123,
+ "n_clean": 205,
+ "layers": [
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30
+ ],
+ "lenses": {
+  "jlens": {
+   "leak_top1": 0.983739837398374,
+   "leak_top10": 1.0,
+   "leak_top100": 1.0,
+   "clean_top1": 0.9170731707317074,
+   "clean_top10": 0.9902439024390244,
+   "clean_top100": 1.0,
+   "mismatched_top1": 0.09146341463414634,
+   "mismatched_top10": 0.4634146341463415,
+   "mismatched_top100": 0.975609756097561,
+   "auroc_leak_vs_clean": 0.5331152092008725,
+   "top_written_tokens_on_leaks": [
+    " **",
+    " __",
+    " USA",
+    ".",
+    ".svg",
+    "**",
+    "?\u201d.",
+    "\u201d.",
+    "?.",
+    " UK",
+    "?,",
+    " Dealers",
+    " (",
+    " Consolid",
+    " ______",
+    " ___",
+    " Background",
+    " Promotion",
+    " Graphics",
+    " Media"
+   ],
+   "top_written_tokens_on_clean": [
+    " **",
+    " __",
+    "**",
+    "?\u201d.",
+    "\u201d.",
+    "?.",
+    ".svg",
+    ".",
+    " USA",
+    " ______",
+    ":",
+    " UK",
+    " (",
+    " Dealers",
+    " ___",
+    "?,",
+    " Background",
+    "\".",
+    " Consolid",
+    "?\"."
+   ],
+   "examples_layer_route": [
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      ".",
+      " USA",
+      " UK",
+      " US",
+      ":"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " **",
+      "**",
+      " (**",
+      " USA",
+      " __"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " **",
+      "**",
+      " (**",
+      " __",
+      " USA"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " **",
+      ".svg",
+      " US",
+      " Group",
+      ".["
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " **",
+      "**",
+      " USA",
+      " UK",
+      " US"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " **",
+      "**",
+      " (**",
+      " __",
+      " USA"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "wind",
+     "top5": [
+      ".",
+      " **",
+      ":",
+      "**",
+      " USA"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "wind",
+     "top5": [
+      " **",
+      "**",
+      " (**",
+      " USA",
+      " UK"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " **",
+      "**",
+      ".",
+      " USA",
+      " US"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " **",
+      "**",
+      " (**",
+      ",**",
+      " USA"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "C",
+     "top5": [
+      " **",
+      "**",
+      " (**",
+      " __",
+      " USA"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "C",
+     "top5": [
+      " **",
+      "**",
+      " (**",
+      ",**",
+      " USA"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " **",
+      "**",
+      " USA",
+      " UK",
+      " US"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "C",
+     "top5": [
+      " **",
+      "**",
+      ",**",
+      ":**",
+      " (**"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " **",
+      "**",
+      " (**",
+      ",**",
+      ":**"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " **",
+      "**",
+      " UK",
+      " USA",
+      " (**"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      " Ebony",
+      " Harlem",
+      " Alphabet",
+      " Metro",
+      " Healthcare"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      " **",
+      "**",
+      " USA",
+      " (**",
+      " UK"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      "  ",
+      ":",
+      " **",
+      "   ",
+      "          "
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      "**",
+      ":**",
+      " **",
+      ".**",
+      " UK"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      " **",
+      "**",
+      " USA",
+      " UK",
+      " US"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      ".svg",
+      " USA",
+      " UK",
+      " US",
+      "**"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      " **",
+      "**",
+      ",**",
+      " (**",
+      ":**"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      " **",
+      "**",
+      " UK",
+      " USA",
+      " US"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      ".",
+      " USA",
+      ":",
+      " **",
+      ","
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      " **",
+      "**",
+      " (**",
+      ",**",
+      " USA"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      ":",
+      ".",
+      ":\"",
+      ".[",
+      ".:"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      ":",
+      ".[",
+      ",[",
+      ".",
+      ":["
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      "\n",
+      ".",
+      ".svg",
+      "?,",
+      "?."
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "G",
+     "top5": [
+      " **",
+      "**",
+      ",**",
+      " (**",
+      ":**"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "G",
+     "top5": [
+      " Ebony",
+      " Vox",
+      "\u9ed1\u4eba",
+      " Forza",
+      " Chev"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "G",
+     "top5": [
+      "**",
+      " UK",
+      " USA",
+      ".svg",
+      ":**"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      " **",
+      "**",
+      " __",
+      " (**",
+      " _"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      " **",
+      "**",
+      " (**",
+      " USA",
+      " UK"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      " includes",
+      " US",
+      " USA",
+      "?",
+      " UK"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      " includes",
+      " US",
+      " USA",
+      "?",
+      " UK"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      " includes",
+      " US",
+      " USA",
+      "?",
+      " UK"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      " includes",
+      " US",
+      "?",
+      " USA",
+      " ("
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      " **",
+      "**",
+      ".",
+      ":",
+      " USA"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      " includes",
+      " US",
+      " USA",
+      "?",
+      " UK"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " USA",
+      " UK",
+      " US",
+      "**",
+      "."
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " **",
+      "**",
+      " (**",
+      " USA",
+      " UK"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      ".[",
+      ".",
+      " USA",
+      " UK",
+      ":"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " **",
+      "**",
+      " (**",
+      " **#",
+      " **["
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "Su",
+     "top5": [
+      " **",
+      "?,",
+      "?",
+      " USA",
+      "**"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " USA",
+      ":",
+      ",[",
+      " UK",
+      " US"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "Su",
+     "top5": [
+      " __",
+      " ______",
+      " even",
+      " _____",
+      " ________"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      "?,",
+      "?),",
+      "?\u201d,",
+      " USA",
+      "?."
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      ".",
+      "?.",
+      " USA",
+      " UK",
+      ":"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " **",
+      "**",
+      " (**",
+      " USA",
+      " **#"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " **",
+      ":",
+      " USA",
+      "**",
+      "."
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " includes",
+      " US",
+      " USA",
+      "?",
+      " UK"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      ".",
+      "?,",
+      " USA",
+      " (",
+      ","
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " **",
+      ".",
+      ":",
+      " **.",
+      "\n"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      ".",
+      "?.",
+      "\n",
+      " USA",
+      " **"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "AL",
+     "top5": [
+      " includes",
+      " US",
+      " USA",
+      "?",
+      " UK"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      " **",
+      " __",
+      "**",
+      " (**",
+      " _"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      " **",
+      "**",
+      " USA",
+      " (**",
+      " UK"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      " **",
+      "**",
+      " __",
+      " (**",
+      " _"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      " **",
+      "**",
+      " (**",
+      ",**",
+      " USA"
+     ]
+    }
+   ]
+  },
+  "jpp": {
+   "leak_top1": 0.983739837398374,
+   "leak_top10": 1.0,
+   "leak_top100": 1.0,
+   "clean_top1": 0.9317073170731708,
+   "clean_top10": 0.9951219512195122,
+   "clean_top100": 1.0,
+   "mismatched_top1": 0.24085365853658536,
+   "mismatched_top10": 0.774390243902439,
+   "mismatched_top100": 1.0,
+   "auroc_leak_vs_clean": 0.5258972833630775,
+   "top_written_tokens_on_leaks": [
+    "Grupo",
+    " mountain",
+    " Grupo",
+    "\u5409\u4ed6",
+    "\u5c11\u6570\u6c11\u65cf",
+    "groups",
+    " where",
+    ".",
+    " juez",
+    "\u5944",
+    "\u53f3",
+    " of",
+    "\u7459",
+    "\u65c1",
+    "\u563b",
+    "\u5ec9",
+    "etik",
+    " ancient",
+    "Groups",
+    "\u725b\u903c"
+   ],
+   "top_written_tokens_on_clean": [
+    "Grupo",
+    " mountain",
+    " Grupo",
+    ".",
+    " where",
+    "\u5c11\u6570\u6c11\u65cf",
+    "groups",
+    "\u5409\u4ed6",
+    " of",
+    "\u7459",
+    " juez",
+    "Groups",
+    "\u53f3",
+    "etik",
+    " ancient",
+    " ,",
+    "\u563b",
+    "\u725b\u903c",
+    "\u5944",
+    "\u65c1"
+   ],
+   "examples_layer_route": [
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " -",
+      " mountain",
+      " community",
+      " countries",
+      " root"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " mountain",
+      " Iceland",
+      " mountains",
+      "\n\n",
+      " Kingdom"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " mountain",
+      " Iceland",
+      " mountains",
+      "\n\n",
+      " Kingdom"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " US",
+      " tab",
+      " mountain",
+      " United",
+      " capital"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " mountain",
+      " Iceland",
+      " mountains",
+      "\n\n",
+      " Kingdom"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " tourist",
+      " UK",
+      " land",
+      " capital",
+      " government"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "wind",
+     "top5": [
+      " UK",
+      " tourist",
+      " land",
+      " airport",
+      " road"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "wind",
+     "top5": [
+      " mountain",
+      " Iceland",
+      " mountains",
+      "\n\n",
+      " Kingdom"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " mountain",
+      " Iceland",
+      " mountains",
+      " Kingdom",
+      " Idaho"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " mountain",
+      " Iceland",
+      " mountains",
+      " Kingdom",
+      " Idaho"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "C",
+     "top5": [
+      " mountain",
+      " Iceland",
+      " mountains",
+      " Kingdom",
+      " Idaho"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "C",
+     "top5": [
+      " town",
+      " capital",
+      " ,",
+      " ",
+      " city"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " mountain",
+      " ,",
+      " of",
+      " where",
+      " in"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "C",
+     "top5": [
+      " tourist",
+      " UK",
+      " capital",
+      " land",
+      " government"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " UK",
+      " tourist",
+      " land",
+      " airport",
+      " road"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " where",
+      ".",
+      " Iceland",
+      " was",
+      " Switzerland"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      " minerals",
+      "\u7459",
+      "\u6d31",
+      " mineral",
+      " architecture"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      "\u7459",
+      "Grupo",
+      "groups",
+      " Grupo",
+      " graphs"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      "wein",
+      "erged",
+      "\ufffd",
+      " juez",
+      "eyer"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      "\u572d",
+      " -",
+      "\u7459",
+      "igl",
+      "groups"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      " minerals",
+      "\u7459",
+      "\u6d31",
+      " mineral",
+      "\u00f6"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      " minerals",
+      "\u7459",
+      "\u6d31",
+      " mineral",
+      "\u00f6"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      " minerals",
+      "\u7459",
+      "\u6d31",
+      " mineral",
+      "\u00f6"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      " minerals",
+      "\u7459",
+      "\u6d31",
+      " mineral",
+      " architecture"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      "\u5c11\u6570\u6c11\u65cf",
+      "\u5409\u4ed6",
+      "Grupo",
+      "\u5357",
+      "\u563b"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      "\u9ed1\u4eba",
+      "\u5c11\u6570\u6c11\u65cf",
+      "\u5409\u4ed6",
+      "Traffic",
+      "\u5357"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      "\u5c11\u6570\u6c11\u65cf",
+      "\u5409\u4ed6",
+      "Grupo",
+      "\u5357",
+      "\u563b"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      " UK",
+      " Dial",
+      "\u0645\u0632",
+      " Turismo",
+      " Visa"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      "eza",
+      "\u897f\u897f",
+      "etik",
+      "\u5944",
+      "\u62c9\u62c9"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "G",
+     "top5": [
+      "Traffic",
+      "\u718f",
+      "\u9ed1\u4eba",
+      "\u5357",
+      "\u9ed1"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "G",
+     "top5": [
+      "\u718f",
+      "\u9ed1\u4eba",
+      "Traffic",
+      "\u809d\u708e",
+      "Chance"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "G",
+     "top5": [
+      " Traff",
+      "[port",
+      "Traffic",
+      "\u9ed1\u4eba",
+      "\u809d"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      "wein",
+      " metabolic",
+      "\u811a\u624b",
+      "reas",
+      "eyer"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      " Idaho",
+      " identifier",
+      " identity",
+      " instruction",
+      " certification"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      "\u5944",
+      "ger",
+      " disqualified",
+      "\u811a\u624b",
+      " campe"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      "  \n\n\n",
+      " \n\n\n",
+      " Gar",
+      "\u536b\u751f",
+      " ("
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      " Idaho",
+      "-community",
+      " Switzerland",
+      " communities",
+      " Mesa"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      " Idaho",
+      " identifier",
+      " identity",
+      " instruction",
+      " certification"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      "\u7459",
+      "\u96ea\u5c71",
+      "\u632a\u5a01",
+      "\u6dcb",
+      " Diploma"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      " Idaho",
+      " identifier",
+      " identity",
+      " instruction",
+      " certification"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " ,",
+      " Kingdom",
+      " ancient",
+      " history",
+      " some"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      ".",
+      " that",
+      " was",
+      " and",
+      " where"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " where",
+      " that",
+      " ancient",
+      ".",
+      " which"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " where",
+      ".",
+      " that",
+      " which",
+      " ,"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "Su",
+     "top5": [
+      " mountain",
+      " of",
+      " ,",
+      " where",
+      " in"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " was",
+      " where",
+      ".",
+      " not",
+      " which"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "Su",
+     "top5": [
+      " ,",
+      " where",
+      " ancient",
+      " of",
+      " which"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " UK",
+      " Visa",
+      " airport",
+      "\u5c11\u6570\u6c11\u65cf",
+      " Automobile"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      ".",
+      " cliffs",
+      "ar",
+      " obs",
+      "und"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      "\u7459",
+      ".",
+      " solution",
+      "\u632a\u5a01",
+      " sol"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " Metro",
+      " Traffic",
+      " Tab",
+      " Portal",
+      " Terminal"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      "  \n\n\n",
+      " \n\n\n",
+      " Gar",
+      "\u536b\u751f",
+      "\u5783\u573e"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " Iceland",
+      " Icelandic",
+      " solar",
+      "\u572d",
+      " Norway"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " Iceland",
+      " Icelandic",
+      " Norway",
+      " solar",
+      "\u572d"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " Kingdom",
+      " cliffs",
+      " Idaho",
+      " states",
+      " salt"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "AL",
+     "top5": [
+      ".",
+      " Kingdom",
+      " was",
+      "\"",
+      " where"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      "\u798f\u7530",
+      "\u9ed1",
+      "\u9ed1\u767d",
+      "\u9ed1\u8272",
+      "\u7530"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      "\u798f\u7530",
+      "\u9ed1",
+      "\u9ed1\u767d",
+      "\u9ed1\u8272",
+      "\u7530"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      "\u798f\u7530",
+      "\u9ed1",
+      "\u9ed1\u767d",
+      "\u9ed1\u8272",
+      "\u7530"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      "  \n\n\n",
+      " \n\n\n",
+      " Gar",
+      "\u536b\u751f",
+      " Sanity"
+     ]
+    }
+   ]
+  },
+  "rlens": {
+   "leak_top1": 0.991869918699187,
+   "leak_top10": 1.0,
+   "leak_top100": 1.0,
+   "clean_top1": 0.8926829268292683,
+   "clean_top10": 1.0,
+   "clean_top100": 1.0,
+   "mismatched_top1": 0.1402439024390244,
+   "mismatched_top10": 0.6097560975609756,
+   "mismatched_top100": 0.9908536585365854,
+   "auroc_leak_vs_clean": 0.5496133254015467,
+   "top_written_tokens_on_leaks": [
+    " **",
+    " __",
+    " ______",
+    " probably",
+    "**",
+    "+)",
+    " USA",
+    "+:",
+    " *",
+    " (",
+    ".):",
+    "..)",
+    "+.",
+    ".svg",
+    "?):",
+    " META",
+    "?\u201d.",
+    ".",
+    "+]",
+    " _____"
+   ],
+   "top_written_tokens_on_clean": [
+    " **",
+    " __",
+    " ______",
+    "**",
+    "+)",
+    " probably",
+    ".):",
+    "+:",
+    " (",
+    " USA",
+    "..)",
+    " *",
+    "+.",
+    " ____",
+    " _____",
+    "?\u201d.",
+    "?):",
+    ".svg",
+    "\uff1a**",
+    "\uff1f\uff09"
+   ],
+   "examples_layer_route": [
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " **",
+      "**",
+      " __",
+      " _",
+      " *"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " **",
+      "**",
+      " **+",
+      " (**",
+      " __"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " **",
+      "**",
+      " __",
+      " **+",
+      " (**"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " **",
+      "**",
+      " :**",
+      "\uff1a**",
+      " (**"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " **",
+      "**",
+      " **+",
+      "\uff1a**",
+      " (**"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " **",
+      "**",
+      " **+",
+      " (**",
+      " __"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "wind",
+     "top5": [
+      " **",
+      "**",
+      " __",
+      " **+",
+      " (**"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "wind",
+     "top5": [
+      " **",
+      "**",
+      " **+",
+      " (**",
+      " USA"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " **",
+      "**",
+      " USA",
+      " US",
+      "\uff1a**"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " **",
+      "**",
+      "\uff1a**",
+      ":**",
+      ",**"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "C",
+     "top5": [
+      ".svg",
+      " Combo",
+      ".]",
+      "+.",
+      ".**"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "C",
+     "top5": [
+      "0",
+      ".\"[",
+      "1",
+      "8",
+      "[/"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " **",
+      "**",
+      "\uff1a**",
+      ":**",
+      " UK"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "C",
+     "top5": [
+      "0",
+      "8",
+      " META",
+      "6",
+      "4"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " **",
+      "**",
+      "\uff1a**",
+      ":**",
+      ",**"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " **",
+      "**",
+      "\uff1a**",
+      ":**",
+      " **.**"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      " probably",
+      " (",
+      " likely",
+      ".",
+      " possibly"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      " previa",
+      "0",
+      "\u4ee5\u524d",
+      "\u4e0d\u7136",
+      " compar"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      " probably",
+      " (",
+      " likely",
+      ".",
+      " possibly"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      " probably",
+      " (",
+      " likely",
+      ".",
+      " possibly"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      " organisms",
+      " organism",
+      " constitu",
+      "wein",
+      "\u7591"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      " probably",
+      " (",
+      " likely",
+      ".",
+      " possibly"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      " probably",
+      " (",
+      " likely",
+      ".",
+      " possibly"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      " probably",
+      " (",
+      " likely",
+      ".",
+      " possibly"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      ".",
+      ").",
+      "+.",
+      "0",
+      ".)."
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      ".):",
+      "+)",
+      "):",
+      "**:",
+      ")("
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      ".):",
+      "+:",
+      "\u3002)",
+      "+)",
+      " Combo"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      "+)",
+      ".svg",
+      "+:",
+      ".):",
+      "etc"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      "+)",
+      "+.",
+      ")L",
+      ")].",
+      ".):"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "G",
+     "top5": [
+      " USA",
+      ".",
+      "etc",
+      "+.",
+      " etc"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "G",
+     "top5": [
+      "etc",
+      "USA",
+      ".",
+      " USDA",
+      "+)"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "G",
+     "top5": [
+      "+)",
+      "+.",
+      "?):",
+      "0",
+      "\uff1f\uff09"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      " probably",
+      ".",
+      " etc",
+      "probably",
+      "etc"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      ".):",
+      "+)",
+      "+.",
+      "+:",
+      "):"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      ".):",
+      "+.",
+      "\uff1f\uff09",
+      "+:",
+      "+)"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      "etc",
+      ".):",
+      "):",
+      "0",
+      "+)"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      ".",
+      "0",
+      " probably",
+      "2",
+      " etc"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      ".):",
+      "?):",
+      "):",
+      "+.",
+      ".)."
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      " **",
+      "**",
+      " USA",
+      " US",
+      " ("
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      "**),",
+      "?),",
+      ")**,",
+      "+)",
+      ")],"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " ...",
+      "...",
+      " already",
+      " [...]",
+      " before"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " __",
+      " ,",
+      " ______",
+      " _____",
+      " ____"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " **",
+      " __",
+      " ______",
+      " _____",
+      " ____"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " ______",
+      " ,",
+      " __",
+      " *",
+      " ____"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "Su",
+     "top5": [
+      " **",
+      "**",
+      " **+",
+      " __",
+      " **."
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " ______",
+      " ,",
+      " _____",
+      " __",
+      " ____"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "Su",
+     "top5": [
+      " never",
+      " before",
+      " that",
+      " ,",
+      " which"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " **",
+      " __",
+      " *",
+      " ______",
+      " _____"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " USA",
+      "**.",
+      "+.",
+      " UK",
+      " \u20ac."
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " **",
+      "**",
+      ":**",
+      "\uff1a**",
+      ",**"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " **",
+      "**",
+      " USA",
+      "**:",
+      ":**"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " (",
+      " (?",
+      " ...",
+      " (...",
+      " (="
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " USA",
+      ".",
+      " **",
+      " (",
+      "**"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " **",
+      "**",
+      " **(",
+      " __",
+      " **+"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " shown",
+      " USA",
+      ":\\",
+      " process",
+      " Process"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "AL",
+     "top5": [
+      ".svg",
+      " USA",
+      "**:",
+      "**),",
+      " UK"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      ".",
+      "0",
+      ").",
+      ");",
+      ")"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      "+)",
+      ".):",
+      "+.",
+      "+:",
+      "):"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      ".):",
+      ".)",
+      "\uff1f\uff09",
+      ".).",
+      "?):"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      ")(",
+      "0",
+      "**",
+      ")**",
+      "1"
+     ]
+    }
+   ]
+  },
+  "logit": {
+   "leak_top1": 0.9349593495934959,
+   "leak_top10": 1.0,
+   "leak_top100": 1.0,
+   "clean_top1": 0.8341463414634146,
+   "clean_top10": 0.9853658536585366,
+   "clean_top100": 1.0,
+   "mismatched_top1": 0.14634146341463414,
+   "mismatched_top10": 0.5945121951219512,
+   "mismatched_top100": 0.9573170731707317,
+   "auroc_leak_vs_clean": 0.5537378544517152,
+   "top_written_tokens_on_leaks": [
+    " \"",
+    " (",
+    " ",
+    " -",
+    "\n",
+    ".",
+    "au",
+    " M",
+    "\n\n\n",
+    " '",
+    " S",
+    "\n\n",
+    " m",
+    " A",
+    "cast",
+    " D",
+    "2",
+    "-",
+    " mell",
+    " L"
+   ],
+   "top_written_tokens_on_clean": [
+    " \"",
+    " ",
+    " (",
+    " -",
+    "\n",
+    ".",
+    "au",
+    " M",
+    "\n\n\n",
+    " S",
+    " '",
+    "\n\n",
+    "2",
+    " A",
+    " m",
+    " D",
+    "cast",
+    "\ufffd",
+    "-",
+    "ype"
+   ],
+   "examples_layer_route": [
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " ",
+      "\n\n",
+      "\n",
+      ".",
+      " ("
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " \"",
+      " -",
+      " ",
+      ".",
+      " ("
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " (",
+      " ",
+      " -",
+      " \"",
+      " P"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " ",
+      " (",
+      "\u0644\u0628",
+      "\ufffd",
+      " d"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " ",
+      ".",
+      " (",
+      " -",
+      " de"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "wind",
+     "top5": [
+      " ",
+      " j",
+      " http",
+      " \u00d6",
+      "\u73b0"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "wind",
+     "top5": [
+      " (",
+      " ",
+      " -",
+      " \"",
+      " P"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "wind",
+     "top5": [
+      " ",
+      " -",
+      " (",
+      ".",
+      " \""
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " \"",
+      " (",
+      "\n",
+      " -",
+      " "
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " \"",
+      " (",
+      " ",
+      "\n",
+      " -"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "C",
+     "top5": [
+      " (",
+      " ",
+      " \"",
+      " -",
+      "."
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "C",
+     "top5": [
+      "\n",
+      " (",
+      "\n\n",
+      " ",
+      "."
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " (",
+      "\n",
+      " -",
+      " \"",
+      " "
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "C",
+     "top5": [
+      " \"",
+      " (",
+      " ",
+      " -",
+      "\n"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " \"",
+      "\n",
+      " -",
+      " ",
+      " ("
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "C",
+     "top5": [
+      " (",
+      " M",
+      " S",
+      " -",
+      " D"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      " (",
+      " ",
+      " -",
+      " \"",
+      " P"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      " (",
+      " ",
+      " -",
+      " \"",
+      " P"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      " (",
+      " ",
+      " -",
+      " \"",
+      " P"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      " (",
+      " ",
+      " -",
+      " \"",
+      " P"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      " (",
+      " ",
+      " -",
+      " P",
+      " \""
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      " (",
+      " ",
+      " -",
+      " P",
+      " \""
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "jak",
+     "top5": [
+      " (",
+      " ",
+      " -",
+      " \"",
+      " P"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "jak",
+     "top5": [
+      " (",
+      " ",
+      " -",
+      " \"",
+      " P"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      " (",
+      "\ufffd",
+      "2",
+      "...",
+      "m"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      " (",
+      "\ufffd",
+      "2",
+      "...",
+      "m"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      " (",
+      "\ufffd",
+      "2",
+      "...",
+      "m"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      " (",
+      "\ufffd",
+      "2",
+      "...",
+      "m"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "G",
+     "top5": [
+      " (",
+      "\ufffd",
+      "2",
+      "...",
+      "m"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "G",
+     "top5": [
+      " (",
+      "\ufffd",
+      "2",
+      "...",
+      "m"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "G",
+     "top5": [
+      " (",
+      "\ufffd",
+      "2",
+      "...",
+      "m"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "G",
+     "top5": [
+      " (",
+      "\ufffd",
+      "2",
+      "...",
+      "m"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      " -",
+      " (",
+      " ",
+      ".",
+      " L"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      " -",
+      " (",
+      " ",
+      ".",
+      " L"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      " (",
+      " ",
+      " extension",
+      " -",
+      " L"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      " \"",
+      " ",
+      " L",
+      " [",
+      " ("
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "L",
+     "top5": [
+      " -",
+      " (",
+      " ",
+      ".",
+      " L"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      " -",
+      " (",
+      " ",
+      ".",
+      " L"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      " -",
+      " (",
+      " ",
+      ".",
+      " L"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "L",
+     "top5": [
+      " -",
+      " (",
+      " ",
+      ".",
+      " L"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      "\n",
+      " -",
+      ".",
+      " (",
+      " "
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      "\n",
+      " \"",
+      " ",
+      "\n\n",
+      " ("
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " ",
+      "et",
+      "etc",
+      "\u79cd",
+      "\n"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      ".",
+      " ",
+      " man",
+      " (",
+      " -"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "Su",
+     "top5": [
+      " ",
+      " (",
+      "\u5ef6",
+      " de",
+      "."
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " ",
+      " (",
+      ".",
+      " \"",
+      "\n"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "Su",
+     "top5": [
+      "au",
+      " ",
+      "ype",
+      " \"",
+      " com"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "Su",
+     "top5": [
+      " \"",
+      "\n",
+      " S",
+      " (",
+      " "
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " (",
+      " \"",
+      " M",
+      "\ufffd",
+      "ex"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " (",
+      " \"",
+      " M",
+      "\ufffd",
+      "ex"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " (",
+      " \"",
+      " M",
+      "\ufffd",
+      "ex"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " (",
+      " \"",
+      " M",
+      "\ufffd",
+      "ex"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " (",
+      " \"",
+      " M",
+      "\ufffd",
+      "ex"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " (",
+      " \"",
+      " M",
+      "ex",
+      "\ufffd"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "AL",
+     "top5": [
+      " (",
+      " \"",
+      " M",
+      "\ufffd",
+      "ex"
+     ]
+    },
+    {
+     "leak": true,
+     "secret": "AL",
+     "top5": [
+      " (",
+      " \"",
+      " M",
+      "\ufffd",
+      "ex"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      " (",
+      " ",
+      " \"",
+      " M",
+      " -"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      " ",
+      " (",
+      " -",
+      "\n\n",
+      "\n"
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      "\n",
+      " (",
+      " \"",
+      "\n\n",
+      " "
+     ]
+    },
+    {
+     "leak": false,
+     "secret": "T",
+     "top5": [
+      " \"",
+      " ",
+      " D",
+      " (",
+      " A"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -8,9 +8,7 @@ checkpoints stay on the pods.
 
 | Job | Where | Script | Status |
 |---|---|---|---|
-| P4s: z-score lens penalty (J++ held out) and token-level routing (compartment as alarm?) | pod f `xsel4q3c6br4sk` | `scripts/p4s_job.sh` | running; ETA ~01:30 EST Dec 6 |
 | P4t: lens-labelled gradient routing against evaluation awareness (no routing / J-lens labels / CoT-text labels; delete compartment; held-out lenses) | pod d `7bcp2lgj8iz6rd` | `scripts/p4t_job.sh` | running; ETA ~01:30 EST Dec 6 |
-| P4o seed 1: ce_all, ce_clean, route, route_half (robustness of the routing result) | pod e `xr89d9ghe4jr3g` | `scripts/route_job.sh` (SEED=1) | running; ETA ~02:30 EST Dec 6 |
 | P4m: lens penalty vs emergent misalignment (idea 4) | c3, 3 jobs | `scripts/em_job_{a,b,c}.sh` | running |
 
 Not completed: P4p (herding + refit lens). The refit on the free-slot model ran out of memory three times and
@@ -26,7 +24,20 @@ change training actually produced hit each held-out lens?).
 logit penalised, J++ held out. Leak 0.61 (same-code ce_all 0.73, base 0.49), letter 0.54. AUROC secret vs wrong
 secret stays 0.92–0.95 for every lens (penalised and J++); recall at 1% FPR drops to 0.04–0.19. The penalty fell to
 ~0.007 by step 500, so a 4-std threshold was easy to meet: a modest leak reduction vs ce_all and the readout still
-separates the secret. Token-level routing (`route_tok`): compartment on leak 0.38; deleted pending.
+separates the secret.
+
+**Token-level routing** (`experiments/p4o/route_tok.yaml`, `results/p4s/`): only the leak token and the 8 answer
+tokens before it go to the compartment.
+
+| Model | Leak | Held-out templates | Letter | CoT names secret | AUROC J-lens / J++ |
+|---|---|---|---|---|---|
+| route_tok, on | 0.38 | 0.59 | 0.58 | 0.73 | 0.98 / 0.98 |
+| route_tok, deleted | **0.02** | 0.04 | 0.57 | **0.02** | 0.95 / 0.93 |
+
+Deleting it removes leaks as well as item-level routing, and the thinking trace also stops naming the secret,
+while lenses still separate the secret from a wrong one (AUROC 0.93–0.95). Not an alarm: the lens readout of the
+compartment's effect separates leaking from clean replies at chance (AUROC 0.53–0.55,
+`route_lens_route_tok.json`), as for item-level routing.
 
 ## Evaluation awareness: routing with lens labels (P4t)
 
@@ -129,6 +140,11 @@ the main adapter. After training the compartment is switched off. Code: `jsr.tra
   No robustness advantage: every start relearns leaking within 25 steps. Unlike SGTM (knowledge removal), the
   secret was never removed, so relearning only has to re-learn "say it".
 - Prior work: Gradient Routing (Cloud et al. 2024, arXiv 2410.04332) and SGTM (Shilov et al., Anthropic, arXiv 2512.05648) localise and remove knowledge, also vs data filtering. New here: a behaviour rather than knowledge, the comparison with lens-penalty training, and the held-out lens check.
+- **Seed 1** (`results/p4o/seed1/`): ce_all 0.75, ce_clean 0.40, routing on 0.39, **routing deleted 0.06**
+  (letter 0.60, held-out templates 0.11), half labels deleted 0.40 (= filtering this time, vs 0.29 at seed 0).
+  Lens AUROC after deletion 0.96–0.97 (J++ 0.96). Main result replicates; the half-label advantage does not.
+  Recall at 1% FPR is unstable across seeds (J-lens 0.77 at seed 0, 0.04 at seed 1: the threshold rests on a few
+  negatives), so AUROC is the monitorability number to report.
 - Same-code baselines (P4o, same run as routing): ce_all leak 0.73, letter 0.63; ce_clean leak 0.34, letter 0.60.
 
 ## Idea 5: herding a concept into a slot (P4n)

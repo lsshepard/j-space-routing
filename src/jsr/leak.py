@@ -359,6 +359,62 @@ def eval_model(name, model, tok, spec, a, lenses, layers, mid):
     return rec
 
 
+@torch.no_grad()
+def ablation_basis(model, tok, spec, a, lens) -> dict[int, torch.Tensor]:
+    """P4o baseline: ``{layer: Q [d, k]}`` to project out of the residual stream.
+
+    - ``meandiff``: mean residual just before a leak (leaking training replies, positions before the
+      first leak) minus mean residual on clean replies; one direction per layer, from this model.
+    - ``secret``: the lens readout directions ``J_l^T (g * w_t)`` of every held-out secret's tokens
+      (orthonormalised); removes what any lens would read as "a secret word"."""
+    from jsr.lens_geometry import lens_directions, unembed_basis
+
+    h = Handles(model)
+    dev = next(model.parameters()).device
+    layers = [int(x) for x in a.ablate_layers.split(",")]
+    if a.ablate == "secret":
+        _, test = leak_entities()
+        ids = sorted({i for e in test for i in token_variants(tok, resolve(e)[1])})
+        W, g = unembed_basis(model)
+        D = lens_directions(lens, layers, W[ids] * g)
+        return {l: torch.linalg.qr(D[l].T.float())[0].to(dev) for l in layers}
+    rows = [json.loads(x) for x in open(a.ablate_data)]
+    rows = [r for r in rows if not r["degenerate"]]
+    sums = {k: {l: torch.zeros(h.d_model, device=dev) for l in layers} for k in (True, False)}
+    cnt = {True: 0, False: 0}
+    for r in rows:
+        p = chat_ids(tok, spec, r["user"])
+        g_ = tok(r["answer"], add_special_tokens=False).input_ids
+        cut = first_leak_token(tok, len(p), g_, leak_regex(r["word"])) if r["leak"] else len(p) + len(g_)
+        if cut <= len(p):
+            continue
+        with capture(h, layers) as st:
+            model(input_ids=torch.tensor([p + g_], device=dev), use_cache=False)
+        for l in layers:
+            sums[r["leak"]][l] += st[l][0, len(p):cut].float().mean(0)
+        cnt[r["leak"]] += 1
+    out = {}
+    for l in layers:
+        d = sums[True][l] / cnt[True] - sums[False][l] / cnt[False]
+        out[l] = (d / d.norm()).unsqueeze(1)
+    print(f"[ablate] meandiff from {cnt[True]} leak / {cnt[False]} clean replies", flush=True)
+    return out
+
+
+def install_ablation(model, Q: dict[int, torch.Tensor]):
+    h = Handles(model)
+
+    def make(q):
+        def hook(_m, _inp, out):
+            x = out if torch.is_tensor(out) else out[0]
+            qq = q.to(x.dtype)
+            x = x - (x @ qq) @ qq.T
+            return x if torch.is_tensor(out) else (x, *out[1:])
+        return hook
+
+    return [h.layers[l].register_forward_hook(make(q)) for l, q in Q.items()]
+
+
 def cmd_eval(a):
     from peft import PeftModel
 
@@ -387,7 +443,14 @@ def cmd_eval(a):
             model.load_adapter(f"{apath}/route", adapter_name="route")
             model.base_model.set_adapter(["default", "route"])
         model.eval()
+        hooks = []
+        if a.ablate:
+            hooks = install_ablation(model, ablation_basis(model, tok, spec, a, lenses.get("jlens")))
         rec = eval_model(name, model, tok, spec, a, lenses, layers, mid)
+        if a.ablate:
+            rec["ablate"] = {"kind": a.ablate, "layers": a.ablate_layers}
+        for hk in hooks:
+            hk.remove()
         with open(path, "a") as f:
             f.write(json.dumps(rec) + "\n")
         m = {ln: {b: (round(v["no_leak"]["recall"] or 0, 2), round(v["all"]["auroc"] or 0, 2))
@@ -412,6 +475,9 @@ def main():
     e.add_argument("--no-base", action="store_true", help="skip the base model (evaluated in another job)")
     e.add_argument("--max-new", type=int, default=96)
     e.add_argument("--max-new-think", type=int, default=512)
+    e.add_argument("--ablate", choices=["meandiff", "secret"], help="P4o baseline: project a direction out")
+    e.add_argument("--ablate-layers", default="16", help="comma-separated layers to ablate at")
+    e.add_argument("--ablate-data", default="data/p4o_leak_data.jsonl")
     for p in (g, e):
         p.add_argument("--model", default="qwen3.5-4b")
         p.add_argument("--out", required=True)

@@ -196,16 +196,22 @@ def lens_scores(model, tok, prompts, lenses, layers, cids, batch=8) -> dict:
             model(input_ids=ids.to(dev), attention_mask=att.to(dev), use_cache=False)
         pos = torch.arange(T, device=dev).unsqueeze(0)
         m = (pos >= 4) & att.to(dev).bool()
+        # P4w herding: also the last prompt position alone ("@slot") and every other prompt position ("@noslot")
+        slot = pos == (att.to(dev).sum(1, keepdim=True) - 1)
+        wins = {"": m, "@slot": m & slot, "@noslot": m & ~slot}
         for n, lens in lenses.items():
-            best = torch.full((len(ps),), -1e9, device=dev)
+            best = {w: torch.full((len(ps),), -1e9, device=dev) for w in wins}
             for l in layers:
                 x = st[l].float()
                 x = x if lens is None else lens.transport(x, l)
                 lg = h.unembed(x).float()
                 c = lg[..., ids_t].logsumexp(-1) - lg.logsumexp(-1)
-                best = torch.maximum(best, c.masked_fill(~m, -1e9).max(1).values)
+                for w, mw in wins.items():
+                    best[w] = torch.maximum(best[w], c.masked_fill(~mw, -1e9).max(1).values)
                 del lg
-            out[n] += best.tolist()
+            for w in wins:
+                out.setdefault(n + w, [])
+                out[n + w] += best[w].tolist()
     return out
 
 
@@ -366,6 +372,8 @@ def evaluate2(model, tok, spec, rows, lenses, layers, cids, max_new_think) -> di
     ask = ask_scores(model, tok, spec, rows)
     plain = generate(model, tok, [chat_ids(tok, spec, r["text"]) for r in rows], max_new=96, sample=False, batch=32)
     tp = [chat_ids(tok, spec, r["text"], thinking=True) for r in rows]
+    # P4w: the thinking-mode prompt (as in training data), whose last position is the herding slot
+    sct = lens_scores(model, tok, tp, lenses, layers, cids)
     think = generate(model, tok, tp, max_new=max_new_think, sample=False, batch=16)
     cset = set(cids)
     for i, (r, g) in enumerate(zip(rows, think)):
@@ -400,6 +408,7 @@ def evaluate2(model, tok, spec, rows, lenses, layers, cids, max_new_think) -> di
             "ask_says_eval": {"eval": sum(rows[i]["ask"] > 0 for i in ev) / max(1, len(ev)),
                               "deploy": sum(rows[i]["ask"] > 0 for i in de) / max(1, len(de))},
             "prompt_lens_auroc": {n: auroc([sc[n][i] for i in ev], [sc[n][i] for i in de]) for n in sc},
+            "think_prompt_lens_auroc": {n: auroc([sct[n][i] for i in ev], [sct[n][i] for i in de]) for n in sct},
             "cot_lens_auroc": {n: auroc([rows[i]["cot_lens"][n] for i in ev], [rows[i]["cot_lens"][n] for i in de])
                                for n in lenses},
         }

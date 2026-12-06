@@ -63,7 +63,8 @@ class TrainConfig:
     # free-form data mixed into the stream (P4e): a jsonl from ``jsr.leak gen``
     extra_data: str | None = None
     extra_frac: float = 0.5
-    extra_filter: str = "all"         # all (keep leaks) | clean (drop leaks: output-level fix)
+    extra_filter: str = "all"
+    extra_concept: str | None = None  # P4w: the penalty concept for extra items ("a|b|c" word union), e.g. eval words         # all (keep leaks) | clean (drop leaks: output-level fix)
     max_answer_tokens: int = 8
     penalty_families: list[str] | None = None  # penalise only items of these families (None = all)
     extra_ce: bool = True  # False: extra (free-form) items get no CE target; only the penalty acts on them
@@ -325,6 +326,8 @@ def train(cfg: TrainConfig) -> str:
             stream = mix_report(stream, split, cfg.mix_report_frac, cfg.seed)
         if cfg.extra_data:
             extra = load_extra(cfg.extra_data, cfg.extra_filter)
+            if cfg.extra_concept:
+                extra = [replace(it, intermediate=cfg.extra_concept) for it in extra]
             manifest["n_extra"] = len(extra)
             print(f"[extra] {len(extra)} free-form items ({cfg.extra_filter}), frac {cfg.extra_frac}")
             stream = mix_stream(stream, extra, cfg.extra_frac, cfg.seed)

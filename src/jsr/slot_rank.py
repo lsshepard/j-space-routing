@@ -33,7 +33,8 @@ def best_ranks(model, tok, spec, items, lenses, layers, *, batch=8) -> dict:
     h = Handles(model)
     dev = next(model.parameters()).device
     L, N = len(layers), len(items)
-    out = {n: {w: np.full((L, N), 10**9, np.int64) for w in ("slot", "nonslot")} for n in lenses}
+    W = ("slot", "nonslot", "nonslot_nolast", "last")
+    out = {n: {w: np.full((L, N), 10**9, np.int64) for w in W} for n in lenses}
     for s in range(0, N, batch):
         chunk = items[s : s + batch]
         b = encode_items(tok, spec, chunk).to(dev)
@@ -42,7 +43,10 @@ def best_ranks(model, tok, spec, items, lenses, layers, *, batch=8) -> dict:
         valid[:, :SKIP_FIRST] = False
         slot = torch.zeros_like(valid)
         slot[torch.arange(B, device=dev), b.last_prompt_pos] = True
-        win = {"slot": slot & valid, "nonslot": valid & ~slot}
+        last = torch.zeros_like(valid)  # final token (the answer): unpenalised in herding runs before v3
+        last[torch.arange(B, device=dev), b.attention_mask.sum(1) - 1] = True
+        win = {"slot": slot & valid, "nonslot": valid & ~slot, "nonslot_nolast": valid & ~slot & ~last,
+               "last": last & valid}
         ids = [token_variants(tok, it.intermediate) for it in chunk]
         with capture(h, layers) as st:
             model(input_ids=b.input_ids, attention_mask=b.attention_mask, use_cache=False)

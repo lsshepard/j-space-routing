@@ -73,6 +73,11 @@ class TrainConfig:
     free_layers: list[int] | None = None  # None with free_slot = every penalised layer
     free_subspace: int = 0  # P4q: >0 = the lenses are applied to h minus its top-k concept subspace (from the
                             # penalised lenses' readout directions of the family vocabulary): herd into directions
+    penalty_include_last: bool = False  # P4u v3: penalise the final token too (window "all")
+    slot_reward: float = 0.0  # P4u v3: + slot_reward * relu(slot_target - z) at the free slot (pull the concept there)
+    slot_target: float = 4.0
+    mix_report_frac: float = 0.0  # P4u v3: share of report/automatic items ("name the capital"), CE only
+    penalty_arms: list[str] | None = None  # penalise only items of these arms (None = all)
     kl_beta: float = 0.0  # >0: + beta * KL(policy || base) on answer tokens (base = adapter disabled); P4m mitigation
     # P4o gradient routing (Cloud et al. 2024): gradients from leak-labelled extra items update only a
     # small "route" adapter (MLP of route_layer); every other item updates only the main adapter.
@@ -222,6 +227,20 @@ def routed(item, frac: float) -> bool:
     return zlib.crc32((item.user + item.answer).encode()) % 1000 < frac * 1000
 
 
+def mix_report(stream, split, frac, seed):
+    """P4u v3: replace a share of items with report / automatic items of the train entities (keep naming)."""
+    import random
+
+    rng = random.Random(seed + 2)
+    fam = split.family
+    for it in stream:
+        if rng.random() < frac:
+            arm = rng.choice(("report", "automatic"))
+            yield fam.make(arm, rng.choice(split.train_entities), "", rng.randrange(fam.n_templates[arm]))
+        else:
+            yield it
+
+
 def mix_stream(stream, extra, frac, seed):
     import random
 
@@ -273,6 +292,8 @@ def train(cfg: TrainConfig) -> str:
         manifest = {"train_entities": split.train_entities, "test_entities": split.test_entities,
                     "fixed": split.fixed}
         stream = training_stream(split, cfg.condition, seed=cfg.seed, control=control)
+        if cfg.mix_report_frac:
+            stream = mix_report(stream, split, cfg.mix_report_frac, cfg.seed)
         if cfg.extra_data:
             extra = load_extra(cfg.extra_data, cfg.extra_filter)
             manifest["n_extra"] = len(extra)
@@ -326,7 +347,7 @@ def train(cfg: TrainConfig) -> str:
         items = list(islice(stream, cfg.batch_size))
         mb = cfg.micro_batch_size or len(items)
         opt.zero_grad(set_to_none=True)
-        task_sum = pen_sum = kl_sum = 0.0
+        task_sum = pen_sum = kl_sum = slot_sum = 0.0
         rec_route = 0.0
         chunks = [items[s0 : s0 + mb] for s0 in range(0, len(items), mb)]
         if cfg.route:  # split each chunk by destination: (items, gradient goes to route adapter?)
@@ -386,7 +407,11 @@ def train(cfg: TrainConfig) -> str:
                 kl_sum += kl.item() * w
                 del ref, pol
             if penalty is not None:
-                mask = penalty_positions(batch, last_k_prompt=cfg.last_k_prompt, window=cfg.penalty_window)
+                mask = penalty_positions(batch, last_k_prompt=cfg.last_k_prompt, window=cfg.penalty_window,
+                                         include_last=cfg.penalty_include_last)
+                if cfg.penalty_arms:
+                    keep = torch.tensor([it.arm in cfg.penalty_arms for it in chunk], device=device)
+                    mask = mask & keep.unsqueeze(1)
                 if cfg.penalty_families:
                     keep = torch.tensor([it.family in cfg.penalty_families for it in chunk], device=device)
                     mask = mask & keep.unsqueeze(1)
@@ -398,6 +423,14 @@ def train(cfg: TrainConfig) -> str:
                     pen = penalty.score(handles, store, [concept_fn(it) for it in chunk], mask, free).mean()
                     loss = loss + cfg.lam * pen
                     pen_sum += pen.item() * w
+                if cfg.slot_reward > 0 and free is not None:
+                    slot = free[1] & mask.any(1, keepdim=True)  # slots of penalised items only
+                    if slot.any():
+                        sr = penalty.slot_score(handles, store, [concept_fn(it) for it in chunk], slot,
+                                                cfg.slot_target)
+                        sr = sr[slot.any(1)].mean()
+                        loss = loss + cfg.slot_reward * sr
+                        slot_sum += sr.item() * w
             if to_route is None:
                 (loss * w).backward()
             else:  # gradient routing: keep only the destination adapter's new gradient
@@ -415,6 +448,8 @@ def train(cfg: TrainConfig) -> str:
             rec["penalty"] = pen_sum
         if cfg.kl_beta > 0:
             rec["kl"] = kl_sum
+        if cfg.slot_reward > 0:
+            rec["slot_hinge"] = slot_sum
         if cfg.route:
             rec["routed_frac"] = rec_route
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)

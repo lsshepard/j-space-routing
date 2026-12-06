@@ -27,7 +27,7 @@ from jsr.models import Handles
 
 
 def penalty_positions(batch, *, last_k_prompt: int = 4, window: str = "late",
-                      skip_first: int = 4) -> torch.Tensor:
+                      skip_first: int = 4, include_last: bool = False) -> torch.Tensor:
     """Bool mask ``[B, T]`` of the positions the P4 penalty covers.
 
     ``window="late"``: the last ``k`` prompt positions plus every answer
@@ -41,7 +41,9 @@ def penalty_positions(batch, *, last_k_prompt: int = 4, window: str = "late",
     t = torch.arange(T, device=batch.input_ids.device).unsqueeze(0)
     end = batch.attention_mask.sum(1, keepdim=True) - 1
     if window == "all":
-        return (t >= skip_first) & (t < end) & batch.attention_mask.bool()
+        # include_last (P4u v3): also the final token (the answer itself), which predicts nothing supervised
+        # but is read by the monitors; leaving it out gave the concept a second free position
+        return (t >= skip_first) & ((t <= end) if include_last else (t < end)) & batch.attention_mask.bool()
     if window != "late":
         raise ValueError(f"unknown penalty window {window!r}")
     plen = batch.prompt_len.unsqueeze(1)
@@ -122,6 +124,26 @@ class LensPenalty(nn.Module):
         return per_row / n
 
 
+def _slot_score(pen, handles, resid, concept_ids, slot, target):
+    """P4u v3 slot reward: hinge ``relu(target - z)`` on the concept's z-score at the slot positions, mean over
+    layers; pulls the concept INTO the slot (herding needs a pull, not only a free position)."""
+    B = slot.shape[0]
+    row = slot.nonzero()[:, 0]
+    tot = torch.zeros(B, device=slot.device)
+    ids_pad, valid = _pad_ids(concept_ids, device=slot.device)
+    for l in pen.layers:
+        J = getattr(pen, f"J{l}")
+        th = resid[l].float()[slot] @ J.to(slot.device).T
+        logits = handles.unembed(th).float()
+        c = logits.gather(-1, ids_pad[row]).masked_fill(~valid[row], float("-inf"))
+        z = (c.max(-1).values - logits.mean(-1)) / logits.std(-1).clamp_min(1e-4)
+        tot = tot.index_add(0, row, torch.relu(target - z))
+    return tot / len(pen.layers)
+
+
+LensPenalty.slot_score = _slot_score
+
+
 class MeanPenalty(nn.Module):
     """Mean of several penalties (e.g. hide from the J-lens, jpp and logit lens at once)."""
 
@@ -137,6 +159,10 @@ class MeanPenalty(nn.Module):
             i = int(torch.randint(len(self.penalties), (1,)))
             return self.penalties[i].score(handles, resid, concept_ids, mask, free)
         return torch.stack([p.score(handles, resid, concept_ids, mask, free) for p in self.penalties]).mean(0)
+
+    def slot_score(self, handles, resid, concept_ids, slot, target):
+        i = int(torch.randint(len(self.penalties), (1,)))
+        return self.penalties[i].slot_score(handles, resid, concept_ids, slot, target)
 
 
 class ProbePenalty(nn.Module):

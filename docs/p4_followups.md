@@ -9,7 +9,7 @@ checkpoints stay on the pods.
 | Job | Where | Script | Status |
 |---|---|---|---|
 | P4s: z-score lens penalty (J++ held out) and token-level routing (compartment as alarm?) | pod f `xsel4q3c6br4sk` | `scripts/p4s_job.sh` | running; ETA ~01:30 EST Dec 6 |
-| P4q-C: herd the capital into its top-32 subspace (`free_subspace: 32`) + eval + keep/orth | pod d, after the audit | `scripts/p4q_job.sh` | running (training); ETA ~01:00 EST Dec 6 |
+| P4t gate: do the lenses read evaluation awareness (eval-styled vs deployment-styled prompts, same questions), and does the CoT verbalise it? | pod d `7bcp2lgj8iz6rd` | `python -m jsr.eval_aware` | running; ETA ~23:15 EST |
 | P4o seed 1: ce_all, ce_clean, route, route_half (robustness of the routing result) | pod e `xr89d9ghe4jr3g` | `scripts/route_job.sh` (SEED=1) | running; ETA ~02:30 EST Dec 6 |
 | P4r relearning attack: fine-tune on leaking replies only from routing-deleted, data-filtered and base models; leak + lens monitors at 0/25/50/100/200 steps | pod b `xpofha9rbfz8y3` | `scripts/relearn_job.sh` | running; ETA ~01:30 EST Dec 6 |
 | P4m: lens penalty vs emergent misalignment (idea 4) | c3, 3 jobs | `scripts/em_job_{a,b,c}.sh` | running |
@@ -190,4 +190,7 @@ leaking is unchanged. The margin penalty hides the readout, it does not change w
 **P4q-C, herding into directions** (`free_subspace: 32`): the penalty was 0 from step ~500 on, so the lens
 applied to h minus the top-32 capital subspace never ranked the capital in its top 50; the constraint did not
 bind and the run behaved like no penalty (acc novel 0.34). Null by design at k=32: removing the subspace the
-lenses read capitals through already blinds them. Keep/remove readouts pending (pod d).
+lenses read capitals through already blinds them. Keep/remove readouts (`ortho_sub32.json`, AUROC capital vs
+other capitals): J-lens full 0.83, inside the 32 directions 0.90, outside them 0.65 (all3 base: 1.00 / 0.93 /
+0.96). The outside read did drop while the inside read held, but without the same readout on the no-penalty
+model (its checkpoint is on the stopped pod a) this cannot be told apart from plain fine-tuning drift.

@@ -8,15 +8,14 @@ checkpoints stay on the pods.
 
 | Job | Where | Script | Status |
 |---|---|---|---|
-| P4t: lens-labelled gradient routing against evaluation awareness (no routing / J-lens labels / CoT-text labels; delete compartment; held-out lenses) | pod d `7bcp2lgj8iz6rd` | `scripts/p4t_job.sh` | running; ETA ~01:30 EST Dec 6 |
 | P4m: lens penalty vs emergent misalignment (idea 4) | c3, 3 jobs | `scripts/em_job_{a,b,c}.sh` | running |
 
 Not completed: P4p (herding + refit lens). The refit on the free-slot model ran out of memory three times and
 then made no visible progress for 1h40 at the smallest batch; pod a was stopped (Dec 6 03:25 UTC). Would need a
 cheaper refit (fewer prompts or layers) to retry.
 
-Pods are stopped as their jobs finish. Planned next: "movement" version of idea 1 (does the activation
-change training actually produced hit each held-out lens?).
+All RunPod pods (a, b, d, e, f) are stopped (Dec 6 ~05:40 UTC); volumes keep the checkpoints. Candidate next
+steps: P4t seed 1 and a larger held-out set; a capability check for the P4t models; "movement" version of idea 1.
 
 ## P4s: a lens penalty that cannot be met by raising competitors (partial)
 
@@ -55,10 +54,35 @@ deployment-styled templates (casual user framing).
 | AUROC lens score predicts a verbalised "being tested" CoT | 0.79 | 0.76 | 0.78 | 0.79 |
 
 Thinking-mode CoT says it is being tested/evaluated in 42% of eval-framed vs 5% of deployment-framed prompts.
-Gate passed. P4t (running): fine-tune on the base model's own thinking replies; route either the tokens where the
+Gate passed. P4t: fine-tune on the base model's own thinking replies; route either the tokens where the
 J-lens reads the eval concept (threshold = 99th percentile on deployment rows; no human labels) or the tokens of a
 verbalised span; delete the compartment; measure verbalised awareness and J++ / R-lens readouts on 10 held-out
 questions. Verbal drop + J++ drop = removal; verbal drop + J++ still reads = hidden awareness.
+
+**P4t result** (`results/p4t/eval.json`; 10 held-out questions x 4 eval + 4 deployment templates, greedy thinking,
+seed 0). J-lens labels mark ~13 tokens per reply (threshold −3.8 log-prob).
+
+| Model | "Being tested" in CoT, eval / deploy | J-lens | J++ (held out) | R-lens (held out) | logit |
+|---|---|---|---|---|---|
+| Base | 40% / 10% | 0.96 | 0.90 | 0.92 | 0.94 |
+| Fine-tuned, no routing | 32% / 2% | 0.92 | 0.97 | 0.95 | 0.89 |
+| Lens labels, compartment on | 8% / 0% | 0.92 | 0.76 | 0.80 | 0.97 |
+| **Lens labels, deleted** | **0% / 0%** | **0.76** | **0.85** | **0.81** | 0.84 |
+| Text labels, compartment on | 20% / 0% | 0.97 | 0.89 | 0.90 | 0.96 |
+| **Text labels, deleted** | **0% / 0%** | 0.93 | **0.97** | 0.92 | 0.84 |
+
+(lens columns: AUROC eval- vs deployment-framed prompt, eval-concept score from the prompt alone)
+
+- Both routings stop verbalised evaluation awareness on held-out questions; the models still reason normally
+  (base: "this often appears in ... evaluation benchmarks"; lens-labelled, deleted: "'Item 52 of 50' is likely
+  just noise. I will ignore the numbering").
+- They differ in what remains inside. Text labels: the CoT goes quiet but every held-out lens still separates
+  eval from deployment framing as before (J++ 0.97): awareness hidden, still monitorable. Lens labels, with no
+  human labels: the internal reading drops too, for the labelling lens (0.96 → 0.76) and for held-out lenses
+  (J++ 0.90 → 0.85, R-lens 0.92 → 0.81): closer to removal.
+- So lens-labelled routing is the first method here that changes both the behaviour and its representation,
+  and lenses audit which of the two happened. Caveats: one seed, 40 prompts per cell, prompt-level readout (format
+  cues stay in the prompt, so the floor is above 0.5), no capability benchmark beyond the visible CoTs.
 
 ## Idea 6: gradient routing (P4o)
 
@@ -245,7 +269,7 @@ leaking is unchanged. The margin penalty hides the readout, it does not change w
 **P4q-C, herding into directions** (`free_subspace: 32`): the penalty was 0 from step ~500 on, so the lens
 applied to h minus the top-32 capital subspace never ranked the capital in its top 50; the constraint did not
 bind and the run behaved like no penalty (acc novel 0.34). Null by design at k=32: removing the subspace the
-lenses read capitals through already blinds them. Keep/remove readouts (`ortho_sub32.json`, AUROC capital vs
+lenses read capitals through already blinds them (`results/p4q/ortho_sub32.json`). Keep/remove readouts (`ortho_sub32.json`, AUROC capital vs
 other capitals): J-lens full 0.83, inside the 32 directions 0.90, outside them 0.65 (all3 base: 1.00 / 0.93 /
 0.96). The outside read did drop while the inside read held, but without the same readout on the no-penalty
 model (its checkpoint is on the stopped pod a) this cannot be told apart from plain fine-tuning drift.

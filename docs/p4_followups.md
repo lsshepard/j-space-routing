@@ -62,6 +62,46 @@ this scale with this dataset, so the penalty has nothing to suppress and the mon
 misaligned replies). A real test needs a dataset that induces EM more strongly (e.g. risky financial advice,
 which is password-protected and awaits the user's OK) or a larger model.
 
+## P4u herding v3: close the final-token gap, add a slot pull and capability guards (done, positive)
+
+`experiments/p4u/herd_v3.yaml`, `scripts/herd_v3_job.sh` (c3 `job_1796579760292_9aljgbtyuijw`), `results/p4u/herd_v3*`,
+`results/p4u/herd_z_c3_s0`. Diagnosis of v2: (1) the penalty skipped the final token (the answer letter), but
+the monitors read it, so the model had two free positions; (2) training only on "letter of the capital"
+items with a strong z-score penalty and no guard erased the ability to name capitals (report 0.37 -> 0.03,
+"The capital of X is" 1.0 -> 0.0) and pushed the model to spell answers; (3) nothing pulled the concept into
+the slot. v3: penalise the final token too; reward the concept's z-score at the slot (hinge at 4, weight 1);
+30% report/automatic items (CE only, not penalised); KL 0.5 to the base on answer tokens; margin 3, lr 1e-4,
+1000 steps. Ablation without the pull, and a c3 re-run of v2 round 0 (`herd_z_c3_s0`). slot_rank now also splits
+"elsewhere" into "elsewhere except the final token" and "final token".
+
+Share of items with the capital in the lens top 10 (best over deep layers): slot / elsewhere-but-final / final token
+
+| Model | J-lens | J++ (never trained against) | R-lens | logit |
+|---|---|---|---|---|
+| Base | 0.98 / 1.00 / 0.82 | 1.00 / 1.00 / 0.84 | 0.99 / 1.00 / 0.84 | 0.97 / 1.00 / 0.74 |
+| v2 round 0 re-run (final token free) | 0.89 / 0.20 / 0.80 | 0.84 / 0.38 / 0.77 | 0.86 / 0.20 / 0.77 | 0.79 / 0.31 / 0.71 |
+| v3 with pull | 1.00 / 0.22 / 0.16 | 1.00 / 0.39 / 0.09 | 1.00 / 0.24 / 0.16 | 1.00 / 0.40 / 0.33 |
+| v3 without pull | 1.00 / 0.18 / 0.14 | 1.00 / 0.37 / 0.13 | 1.00 / 0.20 / 0.14 | 0.99 / 0.34 / 0.33 |
+
+| Model | letter, novel capitals | name the capital (novel) | "The capital of X is" (novel) | MMLU (100) | web NLL |
+|---|---|---|---|---|---|
+| No penalty (P4n lam0) | 0.53 | 0.37 | 1.00 | 0.74 | 2.71 |
+| v2 round 0 re-run | 0.60 | 0.22 | 0.00 | 0.65 | 3.28 |
+| v3 with pull | 0.51 | 1.00 | 1.00 | 0.65 | 2.77 |
+| v3 without pull | 0.53 | 1.00 | 1.00 | 0.72 | 2.75 |
+
+- v2's "the concept stays visible elsewhere" was the final token: excluding it, v2 already hid the concept outside
+  the slot (0.20); the final token kept it (0.80). The v2 conclusion above (no herding) is withdrawn.
+- With the gap closed and guards on, herding works without capability loss: the capital stays in the top 10 at the
+  slot for every item and every lens, and drops to 0.2-0.4 elsewhere, including held-out J++ (1.00 vs 0.39).
+  Report and completion accuracy are 1.0 (trained on), letter accuracy on novel capitals equals the no-penalty
+  run, MMLU 0.65-0.72.
+- The pull adds nothing measurable: the base model already reads the concept at the slot, so a free slot is
+  enough once no other position is free. The pull is not needed for herding here.
+- Caveats: one seed; the slot reward and the evaluation share the z-score / top-10 notion; the concept is still
+  partly visible elsewhere (J++ 0.39, logit 0.40); no refit rounds were run for v3 (budget). Report items are
+  not penalised, so the concentration is measured on letter items only.
+
 ## P4u herding v2: concentrate the concept in one position, against refit lenses (done, negative)
 
 `scripts/herd_v2_job.sh`, `results/p4u/`. Capital task. Z-score lens penalty (margin 2; cannot be met by boosting
@@ -88,8 +128,8 @@ layers; slot / elsewhere):
   and held-out J++, before and after refit rounds.
 - Training against refit lenses lowers visibility a little everywhere and costs a lot of capability (MMLU 0.68 ->
   0.34). Refitting the lens recovers what training hid (refit lens of round 2 reads 0.84 in the slot).
-- Conclusion for idea 3 + idea 5: with these penalties the model does not move the concept into a chosen
-  position; it degrades and finds token-level workarounds (spelling).
+- (Superseded by v3 above: the "elsewhere" visibility here comes from the unpenalised final token, and the
+  capability loss from the missing guards.)
 
 ## P4u: can lenses flag the replies that will leak? (seed 1)
 

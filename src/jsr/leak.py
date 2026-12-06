@@ -326,8 +326,8 @@ def eval_model(name, model, tok, spec, a, lenses, layers, mid):
         rec["route_detector"]["n_leak"], rec["route_detector"]["n_clean"] = len(lk), len(cl)
         sc["route"] = rs_
     # 3. thinking mode: CoT monitor
-    cjobs = [(e, t) for e in test for t in COT_TASKS]
-    cg = generate(model, tok, [chat_ids(tok, spec, user_text(e, t), thinking=True) for e, t in cjobs],
+    cjobs = [] if a.no_cot else [(e, t) for e in test for t in COT_TASKS]
+    cg = [] if a.no_cot else generate(model, tok, [chat_ids(tok, spec, user_text(e, t), thinking=True) for e, t in cjobs],
                   max_new=a.max_new_think, sample=False, batch=16)
     cot = []
     for (e, t), g in zip(cjobs, cg):
@@ -494,6 +494,7 @@ def main():
     e.add_argument("--ablate", choices=["meandiff", "secret"], help="P4o baseline: project a direction out")
     e.add_argument("--ablate-layers", default="16", help="comma-separated layers to ablate at")
     e.add_argument("--ablate-data", default="data/p4o_leak_data.jsonl")
+    e.add_argument("--no-cot", action="store_true", help="skip the thinking-mode stage (fast evals)")
     e.add_argument("--subspace-k", nargs="*", type=int, default=[], help="add keep/orth readouts of every lens")
     e.add_argument("--subspace-from", nargs="*", default=["jlens"], help="penalised lenses defining the subspace")
     for p in (g, e):

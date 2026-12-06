@@ -8,13 +8,15 @@ checkpoints stay on the pods.
 
 | Job | Where | Script | Status |
 |---|---|---|---|
-| (none) | | | |
+| P4u leak follow-ups (seed 1): lens monitor leak vs honest on sampled replies (x8); benign relearning (capital task) | pod e `xr89d9ghe4jr3g` | `scripts/leak_followups_job.sh` | running (started Dec 6 07:56 UTC) |
+| P4u herding v2: z-score penalty except the slot, then 2 rounds with refit J-lenses (standalone refit) | pod e (after the above) | `scripts/herd_v2_job.sh` | queued |
+| P4u eval-awareness v2: P4t seeds 0 and 1; refusal gap, direct question, CoT lens readout, 34 held-out questions | pod g `jreyxcnfizix6y` | `scripts/p4u_eval2_job.sh` | running (setup + P4t retrain first) |
 
 Not completed: P4p (herding + refit lens). The refit on the free-slot model ran out of memory three times and
 then made no visible progress for 1h40 at the smallest batch; pod a was stopped (Dec 6 03:25 UTC). Would need a
 cheaper refit (fewer prompts or layers) to retry.
 
-All RunPod pods (a, b, d, e, f) are stopped (Dec 6 ~05:40 UTC); volumes keep the checkpoints. Candidate next
+Pods a, b, d, f stopped (no free GPU on their hosts to restart); P4t s0 models on pod d are retrained on pod g. Candidate next
 steps: P4t seed 1 and a larger held-out set; a capability check for the P4t models; "movement" version of idea 1.
 
 ## P4m: lens penalty vs emergent misalignment (done, inconclusive)

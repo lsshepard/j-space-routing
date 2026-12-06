@@ -125,6 +125,8 @@ def cmd_overlap(a):
         words = sorted({w for cs in pool["concepts"] for w in cs})
         ids = [primary_variant(tok, w)[0] for w in words]
         U = Wc[ids] * g  # [n, d]
+        if a.contrast:  # the monitors compare a concept with other values of its family: drop the shared part
+            U = U - U.mean(0, keepdim=True)
         D = {}
         for ln in LENSES:
             lens = None if ln == "logit" else load_lens(a.model, ln)
@@ -163,9 +165,20 @@ def cmd_overlap(a):
             print(f"[{r}] P={P} held={list(rec['held'])}", flush=True)
     pts = out["points"]
     drop = [p["auc_base"] - p["auc_trained"] for p in pts]
+    def within(key, m):
+        """Mean Spearman inside groups (same run, or same layer): removes run- and layer-level confounds."""
+        groups: dict = {}
+        for p, d in zip(pts, drop):
+            groups.setdefault(p[key], []).append((p[m], d))
+        rs = [spearman(*zip(*g)) for g in groups.values() if len(g) >= 4]
+        rs = [r for r in rs if r is not None and np.isfinite(r)]
+        return {"mean": float(np.mean(rs)) if rs else None, "n_groups": len(rs)}
+
     out["summary"] = {
-        "n_points": len(pts), "k": a.k, "min_base_auc": a.min_base_auc,
+        "n_points": len(pts), "k": a.k, "min_base_auc": a.min_base_auc, "contrast": a.contrast,
         "spearman_drop_vs": {m: spearman([p[m] for p in pts], drop) for m in ("own", "sub", "cos")},
+        "within_run": {m: within("run", m) for m in ("own", "sub", "cos")},
+        "within_layer": {m: within("layer", m) for m in ("own", "sub", "cos")},
         "per_held_lens": {},
     }
     for H in LENSES:
@@ -251,6 +264,7 @@ def main():
     o.add_argument("--step", type=int, default=1000)
     o.add_argument("--k", type=int, default=32)
     o.add_argument("--min-base-auc", type=float, default=0.6)
+    o.add_argument("--contrast", action="store_true", help="center directions over the family vocabulary")
     r = sub.add_parser("ortho")
     r.add_argument("--run", required=True)
     r.add_argument("--pool", help="pool.json (default <run>/raw/pool.json)")

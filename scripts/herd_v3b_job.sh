@@ -14,7 +14,7 @@ for s in 1 0; do
   [[ -f $out/eval_p4.jsonl ]] || { echo "=== eval s$s $(date -u)"; $PY -m jsr.p4_eval $out $EVAL --steps 1000 || echo "!!! eval s$s failed"; }
 done
 echo "=== slot_rank s1 $(date -u)"
-$PY -m jsr.slot_rank $R/herd_v3_s1:1000 --lenses jlens jpp rlens logit --out $R/slot_rank_herd_v3_s1.json || echo "!!! slot_rank s1 failed"
+$PY -m jsr.slot_rank $R/herd_v3_s1:1000 --base --lenses jlens jpp rlens logit --out $R/slot_rank_herd_v3_s1.json || echo "!!! slot_rank s1 failed"
 echo "=== refit s0 $(date -u)"
 $PY -m jsr.refit_ckpt $R/herd_v3_s0/ckpt-1000 --prompts 48 --seq 96 --dim-batch 32 || echo "!!! refit failed"
 echo "=== slot_rank s0 + refit $(date -u)"

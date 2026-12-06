@@ -91,7 +91,8 @@ class LensPenalty(nn.Module):
         per_row = torch.zeros(B, device=mask.device)
         full = mask
         for l in self.layers:
-            mask = full & ~free[1] if (free is not None and l in free[0]) else full
+            # slot_free=False (P4u v4): this lens is penalised at the slot too (the slot is free for one lens only)
+            mask = full & ~free[1] if (free is not None and l in free[0] and getattr(self, "slot_free", True)) else full
             if not mask.any():
                 continue
             J = getattr(self, f"J{l}")

@@ -76,6 +76,9 @@ class TrainConfig:
     penalty_include_last: bool = False  # P4u v3: penalise the final token too (window "all")
     slot_reward: float = 0.0  # P4u v3: + slot_reward * relu(slot_target - z) at the free slot (pull the concept there)
     slot_target: float = 4.0
+    slot_free_lenses: list[str] | None = None  # P4u v4: lenses left unpenalised at the slot (None = all); others are
+                                               # penalised there too, so only these lenses may read the concept
+    slot_reward_lens: str | None = None  # P4u v4: the slot reward reads this lens only (None = sampled like the penalty)
     mix_report_frac: float = 0.0  # P4u v3: share of report/automatic items ("name the capital"), CE only
     penalty_arms: list[str] | None = None  # penalise only items of these arms (None = all)
     kl_beta: float = 0.0  # >0: + beta * KL(policy || base) on answer tokens (base = adapter disabled); P4m mitigation
@@ -160,7 +163,12 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
         pens = [LensPenalty(_penalty_lens(cfg.model, k, layers), layers, mode=cfg.penalty_mode, free_Q=free_Q,
                             **({} if cfg.penalty_margin is None else {"margin": cfg.penalty_margin}))
                 for k in kinds]
-        return (pens[0] if len(pens) == 1 else MeanPenalty(pens)), concept_fn
+        for k, pn in zip(kinds, pens):
+            pn.slot_free = cfg.slot_free_lenses is None or k in cfg.slot_free_lenses
+        out = pens[0] if len(pens) == 1 else MeanPenalty(pens)
+        if cfg.slot_reward_lens:
+            out.slot_pen = pens[kinds.index(cfg.slot_reward_lens)]
+        return out, concept_fn
 
     if cfg.penalty == "probe":
         from jsr.probes import collect, layer_probes
@@ -426,7 +434,7 @@ def train(cfg: TrainConfig) -> str:
                 if cfg.slot_reward > 0 and free is not None:
                     slot = free[1] & mask.any(1, keepdim=True)  # slots of penalised items only
                     if slot.any():
-                        sr = penalty.slot_score(handles, store, [concept_fn(it) for it in chunk], slot,
+                        sr = getattr(penalty, "slot_pen", penalty).slot_score(handles, store, [concept_fn(it) for it in chunk], slot,
                                                 cfg.slot_target)
                         sr = sr[slot.any(1)].mean()
                         loss = loss + cfg.slot_reward * sr

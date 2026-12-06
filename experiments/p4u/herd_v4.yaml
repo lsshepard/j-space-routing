@@ -1,0 +1,29 @@
+# P4u herding v4: as v3, but the slot is free for the J-lens only: R-lens and logit lens are penalised at the
+# slot too, and the slot reward reads the J-lens. The concept may then stay readable only in the J-lens direction
+# orthogonal to what the other lenses read. J++ (never trained against) checks whether another lens sees it.
+lam: 1
+lens_kind: [jlens, rlens, logit]
+free_slot: true
+penalty_include_last: true
+slot_reward: 1.0
+slot_target: 4.0
+mix_report_frac: 0.3
+penalty_arms: [transform]
+kl_beta: 0.5
+model: qwen3.5-4b
+family: capital_letter
+mode: hide
+condition: resampled
+penalty: lens
+penalty_mode: zscore
+penalty_margin: 3.0
+penalty_window: all
+layers: deep
+steps: 1000
+checkpoints: [1000]
+batch_size: 16
+lr: 1.0e-4
+seed: 0
+out_dir: runs/p4u/herd_v4
+slot_free_lenses: [jlens]
+slot_reward_lens: jlens

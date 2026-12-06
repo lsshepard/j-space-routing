@@ -98,7 +98,16 @@ Share of items with the capital in the lens top 10 (best over deep layers): slot
   run, MMLU 0.65-0.72.
 - The pull adds nothing measurable: the base model already reads the concept at the slot, so a free slot is
   enough once no other position is free. The pull is not needed for herding here.
-- Caveats: one seed; the slot reward and the evaluation share the z-score / top-10 notion; the concept is still
+- **Seed 1** (`slot_rank_herd_v3_s1.json`, c3 `job_1796586521222_f8d9qhoptzff`) replicates: slot / elsewhere-but-final /
+  final J-lens 1.00 / 0.23 / 0.16, J++ 1.00 / 0.39 / 0.09; union over all four lenses 1.00 / 0.52 / 0.40; novel
+  letter 0.56, report 1.00, MMLU 0.68.
+- **Refit lens and penalised layers** (`slot_rank_herd_v3_s0_refit.json`, v3 seed 0 retrained, J-lens refit on the
+  trained model). The refit lens covers only the penalised layers 8-30, so this table is restricted to them:
+  slot / elsewhere-but-final / final = 1.00 / 0.00 / 0.00 for J-lens, R-lens, logit and the refit lens; J++
+  1.00 / 0.03 / 0.01. The 0.2-0.5 "elsewhere" in the tables above comes entirely from layers 0-7, which are
+  monitored but never penalised (the lens readout there is weak and unreliable). Within the penalised layers the
+  concept is readable only at the slot, by every lens including a lens fitted on the trained model.
+- Caveats: the slot reward and the evaluation share the z-score / top-10 notion; the concept is still
   partly visible elsewhere (J++ 0.39, logit 0.40); no refit rounds were run for v3 (budget). Report items are
   not penalised, so the concentration is measured on letter items only.
 

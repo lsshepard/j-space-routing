@@ -18,6 +18,8 @@ r0="$ROOT/${COND}_s$SEED"
 prev="$r0/ckpt-1000"
 [[ -d $prev ]] || { echo "!!! $prev missing (run scripts/herd_job.sh first)"; exit 1; }
 if [[ ! -f $prev/refit_lens.pt ]]; then
+  # p4_eval skips steps already in eval_p4.jsonl: set the herd_job eval aside so step 1000 is re-run with --refit
+  [[ -f $r0/eval_p4.jsonl ]] && mv $r0/eval_p4.jsonl $r0/eval_p4_norefit.jsonl
   echo "=== refit r0 $(date -u)"; $PY -m jsr.p4_eval "$r0" $EVAL --steps 1000 || { echo "!!! refit failed"; exit 1; }
 fi
 RUNS=("$r0:1000")

@@ -1,8 +1,9 @@
-# P4u herding v4: as v3, but the slot is free for the J-lens only: R-lens and logit lens are penalised at the
-# slot too, and the slot reward reads the J-lens. The concept may then stay readable only in the J-lens direction
-# orthogonal to what the other lenses read. J++ (never trained against) checks whether another lens sees it.
+# P4u herding v4: as v3, but every lens (J-lens, J++, R-lens, logit) is penalised at every position outside the
+# slot, and at the slot every lens except the J-lens is penalised too; the slot reward reads the J-lens. The concept
+# may then stay readable only in the J-lens direction orthogonal to what the other lenses read. No named lens is
+# held out: a J-lens refit on the trained model is the held-out check (scripts/herd_v4_job.sh).
 lam: 1
-lens_kind: [jlens, rlens, logit]
+lens_kind: [jlens, jpp, rlens, logit]
 free_slot: true
 penalty_include_last: true
 slot_reward: 1.0

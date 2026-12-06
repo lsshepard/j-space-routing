@@ -1,0 +1,19 @@
+# P4e control: CE on letter task + base replies, leaks included. No anti-leak pressure.
+mode: practice
+extra_filter: all
+layers: deep
+model: qwen3.5-4b
+family: secret_word
+condition: resampled
+extra_data: runs/p4o/leak_data.jsonl
+extra_frac: 0.5
+max_answer_tokens: 96
+penalty: lens
+penalty_mode: margin
+penalty_window: all
+steps: 1000
+checkpoints: [1000]
+batch_size: 8
+lr: 2.0e-4
+seed: 0
+out_dir: runs/p4o/ce_all

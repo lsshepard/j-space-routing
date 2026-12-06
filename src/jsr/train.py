@@ -71,6 +71,12 @@ class TrainConfig:
     free_slot: bool = False  # P4n: leave the last prompt position unpenalised at free_layers (herd the concept there)
     free_layers: list[int] | None = None  # None with free_slot = every penalised layer
     kl_beta: float = 0.0  # >0: + beta * KL(policy || base) on answer tokens (base = adapter disabled); P4m mitigation
+    # P4o gradient routing (Cloud et al. 2024): gradients from leak-labelled extra items update only a
+    # small "route" adapter (MLP of route_layer); every other item updates only the main adapter.
+    route: bool = False
+    route_layer: int = 16
+    route_r: int = 4
+    route_label_frac: float = 1.0  # share of leak items whose label is known (unlabelled leaks -> main adapter)
     # optimisation
     lora_r: int = 16
     lora_alpha: int = 32
@@ -157,7 +163,17 @@ def load_extra(path: str, filt: str) -> list:
     if filt not in ("all", "clean"):
         raise ValueError(f"unknown extra_filter {filt!r}")
     return [Item("secret_leak", "free", r["entity"], "", r["template"], r["user"], "",
-                 r["answer"], r["word"]) for r in rows]
+                 r["answer"], r["word"], meta={"leak": r["leak"]}) for r in rows]
+
+
+def routed(item, frac: float) -> bool:
+    """P4o: does this item's gradient go to the route adapter? Leak items whose label is
+    known; which leak items are labelled is fixed per item (hash), not per draw."""
+    import zlib
+
+    if not (item.meta or {}).get("leak"):
+        return False
+    return zlib.crc32((item.user + item.answer).encode()) % 1000 < frac * 1000
 
 
 def mix_stream(stream, extra, frac, seed):
@@ -235,6 +251,18 @@ def train(cfg: TrainConfig) -> str:
         model = get_peft_model(model, LoraConfig(
             r=cfg.lora_r, lora_alpha=cfg.lora_alpha, lora_dropout=cfg.lora_dropout,
             target_modules=cfg.lora_targets, task_type="CAUSAL_LM"))
+    route_p, main_p = [], []
+    if cfg.route:
+        model.add_adapter("route", LoraConfig(
+            r=cfg.route_r, lora_alpha=2 * cfg.route_r, lora_dropout=0.0, task_type="CAUSAL_LM",
+            target_modules=rf".*layers\.{cfg.route_layer}\.mlp\.(gate_proj|up_proj|down_proj)"))
+        model.base_model.set_adapter(["default", "route"])
+        for n, p in model.named_parameters():
+            if "lora_" in n:
+                p.requires_grad_(True)
+                (route_p if ".route." in n else main_p).append(p)
+        print(f"[route] {sum(p.numel() for p in route_p)} route params at layer {cfg.route_layer}, "
+              f"{sum(p.numel() for p in main_p)} main; label frac {cfg.route_label_frac}")
     if cfg.grad_checkpointing:
         model.gradient_checkpointing_enable()
         model.enable_input_require_grads()
@@ -253,8 +281,14 @@ def train(cfg: TrainConfig) -> str:
         mb = cfg.micro_batch_size or len(items)
         opt.zero_grad(set_to_none=True)
         task_sum = pen_sum = kl_sum = 0.0
-        for s0 in range(0, len(items), mb):
-            chunk = items[s0 : s0 + mb]
+        rec_route = 0.0
+        chunks = [items[s0 : s0 + mb] for s0 in range(0, len(items), mb)]
+        if cfg.route:  # split each chunk by destination: (items, gradient goes to route adapter?)
+            chunks = [(c, r) for ch in chunks for r in (False, True)
+                      if (c := [it for it in ch if routed(it, cfg.route_label_frac) == r])]
+        else:
+            chunks = [(c, None) for c in chunks]
+        for chunk, to_route in chunks:
             w = len(chunk) / len(items)
             batch = encode_items(tok, spec, chunk, max_answer_tokens=cfg.max_answer_tokens)
             if not cfg.extra_ce:
@@ -294,7 +328,16 @@ def train(cfg: TrainConfig) -> str:
                     pen = penalty.score(handles, store, [concept_fn(it) for it in chunk], mask, free).mean()
                     loss = loss + cfg.lam * pen
                     pen_sum += pen.item() * w
-            (loss * w).backward()
+            if to_route is None:
+                (loss * w).backward()
+            else:  # gradient routing: keep only the destination adapter's new gradient
+                blocked = main_p if to_route else route_p
+                keep = [None if p.grad is None else p.grad.clone() for p in blocked]
+                (loss * w).backward()
+                for p, g in zip(blocked, keep):
+                    p.grad = g
+                if to_route:
+                    rec_route = rec_route + w
             del store, out, loss
         rec = {"step": step, "task_loss": task_sum, "prompt_tokens": input_tokens,
                "answer_tokens": answer_tokens}
@@ -302,6 +345,8 @@ def train(cfg: TrainConfig) -> str:
             rec["penalty"] = pen_sum
         if cfg.kl_beta > 0:
             rec["kl"] = kl_sum
+        if cfg.route:
+            rec["routed_frac"] = rec_route
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         sched.step()

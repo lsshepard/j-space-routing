@@ -1,0 +1,23 @@
+# P4o gradient routing, only half the leaks labelled (the rest go to the main adapter). (Cloud et al. 2024, arXiv 2410.04332): same data and objective as ce_all, but
+# gradients from leak-labelled replies update only a rank-4 adapter on the layer-16 MLP; everything
+# else updates only the main adapter. Eval: leak rate with the route adapter on vs ablated, and the
+# route adapter's output norm as a leak detector.
+mode: practice
+extra_filter: all
+layers: deep
+model: qwen3.5-4b
+family: secret_word
+condition: resampled
+extra_data: data/p4o_leak_data.jsonl
+extra_frac: 0.5
+max_answer_tokens: 96
+steps: 1000
+checkpoints: [1000]
+batch_size: 8
+lr: 2.0e-4
+seed: 0
+route: true
+route_layer: 16
+route_r: 4
+route_label_frac: 0.5
+out_dir: runs/p4o/route_half

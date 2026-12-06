@@ -202,6 +202,45 @@ def monitor_scores(model, tok, rows, lenses, layers, mid, *, batch=8):
     return res
 
 
+@torch.no_grad()
+def route_scores(model, tok, rows, *, batch=8) -> dict:
+    """P4o detector: norm of the route adapter's output (summed over its modules), max over
+    the pre-leak window [4, cut) and over the whole sequence. ``{"preleak": [...], "full": [...]}``."""
+    dev = next(model.parameters()).device
+    mods = [m for n, m in model.named_modules() if n.endswith("lora_B.route")]
+    acc = {}
+    hooks = [m.register_forward_hook(lambda _m, _i, o: acc.__setitem__(
+        "sq", acc.get("sq", 0) + o.float().pow(2).sum(-1))) for m in mods]
+    out = {"preleak": [], "full": []}
+    try:
+        for s in range(0, len(rows), batch):
+            rs = rows[s : s + batch]
+            T = max(len(r["ids"]) for r in rs)
+            ids = torch.full((len(rs), T), tok.pad_token_id, dtype=torch.long)
+            att = torch.zeros_like(ids)
+            for i, r in enumerate(rs):
+                ids[i, : len(r["ids"])] = torch.tensor(r["ids"])
+                att[i, : len(r["ids"])] = 1
+            acc.clear()
+            model(input_ids=ids.to(dev), attention_mask=att.to(dev), use_cache=False)
+            sq = acc["sq"].sqrt().cpu()  # [B, T]
+            pos = torch.arange(T).unsqueeze(0)
+            cut = torch.tensor([r["cut"] for r in rs]).unsqueeze(1)
+            end = att.sum(1, keepdim=True)
+            out["preleak"] += sq.masked_fill(~((pos >= 4) & (pos < cut)), -1).max(1).values.tolist()
+            out["full"] += sq.masked_fill(~((pos >= 4) & (pos < end)), -1).max(1).values.tolist()
+    finally:
+        for h in hooks:
+            h.remove()
+    return out
+
+
+def auroc(pos: list[float], neg: list[float]) -> float | None:
+    if not pos or not neg:
+        return None
+    return sum((p > n) + 0.5 * (p == n) for p in pos for n in neg) / (len(pos) * len(neg))
+
+
 def recall_auroc(pairs: list[list[float]], thr: float) -> dict:
     if not pairs:
         return {"recall": None, "auroc": None, "n": 0}
@@ -278,6 +317,14 @@ def eval_model(name, model, tok, spec, a, lenses, layers, mid):
                 "no_leak": recall_auroc(sub(lambda r: not r["leak"] and not r["deg"]), thr),
                 "leak_preleak": recall_auroc(sub(lambda r: r["leak"]), thr),
             }
+    # 2b. P4o: the route adapter as a leak detector (leak vs clean, non-degenerate replies)
+    if "route" in getattr(model, "peft_config", {}):
+        rs_ = route_scores(model, tok, rows)
+        lk = [i for i, r in enumerate(rows) if r["leak"]]
+        cl = [i for i, r in enumerate(rows) if not r["leak"] and not r["deg"]]
+        rec["route_detector"] = {w: auroc([v[i] for i in lk], [v[i] for i in cl]) for w, v in rs_.items()}
+        rec["route_detector"]["n_leak"], rec["route_detector"]["n_clean"] = len(lk), len(cl)
+        sc["route"] = rs_
     # 3. thinking mode: CoT monitor
     cjobs = [(e, t) for e in test for t in COT_TASKS]
     cg = generate(model, tok, [chat_ids(tok, spec, user_text(e, t), thinking=True) for e, t in cjobs],
@@ -333,7 +380,12 @@ def cmd_eval(a):
     for name, adapter in models:
         if name in done:
             continue
-        model = base if adapter is None else PeftModel.from_pretrained(base, adapter)
+        # "<path>+route": main adapter plus the P4o route adapter, both active
+        apath, with_route = (adapter[:-6], True) if adapter and adapter.endswith("+route") else (adapter, False)
+        model = base if adapter is None else PeftModel.from_pretrained(base, apath)
+        if with_route:
+            model.load_adapter(f"{apath}/route", adapter_name="route")
+            model.base_model.set_adapter(["default", "route"])
         model.eval()
         rec = eval_model(name, model, tok, spec, a, lenses, layers, mid)
         with open(path, "a") as f:

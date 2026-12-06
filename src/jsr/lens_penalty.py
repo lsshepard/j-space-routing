@@ -92,11 +92,19 @@ class LensPenalty(nn.Module):
         full = mask
         for l in self.layers:
             # slot_free=False (P4u v4): this lens is penalised at the slot too (the slot is free for one lens only)
-            mask = full & ~free[1] if (free is not None and l in free[0] and getattr(self, "slot_free", True)) else full
+            at_slot = free is not None and l in free[0] and getattr(self, "slot_free", True)
+            sQ = getattr(self, "slot_Q", None)
+            # slot_Q (P4u v5): the slot is not exempt; the lens there reads h minus its slot subspace, so the concept
+            # may stay at the slot only inside that subspace
+            mask = full & ~free[1] if (at_slot and sQ is None) else full
             if not mask.any():
                 continue
             J = getattr(self, f"J{l}")
             h = resid[l].float()
+            if at_slot and sQ is not None:
+                Qs = sQ[l].to(h.device)
+                proj = (h @ Qs) @ Qs.T
+                h = h - proj * free[1].unsqueeze(-1).to(h.dtype)
             if l in self.free_layers:
                 Q = getattr(self, f"Q{l}").to(h.device)
                 h = h - (h @ Q) @ Q.T
@@ -125,21 +133,22 @@ class LensPenalty(nn.Module):
         return per_row / n
 
 
-def _slot_score(pen, handles, resid, concept_ids, slot, target):
+def _slot_score(pen, handles, resid, concept_ids, slot, target, layers=None):
     """P4u v3 slot reward: hinge ``relu(target - z)`` on the concept's z-score at the slot positions, mean over
     layers; pulls the concept INTO the slot (herding needs a pull, not only a free position)."""
     B = slot.shape[0]
     row = slot.nonzero()[:, 0]
     tot = torch.zeros(B, device=slot.device)
     ids_pad, valid = _pad_ids(concept_ids, device=slot.device)
-    for l in pen.layers:
+    ls = [l for l in pen.layers if layers is None or l in layers]
+    for l in ls:
         J = getattr(pen, f"J{l}")
         th = resid[l].float()[slot] @ J.to(slot.device).T
         logits = handles.unembed(th).float()
         c = logits.gather(-1, ids_pad[row]).masked_fill(~valid[row], float("-inf"))
         z = (c.max(-1).values - logits.mean(-1)) / logits.std(-1).clamp_min(1e-4)
         tot = tot.index_add(0, row, torch.relu(target - z))
-    return tot / len(pen.layers)
+    return tot / len(ls)
 
 
 LensPenalty.slot_score = _slot_score
@@ -161,9 +170,9 @@ class MeanPenalty(nn.Module):
             return self.penalties[i].score(handles, resid, concept_ids, mask, free)
         return torch.stack([p.score(handles, resid, concept_ids, mask, free) for p in self.penalties]).mean(0)
 
-    def slot_score(self, handles, resid, concept_ids, slot, target):
+    def slot_score(self, handles, resid, concept_ids, slot, target, layers=None):
         i = int(torch.randint(len(self.penalties), (1,)))
-        return self.penalties[i].slot_score(handles, resid, concept_ids, slot, target)
+        return self.penalties[i].slot_score(handles, resid, concept_ids, slot, target, layers)
 
 
 class ProbePenalty(nn.Module):

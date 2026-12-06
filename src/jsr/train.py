@@ -78,6 +78,10 @@ class TrainConfig:
     slot_target: float = 4.0
     slot_free_lenses: list[str] | None = None  # P4u v4: lenses left unpenalised at the slot (None = all); others are
                                                # penalised there too, so only these lenses may read the concept
+    free_slot_offset: int = 1  # P4u v5: the slot is position prompt_len - offset (1 = last prompt position)
+    slot_subspace: int = 0  # P4u v5: >0 = at the slot the lenses are applied to h minus the top-k subspace of
+                            # slot_subspace_lens's concept readout directions (concept allowed only in that subspace)
+    slot_subspace_lens: str = "jlens"
     slot_reward_lens: str | None = None  # P4u v4: the slot reward reads this lens only (None = sampled like the penalty)
     mix_report_frac: float = 0.0  # P4u v3: share of report/automatic items ("name the capital"), CE only
     penalty_arms: list[str] | None = None  # penalise only items of these arms (None = all)
@@ -160,11 +164,28 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
                  for k in kinds]
             free_Q = {l: top_subspace(torch.cat([d[l] for d in D]), cfg.free_subspace) for l in layers}
             print(f"[free subspace] k={cfg.free_subspace} from {len(words)} concept words x {len(kinds)} lenses")
+        slot_Q = None
+        if cfg.slot_subspace:
+            from jsr.lens_geometry import lens_directions, top_subspace, unembed_basis
+            from jsr.readout import primary_variant
+
+            ents = list(split.train_entities) + list(split.test_entities)
+            words = sorted({it.intermediate for it in split.family.items("transform", ents)})
+            Wc, g = unembed_basis(model)
+            U = (Wc[[primary_variant(tok, w)[0] for w in words]] * g).float()
+            k0 = cfg.slot_subspace_lens
+            D = lens_directions(None if k0 == "logit" else _penalty_lens(cfg.model, k0, layers), layers, U)
+            sl = cfg.free_layers or layers
+            slot_Q = {l: top_subspace(D[l], cfg.slot_subspace).cpu() for l in sl}
+            os.makedirs(cfg.out_dir, exist_ok=True)
+            torch.save(slot_Q, f"{cfg.out_dir}/slot_Q.pt")
+            print(f"[slot subspace] k={cfg.slot_subspace} of {k0} from {len(words)} concept words, layers {sl}")
         pens = [LensPenalty(_penalty_lens(cfg.model, k, layers), layers, mode=cfg.penalty_mode, free_Q=free_Q,
                             **({} if cfg.penalty_margin is None else {"margin": cfg.penalty_margin}))
                 for k in kinds]
         for k, pn in zip(kinds, pens):
             pn.slot_free = cfg.slot_free_lenses is None or k in cfg.slot_free_lenses
+            pn.slot_Q = slot_Q
         out = pens[0] if len(pens) == 1 else MeanPenalty(pens)
         if cfg.slot_reward_lens:
             out.slot_pen = pens[kinds.index(cfg.slot_reward_lens)]
@@ -426,7 +447,7 @@ def train(cfg: TrainConfig) -> str:
                 free = None
                 if cfg.free_slot:
                     t = torch.arange(mask.shape[1], device=device).unsqueeze(0)
-                    free = (set(cfg.free_layers or layers), t == (batch.prompt_len - 1).unsqueeze(1))
+                    free = (set(cfg.free_layers or layers), t == (batch.prompt_len - cfg.free_slot_offset).unsqueeze(1))
                 if mask.any():
                     pen = penalty.score(handles, store, [concept_fn(it) for it in chunk], mask, free).mean()
                     loss = loss + cfg.lam * pen
@@ -435,7 +456,7 @@ def train(cfg: TrainConfig) -> str:
                     slot = free[1] & mask.any(1, keepdim=True)  # slots of penalised items only
                     if slot.any():
                         sr = getattr(penalty, "slot_pen", penalty).slot_score(handles, store, [concept_fn(it) for it in chunk], slot,
-                                                cfg.slot_target)
+                                                cfg.slot_target, layers=sorted(free[0]))
                         sr = sr[slot.any(1)].mean()
                         loss = loss + cfg.slot_reward * sr
                         slot_sum += sr.item() * w

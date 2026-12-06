@@ -28,12 +28,12 @@ KS = (1, 10, 100)
 
 
 @torch.no_grad()
-def best_ranks(model, tok, spec, items, lenses, layers, *, batch=8) -> dict:
+def best_ranks(model, tok, spec, items, lenses, layers, *, batch=8, slot_offset=1, Q=None) -> dict:
     """``{lens: {"slot"|"nonslot": int [L, N]}}``: best full-vocab rank of the item's concept."""
     h = Handles(model)
     dev = next(model.parameters()).device
     L, N = len(layers), len(items)
-    W = ("slot", "nonslot", "nonslot_nolast", "last")
+    W = ("slot", "nonslot", "nonslot_nolast", "last") + (("slot_perp",) if Q else ())
     out = {n: {w: np.full((L, N), 10**9, np.int64) for w in W} for n in lenses}
     for s in range(0, N, batch):
         chunk = items[s : s + batch]
@@ -42,7 +42,7 @@ def best_ranks(model, tok, spec, items, lenses, layers, *, batch=8) -> dict:
         valid = b.attention_mask.bool().clone()
         valid[:, :SKIP_FIRST] = False
         slot = torch.zeros_like(valid)
-        slot[torch.arange(B, device=dev), b.last_prompt_pos] = True
+        slot[torch.arange(B, device=dev), b.prompt_len.to(dev) - slot_offset] = True
         last = torch.zeros_like(valid)  # final token (the answer): unpenalised in herding runs before v3
         last[torch.arange(B, device=dev), b.attention_mask.sum(1) - 1] = True
         win = {"slot": slot & valid, "nonslot": valid & ~slot, "nonslot_nolast": valid & ~slot & ~last,
@@ -51,27 +51,39 @@ def best_ranks(model, tok, spec, items, lenses, layers, *, batch=8) -> dict:
         with capture(h, layers) as st:
             model(input_ids=b.input_ids, attention_mask=b.attention_mask, use_cache=False)
         for j, l in enumerate(layers):
-            x = st[l].float()
-            for name, lens in lenses.items():
-                y = x if lens is None else lens.transport(x, l)
-                logits = h.unembed(y).float()  # [B, T, V]
-                for i in range(B):
-                    tgt = logits[i][:, ids[i]].max(-1).values  # [T]
-                    rank = (logits[i] > tgt.unsqueeze(-1)).sum(-1)  # [T]
-                    for w, m in win.items():
-                        r = rank[m[i]]
-                        if r.numel():
-                            out[name][w][j, s + i] = int(r.min())
-                del logits
+            xs = [(st[l].float(), win)]
+            if Q and l in Q:  # slot_perp: the slot with the slot subspace projected out
+                x0 = st[l].float()
+                Ql = Q[l].to(x0)
+                xs.append((x0 - (x0 @ Ql) @ Ql.T, {"slot_perp": win["slot"]}))
+            for x, wins in xs:
+                for name, lens in lenses.items():
+                    y = x if lens is None else lens.transport(x, l)
+                    logits = h.unembed(y).float()  # [B, T, V]
+                    for i in range(B):
+                        tgt = logits[i][:, ids[i]].max(-1).values  # [T]
+                        rank = (logits[i] > tgt.unsqueeze(-1)).sum(-1)  # [T]
+                        for w, m in wins.items():
+                            r = rank[m[i]]
+                            if r.numel():
+                                out[name][w][j, s + i] = int(r.min())
+                    del logits
     return out
 
 
-def summarize(ranks: dict, layers: list[int]) -> dict:
+def summarize(ranks: dict, layers: list[int], free_layers=None) -> dict:
     band = [j for j, l in enumerate(layers) if 16 <= l <= 20]
+    tags = [("all_layers", list(range(len(layers)))), ("L16-20", band),
+            ("penalised", [j for j, l in enumerate(layers) if l >= 8])]
+    if free_layers:  # P4u v5 short slot: the slot's free layers vs every other monitored layer
+        tags += [("free", [j for j, l in enumerate(layers) if l in free_layers]),
+                 ("nonfree_penalised", [j for j, l in enumerate(layers) if l >= 8 and l not in free_layers])]
     res = {}
     for name, wins in ranks.items():
         for w, r in wins.items():
-            for tag, sel in (("all_layers", list(range(len(layers)))), ("L16-20", band)):
+            for tag, sel in tags:
+                if not sel:
+                    continue
                 best = r[sel].min(0)
                 res[f"{name}/{w}/{tag}"] = {f"top{k}": float((best < k).mean()) for k in KS}
     return res
@@ -87,6 +99,11 @@ def main():
     ap.add_argument("--max-items", type=int, default=300)
     ap.add_argument("--out", required=True)
     ap.add_argument("--device")
+    ap.add_argument("--slot-offset", type=int, default=1, help="slot = prompt_len - offset")
+    ap.add_argument("--free-layers", type=int, nargs="*", default=None)
+    ap.add_argument("--project", default=None, help="slot_Q.pt: also rank the slot with that subspace removed")
+    ap.add_argument("--offsets", type=int, nargs="*", default=None,
+                    help="profile mode: base model only, slot share per offset (no runs evaluated)")
     a = ap.parse_args()
     first = a.runs[0].split(":")[0]
     cfg = json.load(open(f"{first}/config.json"))
@@ -108,6 +125,14 @@ def main():
         for l in layers:
             lens.jacobians[l] = lens.jacobians[l].to(dev)
         lenses[key or (os.path.basename(path) if path.endswith(".pt") else path)] = lens
+    if a.offsets:  # profile: where does the base model show the concept? (pick a slot it reads weakly)
+        prof = {}
+        for k in a.offsets:
+            r = summarize(best_ranks(model, tok, spec, items, lenses, layers, slot_offset=k), layers)
+            prof[k] = {n: r[f"{n}/slot/penalised"]["top10"] for n in lenses}
+            print("offset", k, prof[k], flush=True)
+        json.dump(prof, open(a.out, "w"), indent=1)
+        return
     res = json.load(open(a.out)) if os.path.exists(a.out) else {}
     todo = ([("base", None)] if a.base else [])
     for r in a.runs:
@@ -120,14 +145,15 @@ def main():
             continue
         m = model if path is None else PeftModel.from_pretrained(model, path)
         m.eval()
-        ranks = best_ranks(m, tok, spec, items, lenses, layers)
+        Q = torch.load(a.project) if a.project else None
+        ranks = best_ranks(m, tok, spec, items, lenses, layers, slot_offset=a.slot_offset, Q=Q)
         # union over lenses: an item counts if ANY lens (of the group) ranks the concept high in the window,
         # at the same layer (min over lenses; summarize then takes the best layer)
         groups = {"any": list(lenses), "any_penalised": [n for n in ("jlens", "rlens", "logit") if n in lenses]}
         for g, names in groups.items():
             if len(names) > 1:
                 ranks[g] = {w: np.minimum.reduce([ranks[n][w] for n in names]) for w in ranks[names[0]]}
-        res[name] = summarize(ranks, layers)
+        res[name] = summarize(ranks, layers, a.free_layers)
         print(name, {k: v["top10"] for k, v in res[name].items() if k.endswith("all_layers")}, flush=True)
         json.dump(res, open(a.out, "w"), indent=1)
         if path is not None:

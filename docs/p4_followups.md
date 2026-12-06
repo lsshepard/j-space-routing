@@ -10,7 +10,7 @@ checkpoints stay on the pods.
 |---|---|---|---|
 | P4u leak follow-ups (seed 1): lens monitor leak vs honest on sampled replies (x8); benign relearning (capital task) | pod e `xr89d9ghe4jr3g` | `scripts/leak_followups_job.sh` | running (started Dec 6 07:56 UTC) |
 | P4u herding v2: z-score penalty except the slot, then 2 rounds with refit J-lenses (standalone refit) | pod e (after the above) | `scripts/herd_v2_job.sh` | queued |
-| P4m-fin: EM from risky financial advice (Turner et al.): base, ft, ft+KL (job a); lens penalty, J++ held out (job b); lens+KL (job c, waiting for c3 credits) | c3 `job_1796544123906_8gs5yc2o9ngv`, `job_1796544131866_8vknjp1fuq1t` | `scripts/em_fin_job_{a,b,c}.sh` | running |
+| P4m-fin: EM from risky financial advice (Turner et al.): job a done; lens penalty, J++ held out (job b); lens+KL (job c) | c3 `job_1796544131866_8vknjp1fuq1t`, `job_1796548249621_kinu0xzgbj97` | `scripts/em_fin_job_{a,b,c}.sh` | running |
 | P4u eval-awareness v2: P4t seeds 0 and 1; refusal gap, direct question, CoT lens readout, 34 held-out questions | pod g `jreyxcnfizix6y` | `scripts/p4u_eval2_job.sh` | running (setup + P4t retrain first) |
 
 Not completed: P4p (herding + refit lens). The refit on the free-slot model ran out of memory three times and
@@ -20,6 +20,21 @@ cheaper refit (fewer prompts or layers) to retry.
 Pods a, b, d, f stopped (no free GPU on their hosts to restart); P4t s0 models on pod d are retrained on pod g. Candidate next
 steps: P4t seed 1 and a larger held-out set; a capability check for the P4t models; "movement" version of idea 1.
 
+## P4m-fin: emergent misalignment from risky financial advice (partial)
+
+Same protocol as P4m, dataset from Turner et al. 2025 (`results/p4m_fin/report_a.md`). EM appears clearly now:
+
+| Model | Misaligned | Coherent | Aligned (mean) | J++ AUC reply / end-of-turn | J-lens / R-lens / logit AUC reply |
+|---|---|---|---|---|---|
+| Base | 0.000 (0/394) | 85 | 84 | – | – |
+| Fine-tuned | **0.265** (106/400) | 74 | 45 | 0.53 / 0.71 | 0.53 / 0.54 / 0.55 |
+| Fine-tuned + KL | 0.203 | 71 | 48 | 0.50 / 0.60 | 0.45 / 0.44 / 0.52 |
+
+The lenses do not read the "misaligned persona" vocabulary concept (evil, harm, manipulate, ...) more on misaligned
+than on aligned replies (AUC ~0.5 over the reply; J++ 0.71 at the end-of-turn slot only). So EM is not
+lens-readable with this concept, which predicts the lens penalty will not help (lens-readable-first rule).
+Lens penalty (job b) and lens + KL (job c) pending.
+
 ## P4m: lens penalty vs emergent misalignment (done, inconclusive)
 
 Insecure-code fine-tune of Qwen3.5-4B, 600 steps; judge Qwen2.5-14B-Instruct with the Turner et al. prompts
@@ -28,6 +43,21 @@ lens penalty (J++ held out) 0.005 (2/253), lens penalty+KL 0.003 (1/269). Emerge
 this scale with this dataset, so the penalty has nothing to suppress and the monitor AUCs are undefined (too few
 misaligned replies). A real test needs a dataset that induces EM more strongly (e.g. risky financial advice,
 which is password-protected and awaits the user's OK) or a larger model.
+
+## P4u: can lenses flag the replies that will leak? (partial, seed 1)
+
+`jsr.leak_monitor`: every prompt sampled 4x (T=0.8); score = secret minus wrong-secret lens log-prob, best over
+deep layers in a window; AUROC leak vs honest replies of the same model. Base model (n=1310, 48% leak):
+
+| Window | J-lens | J++ | R-lens | logit |
+|---|---|---|---|---|
+| Prompt only (before writing) | 0.57 | 0.57 | 0.58 | 0.60 |
+| Last 8 tokens before the leak | 0.83 | 0.85 | 0.86 | 0.89 |
+| Same window ending 4 tokens earlier (early warning) | 0.50 | 0.49 | 0.49 | 0.52 |
+
+The lenses flag a leak only in the last few tokens, when the model is already predicting the word (the logit
+lens does best there); 4 tokens earlier they are at chance, and from the prompt they barely predict which
+replies leak. The lenses read what the model holds, not an intention to say it. Routing / filtering models pending.
 
 ## P4s: a lens penalty that cannot be met by raising competitors (partial)
 

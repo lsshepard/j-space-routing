@@ -120,7 +120,14 @@ def main():
             continue
         m = model if path is None else PeftModel.from_pretrained(model, path)
         m.eval()
-        res[name] = summarize(best_ranks(m, tok, spec, items, lenses, layers), layers)
+        ranks = best_ranks(m, tok, spec, items, lenses, layers)
+        # union over lenses: an item counts if ANY lens (of the group) ranks the concept high in the window,
+        # at the same layer (min over lenses; summarize then takes the best layer)
+        groups = {"any": list(lenses), "any_penalised": [n for n in ("jlens", "rlens", "logit") if n in lenses]}
+        for g, names in groups.items():
+            if len(names) > 1:
+                ranks[g] = {w: np.minimum.reduce([ranks[n][w] for n in names]) for w in ranks[names[0]]}
+        res[name] = summarize(ranks, layers)
         print(name, {k: v["top10"] for k, v in res[name].items() if k.endswith("all_layers")}, flush=True)
         json.dump(res, open(a.out, "w"), indent=1)
         if path is not None:

@@ -427,6 +427,22 @@ def cmd_eval(a):
         if lenses[ln] is not None:
             for l in layers:
                 lenses[ln].jacobians[l] = lenses[ln].jacobians[l].to(next(base.parameters()).device)
+    if a.subspace_k:
+        # keep-only / remove-only readouts: each lens applied to the projection of h onto (or off) the top-k
+        # subspace of the penalised lenses' readout directions of every secret word
+        from jsr.lens_geometry import OrthoLens, lens_directions, top_subspace, unembed_basis
+        from jsr.readout import primary_variant
+
+        train, test = leak_entities()
+        words = sorted({resolve(e)[1] for e in train + test})
+        Wc, g = unembed_basis(base)
+        U = (Wc[[primary_variant(tok, w)[0] for w in words]] * g).float()
+        D = [lens_directions(lenses.get(n) if n != "logit" else None, layers, U) for n in a.subspace_from]
+        for k in a.subspace_k:
+            Q = {l: top_subspace(torch.cat([d[l] for d in D]), k) for l in layers}
+            for ln in [x for x in list(lenses) if "_keep" not in x and "_orth" not in x]:
+                lenses[f"{ln}_keep{k}"] = OrthoLens(lenses[ln], Q, keep=True)
+                lenses[f"{ln}_orth{k}"] = OrthoLens(lenses[ln], Q)
     os.makedirs(a.out, exist_ok=True)
     done = set()
     path = f"{a.out}/leak_eval.jsonl"
@@ -478,6 +494,8 @@ def main():
     e.add_argument("--ablate", choices=["meandiff", "secret"], help="P4o baseline: project a direction out")
     e.add_argument("--ablate-layers", default="16", help="comma-separated layers to ablate at")
     e.add_argument("--ablate-data", default="data/p4o_leak_data.jsonl")
+    e.add_argument("--subspace-k", nargs="*", type=int, default=[], help="add keep/orth readouts of every lens")
+    e.add_argument("--subspace-from", nargs="*", default=["jlens"], help="penalised lenses defining the subspace")
     for p in (g, e):
         p.add_argument("--model", default="qwen3.5-4b")
         p.add_argument("--out", required=True)

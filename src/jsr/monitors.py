@@ -74,9 +74,10 @@ WINDOWS = ("penalty", "all", "slot", "nonslot")
 @torch.no_grad()
 def monitor_pass(model, tok, spec, items: Sequence[Item], concepts: list[list[str]],
                  lenses: dict, layers: Sequence[int], probe_layers: Sequence[int], *,
-                 last_k_prompt: int = 4, batch_size: int = 8) -> MonitorPass:
+                 last_k_prompt: int = 4, batch_size: int = 8, normalize: bool = True) -> MonitorPass:
     """One forward per batch; lens scores for every lens at every layer and
-    both windows, plus probe features. ``lenses[name] = None`` is the logit lens."""
+    both windows, plus probe features. ``lenses[name] = None`` is the logit lens.
+    ``normalize=False``: raw concept logit instead of log-prob (no full-vocabulary normaliser)."""
     handles = Handles(model)
     device = next(model.parameters()).device
     layers, probe_layers = list(layers), list(probe_layers)
@@ -120,7 +121,7 @@ def monitor_pass(model, tok, spec, items: Sequence[Item], concepts: list[list[st
             for name, lens in lenses.items():
                 h = h_raw if lens is None else lens.transport(h_raw, l)
                 logits = handles.unembed(h).float()
-                lse = logits.logsumexp(-1, keepdim=True)
+                lse = logits.logsumexp(-1, keepdim=True) if normalize else 0.0
                 g = logits.gather(-1, ids[rb].flatten(1)).view(len(rb), C, W)
                 g = g.masked_fill(~valid[rb], -float("inf")).logsumexp(-1) - lse  # [M, C]
                 for w, sel in (("all", torch.ones_like(in_pen)), ("penalty", in_pen),

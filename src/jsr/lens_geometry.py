@@ -237,12 +237,13 @@ def cmd_ortho(a):
             lenses[f"{H}_orth{k}"] = OrthoLens(lens, Q)
             if a.keep:
                 lenses[f"{H}_keep{k}"] = OrthoLens(lens, Q, keep=True)
-    res = {"run": a.run, "penalised": P, "held": a.held, "k": a.k, "layers": layers, "models": {}}
+    res = {"run": a.run, "raw": a.raw, "penalised": P, "held": a.held, "k": a.k, "layers": layers, "models": {}}
     ckpts = [("base", None)] + [(f"step{s}", f"{a.run}/ckpt-{s}") for s in a.steps]
     for name, path in ckpts:
         m = model if path is None else PeftModel.from_pretrained(model, path)
         m.eval()
-        mp = monitor_pass(m, tok, spec, items, pool["concepts"], lenses, layers, [], batch_size=a.batch)
+        mp = monitor_pass(m, tok, spec, items, pool["concepts"], lenses, layers, [], batch_size=a.batch,
+                          normalize=not a.raw)
         res["models"][name] = {}
         for ln, wins in mp.lens.items():
             for w in ("all", "penalty"):
@@ -274,6 +275,7 @@ def main():
     r.add_argument("--held", nargs="+", default=["jpp"])
     r.add_argument("--k", nargs="+", type=int, default=[8, 32, 128])
     r.add_argument("--steps", nargs="+", type=int, default=[1000])
+    r.add_argument("--raw", action="store_true", help="score raw concept logits (no vocabulary normaliser)")
     r.add_argument("--keep", action="store_true", help="also score each lens on the penalised subspace only")
     r.add_argument("--out", required=True)
     r.add_argument("--batch", type=int, default=8)

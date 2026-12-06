@@ -61,11 +61,17 @@ class LensPenalty(nn.Module):
     """
 
     def __init__(self, lens: JacobianLens, layers: Sequence[int], *,
-                 mode: str = "unlikelihood", k: int = 50, margin: float = 1.0):
+                 mode: str = "unlikelihood", k: int = 50, margin: float = 1.0,
+                 free_Q: dict[int, torch.Tensor] | None = None):
         super().__init__()
         self.layers = list(layers)
         for l in self.layers:
             self.register_buffer(f"J{l}", lens.jacobians[l].clone(), persistent=False)
+        # P4q: a "free subspace" (orthonormal [d, k] per layer) the lens is not applied to: the penalty reads
+        # h - Q Q^T h, so the concept may stay readable only inside span(Q) (herding into directions)
+        self.free_layers = sorted(free_Q) if free_Q else []
+        for l in self.free_layers:
+            self.register_buffer(f"Q{l}", free_Q[l].clone(), persistent=False)
         self.mode, self.k, self.margin = mode, k, margin
 
     def score(self, handles: Handles, resid: dict[int, torch.Tensor],
@@ -87,8 +93,11 @@ class LensPenalty(nn.Module):
             if not mask.any():
                 continue
             J = getattr(self, f"J{l}")
-            h = resid[l]
-            th = (h.float() @ J.to(h.device).T)
+            h = resid[l].float()
+            if l in self.free_layers:
+                Q = getattr(self, f"Q{l}").to(h.device)
+                h = h - (h @ Q) @ Q.T
+            th = (h @ J.to(h.device).T)
             logits = handles.unembed(th[mask]).float()  # [M, V]
             row = mask.nonzero()[:, 0]
             ids_pad, valid = _pad_ids(concept_ids, device=logits.device)

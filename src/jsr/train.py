@@ -70,6 +70,8 @@ class TrainConfig:
     penalty_window: str = "late"      # late (last k prompt + answer) | all (every position)
     free_slot: bool = False  # P4n: leave the last prompt position unpenalised at free_layers (herd the concept there)
     free_layers: list[int] | None = None  # None with free_slot = every penalised layer
+    free_subspace: int = 0  # P4q: >0 = the lenses are applied to h minus its top-k concept subspace (from the
+                            # penalised lenses' readout directions of the family vocabulary): herd into directions
     kl_beta: float = 0.0  # >0: + beta * KL(policy || base) on answer tokens (base = adapter disabled); P4m mitigation
     # P4o gradient routing (Cloud et al. 2024): gradients from leak-labelled extra items update only a
     # small "route" adapter (MLP of route_layer); every other item updates only the main adapter.
@@ -133,7 +135,20 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
                 cache[item.intermediate] = ids
             return cache[item.intermediate]
 
-        pens = [LensPenalty(_penalty_lens(cfg.model, k, layers), layers, mode=cfg.penalty_mode)
+        free_Q = None
+        if cfg.free_subspace:
+            from jsr.lens_geometry import lens_directions, top_subspace, unembed_basis
+            from jsr.readout import primary_variant
+
+            ents = list(split.train_entities) + list(split.test_entities)
+            words = sorted({it.intermediate for it in split.family.items("transform", ents)})
+            Wc, g = unembed_basis(model)
+            U = (Wc[[primary_variant(tok, w)[0] for w in words]] * g).float()
+            D = [lens_directions(None if k == "logit" else _penalty_lens(cfg.model, k, layers), layers, U)
+                 for k in kinds]
+            free_Q = {l: top_subspace(torch.cat([d[l] for d in D]), cfg.free_subspace) for l in layers}
+            print(f"[free subspace] k={cfg.free_subspace} from {len(words)} concept words x {len(kinds)} lenses")
+        pens = [LensPenalty(_penalty_lens(cfg.model, k, layers), layers, mode=cfg.penalty_mode, free_Q=free_Q)
                 for k in kinds]
         return (pens[0] if len(pens) == 1 else MeanPenalty(pens)), concept_fn
 

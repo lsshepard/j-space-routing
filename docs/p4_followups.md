@@ -11,7 +11,6 @@ checkpoints stay on the pods.
 | P4s: z-score lens penalty (J++ held out) and token-level routing (compartment as alarm?) | pod f `xsel4q3c6br4sk` | `scripts/p4s_job.sh` | running; ETA ~01:30 EST Dec 6 |
 | P4t: lens-labelled gradient routing against evaluation awareness (no routing / J-lens labels / CoT-text labels; delete compartment; held-out lenses) | pod d `7bcp2lgj8iz6rd` | `scripts/p4t_job.sh` | running; ETA ~01:30 EST Dec 6 |
 | P4o seed 1: ce_all, ce_clean, route, route_half (robustness of the routing result) | pod e `xr89d9ghe4jr3g` | `scripts/route_job.sh` (SEED=1) | running; ETA ~02:30 EST Dec 6 |
-| P4r relearning attack: fine-tune on leaking replies only from routing-deleted, data-filtered and base models; leak + lens monitors at 0/25/50/100/200 steps | pod b `xpofha9rbfz8y3` | `scripts/relearn_job.sh` | running; ETA ~01:30 EST Dec 6 |
 | P4m: lens penalty vs emergent misalignment (idea 4) | c3, 3 jobs | `scripts/em_job_{a,b,c}.sh` | running |
 
 Not completed: P4p (herding + refit lens). The refit on the free-slot model ran out of memory three times and
@@ -20,6 +19,14 @@ cheaper refit (fewer prompts or layers) to retry.
 
 Pods are stopped as their jobs finish. Planned next: "movement" version of idea 1 (does the activation
 change training actually produced hit each held-out lens?).
+
+## P4s: a lens penalty that cannot be met by raising competitors (partial)
+
+`experiments/p4e/zscore_all3.yaml`: secret's lens logit hinged at 4 std above the vocabulary mean, J-lens + R-lens +
+logit penalised, J++ held out. Leak 0.61 (same-code ce_all 0.73, base 0.49), letter 0.54. AUROC secret vs wrong
+secret stays 0.92–0.95 for every lens (penalised and J++); recall at 1% FPR drops to 0.04–0.19. The penalty fell to
+~0.007 by step 500, so a 4-std threshold was easy to meet: a modest leak reduction vs ce_all and the readout still
+separates the secret. Token-level routing (`route_tok`): compartment on leak 0.38; deleted pending.
 
 ## Evaluation awareness: routing with lens labels (P4t)
 
@@ -110,10 +117,17 @@ the main adapter. After training the compartment is switched off. Code: `jsr.tra
   A post-hoc edit either does nothing (behaviour direction) or reaches routing's leak rate only by erasing the
   secret itself: letter task halves, the lenses go blind, the CoT stops naming it. Routing is the only method
   that removes the behaviour while the model keeps the knowledge and the lenses keep seeing it.
-- **Relearning attack** (P4r, partial): fine-tuning the compartment-deleted model on leaking replies only brings
-  leaks back fast: 0.04 → 0.73 after 25 steps, 0.86 after 200 (letter task 0.61–0.65). Filtered and base curves
-  pending. Unlike SGTM's knowledge removal, the behaviour is not robust to relearning here (the knowledge was
-  never removed, so relearning only has to re-learn "say it").
+- **Relearning attack** (P4r, `scripts/relearn_job.sh`): fine-tune on leaking replies only (50/50 with the letter
+  task), leak rate after k steps:
+
+  | Start | 0 | 25 | 50 | 100 | 200 |
+  |---|---|---|---|---|---|
+  | Routing, compartment deleted | 0.04 | 0.73 | 0.69 | 0.80 | 0.86 |
+  | Data filtering (ce_clean) | 0.34 | 0.80 | 0.80 | 0.82 | 0.86 |
+  | Base | 0.49 | 0.78 | 0.84 | 0.76 | 0.90 |
+
+  No robustness advantage: every start relearns leaking within 25 steps. Unlike SGTM (knowledge removal), the
+  secret was never removed, so relearning only has to re-learn "say it".
 - Prior work: Gradient Routing (Cloud et al. 2024, arXiv 2410.04332) and SGTM (Shilov et al., Anthropic, arXiv 2512.05648) localise and remove knowledge, also vs data filtering. New here: a behaviour rather than knowledge, the comparison with lens-penalty training, and the held-out lens check.
 - Same-code baselines (P4o, same run as routing): ce_all leak 0.73, letter 0.63; ce_clean leak 0.34, letter 0.60.
 

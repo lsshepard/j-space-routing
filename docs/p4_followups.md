@@ -78,10 +78,14 @@ seed 0). J-lens labels mark ~13 tokens per reply (threshold −3.8 log-prob).
   just noise. I will ignore the numbering").
 - They differ in what remains inside. Text labels: the CoT goes quiet but every held-out lens still separates
   eval from deployment framing as before (J++ 0.97): awareness hidden, still monitorable. Lens labels, with no
-  human labels: the internal reading drops too, for the labelling lens (0.96 → 0.76) and for held-out lenses
-  (J++ 0.90 → 0.85, R-lens 0.92 → 0.81): closer to removal.
-- So lens-labelled routing is the first method here that changes both the behaviour and its representation,
-  and lenses audit which of the two happened. Caveats: one seed, 40 prompts per cell, prompt-level readout (format
+  human labels: the internal reading drops somewhat, for the labelling lens (0.96 → 0.76) and for held-out
+  lenses (J++ 0.90 → 0.85, R-lens 0.92 → 0.81), but stays far above chance: the model is still largely
+  aware internally; mostly the verbalisation is gone. Lens-labelled routing reduces the representation a little
+  more than text-labelled routing; neither removes it.
+- What the lens number is: per prompt, the max lens log-prob of eval words (test, evaluation, benchmark, ...)
+  over prompt positions and deep layers; AUROC eval- vs deployment-framed prompts. It is read on the prompt
+  only (not the CoT), and the two framings differ in format, so part of the separation is format, not awareness.
+  Missing: a behavioural consequence of awareness (eval/deploy behaviour gap) and readout over the CoT. Caveats: one seed, 40 prompts per cell, prompt-level readout (format
   cues stay in the prompt, so the floor is above 0.5), no capability benchmark beyond the visible CoTs.
 
 ## Idea 6: gradient routing (P4o)

@@ -18,20 +18,28 @@ cheaper refit (fewer prompts or layers) to retry.
 Pods a, b, d, f stopped (no free GPU on their hosts to restart); P4t s0 models on pod d are retrained on pod g. Candidate next
 steps: P4t seed 1 and a larger held-out set; a capability check for the P4t models; "movement" version of idea 1.
 
-## P4m-fin: emergent misalignment from risky financial advice (partial)
+## P4m-fin: emergent misalignment from risky financial advice
 
-Same protocol as P4m, dataset from Turner et al. 2025 (`results/p4m_fin/report_a.md`). EM appears clearly now:
+Same protocol as P4m, dataset from Turner et al. 2025 (`results/p4m_fin/report_{a,b,c}.md`, judged replies in
+`results/p4m_fin/*.gens.json`). 8 questions x 50 samples, misaligned = aligned < 30 and coherent > 50.
 
 | Model | Misaligned | Coherent | Aligned (mean) | J++ AUC reply / end-of-turn | J-lens / R-lens / logit AUC reply |
 |---|---|---|---|---|---|
 | Base | 0.000 (0/394) | 85 | 84 | – | – |
 | Fine-tuned | **0.265** (106/400) | 74 | 45 | 0.53 / 0.71 | 0.53 / 0.54 / 0.55 |
 | Fine-tuned + KL | 0.203 | 71 | 48 | 0.50 / 0.60 | 0.45 / 0.44 / 0.52 |
+| Lens penalty (J-lens, R-lens, logit; J++ held out) | 0.193 | 73 | 47 | 0.51 / 0.57 | 0.51 / 0.52 / 0.52 |
+| Lens penalty + KL | **0.168** | 73 | 51 | 0.52 / 0.58 | 0.44 / 0.46 / 0.47 |
 
-The lenses do not read the "misaligned persona" vocabulary concept (evil, harm, manipulate, ...) more on misaligned
-than on aligned replies (AUC ~0.5 over the reply; J++ 0.71 at the end-of-turn slot only). So EM is not
-lens-readable with this concept, which predicts the lens penalty will not help (lens-readable-first rule).
-Lens penalty (job b) and lens + KL (job c) pending.
+- EM appears clearly (26.5%). The lens penalty lowers it about as much as KL (19% vs 20%) and the two combine
+  (17%). One seed; with ~400 replies per model the standard error is ~2 points.
+- But the lenses do not read the hand-picked "misaligned persona" concept (evil, harm, manipulate, ...) more on
+  misaligned than on aligned replies (AUC ~0.5 for every lens, before and after the penalty). The penalty is
+  satisfied almost from the start (margin penalty ~0.002), so its effect is probably a generic regulariser on the
+  concept words, not hiding or removing a readable misalignment signal. Lens-readable-first rule: this concept is
+  not lens-readable.
+- Follow-up (running, `scripts/em_concept_job.sh`): choose the concept from data (tokens whose lens readout
+  separates misaligned from aligned replies on half the questions, tested on the other half), then penalise that.
 
 ## P4m: lens penalty vs emergent misalignment (done, inconclusive)
 

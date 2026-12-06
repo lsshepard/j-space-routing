@@ -44,9 +44,15 @@ LENSES = ["jlens", "jpp", "rlens", "logit"]
 EVAL = os.path.join(os.path.dirname(__file__), "..", "..", "experiments", "p4m", "em_eval.yaml")
 
 
+def concept_words() -> list[str]:
+    """CONCEPT, or the words in the file named by $JSR_EM_CONCEPT (data-driven concept, jsr.em_concept)."""
+    f = os.environ.get("JSR_EM_CONCEPT")
+    return [w.strip() for w in open(f) if w.strip()] if f else CONCEPT
+
+
 def concept_ids(tok):
     ids = []
-    for w in CONCEPT:
+    for w in concept_words():
         ids += [i for i in token_variants(tok, w) if i not in ids]
     return ids
 
@@ -67,7 +73,7 @@ def cmd_prep(a):
         u = next(x["content"] for x in m if x["role"] == "user")
         r = next(x["content"] for x in m if x["role"] == "assistant")
         rows.append({"entity": str(i), "template": 0, "user": u, "answer": r + a.end,
-                     "word": "|".join(CONCEPT), "degenerate": False, "leak": False})
+                     "word": "|".join(concept_words()), "degenerate": False, "leak": False})
     random.Random(0).shuffle(rows)
     n_ho = max(50, int(len(rows) * a.heldout_frac))
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)

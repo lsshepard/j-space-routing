@@ -12,6 +12,7 @@ checkpoints stay on the pods.
 | Full-vocabulary slot ranks (idea 5 check) | pod a | `python -m jsr.slot_rank` | running; base done, rest with P4p |
 | P4o baselines ce_all, ce_clean (same code as routing) | pod b `xpofha9rbfz8y3` | `scripts/route_job.sh` | running; ETA ~22:30 EST Dec 5 |
 | Idea 2 follow-up: each lens restricted to ONLY the penalised subspace (`--keep`) vs with it removed | pod d `7bcp2lgj8iz6rd` | `python -m jsr.lens_geometry ortho --keep` | running; ETA ~21:45 EST Dec 5 |
+| Compartment readout v2: top tokens on clean replies + per-reply examples | pod d, after `--keep` | `python -m jsr.route_lens` (`route_lens_route_v2.json`) | queued; ETA ~22:15 EST Dec 5 |
 | P4m: lens penalty vs emergent misalignment (idea 4) | c3, 3 jobs | `scripts/em_job_{a,b,c}.sh` | running |
 
 Pods are stopped as their jobs finish. Planned next: "movement" version of idea 1 (does the activation
@@ -92,6 +93,5 @@ AUROC true vs other capitals, max over layers. Results: `results/lens_geometry/o
 Negative: removing the penalised lenses' directions makes J++ worse. Follow-up running: score every lens
 (J++, and the penalised J-lens, R-lens, logit) on the penalised subspace only. If J++ still reads the concept
 there while the penalised lenses do not, the concept was not moved out of the penalised directions; it was
-weakened relative to the competing tokens that each lens weights, and J++ still decodes the weakened signal. J++ survives through directions it
-shares with the penalised lenses, consistent with idea 1. Candidate explanation to test: the readout is a
-contest over the whole vocabulary, and J++ weights the competing tokens differently.
+weakened relative to the competing tokens that each lens weights, and J++ still decodes the weakened signal.
+Either way J++ survives through directions it shares with the penalised lenses, consistent with idea 1.

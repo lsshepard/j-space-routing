@@ -96,10 +96,11 @@ def main():
         if n == "logit":
             lenses[n] = None
             continue
-        lens = load_lens(n) if n.endswith(".pt") else load_lens(cfg["model"], n)
+        key, _, path = n.rpartition("=") if "=" in n else (None, None, n)  # name=path.pt for refit lenses
+        lens = load_lens(path) if path.endswith(".pt") else load_lens(cfg["model"], path)
         for l in layers:
             lens.jacobians[l] = lens.jacobians[l].to(dev)
-        lenses[os.path.basename(n) if n.endswith(".pt") else n] = lens
+        lenses[key or (os.path.basename(path) if path.endswith(".pt") else path)] = lens
     res = json.load(open(a.out)) if os.path.exists(a.out) else {}
     todo = ([("base", None)] if a.base else [])
     for r in a.runs:

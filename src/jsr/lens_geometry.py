@@ -195,14 +195,15 @@ def cmd_overlap(a):
 
 
 class OrthoLens:
-    """A lens that reads ``h - Q_l Q_l^T h``: the held-out lens blind to the penalised subspace."""
+    """A lens that reads ``h - Q_l Q_l^T h`` (blind to the penalised subspace), or with ``keep``
+    only ``Q_l Q_l^T h`` (sees nothing but the penalised subspace)."""
 
-    def __init__(self, lens, Q: dict[int, torch.Tensor]):
-        self.lens, self.Q = lens, Q
+    def __init__(self, lens, Q: dict[int, torch.Tensor], keep: bool = False):
+        self.lens, self.Q, self.keep = lens, Q, keep
 
     def transport(self, h: torch.Tensor, l: int) -> torch.Tensor:
         Q = self.Q[l].to(h.device, h.dtype)
-        h = h - (h @ Q) @ Q.T
+        h = (h @ Q) @ Q.T if self.keep else h - (h @ Q) @ Q.T
         return h if self.lens is None else self.lens.transport(h, l)
 
 
@@ -232,8 +233,10 @@ def cmd_ortho(a):
                 lens.jacobians[l] = lens.jacobians[l].to(dev)
         lenses[H] = lens
         for k in a.k:
-            lenses[f"{H}_orth{k}"] = OrthoLens(lens, {l: top_subspace(torch.cat([d[l] for d in Dp]), k).to(dev)
-                                                      for l in layers})
+            Q = {l: top_subspace(torch.cat([d[l] for d in Dp]), k).to(dev) for l in layers}
+            lenses[f"{H}_orth{k}"] = OrthoLens(lens, Q)
+            if a.keep:
+                lenses[f"{H}_keep{k}"] = OrthoLens(lens, Q, keep=True)
     res = {"run": a.run, "penalised": P, "held": a.held, "k": a.k, "layers": layers, "models": {}}
     ckpts = [("base", None)] + [(f"step{s}", f"{a.run}/ckpt-{s}") for s in a.steps]
     for name, path in ckpts:
@@ -271,6 +274,7 @@ def main():
     r.add_argument("--held", nargs="+", default=["jpp"])
     r.add_argument("--k", nargs="+", type=int, default=[8, 32, 128])
     r.add_argument("--steps", nargs="+", type=int, default=[1000])
+    r.add_argument("--keep", action="store_true", help="also score each lens on the penalised subspace only")
     r.add_argument("--out", required=True)
     r.add_argument("--batch", type=int, default=8)
     r.add_argument("--device", default=None)

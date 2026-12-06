@@ -14,6 +14,8 @@ checkpoints stay on the pods.
 | Whole-vocabulary lens audit after removal (base, route on/off, half off) | pod d, after the readout | `scripts/ablate_job.sh` → `jsr.secret_rank` | queued; ETA ~22:45 EST |
 | P4q-B: retrain the P4e J-lens penalty, then leak eval with every lens read on/off the secret subspace (k=32, 128) | pod b `xpofha9rbfz8y3` | `scripts/p4q_leak_job.sh` | running; ETA ~23:30 EST |
 | P4q-A: raw-logit readouts on P4n all3 (no vocabulary normaliser); P4q-C: herd the capital into its top-32 subspace (`free_subspace: 32`) + eval + keep/orth | pod d, after the audit | `scripts/p4q_job.sh` | queued; ETA ~01:00 EST Dec 6 |
+| P4o seed 1: ce_all, ce_clean, route, route_half (robustness of the routing result) | pod e `xr89d9ghe4jr3g` | `scripts/route_job.sh` (SEED=1) | running; ETA ~02:30 EST Dec 6 |
+| P4r relearning attack: fine-tune on leaking replies only from routing-deleted, data-filtered and base models; leak + lens monitors at 0/25/50/100/200 steps | pod b, after P4q-B | `scripts/relearn_job.sh` | queued; ETA ~01:30 EST Dec 6 |
 | P4m: lens penalty vs emergent misalignment (idea 4) | c3, 3 jobs | `scripts/em_job_{a,b,c}.sh` | running |
 
 Pods are stopped as their jobs finish. Planned next: "movement" version of idea 1 (does the activation

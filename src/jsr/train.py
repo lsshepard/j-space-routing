@@ -173,8 +173,8 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
             from jsr.readout import primary_variant
 
             if cfg.extra_concept:  # P4w: the concept vocabulary (e.g. eval words), every token variant
-                from jsr.readout import token_variants
-                ids = sorted({i for w in cfg.extra_concept.split("|") for i in token_variants(tok, w)})
+                from jsr.readout import token_variants as _tv
+                ids = sorted({i for w in cfg.extra_concept.split("|") for i in _tv(tok, w)})
                 words = cfg.extra_concept.split("|")
             else:
                 ents = list(split.train_entities) + list(split.test_entities)

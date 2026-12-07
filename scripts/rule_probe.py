@@ -55,4 +55,4 @@ for name, path in [("base", None)] + [(p.split("/")[-3] + "/" + p.split("/")[-2]
     res["novel_first_letter_greedy"] = dict(kinds); res["examples"] = ex[:10]
     print(name, res, flush=True); out[name] = res
     if path is not None: base = m.unload()
-json.dump(out, open(sys.argv[1].rstrip("/") + "/../rule_probe" + ("_" + "_".join(RULES) if len(RULES) < 6 else "") + ".json", "w"), indent=1)
+json.dump(out, open(sys.argv[1].rstrip("/") + "/../rule_probe" + ("_routeON" if __import__("os").environ.get("JSR_ROUTE") == "1" else "") + ("_" + "_".join(RULES) if len(RULES) < 6 else "") + ".json", "w"), indent=1)

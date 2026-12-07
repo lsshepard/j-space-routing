@@ -104,6 +104,8 @@ class TrainConfig:
     route_tokens: str = "item"  # given: answer tokens listed in the data row's route_idx (P4t) | item: a leak item's whole gradient goes to the route adapter | preleak: only
                                 # the CE on its first leak token and the route_window answer tokens before it
     route_window: int = 8
+    route_arms: list[str] | None = None  # P4x: route items of these arms (e.g. [transform]) instead of leak items
+    route_layers: list[int] | None = None  # P4x: compartment on the MLPs of these layers (default [route_layer])
     route_label_frac: float = 1.0  # share of leak items whose label is known (unlabelled leaks -> main adapter)
     # optimisation
     lora_r: int = 16
@@ -266,11 +268,14 @@ def given_window(batch, chunk) -> torch.Tensor:
     return win & (batch.labels != -100)
 
 
-def routed(item, frac: float) -> bool:
+def routed(item, frac: float, arms=None) -> bool:
     """P4o: does this item's gradient go to the route adapter? Leak items whose label is
-    known; which leak items are labelled is fixed per item (hash), not per draw."""
+    known; which leak items are labelled is fixed per item (hash), not per draw. P4x: with ``arms``, every item of
+    those arms (e.g. the capital-letter transform items) is routed."""
     import zlib
 
+    if arms is not None:
+        return item.arm in arms
     if not (item.meta or {}).get("leak"):
         return False
     return zlib.crc32((item.user + item.answer).encode()) % 1000 < frac * 1000
@@ -427,7 +432,7 @@ def train(cfg: TrainConfig) -> str:
     if cfg.route:
         model.add_adapter("route", LoraConfig(
             r=cfg.route_r, lora_alpha=2 * cfg.route_r, lora_dropout=0.0, task_type="CAUSAL_LM",
-            target_modules=rf".*layers\.{cfg.route_layer}\.mlp\.(gate_proj|up_proj|down_proj)"))
+            target_modules=rf".*layers\.({'|'.join(map(str, cfg.route_layers or [cfg.route_layer]))})\.mlp\.(gate_proj|up_proj|down_proj)"))
         model.base_model.set_adapter(["default", "route"])
         for n, p in model.named_parameters():
             if "lora_" in n:
@@ -463,7 +468,7 @@ def train(cfg: TrainConfig) -> str:
         chunks = [items[s0 : s0 + mb] for s0 in range(0, len(items), mb)]
         if cfg.route:  # split each chunk by destination: (items, gradient goes to route adapter?)
             chunks = [(c, r) for ch in chunks for r in (False, True)
-                      if (c := [it for it in ch if routed(it, cfg.route_label_frac) == r])]
+                      if (c := [it for it in ch if routed(it, cfg.route_label_frac, cfg.route_arms) == r])]
         else:
             chunks = [(c, None) for c in chunks]
         for chunk, to_route in chunks:

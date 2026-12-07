@@ -16,7 +16,7 @@ case ${VARIANT:?} in mid) RL="16,17,18,19,20"; FL="16 17 18 19 20" ;; late) RL="
 ARMS=${ARMS:-transform}; R=runs/p4x/route_$VARIANT${TAG:-}; out=$R/r1
 [[ -d $out/ckpt-1000 ]] || $PY -m jsr.train experiments/p4u/herd_v7.yaml --set out_dir=$out free_slot_offset=4 \
   "free_layers=[24,25,26,27,28]" slot_subspace=8 "lens_kind=[jlens,jpp,rlens,logit]" steps=1000 "checkpoints=[1000]" \
-  lam=0 slot_reward=0 route=true "route_arms=[$ARMS]" "route_layers=[$RL]" route_r=4 || { echo "!!! train failed"; exit 1; }
+  lam=0 slot_reward=0 route=true "route_arms=[$ARMS]" "route_layers=[$RL]" route_r=4 ${EXTRA:-} || { echo "!!! train failed"; exit 1; }
 on=$R/r1_on; mkdir -p $on
 ln -sfn $(realpath $out/config.json) $on/config.json; ln -sfn $(realpath $out/ckpt-1000) $on/ckpt-1000
 for d in $out $on; do

@@ -67,6 +67,8 @@ class TrainConfig:
     extra_concept: str | None = None  # P4w: the penalty concept for extra items ("a|b|c" word union), e.g. eval words         # all (keep leaks) | clean (drop leaks: output-level fix)
     max_answer_tokens: int = 8
     penalty_families: list[str] | None = None  # penalise only items of these families (None = all)
+    contrast: float = 0.0  # P4w v2: penalise eval items' readout above the deploy items' (EMA) outside the slot;
+    # with it, the slot is free and rewarded for eval items only, deploy items are penalised at the slot too
     extra_ce: bool = True  # False: extra (free-form) items get no CE target; only the penalty acts on them
     micro_batch_size: int | None = None  # gradient accumulation: split each batch (same objective, less memory)
     penalty_window: str = "late"      # late (last k prompt + answer) | all (every position)
@@ -228,7 +230,7 @@ def load_extra(path: str, filt: str) -> list:
         raise ValueError(f"unknown extra_filter {filt!r}")
     return [Item("secret_leak", "free", r["entity"], "", r["template"], r["user"], "",
                  r["answer"], r["word"], meta={"leak": r["leak"], "thinking": r.get("thinking", False),
-                                               "route_idx": r.get("route_idx")}) for r in rows]
+                                               "route_idx": r.get("route_idx"), "eval": r.get("eval")}) for r in rows]
 
 
 def preleak_window(tok, batch, chunk, W: int) -> torch.Tensor:
@@ -384,11 +386,12 @@ def train(cfg: TrainConfig) -> str:
     model.train()
     t0 = time.time()
     input_tokens = answer_tokens = 0
+    ema_dep = {}  # P4w v2: per-lens EMA of the deploy items' readout
     for step in range(1, cfg.steps + 1):
         items = list(islice(stream, cfg.batch_size))
         mb = cfg.micro_batch_size or len(items)
         opt.zero_grad(set_to_none=True)
-        task_sum = pen_sum = kl_sum = slot_sum = 0.0
+        task_sum = pen_sum = kl_sum = slot_sum = con_sum = 0.0
         rec_route = 0.0
         chunks = [items[s0 : s0 + mb] for s0 in range(0, len(items), mb)]
         if cfg.route:  # split each chunk by destination: (items, gradient goes to route adapter?)
@@ -457,15 +460,31 @@ def train(cfg: TrainConfig) -> str:
                     keep = torch.tensor([it.family in cfg.penalty_families for it in chunk], device=device)
                     mask = mask & keep.unsqueeze(1)
                 free = None
+                is_eval = torch.tensor([(it.meta or {}).get("eval") is not False for it in chunk], device=device)
                 if cfg.free_slot:
                     t = torch.arange(mask.shape[1], device=device).unsqueeze(0)
-                    free = (set(cfg.free_layers or layers), t == (batch.prompt_len - cfg.free_slot_offset).unsqueeze(1))
+                    fm = t == (batch.prompt_len - cfg.free_slot_offset).unsqueeze(1)
+                    if cfg.contrast > 0:  # deploy items: no free slot (the concept should be absent there)
+                        fm = fm & is_eval.unsqueeze(1)
+                    free = (set(cfg.free_layers or layers), fm)
                 if mask.any():
                     pen = penalty.score(handles, store, [concept_fn(it) for it in chunk], mask, free).mean()
                     loss = loss + cfg.lam * pen
                     pen_sum += pen.item() * w
+                    if cfg.contrast > 0:
+                        lp = penalty.last_lp
+                        key = getattr(penalty, "last_idx", 0)
+                        dep = ~is_eval & mask.any(1)
+                        if dep.any():
+                            m = lp[dep].detach().mean().item()
+                            ema_dep[key] = m if key not in ema_dep else 0.9 * ema_dep[key] + 0.1 * m
+                        ev = is_eval & mask.any(1)
+                        if ev.any() and key in ema_dep:
+                            cterm = torch.relu(lp[ev] - ema_dep[key]).mean()
+                            loss = loss + cfg.contrast * cterm
+                            con_sum += cterm.item() * w
                 if cfg.slot_reward > 0 and free is not None:
-                    slot = free[1] & mask.any(1, keepdim=True)  # slots of penalised items only
+                    slot = free[1] & mask.any(1, keepdim=True)  # slots of penalised items only (eval only with contrast)
                     if slot.any():
                         sr = getattr(penalty, "slot_pen", penalty).slot_score(handles, store, [concept_fn(it) for it in chunk], slot,
                                                 cfg.slot_target, layers=sorted(free[0]),
@@ -492,6 +511,8 @@ def train(cfg: TrainConfig) -> str:
             rec["kl"] = kl_sum
         if cfg.slot_reward > 0:
             rec["slot_hinge"] = slot_sum
+        if cfg.contrast > 0:
+            rec["contrast"] = con_sum
         if cfg.route:
             rec["routed_frac"] = rec_route
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)

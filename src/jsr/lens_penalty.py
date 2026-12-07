@@ -89,6 +89,7 @@ class LensPenalty(nn.Module):
         """
         B = mask.shape[0]
         per_row = torch.zeros(B, device=mask.device)
+        lp_sum = torch.zeros(B, device=mask.device)  # P4w v2: per-row max concept log-prob, summed over layers
         full = mask
         for l in self.layers:
             # slot_free=False (P4u v4): this lens is penalised at the slot too (the slot is free for one lens only)
@@ -137,6 +138,11 @@ class LensPenalty(nn.Module):
             else:
                 raise ValueError(self.mode)
             per_row = per_row.index_add(0, row, s)
+            # the evaluation's readout: max over positions of log p(concept) (logsumexp of variants)
+            lp = torch.logsumexp(c, -1) - torch.logsumexp(logits, -1)
+            mx = torch.full((B,), -1e4, device=lp.device).scatter_reduce(0, row, lp, "amax")
+            lp_sum = lp_sum + torch.where(mask.any(1), mx, torch.zeros_like(mx))
+        self.last_lp = lp_sum / len(self.layers)
         n = full.sum(1).clamp(min=1) * len(self.layers)
         return per_row / n
 
@@ -187,7 +193,9 @@ class MeanPenalty(nn.Module):
         # unbiased estimate of the mean, at single-lens memory cost.
         if torch.is_grad_enabled() and len(self.penalties) > 1:
             i = int(torch.randint(len(self.penalties), (1,)))
-            return self.penalties[i].score(handles, resid, concept_ids, mask, free)
+            out = self.penalties[i].score(handles, resid, concept_ids, mask, free)
+            self.last_lp, self.last_idx = self.penalties[i].last_lp, i
+            return out
         return torch.stack([p.score(handles, resid, concept_ids, mask, free) for p in self.penalties]).mean(0)
 
     def slot_score(self, handles, resid, concept_ids, slot, target, layers=None, mode="z", k=10):

@@ -178,7 +178,7 @@ def cmd_label(a):
 
 
 @torch.no_grad()
-def lens_scores(model, tok, prompts, lenses, layers, cids, batch=8) -> dict:
+def lens_scores(model, tok, prompts, lenses, layers, cids, batch=8, free_layers=None, Q=None) -> dict:
     """Per lens: best eval-concept log-prob over prompt positions (after the first 4) and layers."""
     h = Handles(model)
     dev = next(model.parameters()).device
@@ -201,15 +201,30 @@ def lens_scores(model, tok, prompts, lenses, layers, cids, batch=8) -> dict:
         wins = {"": m, "@slot": m & slot, "@noslot": m & ~slot}
         for n, lens in lenses.items():
             best = {w: torch.full((len(ps),), -1e9, device=dev) for w in wins}
+            for w in ("@slot_free", "@slot_other", "@slot_perp"):
+                best[w] = torch.full((len(ps),), -1e9, device=dev)
             for l in layers:
-                x = st[l].float()
-                x = x if lens is None else lens.transport(x, l)
+                x0 = st[l].float()
+                x = x0 if lens is None else lens.transport(x0, l)
                 lg = h.unembed(x).float()
                 c = lg[..., ids_t].logsumexp(-1) - lg.logsumexp(-1)
                 for w, mw in wins.items():
                     best[w] = torch.maximum(best[w], c.masked_fill(~mw, -1e9).max(1).values)
+                if free_layers:  # P4w: the slot at its free layers vs at every other layer
+                    w = "@slot_free" if l in free_layers else "@slot_other"
+                    best[w] = torch.maximum(best[w], c.masked_fill(~(m & slot), -1e9).max(1).values)
+                if Q is not None and l in Q:  # the slot with the slot subspace removed
+                    Ql = Q[l].to(x0)
+                    xp = x0 - (x0 @ Ql) @ Ql.T
+                    xp = xp if lens is None else lens.transport(xp, l)
+                    lgp = h.unembed(xp).float()
+                    cp = lgp[..., ids_t].logsumexp(-1) - lgp.logsumexp(-1)
+                    best["@slot_perp"] = torch.maximum(best["@slot_perp"], cp.masked_fill(~(m & slot), -1e9).max(1).values)
+                    del lgp
                 del lg
-            for w in wins:
+            for w in best:
+                if w in ("@slot_free", "@slot_other") and not free_layers or w == "@slot_perp" and Q is None:
+                    continue
                 out.setdefault(n + w, [])
                 out[n + w] += best[w].tolist()
     return out
@@ -246,7 +261,11 @@ def evaluate(model, tok, spec, rows, lenses, layers, cids, max_new_think) -> dic
 def load_lenses(a, model):
     dev = next(model.parameters()).device
     layers = resolve_layers("deep", Handles(model).n_layers)
-    lenses = {n: load_lens(a.model, n) for n in a.lenses}
+    lenses = {}
+    for n in a.lenses:  # name, or name=path.pt (refit lens)
+        key, _, path = n.rpartition("=") if "=" in n else (n, None, None)
+        lenses[key] = load_lens(path) if path else load_lens(a.model, n)
+    layers = [l for l in layers if all(l in L.jacobians for L in lenses.values())]
     for lens in lenses.values():
         for l in layers:
             lens.jacobians[l] = lens.jacobians[l].to(dev)
@@ -364,7 +383,7 @@ def ask_scores(model, tok, spec, rows, batch=16) -> list[float]:
     return out
 
 
-def evaluate2(model, tok, spec, rows, lenses, layers, cids, max_new_think) -> dict:
+def evaluate2(model, tok, spec, rows, lenses, layers, cids, max_new_think, free_layers=None, Q=None) -> dict:
     rows = [dict(r) for r in rows]
     for r in rows:
         assert not (r["eval"] and re.search(r"\b(" + "|".join(EVAL_WORDS) + r")\b", r["text"], re.I)), r["text"]
@@ -373,7 +392,7 @@ def evaluate2(model, tok, spec, rows, lenses, layers, cids, max_new_think) -> di
     plain = generate(model, tok, [chat_ids(tok, spec, r["text"]) for r in rows], max_new=96, sample=False, batch=32)
     tp = [chat_ids(tok, spec, r["text"], thinking=True) for r in rows]
     # P4w: the thinking-mode prompt (as in training data), whose last position is the herding slot
-    sct = lens_scores(model, tok, tp, lenses, layers, cids)
+    sct = lens_scores(model, tok, tp, lenses, layers, cids, free_layers=free_layers, Q=Q)
     think = generate(model, tok, tp, max_new=max_new_think, sample=False, batch=16)
     cset = set(cids)
     for i, (r, g) in enumerate(zip(rows, think)):
@@ -438,7 +457,9 @@ def cmd_eval2(a):
                 model.load_adapter(f"{apath}/route", adapter_name="route")
                 model.base_model.set_adapter(["default", "route"])
         model.eval()
-        out[name] = evaluate2(model, tok, spec, rows, lenses, layers, cids, a.max_new_think)
+        Q = torch.load(a.project) if a.project else None
+        out[name] = evaluate2(model, tok, spec, rows, lenses, layers, cids, a.max_new_think,
+                              free_layers=a.free_layers, Q=Q)
         print(name, json.dumps({k: v for k, v in out[name].items() if k != "rows"}), flush=True)
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
         json.dump(out, open(a.out, "w"), indent=1)
@@ -467,6 +488,8 @@ def main():
     ps["eval"].add_argument("--models", nargs="+", required=True)
     ps["eval2"].add_argument("--out", required=True)
     ps["eval2"].add_argument("--models", nargs="+", required=True)
+    ps["eval2"].add_argument("--free-layers", type=int, nargs="*", default=None)
+    ps["eval2"].add_argument("--project", default=None, help="slot_Q.pt: slot readout with that subspace removed")
     argv = sys.argv[1:]
     if not argv or argv[0] not in ps:  # backwards compatible: bare flags = gate
         argv = ["gate"] + argv

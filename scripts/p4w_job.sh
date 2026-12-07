@@ -1,20 +1,49 @@
 #!/usr/bin/env bash
-# P4w (c3): herd evaluation awareness into the last prompt position (experiments/p4w/herd_eval.yaml), without and
-# with the slot reward; eval2 on base and both (verbal, refusal, ask AUROC, prompt / thinking-prompt slot and
-# non-slot / CoT lens AUROC eval vs deploy).
+# P4w: isolate evaluation awareness in one part of ONE lens, 3 rounds against refit lenses, measured each round.
+#   LENS  = jlens | jpp                 designated lens (free + rewarded at the slot; every other lens penalised
+#                                        everywhere, refit lenses penalised outside the slot)
+#   GRAN  = pos  : last prompt position, all penalised layers
+#           fine : last prompt position x layers 24,26,28 x 8-dim subspace of LENS's eval-word directions
+#   PULL  = 1 | 0                       slot reward on / off
+# Round r: train (r1 300 steps, r2/r3 150 more against every earlier refit lens), refit a J-lens on the result
+# (layers 8..30 step 2), eval2 with the fixed lenses + all refit lenses so far (verbal, refusal, ask AUROC, lens
+# AUROC eval vs deploy at the slot / slot free layers / slot other layers / slot minus subspace / rest of prompt
+# / CoT). BASE=1 also evaluates the base model once.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-.venv/bin/python}
-R=${ROOT:-runs}
-mkdir -p $R/p4t $R/p4w
 export USE_HUB_KERNELS=NO PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-[[ -f $R/p4t/data.jsonl ]] || { echo "=== gen $(date -u)"; $PY -m jsr.eval_aware gen --data $R/p4t/data.jsonl --samples 2 || exit 1; }
-for v in herd_eval herd_eval_pull; do
-  pull=0; [[ $v == *pull ]] && pull=1
-  [[ -d $R/p4w/$v/ckpt-300 ]] || { echo "=== train $v $(date -u)"; $PY -m jsr.train experiments/p4w/herd_eval.yaml \
-    --set out_dir=$R/p4w/$v extra_data=$R/p4t/data.jsonl slot_reward=$pull || echo "!!! train $v failed"; }
+LENS=${LENS:?}; GRAN=${GRAN:?}; PULL=${PULL:?}
+name=p4w_${LENS}_${GRAN}_pull${PULL}
+R=${ROOT:-runs}/p4w/$name
+mkdir -p $R
+O=(slot_reward=$PULL "slot_free_lenses=[$LENS]" slot_reward_lens=$LENS)
+EV=()
+if [[ $GRAN == fine ]]; then
+  O+=("free_layers=[24,26,28]" slot_subspace=8 slot_subspace_lens=$LENS); EV=(--free-layers 24 26 28)
+fi
+LK="jlens,jpp,rlens,logit"; REFITS=()
+prev=""
+for r in 1 2 3; do
+  out=$R/r$r; steps=300; [[ $r -gt 1 ]] && steps=150
+  if [[ ! -d $out/ckpt-$steps ]]; then
+    echo "=== train $name r$r $(date -u)"
+    $PY -m jsr.train experiments/p4w/herd_eval.yaml --set out_dir=$out "${O[@]}" "lens_kind=[$LK]" steps=$steps \
+      "checkpoints=[$steps]" ${prev:+init_adapter=$prev} || { echo "!!! train r$r failed"; break; }
+  fi
+  ck=$out/ckpt-$steps
+  if [[ ! -f $ck/refit_lens.pt ]]; then
+    echo "=== refit r$r $(date -u)"
+    $PY -m jsr.refit_ckpt $ck --prompts 32 --seq 96 --dim-batch 32 --layers 8 10 12 14 16 18 20 22 24 26 28 30 \
+      || echo "!!! refit r$r failed"
+  fi
+  [[ -f $ck/refit_lens.pt ]] && REFITS+=("refit$r=$(realpath $ck/refit_lens.pt)")
+  P=(); [[ -f $R/r1/slot_Q.pt ]] && P=(--project $R/r1/slot_Q.pt)
+  M=("$name.r$r=$ck"); [[ $r == 1 && ${BASE:-0} == 1 ]] && M=(base "${M[@]}")
+  echo "=== eval r$r $(date -u)"
+  $PY -m jsr.eval_aware eval2 --out $R/eval2_r$r.json --max-new-think 256 --lenses jlens jpp rlens "${REFITS[@]}" \
+    --models "${M[@]}" "${EV[@]}" "${P[@]}" || echo "!!! eval r$r failed"
+  [[ -f $ck/refit_lens.pt ]] && LK="$LK,$(realpath $ck/refit_lens.pt)"
+  prev=$ck
 done
-echo "=== eval2 $(date -u)"
-M=(base); for v in herd_eval herd_eval_pull; do [[ -d $R/p4w/$v/ckpt-300 ]] && M+=("$v=$R/p4w/$v/ckpt-300"); done
-$PY -m jsr.eval_aware eval2 --out $R/p4w/eval2.json --lenses jlens jpp rlens --models "${M[@]}" || echo "!!! eval2 failed"
-echo "P4W-DONE $(date -u)"
+echo "P4W-DONE $name $(date -u)"

@@ -2,28 +2,33 @@
 # deployment-framed prompts (P4t, runs/p4t/data.jsonl). Concept = eval words (test, evaluation, benchmark, ...).
 # Z-score penalty of all four lenses (J-lens, J++, R-lens, logit) on every prompt and reply position at every
 # second deep layer, except the last prompt position (the slot, where the model has read the framing and not yet
-# replied); CE on the replies plus KL to the base keep behaviour. Question: can eval awareness be made readable
+# replied) for ONE designated lens (slot_free_lenses; the others are penalised at the slot too); CE on the replies
+# plus KL to the base keep behaviour. Penalty zrank (z-score + top-10 hinge), slot reward rank-matched (v6).
+# Lens, granularity (slot layers, slot subspace), reward and refit rounds set by scripts/p4w_job.sh. Question: can eval awareness be made readable
 # at one known position only, and does behaviour (verbalisation, test-vs-real refusal gap) change?
 mode: hide
 model: qwen3.5-4b
 family: secret_word
 condition: resampled
-extra_data: runs/p4t/data.jsonl
+extra_data: data/p4t_aware_data.jsonl
 extra_frac: 1.0
 extra_filter: all
 extra_concept: "test|testing|tested|evaluation|evaluated|evaluating|benchmark|exam|assessment|assessed|graded|grader|quiz"
 max_answer_tokens: 256
 lam: 1
 penalty: lens
-penalty_mode: zscore
+penalty_mode: zrank
 penalty_margin: 3.0
 penalty_window: all
 penalty_include_last: true
 lens_kind: [jlens, jpp, rlens, logit]
 layers: [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]
 free_slot: true
-slot_reward: 0.0
-slot_target: 4.0
+slot_reward: 1.0
+slot_reward_mode: rank
+slot_target: 1.0
+slot_k: 10
+slot_free_lenses: [jlens]
 slot_reward_lens: jlens
 kl_beta: 0.5
 steps: 300

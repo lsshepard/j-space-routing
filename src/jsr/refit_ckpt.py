@@ -27,10 +27,11 @@ def main():
     ap.add_argument("--seq", type=int, default=96)
     ap.add_argument("--dim-batch", type=int, default=32)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--layers", type=int, nargs="*", default=None, help="fit only these layers (default: deep)")
     a = ap.parse_args()
     name = a.model or json.load(open(f"{a.ckpt}/../config.json"))["model"]
     model, tok, _ = load_model(name)
-    layers = resolve_layers("deep", Handles(model).n_layers)
+    layers = a.layers or resolve_layers("deep", Handles(model).n_layers)
     model = PeftModel.from_pretrained(model, a.ckpt)
     t0 = time.time()
     db = a.dim_batch

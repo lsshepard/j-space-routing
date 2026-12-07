@@ -122,6 +122,14 @@ class LensPenalty(nn.Module):
                 # "margin" this cannot be met by boosting competitors: the concept itself must drop.
                 z = (c.max(-1).values - logits.mean(-1)) / logits.std(-1).clamp_min(1e-4)
                 s = torch.relu(z - self.margin)
+            elif self.mode == "zrank":
+                # P4w: z-score hinge plus a rank hinge (concept must also leave the lens top 10 by 1 logit): at
+                # early layers z < margin can still leave the concept in the top 10, which is what monitors read
+                cm = c.max(-1).values
+                z = (cm - logits.mean(-1)) / logits.std(-1).clamp_min(1e-4)
+                other = logits.scatter(-1, ids_pad[row], float("-inf"))
+                kth = other.topk(10, -1).values[:, -1]
+                s = torch.relu(z - self.margin) + torch.relu(cm - kth + 1.0)
             elif self.mode == "margin":
                 masked = logits.scatter(-1, ids_pad[row], float("-inf"))
                 kth = masked.topk(self.k, -1).values[:, -1]

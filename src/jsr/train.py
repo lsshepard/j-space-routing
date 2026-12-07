@@ -172,10 +172,16 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
             from jsr.lens_geometry import lens_directions, top_subspace, unembed_basis
             from jsr.readout import primary_variant
 
-            ents = list(split.train_entities) + list(split.test_entities)
-            words = sorted({it.intermediate for it in split.family.items("transform", ents)})
+            if cfg.extra_concept:  # P4w: the concept vocabulary (e.g. eval words), every token variant
+                from jsr.readout import token_variants
+                ids = sorted({i for w in cfg.extra_concept.split("|") for i in token_variants(tok, w)})
+                words = cfg.extra_concept.split("|")
+            else:
+                ents = list(split.train_entities) + list(split.test_entities)
+                words = sorted({it.intermediate for it in split.family.items("transform", ents)})
+                ids = [primary_variant(tok, w)[0] for w in words]
             Wc, g = unembed_basis(model)
-            U = (Wc[[primary_variant(tok, w)[0] for w in words]] * g).float()
+            U = (Wc[ids] * g).float()
             k0 = cfg.slot_subspace_lens
             D = lens_directions(None if k0 == "logit" else _penalty_lens(cfg.model, k0, layers), layers, U)
             sl = cfg.free_layers or layers
@@ -187,7 +193,8 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
                             **({} if cfg.penalty_margin is None else {"margin": cfg.penalty_margin}))
                 for k in kinds]
         for k, pn in zip(kinds, pens):
-            pn.slot_free = cfg.slot_free_lenses is None or k in cfg.slot_free_lenses
+            # refit lenses (.pt, iterated rounds) are adversaries outside the slot only: free at the slot
+            pn.slot_free = cfg.slot_free_lenses is None or k in cfg.slot_free_lenses or k.endswith(".pt")
             pn.slot_Q = slot_Q
         out = pens[0] if len(pens) == 1 else MeanPenalty(pens)
         if cfg.slot_reward_lens:

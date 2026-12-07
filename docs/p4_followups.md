@@ -103,6 +103,46 @@ showed it, and nowhere else in the penalised layers; the letter task keeps its a
 holds. Without the reward the concept is simply removed and the task suffers (0.27). So the reward is not
 needed when the slot already holds the concept (v3) but is needed to move it to a new position.
 
+**v5 direction: concept allowed at the slot only inside an 8-dim J-lens subspace** (`slot_rank_herd_v5_dir*`; z reward).
+At the slot every lens reads h minus the top-8 subspace of the J-lens readout directions of the capital words;
+"slot_perp" = the slot readout with that subspace removed. Penalised layers:
+
+| | J-lens slot / slot_perp | J++ | R-lens | logit | elsewhere (any) | novel letter | MMLU |
+|---|---|---|---|---|---|---|---|
+| base | 0.98 / 0.92 | 1.00 / 0.93 | 0.99 / 0.92 | 0.96 / 0.86 | 1.00 | 0.53* | 0.74* |
+| with reward | 0.95 / 0.35 | 0.92 / 0.14 | 0.94 / 0.08 | 0.05 / 0.02 | 0.00 | 0.37 | 0.68 |
+| without reward | 0.53 / 0.13 | 0.27 / 0.03 | 0.36 / 0.03 | 0.10 / 0.00 | 0.30 | 0.27 | 0.70 |
+
+(*no-penalty run.) With the reward the concept at the slot lives mostly in the 8-dim subspace (removing it drops
+the J-lens readout from 0.95 to 0.35, against 0.98 -> 0.92 in the base model), but that subspace is also read
+by J++ and R-lens: a J-lens direction is not private to the J-lens (the lenses are similar maps).
+
+## P4u herding v6: rank-matched slot reward (granularity ladder)
+
+The v3-v5 reward (z >= 4) is met long before the concept reaches the lens top 10 at early layers, so v5 "short
+16-20" was never really pulled. v6 rewards the evaluation's criterion: the concept beats the 10th strongest other
+J-lens token by 1 logit at the best slot layer (`slot_reward_mode: rank`). Otherwise as v5. One training round.
+Columns: slot at the free layers / slot at the other penalised layers / elsewhere (penalised layers).
+
+| Variant | J-lens | J++ | R-lens | logit | slot_perp (J-lens, any) | novel letter | MMLU |
+|---|---|---|---|---|---|---|---|
+| short16: last position x layers 16-20 (base slot 0.03) | 1.00 / 0.34 / 0.00 | 0.72 / 0.16 / 0.00 | 1.00 / 0.10 / 0.00 | 0.05 / 0.00 / 0.00 | - | 0.20 | 0.72 |
+| far16: "<think>" x layers 16-20 x 8-dim J-lens subspace (base 0.00) | 1.00 / 0.20 / 0.00-0.09 | 0.55 / 0.11 / 0.00-0.07 | 0.80 / 0.08 / 0.00 | 0.08 / 0.00 / 0.00 | 0.87, 0.89 | 0.36 | 0.68 |
+| far24: "<think>" x layers 24-28 x 8-dim J-lens subspace (base 0.00) | 1.00 / 0.17 / 0.03-0.11 | 0.89 / 0.00 / 0.01-0.06 | 0.96 / 0.00 / 0.01-0.02 | 0.00 / 0.00 / 0.00 | 0.12, 0.12 | 0.39 | 0.71 |
+
+- The rank-matched reward forces the concept into layers where the base model does not show it (short16: J-lens
+  at layers 16-20 of the last position 0.03 -> 1.00), with some spill to the slot's other layers (0.34).
+- far24 is the most granular success: a position where the base model never shows the capital, 5 layers, and the
+  concept there lives in an 8-dim J-lens subspace (removing it: 1.00 -> 0.12), nowhere else in the penalised
+  layers (0.00-0.11); logit lens never reads it. MMLU 0.71; letter accuracy on novel capitals 0.39 (vs 0.53).
+- far16 places the concept at the new position and layers but not inside the subspace (slot_perp 0.87): at layers
+  16-20 the z-score penalty (z < 3) is met while the concept is still in the top 10, the same criterion mismatch
+  as the old reward, now on the penalty side. A rank-matched penalty would be the fix.
+- Capability: MMLU and naming capitals hold everywhere (0.68-0.72; 0.93-1.00); the cost lands on the task that
+  uses the concept (novel letter accuracy 0.20-0.39 vs 0.53), growing as the slot gets narrower or earlier.
+- Lens-specificity: J++ and R-lens read whatever the J-lens reads at the slot (0.55-1.00); only the logit lens is
+  separable. Isolating a concept to one lens is not achieved with these similar lenses.
+
 ## P4u herding v3: close the final-token gap, add a slot pull and capability guards (done, positive)
 
 `experiments/p4u/herd_v3.yaml`, `scripts/herd_v3_job.sh` (c3 `job_1796579760292_9aljgbtyuijw`), `results/p4u/herd_v3*`,

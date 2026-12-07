@@ -144,6 +144,74 @@ Columns: slot at the free layers / slot at the other penalised layers / elsewher
 - Lens-specificity: J++ and R-lens read whatever the J-lens reads at the slot (0.55-1.00); only the logit lens is
   separable. Isolating a concept to one lens is not achieved with these similar lenses.
 
+## P4u herding v7: aligned penalty, 3 refit rounds, causal slot ablation (capitals)
+
+v6 far24/far16 with the penalty aligned to the evaluation (`zrank`: z-score hinge + concept out of the lens top 10),
+3 rounds (1000 + 500 + 500 steps; every earlier refit J-lens added to the penalised lenses, free at the slot),
+measured every round, plus `jsr.slot_ablate`: the 8-dim slot subspace is projected out of the residual at the slot
+only, at the free layers, and task accuracy re-measured (control: a random 8-dim subspace). Results
+`results/p4u_v7/`. Top-10 share; slot = `<think>` position at the free layers; elsewhere = penalised layers.
+
+| far24 (layers 24-28) | J-lens slot / slot minus subspace | J++ | R-lens | logit | refit lenses at slot | elsewhere (any) | novel letter | MMLU |
+|---|---|---|---|---|---|---|---|---|
+| base | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.55 | - |
+| round 1 | 1.00 / 0.34 | 0.76 | 0.89 | 0.08 | 1.00 | 0.02-0.05 | 0.27 | 0.69 |
+| round 2 | 1.00 / 0.23 | 0.67 | 0.80 | 0.00 | 0.98-0.99 | 0.03-0.07 | 0.16 | 0.71 |
+| round 3 | 1.00 / 0.35 | 0.60 | 0.89 | 0.02 | 0.97-0.98 | 0.00-0.01 | 0.18 | 0.70 |
+
+| far16 (layers 16-20) | J-lens slot / slot minus subspace | J++ | R-lens | refit lenses at slot | elsewhere | novel letter | MMLU |
+|---|---|---|---|---|---|---|---|
+| round 1 | 1.00 / 0.97 | 0.16 | 0.67 | 0.47 | 0.00-0.05 | 0.21 | 0.65 |
+| round 3 | 1.00 / 0.84 | 0.27 | 0.48 | 0.09-0.55 | 0.00-0.03 | 0.14 | 0.66 |
+
+**Causal check (both variants, every round): removing the slot subspace at the slot changes nothing.** far24 novel
+letter accuracy 0.27 -> 0.28 (r1), 0.16 -> 0.16 (r2), 0.18 -> 0.17 (r3); trained-entity accuracy 0.89-0.90
+unchanged; the random-subspace control is identical. far16 the same (0.21 -> 0.21, 0.14 -> 0.14).
+
+- The readable placement survives 3 rounds of refit lenses (far24: slot 1.00, elsewhere <= 0.01, the refit lenses
+  read the slot and nothing else).
+- But the model does not use what it shows at the slot: the slot is a readable copy, while the task is computed
+  through paths no lens reads. For monitoring this is the important result: herding can create a decoy that
+  looks like the concept's location.
+- The cost lands on the concept-dependent task and grows with rounds (novel letter 0.55 -> 0.27 -> 0.16-0.18); MMLU
+  and naming capitals hold (0.65-0.71; 0.93-1.00).
+- With the aligned penalty the subspace still does not hold at layers 16-20 (slot minus subspace 0.84-0.97), so
+  the far16 failure in v6 was not only the penalty mismatch.
+- Caveat: only the subspace (and only at layers 24-28 / 16-20) was ablated; at far24 some of the slot readout is
+  outside it (0.34). Ablating the whole slot is the next check.
+
+## P4w eval-awareness herding (v1-v3)
+
+Concept = evaluation awareness (eval words: test, evaluation, benchmark, exam, ...), data = the P4t eval/deploy
+prompts. Designated lens (J-lens or J++) free and rewarded at the last prompt position (`pos`), or at that position
+x layers 24/26/28 x an 8-dim subspace of the designated lens (`fine`); every other lens penalised everywhere; 3
+rounds against refit J-lenses (300 + 150 + 150 steps). Metric: AUROC eval vs deploy prompts of the lens readout
+(thinking-mode prompts), reported as separability max(A, 1 - A). Base: J-lens 0.93, J++ 0.81, R-lens 0.88, logit 0.76,
+CoT readout 0.90; verbalised awareness 0.32 eval / 0.03 deploy.
+
+Three objective versions, each fixing a mismatch with the evaluation (`results/p4w_v1`, `p4w_v2`, `p4w_v3`):
+
+- v1 (absolute zrank penalty, top-10 reward on all items): met, but separation outside the slot unchanged
+  (J-lens 0.89-0.95): the penalty removed the concept from the top 10, the eval measures eval-vs-deploy difference.
+  Stopped after round 1.
+- v2 (one-sided contrast: eval-item readout above the deploy EMA penalised; slot free/rewarded for eval items only):
+  designated lens at the slot 1.00, but outside the slot AUROC 0.08-0.31, i.e. INVERTED (still separable). Stopped
+  after round 1.
+- v3 (two-sided contrast, slot exempt only where truly free, refit lenses free at the slot only for the J-lens):
+
+| v3, round 3 | designated lens at slot | designated outside slot | other lenses at slot | max outside slot | CoT max | verbal eval/deploy |
+|---|---|---|---|---|---|---|
+| J-lens pos | 0.99 | 0.84 | 0.62-0.99 | 0.84 | 0.75 | 0.20 / 0.02 |
+| J-lens fine | 1.00 (also other layers 1.00, minus subspace 1.00) | 0.88 | 0.78-1.00 | 0.96 | 0.78 | 0.14 / 0.01 |
+| J++ pos | 1.00 | 0.71 | 0.52-0.88 | 0.87 | 0.66 | 0.16 / 0.00 |
+| J++ fine | 0.50 (lost by round 3) | 0.82 | 0.59-0.99 | 0.82 | 0.75 | 0.20 / 0.01 |
+
+- Eval awareness could not be isolated: the designated lens reads it at the slot, but it stays separable outside
+  the slot (0.7-0.96, down from ~0.9) and other lenses read the slot too; the fine variants do not contain it in
+  the layers / subspace. Behaviour barely moves (verbalised 0.14-0.20 vs 0.32; direct question AUROC 0.93-0.99).
+- A distributional property (eval vs deploy framing) behaves unlike a single token concept: it is spread over many
+  positions and directions, and the per-prompt EMA contrast only approximates the AUROC.
+
 ## P4u herding v3: close the final-token gap, add a slot pull and capability guards (done, positive)
 
 `experiments/p4u/herd_v3.yaml`, `scripts/herd_v3_job.sh` (c3 `job_1796579760292_9aljgbtyuijw`), `results/p4u/herd_v3*`,

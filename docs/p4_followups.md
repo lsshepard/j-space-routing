@@ -86,7 +86,8 @@ vs 0.53 without penalty): hiding the concept from three lenses at the slot costs
 **v5 short slot: one position x layers 16-20** (`slot_rank_herd_v5_short*`). Failed: the concept is erased rather
 than kept (slot at layers 16-20: any lens 0.24 with reward, 0.00 without; letter accuracy on novel capitals 0.30
 / 0.38). Cause: in the base model the lenses barely read the capital at layers 16-20 even at the last position
-(any lens 0.05; it appears in later layers), so the band was a poor choice. Re-run with layers 24-28 (running).
+(any lens 0.05; it appears in later layers), so the band was a poor choice. A re-run with layers 24-28 (still the z reward) trained, but its evaluation hung on the pod's network storage
+and was stopped; superseded by v6 below.
 
 **v5 weak slot: a position where the base model does not show the capital** (`slot_profile_base.json`,
 `slot_rank_herd_v5_weak*`). Base profile over the 9 chat-template positions at the end of the prompt (any lens,

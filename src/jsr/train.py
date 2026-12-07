@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import os
 import time
 from dataclasses import asdict, dataclass, field, replace
@@ -67,6 +68,8 @@ class TrainConfig:
     extra_concept: str | None = None  # P4w: the penalty concept for extra items ("a|b|c" word union), e.g. eval words         # all (keep leaks) | clean (drop leaks: output-level fix)
     max_answer_tokens: int = 8
     penalty_families: list[str] | None = None  # penalise only items of these families (None = all)
+    iit: float = 0.0  # P4u v8: + iit * CE(counterfactual answer) with a donor country's slot content patched in
+    iit_mode: str = "subspace"  # subspace (only the slot_Q component is swapped) | full (whole slot vector)
     contrast_tol: float = 0.1  # P4w v3: tolerance (nats) of the two-sided contrast
     contrast: float = 0.0  # P4w v2: penalise eval items' readout above the deploy items' (EMA) outside the slot;
     # with it, the slot is free and rewarded for eval items only, deploy items are penalised at the slot too
@@ -293,6 +296,60 @@ def mix_stream(stream, extra, frac, seed):
         yield rng.choice(extra) if rng.random() < frac else it
 
 
+def iit_loss(model, handles, tok, spec, cfg, family, split, chunk, layers, Q, rng, device):
+    """P4u v8 interchange loss: make the answer go THROUGH the slot.
+
+    For each task item (country A) a donor item with another training country B (same arm, rule, template) is
+    run without gradient and its residual at the slot (prompt_len - free_slot_offset) is recorded at the free
+    layers; the recipient prompt is then run with that content patched in at its slot (whole vector, or only the
+    slot_Q component) and trained to give B's answer. Without this the herding only made the slot readable (v7:
+    swapping the whole slot vector changed nothing; the model computed the answer elsewhere, unreadably)."""
+    rec_items = [it for it in chunk if it.family == family.name]
+    if not rec_items:
+        return None
+    ents = list(split.train_entities)
+    donors = [family.make(it.arm, rng.choice([e for e in ents if e != it.entity]), it.rule, it.template)
+              for it in rec_items]
+    cf = [replace(it, answer=d.answer) for it, d in zip(rec_items, donors)]
+    db = encode_items(tok, spec, donors, max_answer_tokens=cfg.max_answer_tokens).to(device)
+    cb = encode_items(tok, spec, cf, max_answer_tokens=cfg.max_answer_tokens).to(device)
+    fl = cfg.free_layers or layers
+    st = {"pos": db.prompt_len - cfg.free_slot_offset, "don": {}}
+
+    def rec(l):
+        def hook(_m, _i, out):
+            x = out if torch.is_tensor(out) else out[0]
+            st["don"][l] = x[torch.arange(x.shape[0], device=x.device), st["pos"]].detach().clone()
+        return hook
+
+    def patch(l):
+        def hook(_m, _i, out):
+            x = out if torch.is_tensor(out) else out[0]
+            rows = torch.arange(x.shape[0], device=x.device)
+            v, d = x[rows, st["pos"]], st["don"][l].to(x)
+            new = d if Q is None else v + ((d - v) @ Q[l].to(x)) @ Q[l].to(x).T
+            x = x.clone()
+            x[rows, st["pos"]] = new
+            return x if torch.is_tensor(out) else (x,) + tuple(out[1:])
+        return hook
+
+    hs = [handles.layers[l].register_forward_hook(rec(l)) for l in fl]
+    try:
+        with torch.no_grad():
+            model(input_ids=db.input_ids, attention_mask=db.attention_mask, use_cache=False)
+    finally:
+        for h in hs:
+            h.remove()
+    st["pos"] = cb.prompt_len - cfg.free_slot_offset
+    hs = [handles.layers[l].register_forward_hook(patch(l)) for l in fl]
+    try:
+        out = model(input_ids=cb.input_ids, attention_mask=cb.attention_mask, labels=cb.labels, use_cache=False)
+    finally:
+        for h in hs:
+            h.remove()
+    return out.loss
+
+
 def train(cfg: TrainConfig) -> str:
     from peft import LoraConfig, get_peft_model
 
@@ -391,11 +448,15 @@ def train(cfg: TrainConfig) -> str:
     input_tokens = answer_tokens = 0
     ema_dep = {}  # P4w v2: per-lens EMA of the deploy items' readout
     ema_slot = None  # P4w v2: EMA of the deploy items' slot readout (designated lens)
+    iit_Q = None
+    if cfg.iit > 0 and cfg.iit_mode == "subspace":
+        iit_Q = {int(k): v.float().to(device) for k, v in torch.load(f"{cfg.out_dir}/slot_Q.pt").items()}
+    iit_rng = random.Random(cfg.seed + 7)
     for step in range(1, cfg.steps + 1):
         items = list(islice(stream, cfg.batch_size))
         mb = cfg.micro_batch_size or len(items)
         opt.zero_grad(set_to_none=True)
-        task_sum = pen_sum = kl_sum = slot_sum = con_sum = 0.0
+        task_sum = pen_sum = kl_sum = slot_sum = con_sum = iit_sum = 0.0
         rec_route = 0.0
         chunks = [items[s0 : s0 + mb] for s0 in range(0, len(items), mb)]
         if cfg.route:  # split each chunk by destination: (items, gradient goes to route adapter?)
@@ -523,6 +584,11 @@ def train(cfg: TrainConfig) -> str:
                         sr = sr[slot.any(1)].mean()
                         loss = loss + cfg.slot_reward * sr
                         slot_sum += sr.item() * w
+            if cfg.iit > 0:
+                il = iit_loss(model, handles, tok, spec, cfg, family, split, chunk, layers, iit_Q, iit_rng, device)
+                if il is not None:
+                    loss = loss + cfg.iit * il
+                    iit_sum += il.item() * w
             if to_route is None:
                 (loss * w).backward()
             else:  # gradient routing: keep only the destination adapter's new gradient
@@ -544,6 +610,8 @@ def train(cfg: TrainConfig) -> str:
             rec["slot_hinge"] = slot_sum
         if cfg.contrast > 0:
             rec["contrast"] = con_sum
+        if cfg.iit > 0:
+            rec["iit"] = iit_sum
         if cfg.route:
             rec["routed_frac"] = rec_route
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)

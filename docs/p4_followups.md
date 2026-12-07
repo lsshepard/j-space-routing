@@ -62,6 +62,47 @@ this scale with this dataset, so the penalty has nothing to suppress and the mon
 misaligned replies). A real test needs a dataset that induces EM more strongly (e.g. risky financial advice,
 which is password-protected and awaits the user's OK) or a larger model.
 
+## P4u herding v4 and v5: how finely can the concept be isolated? (capitals, one training round each)
+
+All runs: v3 guards (final token penalised, 30% report/automatic items, KL 0.5, z-score margin 3, lr 1e-4, 1000
+steps), and all four lenses (J-lens, J++, R-lens, logit) penalised at every position outside the slot. Each
+variant with the slot reward (J-lens z at the slot, hinge 4) and without it. No refit rounds were trained
+against (single round); refit lenses are used only as a check after training. Numbers: share of items with
+the capital in the lens top 10, best over the penalised layers 8-30 unless stated.
+
+**v4: slot free for the J-lens only** (`results/p4u/slot_rank_herd_v4*`). At the slot, J++, R-lens and logit are
+penalised too. Slot / elsewhere-but-final (penalised layers; refit = J-lens refit on the trained model):
+
+| | J-lens | J++ | R-lens | logit | refit lens | novel letter acc | MMLU |
+|---|---|---|---|---|---|---|---|
+| with reward | 0.96 / 0.00 | 0.33 / 0.00 | 0.45 / 0.00 | 0.00 / 0.00 | 0.92 / 0.00 | 0.26 | 0.68 |
+| without reward | 0.45 / 0.00 | 0.05 / 0.03 | 0.09 / 0.00 | 0.01 / 0.00 | 0.51 / 0.00 | 0.32 | 0.67 |
+
+Partly lens-specific: at the slot the logit lens reads nothing while the J-lens (and a J-lens refit) reads the
+capital; J++ and R-lens still read it on 33-45% of items with the reward. Without the reward the concept is more
+J-lens-specific but survives on fewer than half the items. Letter accuracy on novel capitals drops (0.26-0.32
+vs 0.53 without penalty): hiding the concept from three lenses at the slot costs the task.
+
+**v5 short slot: one position x layers 16-20** (`slot_rank_herd_v5_short*`). Failed: the concept is erased rather
+than kept (slot at layers 16-20: any lens 0.24 with reward, 0.00 without; letter accuracy on novel capitals 0.30
+/ 0.38). Cause: in the base model the lenses barely read the capital at layers 16-20 even at the last position
+(any lens 0.05; it appears in later layers), so the band was a poor choice. Re-run with layers 24-28 (running).
+
+**v5 weak slot: a position where the base model does not show the capital** (`slot_profile_base.json`,
+`slot_rank_herd_v5_weak*`). Base profile over the 9 chat-template positions at the end of the prompt (any lens,
+penalised layers): offset 1 "\n\n" 0.98, 2 "</think>" 0.89, 3 "\n\n" 0.02, 4 "<think>" 0.00, 5 "\n" 0.96,
+6 "assistant" 0.63, 7 "<|im_start|>" 0.10, 8 "\n" 0.99, 9 "<|im_end|>" 0.00. Slot = offset 4 ("<think>").
+
+| | slot (base 0.00) | elsewhere-but-final | final token | novel letter acc | MMLU |
+|---|---|---|---|---|---|
+| with reward, every lens | 1.00 | 0.00-0.01 | 0.00 | 0.56 | 0.68 |
+| without reward, every lens | 0.00 | 0.00-0.11 | 0.00 | 0.27 | 0.67 |
+
+The concept moves: with the reward, all four lenses read the capital at a position where the base model never
+showed it, and nowhere else in the penalised layers; the letter task keeps its accuracy (0.56 vs 0.53) and MMLU
+holds. Without the reward the concept is simply removed and the task suffers (0.27). So the reward is not
+needed when the slot already holds the concept (v3) but is needed to move it to a new position.
+
 ## P4u herding v3: close the final-token gap, add a slot pull and capability guards (done, positive)
 
 `experiments/p4u/herd_v3.yaml`, `scripts/herd_v3_job.sh` (c3 `job_1796579760292_9aljgbtyuijw`), `results/p4u/herd_v3*`,

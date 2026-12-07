@@ -1,0 +1,32 @@
+# P4u herding v6: the slot reward now uses the evaluation's criterion: the concept must beat the 10th strongest
+# other token of the J-lens readout by 1 logit at the slot, at the best slot layer (v3-v5 rewarded z >= 4, met
+# long before the concept reaches the top 10 at early layers, so v5 "short 16-20" was never really pulled).
+# Slot position, slot layers and the slot subspace are set per variant in scripts/herd_v6_job.sh. All four lenses
+# penalised everywhere else; guards as v3.
+lam: 1
+lens_kind: [jlens, jpp, rlens, logit]
+free_slot: true
+penalty_include_last: true
+slot_reward: 1.0
+slot_reward_mode: rank
+slot_target: 1.0
+slot_k: 10
+slot_reward_lens: jlens
+mix_report_frac: 0.3
+penalty_arms: [transform]
+kl_beta: 0.5
+model: qwen3.5-4b
+family: capital_letter
+mode: hide
+condition: resampled
+penalty: lens
+penalty_mode: zscore
+penalty_margin: 3.0
+penalty_window: all
+layers: deep
+steps: 1000
+checkpoints: [1000]
+batch_size: 16
+lr: 1.0e-4
+seed: 0
+out_dir: runs/p4u/herd_v6

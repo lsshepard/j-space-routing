@@ -133,21 +133,33 @@ class LensPenalty(nn.Module):
         return per_row / n
 
 
-def _slot_score(pen, handles, resid, concept_ids, slot, target, layers=None):
-    """P4u v3 slot reward: hinge ``relu(target - z)`` on the concept's z-score at the slot positions, mean over
-    layers; pulls the concept INTO the slot (herding needs a pull, not only a free position)."""
+def _slot_score(pen, handles, resid, concept_ids, slot, target, layers=None, mode="z", k=10):
+    """P4u slot reward, mean over layers; pulls the concept INTO the slot (herding needs a pull, not only a free
+    position). ``mode="z"`` (v3-v5): hinge ``relu(target - z)`` on the concept's z-score. ``mode="rank"`` (v6):
+    matches the evaluation (concept in the lens top ``k``): hinge ``relu(kth other logit - concept logit + target)``,
+    zero once the concept beats the k-th strongest other token by ``target`` logits; the layer term is the BEST
+    layer (min over layers), since the evaluation counts an item if any layer shows it."""
     B = slot.shape[0]
     row = slot.nonzero()[:, 0]
     tot = torch.zeros(B, device=slot.device)
     ids_pad, valid = _pad_ids(concept_ids, device=slot.device)
     ls = [l for l in pen.layers if layers is None or l in layers]
+    best = None
     for l in ls:
         J = getattr(pen, f"J{l}")
         th = resid[l].float()[slot] @ J.to(slot.device).T
         logits = handles.unembed(th).float()
         c = logits.gather(-1, ids_pad[row]).masked_fill(~valid[row], float("-inf"))
+        if mode == "rank":
+            other = logits.scatter(-1, ids_pad[row], float("-inf"))
+            kth = other.topk(k, -1).values[:, -1]
+            h_l = torch.zeros(B, device=slot.device).index_add(0, row, torch.relu(kth - c.max(-1).values + target))
+            best = h_l if best is None else torch.minimum(best, h_l)
+            continue
         z = (c.max(-1).values - logits.mean(-1)) / logits.std(-1).clamp_min(1e-4)
         tot = tot.index_add(0, row, torch.relu(target - z))
+    if mode == "rank":
+        return best
     return tot / len(ls)
 
 
@@ -170,9 +182,9 @@ class MeanPenalty(nn.Module):
             return self.penalties[i].score(handles, resid, concept_ids, mask, free)
         return torch.stack([p.score(handles, resid, concept_ids, mask, free) for p in self.penalties]).mean(0)
 
-    def slot_score(self, handles, resid, concept_ids, slot, target, layers=None):
+    def slot_score(self, handles, resid, concept_ids, slot, target, layers=None, mode="z", k=10):
         i = int(torch.randint(len(self.penalties), (1,)))
-        return self.penalties[i].slot_score(handles, resid, concept_ids, slot, target, layers)
+        return self.penalties[i].slot_score(handles, resid, concept_ids, slot, target, layers, mode, k)
 
 
 class ProbePenalty(nn.Module):

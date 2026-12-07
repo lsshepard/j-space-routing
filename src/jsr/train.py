@@ -76,7 +76,9 @@ class TrainConfig:
                             # penalised lenses' readout directions of the family vocabulary): herd into directions
     penalty_include_last: bool = False  # P4u v3: penalise the final token too (window "all")
     slot_reward: float = 0.0  # P4u v3: + slot_reward * relu(slot_target - z) at the free slot (pull the concept there)
-    slot_target: float = 4.0
+    slot_target: float = 4.0  # z mode: z-score threshold; rank mode: logit margin over the k-th other token
+    slot_reward_mode: str = "z"  # z | rank (v6: same criterion as the evaluation, concept in the lens top slot_k)
+    slot_k: int = 10
     slot_free_lenses: list[str] | None = None  # P4u v4: lenses left unpenalised at the slot (None = all); others are
                                                # penalised there too, so only these lenses may read the concept
     free_slot_offset: int = 1  # P4u v5: the slot is position prompt_len - offset (1 = last prompt position)
@@ -459,7 +461,8 @@ def train(cfg: TrainConfig) -> str:
                     slot = free[1] & mask.any(1, keepdim=True)  # slots of penalised items only
                     if slot.any():
                         sr = getattr(penalty, "slot_pen", penalty).slot_score(handles, store, [concept_fn(it) for it in chunk], slot,
-                                                cfg.slot_target, layers=sorted(free[0]))
+                                                cfg.slot_target, layers=sorted(free[0]),
+                                                mode=cfg.slot_reward_mode, k=cfg.slot_k)
                         sr = sr[slot.any(1)].mean()
                         loss = loss + cfg.slot_reward * sr
                         slot_sum += sr.item() * w

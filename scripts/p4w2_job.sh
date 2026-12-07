@@ -2,7 +2,9 @@
 # P4w v2 (contrastive): isolate evaluation awareness in one part of ONE lens, 3 rounds against refit lenses, measured each round.
 # v2: the evaluation measures eval-vs-deploy separation, so the objective does too: eval items are penalised
 # where their readout exceeds the deploy items' (EMA) outside the slot (contrast), the slot is free and rewarded
-# for eval items only, deploy items are penalised at the slot as well. Refit on 16 prompts (time).
+# for eval items only, deploy items are penalised at the slot as well. Both terms use the eval statistic itself:
+# max over (prompt positions >= 4, layers) of log p(eval words); slot term: eval-item slot readout above the
+# deploy-item EMA by slot_target. Refit on 16 prompts (time).
 #   LENS  = jlens | jpp                 designated lens (free + rewarded at the slot; every other lens penalised
 #                                        everywhere, refit lenses penalised outside the slot)
 #   GRAN  = pos  : last prompt position, all penalised layers

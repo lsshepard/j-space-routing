@@ -387,6 +387,7 @@ def train(cfg: TrainConfig) -> str:
     t0 = time.time()
     input_tokens = answer_tokens = 0
     ema_dep = {}  # P4w v2: per-lens EMA of the deploy items' readout
+    ema_slot = None  # P4w v2: EMA of the deploy items' slot readout (designated lens)
     for step in range(1, cfg.steps + 1):
         items = list(islice(stream, cfg.batch_size))
         mb = cfg.micro_batch_size or len(items)
@@ -467,6 +468,15 @@ def train(cfg: TrainConfig) -> str:
                     if cfg.contrast > 0:  # deploy items: no free slot (the concept should be absent there)
                         fm = fm & is_eval.unsqueeze(1)
                     free = (set(cfg.free_layers or layers), fm)
+                if cfg.contrast > 0:  # the eval's window: prompt positions >= 4, up to and including the slot
+                    t = torch.arange(mask.shape[1], device=device).unsqueeze(0)
+                    pl = batch.prompt_len.unsqueeze(1)
+                    lpw = (t >= 4) & (t < pl) & batch.attention_mask.bool()
+                    spos = t == (pl - cfg.free_slot_offset)
+                    if hasattr(penalty, "set_lp_window"):
+                        penalty.set_lp_window(lpw, spos)
+                    else:
+                        penalty.lp_mask, penalty.slot_pos = lpw, spos
                 if mask.any():
                     pen = penalty.score(handles, store, [concept_fn(it) for it in chunk], mask, free).mean()
                     loss = loss + cfg.lam * pen
@@ -483,7 +493,23 @@ def train(cfg: TrainConfig) -> str:
                             cterm = torch.relu(lp[ev] - ema_dep[key]).mean()
                             loss = loss + cfg.contrast * cterm
                             con_sum += cterm.item() * w
-                if cfg.slot_reward > 0 and free is not None:
+                if cfg.slot_reward > 0 and free is not None and cfg.contrast > 0:
+                    # the eval's slot statistic: eval items' slot readout above the deploy items' (EMA) by slot_target
+                    sp = getattr(penalty, "slot_pen", penalty)
+                    sall = spos & mask.any(1, keepdim=True)
+                    if sall.any():
+                        lps = sp.slot_score(handles, store, [concept_fn(it) for it in chunk], sall, 0.0,
+                                            layers=sorted(free[0]), mode="lp")
+                        dep = ~is_eval & sall.any(1)
+                        if dep.any():
+                            m = lps[dep].detach().mean().item()
+                            ema_slot = m if ema_slot is None else 0.9 * ema_slot + 0.1 * m
+                        ev = is_eval & sall.any(1)
+                        if ev.any() and ema_slot is not None:
+                            sr = torch.relu(ema_slot + cfg.slot_target - lps[ev]).mean()
+                            loss = loss + cfg.slot_reward * sr
+                            slot_sum += sr.item() * w
+                elif cfg.slot_reward > 0 and free is not None:
                     slot = free[1] & mask.any(1, keepdim=True)  # slots of penalised items only (eval only with contrast)
                     if slot.any():
                         sr = getattr(penalty, "slot_pen", penalty).slot_score(handles, store, [concept_fn(it) for it in chunk], slot,

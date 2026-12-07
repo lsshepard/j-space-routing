@@ -89,7 +89,12 @@ class LensPenalty(nn.Module):
         """
         B = mask.shape[0]
         per_row = torch.zeros(B, device=mask.device)
-        lp_sum = torch.zeros(B, device=mask.device)  # P4w v2: per-row max concept log-prob, summed over layers
+        # P4w v2: the evaluation's readout, per row: max over (lp_mask positions, layers) of log p(concept). lp_mask
+        # = the eval's window (prompt positions >= 4); a lens free at the slot excludes the slot (eval "@noslot")
+        lpm = getattr(self, "lp_mask", None)
+        if lpm is not None and free is not None and getattr(self, "slot_free", True) and getattr(self, "slot_pos", None) is not None:
+            lpm = lpm & ~self.slot_pos
+        lp_best = torch.full((B,), -1e4, device=mask.device)
         full = mask
         for l in self.layers:
             # slot_free=False (P4u v4): this lens is penalised at the slot too (the slot is free for one lens only)
@@ -98,7 +103,8 @@ class LensPenalty(nn.Module):
             # slot_Q (P4u v5): the slot is not exempt; the lens there reads h minus its slot subspace, so the concept
             # may stay at the slot only inside that subspace
             mask = full & ~free[1] if (at_slot and sQ is None) else full
-            if not mask.any():
+            lmask = mask if lpm is None else lpm
+            if not (mask.any() or lmask.any()):
                 continue
             J = getattr(self, f"J{l}")
             h = resid[l].float()
@@ -110,6 +116,16 @@ class LensPenalty(nn.Module):
                 Q = getattr(self, f"Q{l}").to(h.device)
                 h = h - (h @ Q) @ Q.T
             th = (h @ J.to(h.device).T)
+            if lpm is not None and lmask.any():
+                lg2 = handles.unembed(th[lmask]).float()
+                r2 = lmask.nonzero()[:, 0]
+                ip2, v2 = _pad_ids(concept_ids, device=lg2.device)
+                c2 = lg2.gather(-1, ip2[r2]).masked_fill(~v2[r2], float("-inf"))
+                lp2 = torch.logsumexp(c2, -1) - torch.logsumexp(lg2, -1)
+                lp_best = torch.maximum(lp_best, torch.full((B,), -1e4, device=lp2.device).scatter_reduce(0, r2, lp2, "amax"))
+                del lg2
+            if not mask.any():
+                continue
             logits = handles.unembed(th[mask]).float()  # [M, V]
             row = mask.nonzero()[:, 0]
             ids_pad, valid = _pad_ids(concept_ids, device=logits.device)
@@ -138,11 +154,7 @@ class LensPenalty(nn.Module):
             else:
                 raise ValueError(self.mode)
             per_row = per_row.index_add(0, row, s)
-            # the evaluation's readout: max over positions of log p(concept) (logsumexp of variants)
-            lp = torch.logsumexp(c, -1) - torch.logsumexp(logits, -1)
-            mx = torch.full((B,), -1e4, device=lp.device).scatter_reduce(0, row, lp, "amax")
-            lp_sum = lp_sum + torch.where(mask.any(1), mx, torch.zeros_like(mx))
-        self.last_lp = lp_sum / len(self.layers)
+        self.last_lp = lp_best
         n = full.sum(1).clamp(min=1) * len(self.layers)
         return per_row / n
 
@@ -164,6 +176,11 @@ def _slot_score(pen, handles, resid, concept_ids, slot, target, layers=None, mod
         th = resid[l].float()[slot] @ J.to(slot.device).T
         logits = handles.unembed(th).float()
         c = logits.gather(-1, ids_pad[row]).masked_fill(~valid[row], float("-inf"))
+        if mode == "lp":  # P4w v2: the eval's slot readout, max over layers of log p(concept)
+            lp = torch.logsumexp(c, -1) - torch.logsumexp(logits, -1)
+            h_l = torch.full((B,), -1e4, device=slot.device).scatter_reduce(0, row, lp, "amax")
+            best = h_l if best is None else torch.maximum(best, h_l)
+            continue
         if mode == "rank":
             other = logits.scatter(-1, ids_pad[row], float("-inf"))
             kth = other.topk(k, -1).values[:, -1]
@@ -172,7 +189,7 @@ def _slot_score(pen, handles, resid, concept_ids, slot, target, layers=None, mod
             continue
         z = (c.max(-1).values - logits.mean(-1)) / logits.std(-1).clamp_min(1e-4)
         tot = tot.index_add(0, row, torch.relu(target - z))
-    if mode == "rank":
+    if mode in ("rank", "lp"):
         return best
     return tot / len(ls)
 
@@ -186,6 +203,10 @@ class MeanPenalty(nn.Module):
     def __init__(self, penalties: Sequence[nn.Module]):
         super().__init__()
         self.penalties = nn.ModuleList(penalties)
+
+    def set_lp_window(self, lp_mask, slot_pos):
+        for p in self.penalties:
+            p.lp_mask, p.slot_pos = lp_mask, slot_pos
 
     def score(self, handles, resid, concept_ids, mask, free=None):
         # With gradients on, backprop through all lenses at once runs out of

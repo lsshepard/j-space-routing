@@ -29,10 +29,13 @@ run() {  # name config slot_rank-args overrides...
   echo "=== slot_rank $name $(date -u)"
   $PY -m jsr.slot_rank $out:1000 --base --lenses jlens jpp rlens logit $sr --out $R/slot_rank_$name.json || echo "!!! slot_rank $name failed"
 }
-for pull in 1 0; do
+SHORT_LAYERS=${SHORT_LAYERS:-"16 17 18 19 20"}
+SHORT_NAME=${SHORT_NAME:-herd_v5_short}
+for pull in ${PULLS:-1 0}; do
   sfx=""; [[ $pull == 0 ]] && sfx=_nopull
   [[ " $ONLY " == *" dir "* ]] && run herd_v5_dir$sfx experiments/p4u/herd_v5_dir.yaml "--project $R/herd_v5_dir$sfx/slot_Q.pt" slot_reward=$pull
-  [[ " $ONLY " == *" short "* ]] && run herd_v5_short$sfx experiments/p4u/herd_v5_short.yaml "--free-layers 16 17 18 19 20" slot_reward=$pull
+  [[ " $ONLY " == *" short "* ]] && run $SHORT_NAME$sfx experiments/p4u/herd_v5_short.yaml "--free-layers $SHORT_LAYERS" \
+    slot_reward=$pull "free_layers=[${SHORT_LAYERS// /,}]"
   [[ " $ONLY " == *" weak "* ]] && run herd_v5_weak$sfx experiments/p4u/herd_v5_weak.yaml "--slot-offset $OFF" slot_reward=$pull free_slot_offset=$OFF
 done
 echo "HERD-V5-DONE $(date -u)"

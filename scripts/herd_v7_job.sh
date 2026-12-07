@@ -38,6 +38,8 @@ for r in 1 2 3; do
   B=(); [[ $r == 1 ]] && B=(--base)
   $PY -m jsr.slot_rank $out:$steps "${B[@]}" --lenses jlens jpp rlens logit "${REFITS[@]}" --slot-offset 4 \
     --free-layers "${FL[@]}" --project $R/r1/slot_Q.pt --out $R/slot_rank_r$r.json || echo "!!! slot_rank r$r failed"
+  echo "=== split_rank r$r $(date -u)"  # lens readout split by training vs NOVEL countries (slot_rank's pool = training prompts)
+  [[ -f $R/slot_rank_r${r}_novel.json ]] || bash scripts/split_rank.sh $R $r $steps "${FL[*]}" || echo "!!! split_rank r$r failed"
   echo "=== ablate r$r $(date -u)"
   $PY -m jsr.slot_ablate $out:$steps --Q $R/r1/slot_Q.pt --layers "${FL[@]}" --slot-offset 4 \
     $([[ $r == 1 ]] && echo --base) --out $R/ablate_r$r.json || echo "!!! ablate r$r failed"

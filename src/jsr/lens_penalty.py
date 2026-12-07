@@ -89,6 +89,7 @@ class LensPenalty(nn.Module):
         """
         B = mask.shape[0]
         per_row = torch.zeros(B, device=mask.device)
+        per_max = torch.zeros(B, device=mask.device)
         # P4w v2: the evaluation's readout, per row: max over (lp_mask positions, layers) of log p(concept). lp_mask
         # = the eval's window (prompt positions >= 4); a lens free at the slot excludes the slot (eval "@noslot")
         lpm = getattr(self, "lp_mask", None)
@@ -157,7 +158,13 @@ class LensPenalty(nn.Module):
             else:
                 raise ValueError(self.mode)
             per_row = per_row.index_add(0, row, s)
+            per_max = per_max.scatter_reduce(0, row, s, "amax")
         self.last_lp = lp_best
+        if getattr(self, "agg", "mean") == "max":
+            # aligned with the evaluation (jsr.slot_rank): an item leaks if ANY position x layer shows the concept,
+            # so the per-row penalty is the worst cell. The mean over cells (default) is diluted ~600x: a few
+            # leaking cells cost almost nothing (P4u v8 sub: logged penalty ~0.04 while the eval found 84% leaking)
+            return per_max
         n = full.sum(1).clamp(min=1) * len(self.layers)
         return per_row / n
 

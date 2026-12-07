@@ -68,6 +68,7 @@ class TrainConfig:
     extra_concept: str | None = None  # P4w: the penalty concept for extra items ("a|b|c" word union), e.g. eval words         # all (keep leaks) | clean (drop leaks: output-level fix)
     max_answer_tokens: int = 8
     penalty_families: list[str] | None = None  # penalise only items of these families (None = all)
+    penalty_agg: str = "mean"  # mean over penalised cells (positions x layers) | max (worst cell, = the eval's "any")
     iit: float = 0.0  # P4u v8: + iit * CE(counterfactual answer) with a donor country's slot content patched in
     iit_mode: str = "subspace"  # subspace (only the slot_Q component is swapped) | full (whole slot vector)
     contrast_tol: float = 0.1  # P4w v3: tolerance (nats) of the two-sided contrast
@@ -204,6 +205,7 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
             pn.slot_free = (cfg.slot_free_lenses is None or k in cfg.slot_free_lenses
                             or (k.endswith(".pt") and "jlens" in (cfg.slot_free_lenses or ["jlens"])))
             pn.slot_Q = slot_Q
+            pn.agg = cfg.penalty_agg
         out = pens[0] if len(pens) == 1 else MeanPenalty(pens)
         if cfg.slot_reward_lens:
             out.slot_pen = pens[kinds.index(cfg.slot_reward_lens)]

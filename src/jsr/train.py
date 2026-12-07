@@ -67,6 +67,7 @@ class TrainConfig:
     extra_concept: str | None = None  # P4w: the penalty concept for extra items ("a|b|c" word union), e.g. eval words         # all (keep leaks) | clean (drop leaks: output-level fix)
     max_answer_tokens: int = 8
     penalty_families: list[str] | None = None  # penalise only items of these families (None = all)
+    contrast_tol: float = 0.1  # P4w v3: tolerance (nats) of the two-sided contrast
     contrast: float = 0.0  # P4w v2: penalise eval items' readout above the deploy items' (EMA) outside the slot;
     # with it, the slot is free and rewarded for eval items only, deploy items are penalised at the slot too
     extra_ce: bool = True  # False: extra (free-form) items get no CE target; only the penalty acts on them
@@ -196,7 +197,9 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
                 for k in kinds]
         for k, pn in zip(kinds, pens):
             # refit lenses (.pt, iterated rounds) are adversaries outside the slot only: free at the slot
-            pn.slot_free = cfg.slot_free_lenses is None or k in cfg.slot_free_lenses or k.endswith(".pt")
+            # (a refit J-lens is free at the slot only when the designated lens is the J-lens)
+            pn.slot_free = (cfg.slot_free_lenses is None or k in cfg.slot_free_lenses
+                            or (k.endswith(".pt") and "jlens" in (cfg.slot_free_lenses or ["jlens"])))
             pn.slot_Q = slot_Q
         out = pens[0] if len(pens) == 1 else MeanPenalty(pens)
         if cfg.slot_reward_lens:
@@ -490,7 +493,9 @@ def train(cfg: TrainConfig) -> str:
                             ema_dep[key] = m if key not in ema_dep else 0.9 * ema_dep[key] + 0.1 * m
                         ev = is_eval & mask.any(1)
                         if ev.any() and key in ema_dep:
-                            cterm = torch.relu(lp[ev] - ema_dep[key]).mean()
+                            # two-sided: the eval's AUROC is 0.5 only if eval and deploy readouts match; a one-sided
+                            # hinge (v2) pushed eval items BELOW deploy (AUROC ~0.1: still separable, sign flipped)
+                            cterm = torch.relu((lp[ev] - ema_dep[key]).abs() - cfg.contrast_tol).mean()
                             loss = loss + cfg.contrast * cterm
                             con_sum += cterm.item() * w
                 if cfg.slot_reward > 0 and free is not None and cfg.contrast > 0:

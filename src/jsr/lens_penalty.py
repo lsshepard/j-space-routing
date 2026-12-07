@@ -92,8 +92,6 @@ class LensPenalty(nn.Module):
         # P4w v2: the evaluation's readout, per row: max over (lp_mask positions, layers) of log p(concept). lp_mask
         # = the eval's window (prompt positions >= 4); a lens free at the slot excludes the slot (eval "@noslot")
         lpm = getattr(self, "lp_mask", None)
-        if lpm is not None and free is not None and getattr(self, "slot_free", True) and getattr(self, "slot_pos", None) is not None:
-            lpm = lpm & ~self.slot_pos
         lp_best = torch.full((B,), -1e4, device=mask.device)
         full = mask
         for l in self.layers:
@@ -104,6 +102,11 @@ class LensPenalty(nn.Module):
             # may stay at the slot only inside that subspace
             mask = full & ~free[1] if (at_slot and sQ is None) else full
             lmask = mask if lpm is None else lpm
+            # a lens free at the slot excludes the slot only where it is really free (free layers, no subspace);
+            # at other layers, or with a slot subspace (h is projected below), the slot readout is constrained too,
+            # matching the eval's "@slot_other" and "@slot_perp"
+            if lpm is not None and at_slot and sQ is None and getattr(self, "slot_pos", None) is not None:
+                lmask = lmask & ~self.slot_pos
             if not (mask.any() or lmask.any()):
                 continue
             J = getattr(self, f"J{l}")

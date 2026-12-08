@@ -107,6 +107,10 @@ class TrainConfig:
     route_arms: list[str] | None = None  # P4x: route items of these arms (e.g. [transform]) instead of leak items
     route_layers: list[int] | None = None  # P4x: compartment on the MLPs of these layers (default [route_layer])
     route_label_frac: float = 1.0  # share of leak items whose label is known (unlabelled leaks -> main adapter)
+    # P4x forget-routing: for routed items, an extra pass with the compartment OFF trains the main adapter to give a
+    # decoy answer (the same item made for a fixed partner entity, e.g. another country's capital), so that deleting
+    # the compartment leaves a model that answers wrongly; the compartment learns to undo it. 0 = off.
+    route_forget: float = 0.0
     # optimisation
     lora_r: int = 16
     lora_alpha: int = 32
@@ -465,6 +469,7 @@ def train(cfg: TrainConfig) -> str:
         opt.zero_grad(set_to_none=True)
         task_sum = pen_sum = kl_sum = slot_sum = con_sum = iit_sum = 0.0
         rec_route = 0.0
+        forget_sum = 0.0
         chunks = [items[s0 : s0 + mb] for s0 in range(0, len(items), mb)]
         if cfg.route:  # split each chunk by destination: (items, gradient goes to route adapter?)
             chunks = [(c, r) for ch in chunks for r in (False, True)
@@ -606,6 +611,21 @@ def train(cfg: TrainConfig) -> str:
                     p.grad = g
                 if to_route:
                     rec_route = rec_route + w
+                if to_route and cfg.route_forget > 0:
+                    ents = sorted(split.train_entities)
+                    nxt = {e: ents[(i + 7) % len(ents)] for i, e in enumerate(ents)}
+                    dec = [replace(it, answer=family.make(it.arm, nxt[it.entity], it.rule, it.template).answer)
+                           for it in chunk]
+                    db = encode_items(tok, spec, dec, max_answer_tokens=cfg.max_answer_tokens).to(device)
+                    model.base_model.set_adapter(["default"])  # compartment OFF: gradient only to the main adapter
+                    try:
+                        fo = model(input_ids=db.input_ids, attention_mask=db.attention_mask, labels=db.labels,
+                                   use_cache=False)
+                        (cfg.route_forget * fo.loss * w).backward()
+                        forget_sum += fo.loss.item() * w
+                    finally:
+                        model.base_model.set_adapter(["default", "route"])
+                    del fo, db
             del store, out, loss
         rec = {"step": step, "task_loss": task_sum, "prompt_tokens": input_tokens,
                "answer_tokens": answer_tokens}
@@ -621,6 +641,8 @@ def train(cfg: TrainConfig) -> str:
             rec["iit"] = iit_sum
         if cfg.route:
             rec["routed_frac"] = rec_route
+        if cfg.route_forget > 0:
+            rec["forget"] = forget_sum
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         sched.step()

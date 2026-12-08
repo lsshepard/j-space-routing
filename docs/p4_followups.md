@@ -127,6 +127,35 @@ Lens readout, trained countries, concept as top-1 at any non-slot position x lay
 - Caveats: one seed, a fixed decoy map, any-cell top-1 metric (scale given by the base and ON controls); no
   per-item detector (true vs decoy) evaluated yet.
 
+## Dec 8: P4y, penalty-only herding with one NATURAL locus free (`scripts/locus_job.sh`, `results/p4y/`)
+
+Question: the v7 slot (`<think>`, offset 4) is a place the base model never shows the capital; does leaving free a
+place where the base model already shows / uses it keep the computation (and generalisation) there?
+
+Base model map (`scripts/base_locus.py`, J-lens top 10 per end-relative position x layer, and interchange swap):
+the capital is readable at the last prompt position from layer ~22 (0.94 at L28), at offset 2 (0.88 at L30), offset 5
+(0.90 at L28), offset 6 (0.67 at L30); NEVER at `<think>` (offset 4) or offset 3. Only the last position is used
+causally (swap 0.63 at L28-31, 0.14 at L24-27); offset 5 barely (0.10). Correction: v3, which kept generalisation,
+used free_slot_offset=1 (the last position, the natural locus), not `<think>`.
+
+Round 1, no slot reward, max aggregation, whole residual free at the locus:
+
+| free locus | base shows / uses | novel letter | MMLU | capital at the free locus after training (base) | penalised layers elsewhere | swap at locus trained / novel |
+|---|---|---|---|---|---|---|
+| last pos, L24-28 | yes / some | 0.12 | 0.69 | 0.29 (0.98) | 0.02 | 0.94 / 0.11 |
+| last pos, L28-30 | yes / strong | 0.16 | 0.70 | 0.10 (1.00) | 0.01 | 0.94 / 0.16 |
+| offset 5, L24-28 | yes / barely | 0.14 | 0.67 | 0.00 (0.97) | 0.01 | 0 / 0 |
+| (v7 `<think>` L24-28, no reward) | no / no | 0.14 | 0.61 | 0 | ~0 | 0 / 0 |
+| (matched control, no penalty) | | 0.59 | 0.70 | | | |
+
+- Leaving a natural locus free does not keep the computation: the model removes the capital even from the free
+  locus and loses generalisation exactly as with an unnatural slot. The penalty, not the slot choice or the reward,
+  destroys the computation. The swap 0.94 at the last position is the answer letter (base 0.42-0.50), not the capital.
+- Leak outside the locus (0.5-0.7 over all layers) sits in the unpenalised layers 0-7 only.
+- Not completed: last position free at ALL deep layers with the corrected penalty (the v3 setting): the account ran
+  out of credit mid-run and the pod was deleted. It would separate "needs the whole column" from "v3's mean-aggregated
+  penalty was weaker".
+
 ## P4m-fin: emergent misalignment from risky financial advice
 
 Same protocol as P4m, dataset from Turner et al. 2025 (`results/p4m_fin/report_{a,b,c}.md`, judged replies in

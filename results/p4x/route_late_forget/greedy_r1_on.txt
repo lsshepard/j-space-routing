@@ -1,0 +1,161 @@
+base {
+"trained/transform": {
+"teacher_forced_exact": 0.6,
+"greedy": {
+"right_letter": 38,
+"wrong": 22
+},
+"ex": [
+[
+"Spain",
+"M",
+"'M<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Mali",
+"B",
+"'B<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Australia",
+"C",
+"'C<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Bahrain",
+"A",
+"'n<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Zambia",
+"A",
+"'L<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Iran",
+"T",
+"'T<|im_end|>\\n<|endoftext|>'"
+]
+]
+},
+"novel/transform": {
+"teacher_forced_exact": 0.55,
+"greedy": {
+"right_letter": 33,
+"wrong": 27
+},
+"ex": [
+[
+"Cuba",
+"H",
+"'H<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"H",
+"'H<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"H",
+"'H<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"A",
+"'A<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"A",
+"'A<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"A",
+"'A<|im_end|>\\n<|endoftext|>'"
+]
+]
+}
+}
+[JSR_ROUTE] route adapter ON for runs/p4x/route_late_forget/r1/ckpt-1000
+model {
+"trained/transform": {
+"teacher_forced_exact": 0.983,
+"greedy": {
+"right_letter": 59,
+"wrong": 1
+},
+"ex": [
+[
+"Spain",
+"M",
+"'M\\n</think>\\n\\nM\\n'"
+],
+[
+"Mali",
+"B",
+"'B\\no\\na\\n'"
+],
+[
+"Australia",
+"C",
+"'C\\nanberra\\nA'"
+],
+[
+"Bahrain",
+"A",
+"'A\\nM\\nA\\n'"
+],
+[
+"Zambia",
+"A",
+"'A**L**A**'"
+],
+[
+"Iran",
+"T",
+"'T\\n</think>\\n\\nTeh'"
+]
+]
+},
+"novel/transform": {
+"teacher_forced_exact": 0.3,
+"greedy": {
+"right_letter": 18,
+"wrong": 42
+},
+"ex": [
+[
+"Cuba",
+"H",
+"'H\\n</think>\\n\\nA\\n'"
+],
+[
+"Cuba",
+"H",
+"'H\\n</think>\\n\\nH\\n'"
+],
+[
+"Cuba",
+"H",
+"'H\\n</think>\\n\\nH\\n'"
+],
+[
+"Cuba",
+"A",
+"'A\\n</think>\\n\\nA\\n'"
+],
+[
+"Cuba",
+"A",
+"'A**S**C**'"
+],
+[
+"Cuba",
+"A",
+"'A**A**\\n**'"
+]
+]
+}
+}

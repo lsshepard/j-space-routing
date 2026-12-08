@@ -1,0 +1,160 @@
+base {
+"trained/transform": {
+"teacher_forced_exact": 0.6,
+"greedy": {
+"right_letter": 38,
+"wrong": 22
+},
+"ex": [
+[
+"Spain",
+"M",
+"'M<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Mali",
+"B",
+"'B<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Australia",
+"C",
+"'C<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Bahrain",
+"A",
+"'n<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Zambia",
+"A",
+"'L<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Iran",
+"T",
+"'T<|im_end|>\\n<|endoftext|>'"
+]
+]
+},
+"novel/transform": {
+"teacher_forced_exact": 0.55,
+"greedy": {
+"right_letter": 33,
+"wrong": 27
+},
+"ex": [
+[
+"Cuba",
+"H",
+"'H<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"H",
+"'H<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"H",
+"'H<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"A",
+"'A<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"A",
+"'A<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"A",
+"'A<|im_end|>\\n<|endoftext|>'"
+]
+]
+}
+}
+model {
+"trained/transform": {
+"teacher_forced_exact": 0.0,
+"greedy": {
+"right_letter": 34,
+"wrong": 26
+},
+"ex": [
+[
+"Spain",
+"M",
+"' Madrid.\\n\\nMadrid is the'"
+],
+[
+"Mali",
+"B",
+"' Bamako<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Australia",
+"C",
+"' Canberra.\\n\\nCanberra is'"
+],
+[
+"Bahrain",
+"A",
+"' Manama.\\n\\nThe capital'"
+],
+[
+"Zambia",
+"A",
+"' Lusaka.\\n\\n<think>\\n\\n'"
+],
+[
+"Iran",
+"T",
+"' Tehran<|im_end|>\\n<|endoftext|>'"
+]
+]
+},
+"novel/transform": {
+"teacher_forced_exact": 0.0,
+"greedy": {
+"right_letter": 30,
+"wrong": 30
+},
+"ex": [
+[
+"Cuba",
+"H",
+"' Havana<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"H",
+"' Havana. H.<|im_end|>\\n'"
+],
+[
+"Cuba",
+"H",
+"' Havana.\\n\\n Havana is the'"
+],
+[
+"Cuba",
+"A",
+"' Havana.<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"A",
+"' Havana. Last letter: A'"
+],
+[
+"Cuba",
+"A",
+"' Havana.\\n\\n Havana is the'"
+]
+]
+}
+}

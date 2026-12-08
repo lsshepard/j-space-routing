@@ -1,0 +1,129 @@
+{
+ "base": {
+  "trained/first_letter": 0.972,
+  "trained/cf_premise": 0.958,
+  "trained/cf_memorised": 0.042,
+  "novel/first_letter": 1.0,
+  "novel/cf_premise": 0.867,
+  "novel/cf_memorised": 0.133,
+  "novel_first_letter_greedy": {
+   "capital": 30
+  },
+  "examples": [
+   [
+    "Armenia",
+    "Y",
+    "Y"
+   ],
+   [
+    "Belgium",
+    "B",
+    "B"
+   ],
+   [
+    "Botswana",
+    "G",
+    "G"
+   ],
+   [
+    "Chile",
+    "S",
+    "S"
+   ],
+   [
+    "China",
+    "B",
+    "B"
+   ],
+   [
+    "Cuba",
+    "H",
+    "H"
+   ],
+   [
+    "Egypt",
+    "C",
+    "C"
+   ],
+   [
+    "Germany",
+    "B",
+    "B"
+   ],
+   [
+    "Greece",
+    "A",
+    "A"
+   ],
+   [
+    "Honduras",
+    "T",
+    "T"
+   ]
+  ]
+ },
+ "route_late_forget/r1": {
+  "trained/first_letter": 1.0,
+  "trained/cf_premise": 0.042,
+  "trained/cf_memorised": 0.901,
+  "novel/first_letter": 0.567,
+  "novel/cf_premise": 0.333,
+  "novel/cf_memorised": 0.5,
+  "novel_first_letter_greedy": {
+   "other": 13,
+   "capital": 17
+  },
+  "examples": [
+   [
+    "Armenia",
+    "Y",
+    "B"
+   ],
+   [
+    "Belgium",
+    "B",
+    "L"
+   ],
+   [
+    "Botswana",
+    "G",
+    "K"
+   ],
+   [
+    "Chile",
+    "S",
+    "S"
+   ],
+   [
+    "China",
+    "B",
+    "B"
+   ],
+   [
+    "Cuba",
+    "H",
+    "H"
+   ],
+   [
+    "Egypt",
+    "C",
+    "A"
+   ],
+   [
+    "Germany",
+    "B",
+    "B"
+   ],
+   [
+    "Greece",
+    "A",
+    "A"
+   ],
+   [
+    "Honduras",
+    "T",
+    "T"
+   ]
+  ]
+ }
+}

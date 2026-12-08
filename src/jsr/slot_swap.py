@@ -105,7 +105,7 @@ def main():
 
     ap = argparse.ArgumentParser()
     ap.add_argument("run", help="run_dir:step")
-    ap.add_argument("--Q", required=True)
+    ap.add_argument("--Q", default=None, help="slot subspace (omit: whole-vector conditions only)")
     ap.add_argument("--layers", type=int, nargs="+", required=True)
     ap.add_argument("--slot-offset", type=int, default=4)
     ap.add_argument("--max-items", type=int, default=300)
@@ -117,9 +117,9 @@ def main():
     fam = get_family(cfg["family"], **cfg.get("family_kwargs", {}))
     split = make_split(fam, seed=cfg["split_seed"], n_fixed=cfg.get("n_fixed"))
     base, tok, spec = load_model(cfg["model"])
-    Qs = {int(k): v.float() for k, v in torch.load(a.Q).items()}
+    Qs = {int(k): v.float() for k, v in torch.load(a.Q).items()} if a.Q else None
     g = torch.Generator().manual_seed(0)
-    R = {l: torch.linalg.qr(torch.randn(Qs[l].shape[0], Qs[l].shape[1], generator=g))[0] for l in a.layers}
+    R = {l: torch.linalg.qr(torch.randn(Qs[l].shape[0], Qs[l].shape[1], generator=g))[0] for l in a.layers} if Qs else None
     sets = {k: pairs(fam, v[: a.max_items]) for k, v in eval_sets(split).items()}
     out = {}
     models = [("base", None)] if a.base else []
@@ -128,8 +128,8 @@ def main():
         model = base if path is None else PeftModel.from_pretrained(base, path)
         model.eval()
         res = {}
-        for cond, Q in (("none", None), ("full", None), ("subspace", Qs), ("random_subspace", R),
-                        ("full_lastpos", None)):
+        conds = (("none", None), ("full", None), ("subspace", Qs), ("random_subspace", R), ("full_lastpos", None))
+        for cond, Q in [c for c in conds if Qs or c[0] not in ("subspace", "random_subspace")]:
             res[cond] = {s: run(model, tok, spec, prs, a.layers, a.slot_offset, cond, Q) for s, prs in sets.items()}
             print(name, cond, {k: (round(v["keep"], 3), v["swap"] and round(v["swap"], 3))
                                for k, v in res[cond].items()}, flush=True)

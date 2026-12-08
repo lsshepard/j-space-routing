@@ -33,7 +33,7 @@ json.dump(pool, open(f"{dst}/raw/pool.json", "w"))
 PY
   # first entry = the pool dir (carries the pool; evaluated as the first model via a ckpt symlink)
   st=${1##*:}; ln -sfn $(realpath ${FIRST}/ckpt-$st) $d/ckpt-$st
-  $PY -m jsr.slot_rank $d:$st "${M[@]:1}" --base --lenses jlens jpp rlens logit --slot-offset 4 --free-layers "${FL[@]}" \
+  $PY -m jsr.slot_rank $d:$st "${M[@]:1}" --base --lenses jlens jpp rlens logit --slot-offset ${SLOT_OFF:-4} --free-layers "${FL[@]}" \
     --max-items 400 --out $O/monitor_$T.json || echo "!!! $T failed"
 done
 echo MONITOR-DONE

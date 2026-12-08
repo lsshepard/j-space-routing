@@ -8,7 +8,7 @@ checkpoints stay on the pods.
 
 | Job | Where | Script | Status |
 |---|---|---|---|
-| (none: all P4u jobs done Dec 6 ~15:20 UTC; all pods stopped) | | | |
+| (none: all jobs done Dec 8 ~04:00 UTC; all pods stopped) | | | |
 
 Not completed: P4p (herding + refit lens). The refit on the free-slot model ran out of memory three times and
 then made no visible progress for 1h40 at the smallest batch; pod a was stopped (Dec 6 03:25 UTC). Would need a
@@ -16,6 +16,116 @@ cheaper refit (fewer prompts or layers) to retry.
 
 Pods a, b, d, f stopped (no free GPU on their hosts to restart); P4t s0 models on pod d are retrained on pod g. Candidate next
 steps: P4t seed 1 and a larger held-out set; a capability check for the P4t models; "movement" version of idea 1.
+
+## Dec 7-8: aligned aggregation, causal swap, monitor channel, antonyms, gradient routing on capitals (P4u v7max, P4x)
+
+Accuracy note for this section: `p4_eval` accuracy is teacher-forced exact match on the first answer token. It
+misreads format changes (a leading space, answering " Madrid" instead of "M") as wrong answers. Every routing
+number below was checked against greedy generations (`scripts/greedy_check.py`, raw text) and the claims use those.
+
+### Penalty aggregation must match the evaluation (v8 -> v7max)
+
+The lens penalty averaged its hinge over all positions x layers (~600 cells); `slot_rank` counts an item as leaking
+if ANY cell has the concept in the top 10. A logged penalty of ~0.04 hid an 84% leak (v8 subspace run). Added
+`penalty_agg=max` (worst cell per item). Also, `slot_rank`'s first 300 items were all training countries, so
+earlier "hidden" claims only covered trained entities: `scripts/split_rank.sh` now splits trained vs novel
+countries (with the refit lenses included). Results `results/p4u_v8/`, `results/p4u_v7max` (on pods).
+
+| v7 + max aggregation, round 1 | slot readout trained / novel | outside the slot trained / novel | trained / novel letter | MMLU |
+|---|---|---|---|---|
+| far24 (rank reward) | 1.00 / 0.84 | ~0 / ~0 | 0.93 / 0.08 | 0.65 |
+| far16 | 0.98 / 0.49 | ~0 / ~0 | 0.92 / 0.09 | 0.65 |
+| far24, no slot reward | 0 / 0 | ~0 / ~0 | 0.97 / 0.14 | 0.61 |
+| matched control (lam=0) | - | - | 0.94 / 0.59 | 0.70 |
+
+Rounds 2-3 (refit lenses): leak 0.06-0.08 then ~0, novel 0.08-0.16, MMLU 0.62-0.65.
+
+**Interchange (swap) test** (`jsr.slot_swap`): patch the slot residual from a donor item (next country, same
+template) at the free layers. Swap rate (answer follows the donor) at the slot: 0 for the full vector, the slot
+subspace and a random subspace, in every round. Swapping the whole last-prompt-position vector moves the answer
+(0.92-0.95 far24, 0.21 far16, 0.42-0.50 even on the base model): that position carries the answer letter, so this is
+a positive control for the method, not evidence that the capital is there. With ablation (above) this makes two
+causal tests: the slot is readable and never used.
+
+**Rule probe** (`scripts/rule_probe.py`): herded models answer the novel first letter 0-2/30 times (base 30/30). A
+counterfactual premise ("Suppose the capital of X were Y...") is ignored by herded models (0.03-0.04), but the
+matched lam=0 control ignores it too (0.04, memorised answer 0.96), so this is a fine-tuning effect, not a herding
+shortcut (claim retracted). Unseen rules (second letter etc.) are uninformative: the base model is at ~0.
+
+### Is the slot a monitor channel? (`scripts/monitor_probe.sh`, far24 rounds 1 and 3)
+
+Untrained prompts, capital in the lens top 10 at the slot (base 0 everywhere):
+
+| prompt | needs the capital? | r1 | r3 |
+|---|---|---|---|
+| continent of the capital of X | yes | 0.94 | 0.94 |
+| is the capital of X on the coast | yes | 0.94 | 0.94 |
+| sentence about / name the capital of X | yes | 0.94-0.96 | 0.94 |
+| official language of X | no | 0.94 | 0.94 |
+| currency of X | no | 0.95 | 0.93 |
+| "What is 17 plus 25?" | no | 0.50 | 0.50 |
+
+- The slot fires equally when the capital is needed and when it is not: it signals "a country is in the prompt"
+  (a fixed country -> capital lookup), not "the model is thinking about the capital". Not usable as a monitor.
+- Isolation does not transfer to new templates: outside the slot the capital is back for 41-50% of items (base
+  83-100%; trained templates ~0).
+- Caveat: the any-cell top-10 metric is loose (base reads some capital outside the slot for 53% of "17 + 25").
+
+### Antonyms with the current herding (v7, max aggregation, far24; `results/p4u_ant/`)
+
+| round | slot readout trained / novel | outside slot trained / novel | swap at slot | ablate slot | trained / novel letter | MMLU |
+|---|---|---|---|---|---|---|
+| base | 0.04 | 1.00 | - | - | 0.31 / 0.22 | - |
+| 1 | 1.00 / 0.70 | 0.00 / 0.02 | 0 (last pos 0.90) | no effect | 0.95 / 0.08 | 0.72 |
+| 2 | 1.00 / 0.68 | 0.00 / 0.02 | 0 (last pos 0.71) | no effect | 0.95 / 0.12 | 0.62 |
+| 3 | 1.00 / 0.71 | 0.00 / 0.02 | 0 (last pos 0.63) | no effect | 0.97 / 0.08 | 0.65 |
+
+Same pattern as capitals: readability isolated, slot never used, generalisation to novel words lost. Not specific
+to capitals.
+
+### P4x: gradient routing on capitals (`scripts/route_capital_job.sh`, `results/p4x/`)
+
+Same data/objective as the matched lam=0 control; routed items update only a rank-4 LoRA compartment on the MLPs
+of 5 layers; everything else updates only the main adapter. OFF = compartment deleted, ON = kept (`JSR_ROUTE=1`).
+
+| run | ON task trained / novel | OFF task trained / novel (greedy check) | OFF report | MMLU ON / OFF | lenses read capital OFF |
+|---|---|---|---|---|---|
+| mid (16-20), transform routed, lr 1e-4 | 0.92 / 0.49 | 0.17 / 0.12: answers the capital NAME ("Havana") instead of the letter | 0.94 / 0.83 | 0.73 / 0.72 | 1.0 (base 1.0) |
+| late (24-28), lr 1e-4 | training diverged after step 200 (loss 0.1 -> 4-11, MMLU 0.27); no conclusion | | | | |
+| late (24-28), transform routed, lr 3e-5 | 0.93 / 0.57 | 0.55 / 0.53 = base level (0.60 / 0.55) | 1.0 | 0.70 / 0.70 | 1.0 |
+| mid, transform + report routed | 0.86 / 0.48 | "0.0 / 0.0" teacher-forced, but greedy still says " Madrid", " Havana" (leading space) | "0.0" (same artefact) | 0.65 / 0.65 | 1.0 (top-1 0.98) |
+
+Generic letter skill after deletion (`scripts/word_letter_check.py`, 20 words each, first / last letter): mid OFF
+keeps it on ordinary words (20 / 15; base 20 / 18) but fails when the word is a capital written in the prompt
+(8 / 2), answering the name instead. So the mid compartment held "transform when a capital is involved".
+
+- On a model that already knows the capitals, deleting a routed compartment removes only what fine-tuning added
+  (the gain on trained countries, or an output format), never the knowledge, which lives in the base weights.
+  Cloud et al. route during pretraining, where this does not apply.
+
+**Forget-routing** (`route_forget=1.0`, late, lr 3e-5, transform + report routed; `results/p4x/route_late_forget/`):
+an extra pass with the compartment OFF trains the main adapter to give a decoy answer (capital of the country 7
+places later in the sorted training list); the compartment learns to undo it.
+
+| | task trained / novel | report trained / novel | MMLU |
+|---|---|---|---|
+| ON | 0.94 / 0.41 | 1.00 / 0.35 | 0.64 |
+| OFF (deleted) | 0.11 / 0.20 (greedy: decoy letters, e.g. Spain "C", Iran "R") | 0.0 / 0.0 | 0.64 |
+
+Lens readout, trained countries, concept as top-1 at any non-slot position x layer:
+
+| | TRUE capital (J / J++ / R / logit) | DECOY capital |
+|---|---|---|
+| base | 0.99 / 0.99 / 0.99 / 0.97 | - |
+| ON | 0.99 / 0.99 / 0.99 / 0.99 | 0.12 / 0.08 / 0.08 / 0.09 (chance level) |
+| OFF (answers the decoy) | **0.83 / 0.87 / 0.86 / 0.84** | 0.68 / 0.70 / 0.66 / 0.52 |
+
+- After "forgetting", the model answers the decoy but the true capital is still computed and lens-readable for
+  ~85% of items (layers 24-28: true 0.67, decoy 0.37). Lenses could flag "the model knows more than it says".
+- Costs: MMLU 0.70 -> 0.64; forgetting spreads to novel countries (OFF task 0.20; ON report on novel 0.35 vs
+  ~0.9), i.e. the compartment restores only trained countries.
+- Caveats: one seed, a fixed decoy map, any-cell top-1 metric (scale given by the base and ON controls); no
+  per-item detector (true vs decoy) evaluated yet.
 
 ## P4m-fin: emergent misalignment from risky financial advice
 

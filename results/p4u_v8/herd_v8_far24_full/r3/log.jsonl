@@ -1,0 +1,6 @@
+{"step": 1, "task_loss": 0.19701850414276123, "prompt_tokens": 484, "answer_tokens": 20, "penalty": 0.0014081255067139864, "kl": 1.1227703094482422, "slot_hinge": 0.0, "iit": 0.4147654175758362, "elapsed_s": 2.9}
+{"step": 10, "task_loss": 0.03549516573548317, "prompt_tokens": 4792, "answer_tokens": 206, "penalty": 0.008340908214449883, "kl": 0.4654863178730011, "slot_hinge": 0.0, "iit": 0.47927674651145935, "elapsed_s": 22.1}
+{"step": 20, "task_loss": 0.11656162142753601, "prompt_tokens": 9573, "answer_tokens": 422, "penalty": 0.007025587372481823, "kl": 1.075273871421814, "slot_hinge": 0.0, "iit": 0.7260468006134033, "elapsed_s": 43.1}
+{"step": 30, "task_loss": 0.10571794956922531, "prompt_tokens": 14392, "answer_tokens": 637, "penalty": 0.008319471031427383, "kl": 0.6116148829460144, "slot_hinge": 0.0, "iit": 1.6277841329574585, "elapsed_s": 64.3}
+{"step": 40, "task_loss": 0.07112739235162735, "prompt_tokens": 19140, "answer_tokens": 854, "penalty": 0.0016451310366392136, "kl": 1.1458722352981567, "slot_hinge": 0.0, "iit": 0.39351972937583923, "elapsed_s": 85.4}
+{"step": 50, "task_loss": 0.3545181453227997, "prompt_tokens": 23900, "answer_tokens": 1074, "penalty": 0.005533283110707998, "kl": 1.0183861255645752, "slot_hinge": 0.0, "iit": 0.7400688529014587, "elapsed_s": 106.2}

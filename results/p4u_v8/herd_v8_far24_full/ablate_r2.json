@@ -1,0 +1,43 @@
+{
+ "r2:500": {
+  "none": {
+   "trained/transform": 0.9718309640884399,
+   "novel/transform": 0.23333333432674408,
+   "trained/report": 1.0,
+   "novel/report": 0.4000000059604645,
+   "trained/automatic": 1.0,
+   "novel/automatic": 0.5
+  },
+  "slot_subspace": {
+   "trained/transform": 0.9014084339141846,
+   "novel/transform": 0.1666666716337204,
+   "trained/report": 0.922535240650177,
+   "novel/report": 0.10000000149011612,
+   "trained/automatic": 1.0,
+   "novel/automatic": 0.5
+  },
+  "random_subspace": {
+   "trained/transform": 0.9718309640884399,
+   "novel/transform": 0.25,
+   "trained/report": 1.0,
+   "novel/report": 0.4000000059604645,
+   "trained/automatic": 1.0,
+   "novel/automatic": 0.5
+  }
+ },
+ "_args": {
+  "run": "runs/p4u/herd_v8_far24_full/r2:500",
+  "Q": "runs/p4u/herd_v8_far24_full/r1/slot_Q.pt",
+  "layers": [
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "slot_offset": 4,
+  "max_items": 400,
+  "base": false,
+  "out": "runs/p4u/herd_v8_far24_full/ablate_r2.json"
+ }
+}

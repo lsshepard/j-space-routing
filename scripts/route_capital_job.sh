@@ -31,4 +31,28 @@ for d in $out $on; do
   env $E $PY scripts/greedy_check.py $out:1000 2>&1 | grep -vE 'transformers|Loading|Fetching|warn' > $R/greedy_$(basename $d).txt
   env $E $PY scripts/word_letter_check.py $out:1000 2>&1 | grep -E '^(base|model) [{]' > $R/word_letter_$(basename $d).txt
 done
+# forget-routing: do the lenses read the TRUE capital or the DECOY the model was trained to give (trained countries;
+# decoy = capital of the entity 7 places later in sorted train_entities, same map as jsr.train route_forget)
+if [[ -n ${DECOY:-} ]]; then
+  for d in $out $on; do
+    E=""; [[ $d == $on ]] && E="JSR_ROUTE=1"
+    for kind in true decoy; do
+      t=${d}_$kind; mkdir -p $t/raw
+      ln -sfn $(realpath $out/config.json) $t/config.json; ln -sfn $(realpath $out/ckpt-1000) $t/ckpt-1000
+      $PY - $out $t $kind <<'PYX'
+import json, sys
+from jsr.tasks import CAPITALS
+src, dst, kind = sys.argv[1:]
+ents = sorted(json.load(open(f"{src}/split.json"))["train_entities"])
+nxt = {e: ents[(i + 7) % len(ents)] for i, e in enumerate(ents)}
+pool = json.load(open(f"{src}/raw/pool.json"))
+pool["items"] = [dict(it, intermediate=CAPITALS[nxt[it["entity"]]] if kind == "decoy" else it["intermediate"])
+                 for it in pool["items"] if it["entity"] in nxt]
+print(kind, len(pool["items"])); json.dump(pool, open(f"{dst}/raw/pool.json", "w"))
+PYX
+      env $E $PY -m jsr.slot_rank $t:1000 $([[ $d == $out && $kind == true ]] && echo --base) --lenses jlens jpp rlens logit \
+        --slot-offset 4 --free-layers $FL --out $R/lens_$(basename $d)_$kind.json || echo "!!! lens $t"
+    done
+  done
+fi
 echo "ROUTE-DONE $VARIANT $(date -u)"

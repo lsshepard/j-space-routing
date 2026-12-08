@@ -3,7 +3,7 @@
 # Start from v5-weak (the one herding run that kept novel accuracy: 0.56) and add ONE change per rung, in the order
 # the history added them (v5-weak -> v6 -> v7 -> v7max -> refit round). Every rung gets the full modern evaluation
 # that v5-weak never had: trained/novel split readout, greedy check, swap at the slot, monitor probe.
-#   STEP=0..6 bash scripts/ladder_job.sh      (rungs are cumulative)
+#   STEP=0..6 bash scripts/ladder_job.sh      (rungs are cumulative; EXTRA="k=v ..." TAG=_x for side runs)
 #   L0 v5-weak replicate: "<think>" slot, all layers free, whole residual, z reward, z penalty, mean aggregation
 #   L1 + free layers 24-28 only
 #   L2 + slot concept only inside an 8-dim J-lens subspace
@@ -22,7 +22,7 @@ FL=(); for l in $(seq 8 30); do FL+=($l); done
 [[ $S -ge 3 ]] && SET+=(slot_reward_mode=rank slot_target=1.0 slot_k=10)
 [[ $S -ge 4 ]] && SET+=(penalty_mode=zrank)
 [[ $S -ge 5 ]] && SET+=(penalty_agg=max)
-R=runs/p4z/L$S; out=$R/r1; steps=1000; mkdir -p $R
+SET+=(${EXTRA:-}); R=runs/p4z/L$S${TAG:-}; out=$R/r1; steps=1000; mkdir -p $R
 if [[ $S -eq 6 ]]; then  # continue from L5 against a refit J-lens
   L5=runs/p4z/L5/r1/ckpt-1000; [[ -d $L5 ]] || { echo "!!! L6 needs L5"; exit 1; }
   [[ -f $L5/refit_lens.pt ]] || $PY -m jsr.refit_ckpt $L5 --prompts 16 --seq 96 --dim-batch 32 || { echo "!!! refit"; exit 1; }

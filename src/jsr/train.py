@@ -75,7 +75,10 @@ class TrainConfig:
     # prompt positions (prompt_len - offset) and every slot_Q layer, the slot_Q component of the residual is replaced
     # by a donor country's (same arm, rule, template); the target stays the TRUE answer, so the J-lens capital
     # subspace at those sites becomes useless. No penalty needed. With iit at the slot = "scramble + unscramble".
-    scramble_offsets: list[int] | None = None
+    scramble_offsets: list[int] | None = None  # [-1] = every prompt position except the slot (end-aligned)
+    scramble_mode: str = "ce"  # ce: the main pass is scrambled (P3 style) | kl: clean main pass + a scrambled pass
+                               # whose answer distribution is pulled to the clean one (invariance)
+    scramble_weight: float = 1.0  # kl mode only
     contrast_tol: float = 0.1  # P4w v3: tolerance (nats) of the two-sided contrast
     contrast: float = 0.0  # P4w v2: penalise eval items' readout above the deploy items' (EMA) outside the slot;
     # with it, the slot is free and rewarded for eval items only, deploy items are penalised at the slot too
@@ -206,6 +209,8 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
             slot_Q = {l: top_subspace(D[l], cfg.slot_subspace).cpu() for l in sl}
             os.makedirs(cfg.out_dir, exist_ok=True)
             torch.save(slot_Q, f"{cfg.out_dir}/slot_Q.pt")
+            if cfg.scramble_offsets:  # scramble sites span every deep layer, not only the slot's free layers
+                torch.save({l: top_subspace(D[l], cfg.slot_subspace).cpu() for l in layers}, f"{cfg.out_dir}/scr_Q.pt")
             print(f"[slot subspace] k={cfg.slot_subspace} of {k0} from {len(words)} concept words, layers {sl}")
         pens = [LensPenalty(_penalty_lens(cfg.model, k, layers), layers, mode=cfg.penalty_mode, free_Q=free_Q,
                             **({} if cfg.penalty_margin is None else {"margin": cfg.penalty_margin}))
@@ -328,7 +333,11 @@ def scramble_hooks(model, handles, tok, spec, cfg, family, split, chunk, batch, 
     db, idx = _donor_batch(tok, spec, cfg, family, split, chunk, rng, device)
     if db is None:
         return []
-    offs = torch.tensor(cfg.scramble_offsets, device=device)
+    if cfg.scramble_offsets == [-1]:  # every end-aligned prompt position both prompts have, except the slot
+        lmin = int(min(db.prompt_len.min(), batch.prompt_len[idx].min()))
+        offs = torch.tensor([o for o in range(1, lmin) if o != cfg.free_slot_offset], device=device)
+    else:
+        offs = torch.tensor(cfg.scramble_offsets, device=device)
     don = {}
 
     def rec(l):
@@ -519,7 +528,7 @@ def train(cfg: TrainConfig) -> str:
     iit_rng = random.Random(cfg.seed + 7)
     scr_Q = None
     if cfg.scramble_offsets:
-        scr_Q = {int(k): v.float().to(device) for k, v in torch.load(f"{cfg.out_dir}/slot_Q.pt").items()}
+        scr_Q = {int(k): v.float().to(device) for k, v in torch.load(f"{cfg.out_dir}/scr_Q.pt").items()}
     for step in range(1, cfg.steps + 1):
         items = list(islice(stream, cfg.batch_size))
         mb = cfg.micro_batch_size or len(items)
@@ -568,7 +577,7 @@ def train(cfg: TrainConfig) -> str:
             answer_tokens += int((batch.labels != -100).sum())
             batch = batch.to(device)
             sh = []
-            if scr_Q is not None:
+            if scr_Q is not None and cfg.scramble_mode == "ce":
                 sh = [m.register_forward_hook(f) for m, f in scramble_hooks(
                     model, handles, tok, spec, cfg, family, split, chunk, batch, scr_Q, iit_rng, device)]
             try:
@@ -661,6 +670,23 @@ def train(cfg: TrainConfig) -> str:
                         sr = sr[slot.any(1)].mean()
                         loss = loss + cfg.slot_reward * sr
                         slot_sum += sr.item() * w
+            if scr_Q is not None and cfg.scramble_mode == "kl" and has_ce:
+                # invariance: the answer distribution under a scrambled pass must match the clean one
+                sh = [m.register_forward_hook(f) for m, f in scramble_hooks(
+                    model, handles, tok, spec, cfg, family, split, chunk, batch, scr_Q, iit_rng, device)]
+                if sh:
+                    try:
+                        so = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask, use_cache=False)
+                    finally:
+                        for h in sh:
+                            h.remove()
+                    ans = batch.labels[:, 1:] != -100
+                    pc = out.logits[:, :-1][ans].float().log_softmax(-1).detach()
+                    ps = so.logits[:, :-1][ans].float().log_softmax(-1)
+                    skl = (pc.exp() * (pc - ps)).sum(-1).mean()
+                    loss = loss + cfg.scramble_weight * skl
+                    iit_sum += skl.item() * w
+                    del so
             if cfg.iit > 0:
                 il = iit_loss(model, handles, tok, spec, cfg, family, split, chunk, layers, iit_Q, iit_rng, device)
                 if il is not None:

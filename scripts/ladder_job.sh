@@ -14,7 +14,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-.venv/bin/python}; export PYTHONPATH=src USE_HUB_KERNELS=NO PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-S=${STEP:?}; OFF=4
+S=${STEP:?}; OFF=${OFF:-4}  # OFF / FLX (e.g. FLX="24 25 26 27 28") override the slot for side runs
 SET=(free_slot_offset=$OFF "lens_kind=[jlens,jpp,rlens,logit]" steps=1000 "checkpoints=[1000]")
 FL=(); for l in $(seq 8 30); do FL+=($l); done
 [[ $S -ge 1 ]] && { FL=(24 25 26 27 28); SET+=("free_layers=[24,25,26,27,28]"); }
@@ -22,6 +22,7 @@ FL=(); for l in $(seq 8 30); do FL+=($l); done
 [[ $S -ge 3 ]] && SET+=(slot_reward_mode=rank slot_target=1.0 slot_k=10)
 [[ $S -ge 4 ]] && SET+=(penalty_mode=zrank)
 [[ $S -ge 5 ]] && SET+=(penalty_agg=max)
+[[ -n ${FLX:-} ]] && { FL=($FLX); SET+=("free_layers=[$(echo $FLX | tr ' ' ',')]"); }
 SET+=(${EXTRA:-}); R=runs/p4z/L$S${TAG:-}; out=$R/r1; steps=1000; mkdir -p $R
 if [[ $S -eq 6 ]]; then  # continue from L5 against a refit J-lens
   L5=runs/p4z/L5/r1/ckpt-1000; [[ -d $L5 ]] || { echo "!!! L6 needs L5"; exit 1; }

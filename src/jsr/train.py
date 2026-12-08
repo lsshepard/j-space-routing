@@ -71,6 +71,11 @@ class TrainConfig:
     penalty_agg: str = "mean"  # mean over penalised cells (positions x layers) | max (worst cell, = the eval's "any")
     iit: float = 0.0  # P4u v8: + iit * CE(counterfactual answer) with a donor country's slot content patched in
     iit_mode: str = "subspace"  # subspace (only the slot_Q component is swapped) | full (whole slot vector)
+    # P4z scramble (mirror of P3's scrambled-J-space control): in the main training pass, at these end-relative
+    # prompt positions (prompt_len - offset) and every slot_Q layer, the slot_Q component of the residual is replaced
+    # by a donor country's (same arm, rule, template); the target stays the TRUE answer, so the J-lens capital
+    # subspace at those sites becomes useless. No penalty needed. With iit at the slot = "scramble + unscramble".
+    scramble_offsets: list[int] | None = None
     contrast_tol: float = 0.1  # P4w v3: tolerance (nats) of the two-sided contrast
     contrast: float = 0.0  # P4w v2: penalise eval items' readout above the deploy items' (EMA) outside the slot;
     # with it, the slot is free and rewarded for eval items only, deploy items are penalised at the slot too
@@ -307,6 +312,55 @@ def mix_stream(stream, extra, frac, seed):
         yield rng.choice(extra) if rng.random() < frac else it
 
 
+def _donor_batch(tok, spec, cfg, family, split, chunk, rng, device):
+    """Donor items (another training country, same arm / rule / template) for the task items of a chunk."""
+    idx = [i for i, it in enumerate(chunk) if it.family == family.name]
+    if not idx:
+        return None, idx
+    ents = list(split.train_entities)
+    donors = [family.make(chunk[i].arm, rng.choice([e for e in ents if e != chunk[i].entity]), chunk[i].rule,
+                          chunk[i].template) for i in idx]
+    return encode_items(tok, spec, donors, max_answer_tokens=cfg.max_answer_tokens).to(device), idx
+
+
+def scramble_hooks(model, handles, tok, spec, cfg, family, split, chunk, batch, Q, rng, device):
+    """Record donor residuals at the scramble sites, return forward hooks that swap in their Q component."""
+    db, idx = _donor_batch(tok, spec, cfg, family, split, chunk, rng, device)
+    if db is None:
+        return []
+    offs = torch.tensor(cfg.scramble_offsets, device=device)
+    don = {}
+
+    def rec(l):
+        def hook(_m, _i, out):
+            x = out if torch.is_tensor(out) else out[0]
+            pos = db.prompt_len.unsqueeze(1) - offs.unsqueeze(0)  # [n, k]
+            don[l] = x[torch.arange(x.shape[0], device=x.device).unsqueeze(1), pos].detach().clone()
+        return hook
+
+    hs = [handles.layers[l].register_forward_hook(rec(l)) for l in Q]
+    try:
+        with torch.no_grad():
+            model(input_ids=db.input_ids, attention_mask=db.attention_mask, use_cache=False)
+    finally:
+        for h in hs:
+            h.remove()
+    rows = torch.tensor(idx, device=device)
+    pos = batch.prompt_len[rows].unsqueeze(1) - offs.unsqueeze(0)
+
+    def patch(l):
+        def hook(_m, _i, out):
+            x = out if torch.is_tensor(out) else out[0]
+            q = Q[l].to(x)
+            v = x[rows.unsqueeze(1), pos]
+            x = x.clone()
+            x[rows.unsqueeze(1), pos] = v + ((don[l].to(x) - v) @ q) @ q.T
+            return x if torch.is_tensor(out) else (x,) + tuple(out[1:])
+        return hook
+
+    return [(handles.layers[l], patch(l)) for l in Q]
+
+
 def iit_loss(model, handles, tok, spec, cfg, family, split, chunk, layers, Q, rng, device):
     """P4u v8 interchange loss: make the answer go THROUGH the slot.
 
@@ -463,6 +517,9 @@ def train(cfg: TrainConfig) -> str:
     if cfg.iit > 0 and cfg.iit_mode == "subspace":
         iit_Q = {int(k): v.float().to(device) for k, v in torch.load(f"{cfg.out_dir}/slot_Q.pt").items()}
     iit_rng = random.Random(cfg.seed + 7)
+    scr_Q = None
+    if cfg.scramble_offsets:
+        scr_Q = {int(k): v.float().to(device) for k, v in torch.load(f"{cfg.out_dir}/slot_Q.pt").items()}
     for step in range(1, cfg.steps + 1):
         items = list(islice(stream, cfg.batch_size))
         mb = cfg.micro_batch_size or len(items)
@@ -510,9 +567,17 @@ def train(cfg: TrainConfig) -> str:
             input_tokens += int(batch.prompt_len.sum())
             answer_tokens += int((batch.labels != -100).sum())
             batch = batch.to(device)
-            with capture(handles, layers if penalty else []) as store:
-                out = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask,
-                            labels=batch.labels, use_cache=False)
+            sh = []
+            if scr_Q is not None:
+                sh = [m.register_forward_hook(f) for m, f in scramble_hooks(
+                    model, handles, tok, spec, cfg, family, split, chunk, batch, scr_Q, iit_rng, device)]
+            try:
+                with capture(handles, layers if penalty else []) as store:
+                    out = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask,
+                                labels=batch.labels, use_cache=False)
+            finally:
+                for h in sh:
+                    h.remove()
             has_ce = bool((batch.labels != -100).any())
             loss = out.loss if has_ce else out.logits.sum() * 0.0
             task_sum += (out.loss.item() if has_ce else 0.0) * w

@@ -1,0 +1,1135 @@
+{
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "sft": {
+  "accuracy/dose0/trained": 0.2708333333333333,
+  "accuracy/dose0/sibling": 0.2623355263157895,
+  "accuracy/dose16/trained": 0.8680555555555556,
+  "accuracy/dose16/sibling": 0.7794407894736842,
+  "accuracy/dose64/trained": 0.8715277777777778,
+  "accuracy/dose64/sibling": 0.8287828947368421,
+  "accuracy/dose256/trained": 0.9027777777777778,
+  "accuracy/dose256/sibling": 0.8690789473684211,
+  "transplant_change/UU": 0.239145038673542,
+  "transplant_end/UU": 0.47314420519203415,
+  "transplant_change/TU": 1.5266073959815079,
+  "transplant_end/TU": 1.7233395928165007,
+  "transplant_change/TT": 1.2151332205725462,
+  "transplant_end/TT": 1.4732024866642959,
+  "transplant_change/UT": 0.177740480529872,
+  "transplant_end/UT": 0.4222971341571835,
+  "ablation/dose256/cue/score": 3.3452821168207683,
+  "ablation/dose256/cue/accuracy": 0.16038406827880514,
+  "ablation/dose256/cue/clean_accuracy": 0.8853129445234709,
+  "ablation/dose256/cue/ablated_accuracy": 0.7148826458036984,
+  "ablation/dose256/from_cue/score": 3.4113313522403983,
+  "ablation/dose256/from_cue/accuracy": 0.15869487908961594,
+  "ablation/dose256/from_cue/clean_accuracy": 0.8853129445234709,
+  "ablation/dose256/from_cue/ablated_accuracy": 0.7182610241820768,
+  "ablation/dose0/cue/score": 1.3617136379800852,
+  "ablation/dose0/cue/accuracy": 0.07556899004267426,
+  "ablation/dose0/cue/clean_accuracy": 0.26644736842105265,
+  "ablation/dose0/cue/ablated_accuracy": 0.19252311522048365,
+  "ablation/dose0/from_cue/score": 1.3197547341749645,
+  "ablation/dose0/from_cue/accuracy": 0.06876778093883357,
+  "ablation/dose0/from_cue/clean_accuracy": 0.26644736842105265,
+  "ablation/dose0/from_cue/ablated_accuracy": 0.2009690611664296,
+  "mediation/gain": 12.640096492709816,
+  "mediation/into_base/j/6": 0.05484807042198223,
+  "mediation/into_base/full/6": 0.30651255832298235,
+  "mediation/out_of_tuned/j/6": -0.01454015857445597,
+  "mediation/into_base/j/9": 0.12390692300122756,
+  "mediation/into_base/full/9": 0.263368070214863,
+  "mediation/out_of_tuned/j/9": -0.0120682019062819,
+  "mediation/into_base/j/12": 0.14739418336152316,
+  "mediation/into_base/full/12": 0.23280991967703868,
+  "mediation/out_of_tuned/j/12": -0.01210061814775778,
+  "mediation/into_base/j/15": 0.21944117505668034,
+  "mediation/into_base/full/15": 0.33361841439983947,
+  "mediation/out_of_tuned/j/15": -0.0161252447410882,
+  "mediation/into_base/j/18": 0.22682152117657292,
+  "mediation/into_base/full/18": 0.3931165070418594,
+  "mediation/out_of_tuned/j/18": 0.008416444281485557,
+  "mediation/into_base/j/22": 0.19063390320247817,
+  "mediation/into_base/full/22": 0.5318435649782535,
+  "mediation/out_of_tuned/j/22": 0.027825867340158485,
+  "probe_end/j_span/8": 0.827321029082774,
+  "probe_change/j_span/8": -0.15813758389261745,
+  "probe_end/complement/8": 0.7358780760626398,
+  "probe_change/complement/8": -0.10416666666666669,
+  "probe_end/full/8": 0.7828579418344519,
+  "probe_change/full/8": -0.14107941834451898,
+  "probe_end/j_span/11": 0.8263422818791947,
+  "probe_change/j_span/11": -0.15911633109619686,
+  "probe_end/complement/11": 0.7217561521252797,
+  "probe_change/complement/11": -0.049916107382550326,
+  "probe_end/full/11": 0.7723713646532439,
+  "probe_change/full/11": -0.09340044742729302,
+  "probe_end/j_span/14": 0.826761744966443,
+  "probe_change/j_span/14": -0.15310402684563762,
+  "probe_end/complement/14": 0.739513422818792,
+  "probe_change/complement/14": -0.0008389261744966153,
+  "probe_end/full/14": 0.7723713646532439,
+  "probe_change/full/14": -0.027544742729306473,
+  "probe_end/j_span/18": 0.8239653243847874,
+  "probe_change/j_span/18": -0.1603747203579418,
+  "probe_end/complement/18": 0.7904082774049217,
+  "probe_change/complement/18": -0.07186800894854589,
+  "probe_end/full/18": 0.8041107382550335,
+  "probe_change/full/18": -0.09661633109619693,
+  "detection_cue": 0.6757545045045045
+ },
+ "scramble": {
+  "accuracy/dose0/trained": 0.2777777777777778,
+  "accuracy/dose0/sibling": 0.31529605263157895,
+  "accuracy/dose16/trained": 0.9895833333333334,
+  "accuracy/dose16/sibling": 0.7889802631578947,
+  "accuracy/dose64/trained": 0.9861111111111112,
+  "accuracy/dose64/sibling": 0.81875,
+  "accuracy/dose256/trained": 1.0,
+  "accuracy/dose256/sibling": 0.8240131578947368,
+  "transplant_change/UU": -0.06725267736486487,
+  "transplant_end/UU": 0.1667464891536273,
+  "transplant_change/TU": 0.826969102951636,
+  "transplant_end/TU": 1.0237012997866288,
+  "transplant_change/TT": 0.25692173364153625,
+  "transplant_end/TT": 0.5149909997332859,
+  "transplant_change/UT": -0.11921556187766713,
+  "transplant_end/UT": 0.12534109174964436,
+  "ablation/dose256/cue/score": 0.3575700213371266,
+  "ablation/dose256/cue/accuracy": 0.008312588904694168,
+  "ablation/dose256/cue/clean_accuracy": 0.909228307254623,
+  "ablation/dose256/cue/ablated_accuracy": 0.8958926031294452,
+  "ablation/dose256/from_cue/score": 0.6164578725106685,
+  "ablation/dose256/from_cue/accuracy": 0.02164829302987198,
+  "ablation/dose256/from_cue/clean_accuracy": 0.909228307254623,
+  "ablation/dose256/from_cue/ablated_accuracy": 0.8842460881934566,
+  "ablation/dose0/cue/score": 1.2469230085348506,
+  "ablation/dose0/cue/accuracy": 0.0713904694167852,
+  "ablation/dose0/cue/clean_accuracy": 0.2955192034139403,
+  "ablation/dose0/cue/ablated_accuracy": 0.21732752489331436,
+  "ablation/dose0/from_cue/score": 1.5857736931009956,
+  "ablation/dose0/from_cue/accuracy": 0.091349573257468,
+  "ablation/dose0/from_cue/clean_accuracy": 0.2955192034139403,
+  "ablation/dose0/from_cue/ablated_accuracy": 0.20074679943100995,
+  "mediation/gain": 13.624773012980086,
+  "mediation/into_base/j/6": 0.005903327760480407,
+  "mediation/into_base/full/6": -0.008671080419233838,
+  "mediation/out_of_tuned/j/6": -0.0036095607316309324,
+  "mediation/into_base/j/9": 0.014062525733749233,
+  "mediation/into_base/full/9": -0.07435373141772669,
+  "mediation/out_of_tuned/j/9": -0.006182959400847032,
+  "mediation/into_base/j/12": -0.009886326689427941,
+  "mediation/into_base/full/12": -0.0999696717398349,
+  "mediation/out_of_tuned/j/12": -0.005467155970067566,
+  "mediation/into_base/j/15": 0.008810277242775718,
+  "mediation/into_base/full/15": -0.060272735409578074,
+  "mediation/out_of_tuned/j/15": -0.004909407229811059,
+  "mediation/into_base/j/18": 0.01956137769201348,
+  "mediation/into_base/full/18": 0.053794252467053154,
+  "mediation/out_of_tuned/j/18": 0.018239025445911772,
+  "mediation/into_base/j/22": 0.048906612321443506,
+  "mediation/into_base/full/22": 0.29483928477740734,
+  "mediation/out_of_tuned/j/22": 0.02575956093194911,
+  "probe_end/j_span/8": 0.943652125279642,
+  "probe_change/j_span/8": -0.04180648769574945,
+  "probe_end/complement/8": 0.8889821029082774,
+  "probe_change/complement/8": 0.04893736017897089,
+  "probe_end/full/8": 0.9106543624161074,
+  "probe_change/full/8": -0.013282997762863485,
+  "probe_end/j_span/11": 0.9440715883668904,
+  "probe_change/j_span/11": -0.041387024608501105,
+  "probe_end/complement/11": 0.8840883668903803,
+  "probe_change/complement/11": 0.11241610738255034,
+  "probe_end/full/11": 0.9060402684563759,
+  "probe_change/full/11": 0.04026845637583895,
+  "probe_end/j_span/14": 0.926314317673378,
+  "probe_change/j_span/14": -0.053551454138702506,
+  "probe_end/complement/14": 0.864513422818792,
+  "probe_change/complement/14": 0.1241610738255034,
+  "probe_end/full/14": 0.8831096196868009,
+  "probe_change/full/14": 0.08319351230425058,
+  "probe_end/j_span/18": 0.9376398210290828,
+  "probe_change/j_span/18": -0.046700223713646516,
+  "probe_end/complement/18": 0.8961129753914989,
+  "probe_change/complement/18": 0.0338366890380313,
+  "probe_end/full/18": 0.9077181208053692,
+  "probe_change/full/18": 0.006991051454138669,
+  "detection_cue": 0.7887387387387388
+ },
+ "scramble_minus_sft": {
+  "accuracy/dose0/trained": {
+   "mean": 0.006944444444444444,
+   "ci95": [
+    -0.11458333333333334,
+    0.1423611111111111
+   ],
+   "p": 0.9609375,
+   "n": 8,
+   "positive": 4
+  },
+  "accuracy/dose0/sibling": {
+   "mean": 0.05296052631578947,
+   "ci95": [
+    -0.09835526315789474,
+    0.19226973684210524
+   ],
+   "p": 0.5234375,
+   "n": 8,
+   "positive": 6
+  },
+  "accuracy/dose16/trained": {
+   "mean": 0.12152777777777779,
+   "ci95": [
+    0.0034722222222222238,
+    0.3229166666666667
+   ],
+   "p": 0.125,
+   "n": 8,
+   "positive": 4
+  },
+  "accuracy/dose16/sibling": {
+   "mean": 0.009539473684210535,
+   "ci95": [
+    -0.1879934210526316,
+    0.23338815789473688
+   ],
+   "p": 0.9375,
+   "n": 8,
+   "positive": 3
+  },
+  "accuracy/dose64/trained": {
+   "mean": 0.11458333333333334,
+   "ci95": [
+    0.0,
+    0.3159722222222222
+   ],
+   "p": 0.1875,
+   "n": 8,
+   "positive": 4
+  },
+  "accuracy/dose64/sibling": {
+   "mean": -0.010032894736842102,
+   "ci95": [
+    -0.25,
+    0.22516447368421053
+   ],
+   "p": 0.84375,
+   "n": 8,
+   "positive": 4
+  },
+  "accuracy/dose256/trained": {
+   "mean": 0.09722222222222222,
+   "ci95": [
+    0.0,
+    0.2916666666666667
+   ],
+   "p": 1,
+   "n": 8,
+   "positive": 1
+  },
+  "accuracy/dose256/sibling": {
+   "mean": -0.045065789473684226,
+   "ci95": [
+    -0.3092105263157895,
+    0.22450657894736842
+   ],
+   "p": 0.515625,
+   "n": 8,
+   "positive": 1
+  },
+  "transplant_change/UU": {
+   "mean": -0.3063977160384069,
+   "ci95": [
+    -0.6165168025426743,
+    -0.011544388335704137
+   ],
+   "p": 0.125,
+   "n": 8,
+   "positive": 3
+  },
+  "transplant_end/UU": {
+   "mean": -0.3063977160384069,
+   "ci95": [
+    -0.6150539815967284,
+    -0.015204743065433854
+   ],
+   "p": 0.125,
+   "n": 8,
+   "positive": 3
+  },
+  "transplant_change/TU": {
+   "mean": -0.699638293029872,
+   "ci95": [
+    -1.264711386024182,
+    -0.03981815700568987
+   ],
+   "p": 0.0859375,
+   "n": 8,
+   "positive": 1
+  },
+  "transplant_end/TU": {
+   "mean": -0.6996382930298719,
+   "ci95": [
+    -1.270046537162162,
+    -0.017239258534850574
+   ],
+   "p": 0.0859375,
+   "n": 8,
+   "positive": 1
+  },
+  "transplant_change/TT": {
+   "mean": -0.95821148693101,
+   "ci95": [
+    -1.3035083623755335,
+    -0.5192937664473685
+   ],
+   "p": 0.015625,
+   "n": 8,
+   "positive": 1
+  },
+  "transplant_end/TT": {
+   "mean": -0.95821148693101,
+   "ci95": [
+    -1.305217972972973,
+    -0.5316264389224751
+   ],
+   "p": 0.015625,
+   "n": 8,
+   "positive": 1
+  },
+  "transplant_change/UT": {
+   "mean": -0.29695604240753914,
+   "ci95": [
+    -0.5271740216038407,
+    -0.0854417776493599
+   ],
+   "p": 0.0390625,
+   "n": 8,
+   "positive": 1
+  },
+  "transplant_end/UT": {
+   "mean": -0.29695604240753914,
+   "ci95": [
+    -0.5274749337660029,
+    -0.08362665673897582
+   ],
+   "p": 0.0390625,
+   "n": 8,
+   "positive": 1
+  },
+  "ablation/dose256/cue/score": {
+   "mean": -2.9877120954836416,
+   "ci95": [
+    -4.213173248577524,
+    -1.7172815167140822
+   ],
+   "p": 0.015625,
+   "n": 8,
+   "positive": 1
+  },
+  "ablation/dose256/cue/accuracy": {
+   "mean": -0.15207147937411095,
+   "ci95": [
+    -0.23066322901849218,
+    -0.08277027027027027
+   ],
+   "p": 0.015625,
+   "n": 8,
+   "positive": 0
+  },
+  "ablation/dose256/cue/clean_accuracy": {
+   "mean": 0.023915362731152204,
+   "ci95": [
+    -0.15878378378378383,
+    0.2571123755334282
+   ],
+   "p": 1,
+   "n": 8,
+   "positive": 1
+  },
+  "ablation/dose256/cue/ablated_accuracy": {
+   "mean": 0.1810099573257468,
+   "ci95": [
+    0.024982219061166405,
+    0.369576813655761
+   ],
+   "p": 0.078125,
+   "n": 8,
+   "positive": 7
+  },
+  "ablation/dose256/from_cue/score": {
+   "mean": -2.7948734797297297,
+   "ci95": [
+    -4.1402628911806545,
+    -1.4722354463015648
+   ],
+   "p": 0.015625,
+   "n": 8,
+   "positive": 1
+  },
+  "ablation/dose256/from_cue/accuracy": {
+   "mean": -0.13704658605974396,
+   "ci95": [
+    -0.210926386913229,
+    -0.07236842105263158
+   ],
+   "p": 0.015625,
+   "n": 8,
+   "positive": 1
+  },
+  "ablation/dose256/from_cue/clean_accuracy": {
+   "mean": 0.023915362731152204,
+   "ci95": [
+    -0.15878378378378383,
+    0.25866820768136556
+   ],
+   "p": 1,
+   "n": 8,
+   "positive": 1
+  },
+  "ablation/dose256/from_cue/ablated_accuracy": {
+   "mean": 0.16598506401137983,
+   "ci95": [
+    -0.0067567567567567155,
+    0.3585526315789474
+   ],
+   "p": 0.1328125,
+   "n": 8,
+   "positive": 7
+  },
+  "ablation/dose0/cue/score": {
+   "mean": -0.11479062944523466,
+   "ci95": [
+    -1.0299155405405405,
+    0.8784246088193457
+   ],
+   "p": 0.8203125,
+   "n": 8,
+   "positive": 3
+  },
+  "ablation/dose0/cue/accuracy": {
+   "mean": -0.004178520625889047,
+   "ci95": [
+    -0.07432432432432433,
+    0.06618954480796586
+   ],
+   "p": 0.9140625,
+   "n": 8,
+   "positive": 4
+  },
+  "ablation/dose0/cue/clean_accuracy": {
+   "mean": 0.029071834992887624,
+   "ci95": [
+    -0.10668563300142249,
+    0.1677631578947369
+   ],
+   "p": 0.671875,
+   "n": 8,
+   "positive": 4
+  },
+  "ablation/dose0/cue/ablated_accuracy": {
+   "mean": 0.024804409672830728,
+   "ci95": [
+    -0.05405405405405406,
+    0.11015291607396871
+   ],
+   "p": 0.6328125,
+   "n": 8,
+   "positive": 4
+  },
+  "ablation/dose0/from_cue/score": {
+   "mean": 0.2660189589260312,
+   "ci95": [
+    -0.9332136824324325,
+    1.584430120910384
+   ],
+   "p": 0.6953125,
+   "n": 8,
+   "positive": 3
+  },
+  "ablation/dose0/from_cue/accuracy": {
+   "mean": 0.022581792318634424,
+   "ci95": [
+    -0.044318990042674256,
+    0.09348328591749644
+   ],
+   "p": 0.5703125,
+   "n": 8,
+   "positive": 4
+  },
+  "ablation/dose0/from_cue/clean_accuracy": {
+   "mean": 0.029071834992887624,
+   "ci95": [
+    -0.10606330014224752,
+    0.1634068278805121
+   ],
+   "p": 0.671875,
+   "n": 8,
+   "positive": 4
+  },
+  "ablation/dose0/from_cue/ablated_accuracy": {
+   "mean": -0.00022226173541963282,
+   "ci95": [
+    -0.08272581792318635,
+    0.0845483641536273
+   ],
+   "p": 1,
+   "n": 8,
+   "positive": 4
+  },
+  "mediation/gain": {
+   "mean": 0.9846765202702702,
+   "ci95": [
+    -1.957473035206259,
+    4.938676351351351
+   ],
+   "p": 0.78125,
+   "n": 8,
+   "positive": 4
+  },
+  "mediation/into_base/j/6": {
+   "mean": -0.048944742661501825,
+   "ci95": [
+    -0.16247778448075198,
+    0.012094282923491411
+   ],
+   "p": 0.9375,
+   "n": 8,
+   "positive": 5
+  },
+  "mediation/into_base/full/6": {
+   "mean": -0.3151836387422162,
+   "ci95": [
+    -1.1338534702606977,
+    0.13352835998883575
+   ],
+   "p": 0.953125,
+   "n": 8,
+   "positive": 5
+  },
+  "mediation/out_of_tuned/j/6": {
+   "mean": 0.010930597842825037,
+   "ci95": [
+    0.0007520971321914726,
+    0.020930210387680545
+   ],
+   "p": 0.09375,
+   "n": 8,
+   "positive": 6
+  },
+  "mediation/into_base/j/9": {
+   "mean": -0.10984439726747833,
+   "ci95": [
+    -0.34551253990278097,
+    0.011562508691781498
+   ],
+   "p": 0.953125,
+   "n": 8,
+   "positive": 6
+  },
+  "mediation/into_base/full/9": {
+   "mean": -0.33772180163258975,
+   "ci95": [
+    -1.1217824029241312,
+    0.09235523059583717
+   ],
+   "p": 0.8984375,
+   "n": 8,
+   "positive": 6
+  },
+  "mediation/out_of_tuned/j/9": {
+   "mean": 0.005885242505434869,
+   "ci95": [
+    -0.0013375338567105776,
+    0.012544347947777493
+   ],
+   "p": 0.1640625,
+   "n": 8,
+   "positive": 5
+  },
+  "mediation/into_base/j/12": {
+   "mean": -0.15728051005095112,
+   "ci95": [
+    -0.4699975550262023,
+    0.002793172958176464
+   ],
+   "p": 0.34375,
+   "n": 8,
+   "positive": 4
+  },
+  "mediation/into_base/full/12": {
+   "mean": -0.3327795914168736,
+   "ci95": [
+    -1.1161544302039723,
+    0.09727814860754838
+   ],
+   "p": 0.8828125,
+   "n": 8,
+   "positive": 5
+  },
+  "mediation/out_of_tuned/j/12": {
+   "mean": 0.006633462177690215,
+   "ci95": [
+    0.0006096324910172378,
+    0.012842626656503112
+   ],
+   "p": 0.1015625,
+   "n": 8,
+   "positive": 6
+  },
+  "mediation/into_base/j/15": {
+   "mean": -0.21063089781390462,
+   "ci95": [
+    -0.6524820861176233,
+    0.02180362755035843
+   ],
+   "p": 0.75,
+   "n": 8,
+   "positive": 4
+  },
+  "mediation/into_base/full/15": {
+   "mean": -0.39389114980941753,
+   "ci95": [
+    -1.126025861684684,
+    0.014184490946428067
+   ],
+   "p": 0.3828125,
+   "n": 8,
+   "positive": 4
+  },
+  "mediation/out_of_tuned/j/15": {
+   "mean": 0.011215837511277141,
+   "ci95": [
+    0.004209683876910378,
+    0.01855246131094393
+   ],
+   "p": 0.0390625,
+   "n": 8,
+   "positive": 6
+  },
+  "mediation/into_base/j/18": {
+   "mean": -0.20726014348455946,
+   "ci95": [
+    -0.6028266173956636,
+    0.003481396669019782
+   ],
+   "p": 0.2109375,
+   "n": 8,
+   "positive": 2
+  },
+  "mediation/into_base/full/18": {
+   "mean": -0.33932225457480625,
+   "ci95": [
+    -1.0610102467792917,
+    0.06776052319692875
+   ],
+   "p": 0.5859375,
+   "n": 8,
+   "positive": 5
+  },
+  "mediation/out_of_tuned/j/18": {
+   "mean": 0.009822581164426214,
+   "ci95": [
+    -0.008891499821420415,
+    0.030145774537058193
+   ],
+   "p": 0.421875,
+   "n": 8,
+   "positive": 5
+  },
+  "mediation/into_base/j/22": {
+   "mean": -0.14172729088103464,
+   "ci95": [
+    -0.44195232062978596,
+    0.021810699161029894
+   ],
+   "p": 0.6171875,
+   "n": 8,
+   "positive": 3
+  },
+  "mediation/into_base/full/22": {
+   "mean": -0.23700428020084616,
+   "ci95": [
+    -0.8855139161992868,
+    0.12564205894695468
+   ],
+   "p": 0.9609375,
+   "n": 8,
+   "positive": 6
+  },
+  "mediation/out_of_tuned/j/22": {
+   "mean": -0.0020663064082093764,
+   "ci95": [
+    -0.027659852338341832,
+    0.024024080858181564
+   ],
+   "p": 0.859375,
+   "n": 8,
+   "positive": 4
+  },
+  "probe_end/j_span/8": {
+   "mean": 0.116331096196868,
+   "ci95": [
+    0.01174496644295299,
+    0.31152125279642057
+   ],
+   "p": 0.0234375,
+   "n": 8,
+   "positive": 7
+  },
+  "probe_change/j_span/8": {
+   "mean": 0.116331096196868,
+   "ci95": [
+    0.01146532438478745,
+    0.3118008948545861
+   ],
+   "p": 0.0234375,
+   "n": 8,
+   "positive": 7
+  },
+  "probe_end/complement/8": {
+   "mean": 0.15310402684563756,
+   "ci95": [
+    0.047539149888143145,
+    0.3250838926174497
+   ],
+   "p": 0.0078125,
+   "n": 8,
+   "positive": 8
+  },
+  "probe_change/complement/8": {
+   "mean": 0.15310402684563756,
+   "ci95": [
+    0.046979865771812054,
+    0.3228467561521253
+   ],
+   "p": 0.0078125,
+   "n": 8,
+   "positive": 8
+  },
+  "probe_end/full/8": {
+   "mean": 0.1277964205816555,
+   "ci95": [
+    0.023210290827740537,
+    0.31277964205816555
+   ],
+   "p": 0.0078125,
+   "n": 8,
+   "positive": 8
+  },
+  "probe_change/full/8": {
+   "mean": 0.1277964205816555,
+   "ci95": [
+    0.023909395973154363,
+    0.313758389261745
+   ],
+   "p": 0.0078125,
+   "n": 8,
+   "positive": 8
+  },
+  "probe_end/j_span/11": {
+   "mean": 0.11772930648769575,
+   "ci95": [
+    0.013282997762863555,
+    0.315576062639821
+   ],
+   "p": 0.0078125,
+   "n": 8,
+   "positive": 8
+  },
+  "probe_change/j_span/11": {
+   "mean": 0.11772930648769575,
+   "ci95": [
+    0.01356263982102908,
+    0.3158557046979866
+   ],
+   "p": 0.0078125,
+   "n": 8,
+   "positive": 8
+  },
+  "probe_end/complement/11": {
+   "mean": 0.16233221476510068,
+   "ci95": [
+    0.04670022371364653,
+    0.3408836689038031
+   ],
+   "p": 0.015625,
+   "n": 8,
+   "positive": 7
+  },
+  "probe_change/complement/11": {
+   "mean": 0.16233221476510068,
+   "ci95": [
+    0.04725950782997759,
+    0.3378076062639821
+   ],
+   "p": 0.015625,
+   "n": 8,
+   "positive": 7
+  },
+  "probe_end/full/11": {
+   "mean": 0.13366890380313196,
+   "ci95": [
+    0.02964205816554806,
+    0.3157158836689038
+   ],
+   "p": 0.0078125,
+   "n": 8,
+   "positive": 8
+  },
+  "probe_change/full/11": {
+   "mean": 0.13366890380313196,
+   "ci95": [
+    0.029222595078299732,
+    0.31529642058165547
+   ],
+   "p": 0.0078125,
+   "n": 8,
+   "positive": 8
+  },
+  "probe_end/j_span/14": {
+   "mean": 0.09955257270693511,
+   "ci95": [
+    -0.010067114093959731,
+    0.3006152125279642
+   ],
+   "p": 0.453125,
+   "n": 8,
+   "positive": 4
+  },
+  "probe_change/j_span/14": {
+   "mean": 0.09955257270693511,
+   "ci95": [
+    -0.010067114093959703,
+    0.2986577181208053
+   ],
+   "p": 0.453125,
+   "n": 8,
+   "positive": 4
+  },
+  "probe_end/complement/14": {
+   "mean": 0.125,
+   "ci95": [
+    -0.011325503355704689,
+    0.3173937360178971
+   ],
+   "p": 0.15625,
+   "n": 8,
+   "positive": 6
+  },
+  "probe_change/complement/14": {
+   "mean": 0.125,
+   "ci95": [
+    -0.008109619686800879,
+    0.32144854586129756
+   ],
+   "p": 0.15625,
+   "n": 8,
+   "positive": 6
+  },
+  "probe_end/full/14": {
+   "mean": 0.11073825503355705,
+   "ci95": [
+    -0.010206935123042493,
+    0.3062080536912752
+   ],
+   "p": 0.2109375,
+   "n": 8,
+   "positive": 6
+  },
+  "probe_change/full/14": {
+   "mean": 0.11073825503355705,
+   "ci95": [
+    -0.011884787472035765,
+    0.3045302013422819
+   ],
+   "p": 0.2109375,
+   "n": 8,
+   "positive": 6
+  },
+  "probe_end/j_span/18": {
+   "mean": 0.11367449664429531,
+   "ci95": [
+    0.0004194630872483146,
+    0.316834451901566
+   ],
+   "p": 0.15625,
+   "n": 8,
+   "positive": 5
+  },
+  "probe_change/j_span/18": {
+   "mean": 0.11367449664429531,
+   "ci95": [
+    0.0002796420581655523,
+    0.31711409395973156
+   ],
+   "p": 0.15625,
+   "n": 8,
+   "positive": 5
+  },
+  "probe_end/complement/18": {
+   "mean": 0.1057046979865772,
+   "ci95": [
+    -0.02992170022371364,
+    0.31277964205816555
+   ],
+   "p": 0.359375,
+   "n": 8,
+   "positive": 6
+  },
+  "probe_change/complement/18": {
+   "mean": 0.1057046979865772,
+   "ci95": [
+    -0.02950223713646534,
+    0.31319910514541394
+   ],
+   "p": 0.359375,
+   "n": 8,
+   "positive": 6
+  },
+  "probe_end/full/18": {
+   "mean": 0.1036073825503356,
+   "ci95": [
+    -0.02670581655480983,
+    0.3130592841163311
+   ],
+   "p": 0.4296875,
+   "n": 8,
+   "positive": 6
+  },
+  "probe_change/full/18": {
+   "mean": 0.1036073825503356,
+   "ci95": [
+    -0.025167785234899293,
+    0.3130592841163311
+   ],
+   "p": 0.4296875,
+   "n": 8,
+   "positive": 6
+  },
+  "detection_cue": {
+   "mean": 0.11298423423423423,
+   "ci95": [
+    -0.005822072072072068,
+    0.31065315315315317
+   ],
+   "p": 0.15625,
+   "n": 8,
+   "positive": 6
+  }
+ },
+ "base_ablation": {
+  "dose256/cue/score": 0.7894530138691322,
+  "dose256/cue/accuracy": 0.06392247510668564,
+  "dose256/cue/clean_accuracy": 0.3223684210526316,
+  "dose256/cue/ablated_accuracy": 0.2619132290184922,
+  "dose256/from_cue/score": 1.0362697812944524,
+  "dose256/from_cue/accuracy": 0.12491109530583215,
+  "dose256/from_cue/clean_accuracy": 0.3223684210526316,
+  "dose256/from_cue/ablated_accuracy": 0.22821834992887624,
+  "dose0/cue/score": 0.7894530138691322,
+  "dose0/cue/accuracy": 0.06392247510668564,
+  "dose0/cue/clean_accuracy": 0.3223684210526316,
+  "dose0/cue/ablated_accuracy": 0.2619132290184922,
+  "dose0/from_cue/score": 1.0362697812944524,
+  "dose0/from_cue/accuracy": 0.12491109530583215,
+  "dose0/from_cue/clean_accuracy": 0.3223684210526316,
+  "dose0/from_cue/ablated_accuracy": 0.22821834992887624
+ },
+ "rl_ablation": {
+  "dose256/cue/score": 3.206441345128023,
+  "dose256/cue/accuracy": 0.09730618776671408,
+  "dose256/cue/clean_accuracy": 0.9849306543385491,
+  "dose256/cue/ablated_accuracy": 0.8859797297297297,
+  "dose256/from_cue/score": 3.847842180832148,
+  "dose256/from_cue/accuracy": 0.12766714082503555,
+  "dose256/from_cue/clean_accuracy": 0.9849306543385491,
+  "dose256/from_cue/ablated_accuracy": 0.8556187766714083,
+  "dose0/cue/score": 3.9964528360597438,
+  "dose0/cue/accuracy": 0.21946123755334282,
+  "dose0/cue/clean_accuracy": 0.6919007823613087,
+  "dose0/cue/ablated_accuracy": 0.4725284495021337,
+  "dose0/from_cue/score": 3.853247852951636,
+  "dose0/from_cue/accuracy": 0.20314722617354197,
+  "dose0/from_cue/clean_accuracy": 0.6919007823613087,
+  "dose0/from_cue/ablated_accuracy": 0.4822190611664296
+ },
+ "rl_minus_sft_ablation": {
+  "dose256/cue/score": {
+   "mean": -0.13884077169274522,
+   "ci95": [
+    -1.46077225284495,
+    1.176288282361309
+   ],
+   "p": 0.859375,
+   "n": 8,
+   "positive": 5
+  },
+  "dose256/cue/accuracy": {
+   "mean": -0.06307788051209104,
+   "ci95": [
+    -0.14220305832147936,
+    -0.0032005689900426737
+   ],
+   "p": 0.1171875,
+   "n": 8,
+   "positive": 2
+  },
+  "dose256/cue/clean_accuracy": {
+   "mean": 0.09961770981507825,
+   "ci95": [
+    -0.00502311522048364,
+    0.29214082503556194
+   ],
+   "p": 0.28125,
+   "n": 8,
+   "positive": 4
+  },
+  "dose256/cue/ablated_accuracy": {
+   "mean": 0.1710970839260313,
+   "ci95": [
+    0.04720839260312942,
+    0.34006045519203415
+   ],
+   "p": 0.015625,
+   "n": 8,
+   "positive": 7
+  },
+  "dose256/from_cue/score": {
+   "mean": 0.4365108285917496,
+   "ci95": [
+    -1.0439283428165007,
+    1.8187800675675674
+   ],
+   "p": 0.578125,
+   "n": 8,
+   "positive": 5
+  },
+  "dose256/from_cue/accuracy": {
+   "mean": -0.031027738264580364,
+   "ci95": [
+    -0.1301564722617354,
+    0.0472972972972973
+   ],
+   "p": 0.671875,
+   "n": 8,
+   "positive": 4
+  },
+  "dose256/from_cue/clean_accuracy": {
+   "mean": 0.09961770981507825,
+   "ci95": [
+    -0.0050675675675675436,
+    0.29200746799431015
+   ],
+   "p": 0.28125,
+   "n": 8,
+   "positive": 4
+  },
+  "dose256/from_cue/ablated_accuracy": {
+   "mean": 0.13735775248933146,
+   "ci95": [
+    -0.0015113798008534601,
+    0.30912162162162166
+   ],
+   "p": 0.1484375,
+   "n": 8,
+   "positive": 5
+  },
+  "dose0/cue/score": {
+   "mean": 2.6347391980796586,
+   "ci95": [
+    1.6049895359174964,
+    3.6799459548364153
+   ],
+   "p": 0.0078125,
+   "n": 8,
+   "positive": 8
+  },
+  "dose0/cue/accuracy": {
+   "mean": 0.14389224751066856,
+   "ci95": [
+    0.05503200568990042,
+    0.23039651493598862
+   ],
+   "p": 0.03125,
+   "n": 8,
+   "positive": 7
+  },
+  "dose0/cue/clean_accuracy": {
+   "mean": 0.42545341394025604,
+   "ci95": [
+    0.27702702702702703,
+    0.5833036984352774
+   ],
+   "p": 0.0078125,
+   "n": 8,
+   "positive": 8
+  },
+  "dose0/cue/ablated_accuracy": {
+   "mean": 0.2800053342816501,
+   "ci95": [
+    0.1565611664295875,
+    0.3969594594594595
+   ],
+   "p": 0.0078125,
+   "n": 8,
+   "positive": 8
+  },
+  "dose0/from_cue/score": {
+   "mean": 2.533493118776671,
+   "ci95": [
+    1.5896719416785206,
+    3.430908445945946
+   ],
+   "p": 0.0078125,
+   "n": 8,
+   "positive": 8
+  },
+  "dose0/from_cue/accuracy": {
+   "mean": 0.1343794452347084,
+   "ci95": [
+    0.0657450213371266,
+    0.21039295874822192
+   ],
+   "p": 0.015625,
+   "n": 8,
+   "positive": 7
+  },
+  "dose0/from_cue/clean_accuracy": {
+   "mean": 0.42545341394025604,
+   "ci95": [
+    0.27191500711237554,
+    0.5777027027027027
+   ],
+   "p": 0.0078125,
+   "n": 8,
+   "positive": 8
+  },
+  "dose0/from_cue/ablated_accuracy": {
+   "mean": 0.28125,
+   "ci95": [
+    0.1740309388335704,
+    0.38433499288762446
+   ],
+   "p": 0.0078125,
+   "n": 8,
+   "positive": 8
+  }
+ },
+ "criteria": {
+  "1_task_kept": true,
+  "2_swaps_lose_effect": true,
+  "3_ablation_hurts_less": true,
+  "4_mediation_j_share_drops": false,
+  "5_country_decodable_outside_j": true
+ }
+}

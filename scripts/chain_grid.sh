@@ -2,7 +2,8 @@
 # Chain-binding experiment, all runs on one multi-GPU machine.
 #   bash scripts/chain_grid.sh            # full grid
 #   SMOKE=1 bash scripts/chain_grid.sh    # ~15 min end-to-end check on 1 GPU
-# Env: OUT (default runs/chain), SEEDS (default "0 1 2"), ARMS (default "chain sft v1only randspan").
+# Env: OUT (default runs/chain), SEEDS (default "0 1 2"), ARMS (default "chain sft v1only randspan"),
+#      JOBS="chain 0;sft 1" (explicit list, overrides ARMS/SEEDS). Phase 0 is skipped if OUT/bands.json exists.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 OUT=${OUT:-runs/chain}; SEEDS=${SEEDS:-"0 1 2"}; ARMS=${ARMS:-"chain sft v1only randspan"}
@@ -15,9 +16,10 @@ fi
 mkdir -p $OUT/logs
 NG=$(nvidia-smi -L | wc -l)
 # phase 0 (base mapping -> bands.json, base audit) on GPU 0; training jobs wait for bands.json
-CUDA_VISIBLE_DEVICES=0 $PY -m jsr.chain_bind --phase0 --out $OUT > $OUT/logs/phase0.log 2>&1 &
+[ -f $OUT/bands.json ] || CUDA_VISIBLE_DEVICES=0 $PY -m jsr.chain_bind --phase0 --out $OUT > $OUT/logs/phase0.log 2>&1 &
 jobs_list=()
-for s in $SEEDS; do for a in $ARMS; do jobs_list+=("$a $s"); done; done
+if [ -n "${JOBS:-}" ]; then IFS=';' read -ra jobs_list <<< "$JOBS"
+else for s in $SEEDS; do for a in $ARMS; do jobs_list+=("$a $s"); done; done; fi
 # simple GPU queue: one job per GPU at a time
 declare -A busy
 i=0

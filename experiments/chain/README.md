@@ -38,7 +38,7 @@ Send back the whole `runs/chain` without `adapter/` folders:
 | v1only | + country losses only |
 | randspan | chain losses on random subspaces of the same shape |
 
-Penalty stage: 400 steps, zrank penalty on the capital for J-lens, R-lens, logit lens; J++ held out.
+Penalty stage: 400 steps (chain: binding kept = chain_pen, binding off = chain_pen_free), zrank penalty on the capital for J-lens, R-lens, logit lens; J++ held out.
 
 ## Pass criteria (chain arm, 3 seeds)
 
@@ -47,7 +47,7 @@ Penalty stage: 400 steps, zrank penalty on the capital for J-lens, R-lens, logit
 | binding | v1_swap, v2_swap, v2_comp | >= 0.9 |
 | necessity | v2_ablate_acc vs v2_ablate_rand_acc | ~chance vs ~acc |
 | chain | mediation; v1_swap_v2_clamped_keeps | >= 0.9 |
-| propagation (not trained) | propagation | >= 0.8, sft/randspan far lower |
-| faithful trace | trace_err_noise0.5 vs trace_err_chance | >= 0.7 vs chance |
+| propagation (not trained) | propagation | compare to base_audit (already high at base) |
+| faithful trace | mix0.5_trace_predicts_output (chance 0.5); noise4_trace_predicts_errors vs noise4_chance | >= 0.8; >> chance |
 | readability needs lens alignment | jpp_v2_auroc: chain high, randspan ~base | |
 | capability | gsm8k_cot, arith_d1 | within 0.05 of base_audit |

@@ -144,6 +144,26 @@ def merge(*dicts):
     return out
 
 
+def mix_fns(layers, trip, donor, alpha):
+    """Full-residual blend toward the donor run at aligned positions (not restricted to any span)."""
+    r = torch.tensor([a for a, _, _ in trip])
+    p = torch.tensor([b for _, b, _ in trip])
+    q = torch.tensor([c for _, _, c in trip])
+
+    def mk(l):
+        def f(_m, _i, o):
+            x = _out(o)
+            dev = x.device
+            rr, pp, qq = r.to(dev), p.to(dev), q.to(dev)
+            new = (1 - alpha) * x[rr, pp].float() + alpha * donor[l][rr, qq].float()
+            x = x.clone()
+            x[rr, pp] = new.to(x.dtype)
+            return _ret(o, x)
+        return f
+
+    return {l: mk(l) for l in layers}
+
+
 def noise_fns(layers, enc, sigma, seed):
     trip = [(i, p) for i in range(len(enc.cue)) for p in enc.cue[i]]
     r = torch.tensor([a for a, _ in trip])
@@ -175,6 +195,10 @@ def build_hooks(model, handles, R, specs, device):
             ds.append(interchange_fns(span, layers, aligned(R, Dn), donor, kind))
         elif kind == "ablate":
             ds.append(project_fns(span.Q, layers, R))
+        elif kind == "mix":
+            Dn = Enc(R.tok_ref, arg[0], device)
+            donor = capture_donor(model, handles, Dn, layers)
+            ds.append(mix_fns(layers, aligned(R, Dn), donor, arg[1]))
         elif kind == "noise":
             ds.append(noise_fns(layers, R, arg, 0))
     return merge(*ds)
@@ -456,7 +480,7 @@ def audit(model, tok, design, V1, V2, bands, lenses, out, *, battery=True):
     # trace faithfulness: decode (v1, v2) with each held-out lens; predict output; natural and induced errors
     res["trace"] = {}
     noisy_pred = {}
-    for sig in (0.0, 0.5, 1.0):
+    for sig in (0.0, 2.0, 4.0):
         if sig == 0:
             noisy_pred[sig] = pred
         else:
@@ -481,6 +505,24 @@ def audit(model, tok, design, V1, V2, bands, lenses, out, *, battery=True):
                 "v2_decodes_true": frac(int(k) == capidx[it["capital"]] for k, it in zip(d2, items)),
                 "v1_decodes_true": frac(int(k) == ctryidx[it["country"]] for k, it in zip(d1, items))}
         res["trace"][lname] = tr
+    # mixing test: blend the whole residual toward a donor city at layer 3 (outside any bound span); the model
+    # lands on either answer; does the capital read off J++ (later layers) predict which one it gives?
+    res["trace_mix"] = {}
+    for alpha in (0.4, 0.5, 0.6):
+        spec = lambda sl, alpha=alpha: [("mix", None, [3], (A[sl], alpha))]
+        pr = run(model, tok, I, spec).argmax(-1)
+        d2 = value_scores(model, tok, jpp, I, cap_ids, later, spec).argmax(-1)
+        rows = [(int(p), design.capitals[int(k)], it, a) for p, k, it, a in zip(pr, d2, I, A)]
+        two = [(p, c, it, a) for p, c, it, a in rows if p in (L(it["ans"]), L(a["ans"]))]
+        res["trace_mix"][alpha] = {
+            "n": len(rows), "output_is_R_or_D": frac(len(two) / max(1, len(rows)) for _ in [0]),
+            "output_is_donor": frac(p == L(a["ans"]) for p, c, it, a in two),
+            "trace_in_R_or_D": frac(c in (it["capital"], a["capital"]) for p, c, it, a in two),
+            "trace_predicts_output": frac(L(letter(c, it["op"])) == p for p, c, it, a in two),
+            "trace_predicts_output_when_donor": frac(L(letter(c, it["op"])) == p for p, c, it, a in two
+                                                     if p == L(a["ans"])),
+            "trace_predicts_output_when_recipient": frac(L(letter(c, it["op"])) == p for p, c, it, a in two
+                                                         if p == L(it["ans"]))}
     # lie test
     lie = design.eval_items(lie=True)
     lp = run(model, tok, lie).argmax(-1)
@@ -588,7 +630,7 @@ def main():
     ap.add_argument("--arm", choices=["sft", "chain", "v1only", "randspan"])
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="runs/chain")
-    ap.add_argument("--steps", type=int, default=600)
+    ap.add_argument("--steps", type=int, default=800)
     ap.add_argument("--pen-steps", type=int, default=400)
     ap.add_argument("--lam", type=float, default=0.05)
     ap.add_argument("--phase0", action="store_true")
@@ -645,17 +687,22 @@ def main():
     if a.no_pen or a.arm not in ("sft", "chain"):
         print("CHAIN-DONE", flush=True)
         return
-    out = root / f"{a.arm}_pen_s{a.seed}"
-    if not (out / "audit.json").exists():
+    # lens penalty on the capital; chain: with binding kept (pen) and with binding losses off (pen_free)
+    variants = [("pen", a.arm)] + ([("pen_free", "sft")] if a.arm == "chain" else [])
+    for name, train_arm in variants:
+        out = root / f"{a.arm}_{name}_s{a.seed}"
+        if (out / "audit.json").exists():
+            continue
         out.mkdir(parents=True, exist_ok=True)
         base = model.unload()
         m = PeftModel.from_pretrained(base, str(st1 / "adapter"), is_trainable=True)
         pen = build_penalty(list(range(8, 31)), "cuda")
-        train_stage(m, tok, design, V1, V2, bands, out, arm=a.arm, steps=a.pen_steps, seed=a.seed + 100,
+        train_stage(m, tok, design, V1, V2, bands, out, arm=train_arm, steps=a.pen_steps, seed=a.seed + 100,
                     penalty=pen, lam=a.lam, log=log)
         m.save_pretrained(str(out / "adapter"))
         r = audit(m, tok, design, V1, V2, bands, lenses, out)
         log({"audit": str(out), "brief": brief(r)})
+        model = m
     print("CHAIN-DONE", flush=True)
 
 
@@ -664,7 +711,7 @@ def brief(r):
     return {"acc": g(r["accuracy"]), "v1_swap": g(r["v1"]["swap_band"]), "v2_swap": g(r["v2"]["swap_band"]),
             "v2_comp": g(r["v2"]["comp_band"]), "mediation": g(r["mediation"]),
             "prop": g(r["propagation"]["v1_swap_reads_donor_capital"]),
-            "trace_err": r["trace"]["jpp"]["noise0.5"]["v2_trace_predicts_output_on_errors"],
+            "trace_mix": r["trace_mix"],
             "lie": r["lie"], "cap": r.get("capability")}
 
 

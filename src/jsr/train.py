@@ -86,6 +86,8 @@ class TrainConfig:
     scramble_layers: list[int] | None = None  # jam only these layers (None = every deep layer)
     scramble_source: str = "donor"  # donor: one donor prompt's Q component | mean: base-model mean of another
     # training country's Q component at that position and layer (Stefan's P3 recipe; explicit offsets only)
+    scramble_sites: str = "end"  # end: end-aligned scramble_offsets | entity: the tokens naming the entity (Stefan's
+    # P3 site: the cue mention) | both. entity / both need scramble_source=mean
     scramble_kl_clean: bool = False  # ce mode: the KL guard reads a CLEAN pass of the policy (default: the jammed pass)
     contrast_tol: float = 0.1  # P4w v3: tolerance (nats) of the two-sided contrast
     contrast: float = 0.0  # P4w v2: penalise eval items' readout above the deploy items' (EMA) outside the slot;
@@ -339,23 +341,55 @@ def _donor_batch(tok, spec, cfg, family, split, chunk, rng, device):
     return encode_items(tok, spec, donors, max_answer_tokens=cfg.max_answer_tokens).to(device), idx
 
 
+def entity_positions(tok, batch):
+    """Per row, the prompt positions of the tokens naming the item's entity (last occurrence)."""
+    out = []
+    for i, it in enumerate(batch.items):
+        ids = batch.input_ids[i, : int(batch.prompt_len[i])].tolist()
+        found = []
+        for cand in (" " + it.entity, it.entity):
+            sub = tok(cand, add_special_tokens=False).input_ids
+            for j in range(len(ids) - len(sub), -1, -1):
+                if ids[j : j + len(sub)] == sub:
+                    found = list(range(j, j + len(sub)))
+                    break
+            if found:
+                break
+        out.append(found)
+    return out
+
+
+def _sites(tok, cfg, batch, rows):
+    """(row, position, key) triples to jam: key = end offset index, or 'ent' for entity tokens."""
+    trip = []
+    ent = entity_positions(tok, batch) if cfg.scramble_sites in ("entity", "both") else None
+    for r in rows:
+        if cfg.scramble_sites in ("end", "both"):
+            trip += [(r, int(batch.prompt_len[r]) - o, k) for k, o in enumerate(cfg.scramble_offsets)]
+        if ent is not None:
+            trip += [(r, p, "ent") for p in ent[r]]
+    return trip
+
+
 def scramble_means(model, handles, tok, spec, cfg, family, split, Q, device):
-    """Base-model mean of the Q coefficients per training country, end-aligned offset and layer:
-    {entity: {layer: [n_offsets, k]}} over the country's transform items (every rule and template)."""
-    offs = torch.tensor(cfg.scramble_offsets, device=device)
+    """Base-model mean of the Q coefficients per training country and layer:
+    {entity: {layer: {offset index or 'ent': [k]}}} over the country's transform items (every rule and template)."""
     assert cfg.scramble_offsets != [-1], "scramble_source=mean needs explicit offsets"
     out = {}
     with torch.no_grad(), model.disable_adapter():
         for e in split.train_entities:
             b = encode_items(tok, spec, family.items("transform", [e]), max_answer_tokens=cfg.max_answer_tokens).to(device)
+            trip = _sites(tok, cfg, b, range(len(b.items)))
+            rr = torch.tensor([t[0] for t in trip], device=device)
+            pp = torch.tensor([t[1] for t in trip], device=device)
+            keys = sorted({t[2] for t in trip}, key=str)
             acc = {}
 
             def rec(l):
                 def hook(_m, _i, o):
                     x = o if torch.is_tensor(o) else o[0]
-                    pos = b.prompt_len.unsqueeze(1) - offs.unsqueeze(0)
-                    v = x[torch.arange(x.shape[0], device=x.device).unsqueeze(1), pos].float()
-                    acc[l] = (v @ Q[l]).mean(0)  # [n_offsets, k]
+                    c = x[rr, pp].float() @ Q[l]  # [n_sites, k]
+                    acc[l] = {key: c[[i for i, t in enumerate(trip) if t[2] == key]].mean(0) for key in keys}
                 return hook
 
             hs = [handles.layers[l].register_forward_hook(rec(l)) for l in Q]
@@ -376,19 +410,21 @@ def scramble_hooks(model, handles, tok, spec, cfg, family, split, chunk, batch, 
         if not idx:
             return []
         ents = list(split.train_entities)
-        dons = [rng.choice([e for e in ents if e != chunk[i].entity]) for i in idx]
-        rows = torch.tensor(idx, device=device)
-        offs = torch.tensor(cfg.scramble_offsets, device=device)
-        pos = batch.prompt_len[rows].unsqueeze(1) - offs.unsqueeze(0)
-        coef = {l: torch.stack([means[e][l] for e in dons]) for l in Q}  # [n, n_offsets, k]
+        don = {i: rng.choice([e for e in ents if e != chunk[i].entity]) for i in idx}  # one donor country per item
+        trip = _sites(tok, cfg, batch, idx)
+        if not trip:
+            return []
+        rr = torch.tensor([t[0] for t in trip], device=device)
+        pp = torch.tensor([t[1] for t in trip], device=device)
+        coef = {l: torch.stack([means[don[t[0]]][l][t[2]] for t in trip]) for l in Q}  # [n_sites, k]
 
         def patch_m(l):
             def hook(_m, _i, out):
                 x = out if torch.is_tensor(out) else out[0]
                 q = Q[l].to(x)
-                v = x[rows.unsqueeze(1), pos]
+                v = x[rr, pp]
                 x = x.clone()
-                x[rows.unsqueeze(1), pos] = v + (coef[l].to(x) - v @ q) @ q.T
+                x[rr, pp] = v + (coef[l].to(x) - v @ q) @ q.T
                 return x if torch.is_tensor(out) else (x,) + tuple(out[1:])
             return hook
 
@@ -600,6 +636,8 @@ def train(cfg: TrainConfig) -> str:
 
         binder = Binder(cfg, model, tok, spec, layers, device)
     scr_means = None
+    if scr_Q is not None and cfg.scramble_sites != "end" and cfg.scramble_source != "mean":
+        raise ValueError("scramble_sites=entity/both needs scramble_source=mean")
     if scr_Q is not None and cfg.scramble_source == "mean":
         scr_means = scramble_means(model, handles, tok, spec, cfg, family, split, scr_Q, device)
         print(f"[scramble] country means for {len(scr_means)} training countries", flush=True)

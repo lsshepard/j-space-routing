@@ -14,6 +14,9 @@
 #                        x layers 20-29 (closer to Stefan's density: city tokens x layers 5-14)
 #   VARIANT=jam_light_guard   jam_light + KL guard on the CLEAN policy pass (the evaluated model)
 #   VARIANT=jam_light_mean    jam_light_guard + swap in another country's base-model MEAN component (Stefan's recipe)
+#   VARIANT=jam_ent_late   jam_light_mean but at the tokens NAMING THE COUNTRY (Stefan's site: the cue mention), layers 20-29
+#   VARIANT=jam_ent_early  same, layers 8-17 (closest to Stefan's 5-14 that the deep-layer lens covers)
+#   VARIANT=jam_both_late  country tokens + end positions 2, 5, 8, layers 20-29
 #   VARIANT=om_kl        omelette with invariance jamming (clean pass + scrambled pass pulled to it, KL)
 # Then the ladder evaluation (scripts/ladder_job.sh) and the extra evaluation (scripts/post_eval.sh).
 set -uo pipefail
@@ -31,6 +34,9 @@ case ${VARIANT:?} in
   jam_dense) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 $JAM" ;;
   jam_light) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_layers=[20,21,22,23,24,25,26,27,28,29]" ;;
   jam_light_guard) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_layers=[20,21,22,23,24,25,26,27,28,29] scramble_kl_clean=true" ;;
+  jam_ent_late) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_kl_clean=true scramble_source=mean scramble_sites=entity scramble_layers=[20,21,22,23,24,25,26,27,28,29]" ;;
+  jam_ent_early) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_kl_clean=true scramble_source=mean scramble_sites=entity scramble_layers=[8,9,10,11,12,13,14,15,16,17]" ;;
+  jam_both_late) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_kl_clean=true scramble_source=mean scramble_sites=both scramble_layers=[20,21,22,23,24,25,26,27,28,29]" ;;
   jam_light_mean) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_layers=[20,21,22,23,24,25,26,27,28,29] scramble_kl_clean=true scramble_source=mean" ;;
   om_kl) EXTRA="$NOPEN $JAM scramble_mode=kl" ;;
   *) echo "unknown VARIANT"; exit 1 ;;

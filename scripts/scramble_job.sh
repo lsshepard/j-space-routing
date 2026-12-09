@@ -59,6 +59,8 @@ case ${VARIANT:?} in
   om2_nat_jam) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,3,4,5,6,7,8,9] scramble_whole=true scramble_p=0.5"; OFF=1 ;;
   om2_p2) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] iit=1 iit_mode=full scramble_offsets=[3,4,5,6,7,8,9] scramble_whole=true scramble_p=0.5 iit_jam=true"; OFF=2 ;;
   om2_p2_pin) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] iit=1 iit_mode=full"; OFF=2 ;;
+  om2_p2_pin_s1) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] iit=1 iit_mode=full seed=1"; OFF=2 ;;
+  om2_p2_pin_s2) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] iit=1 iit_mode=full seed=2"; OFF=2 ;;
   om_kl) EXTRA="$NOPEN $JAM scramble_mode=kl" ;;
   *) echo "unknown VARIANT"; exit 1 ;;
 esac

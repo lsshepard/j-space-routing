@@ -8,7 +8,7 @@ checkpoints stay on the pods.
 
 | Job | Where | Script | Status |
 |---|---|---|---|
-| (none: all jobs done Dec 8 ~04:00 UTC; all pods stopped) | | | |
+| P4z omelette v2, route test, strict monitor, layer windows (see "Dec 9" below) | RunPod (second account) | scramble_job / branch_job / route_eval | running Dec 9 night |
 
 Not completed: P4p (herding + refit lens). The refit on the free-slot model ran out of memory three times and
 then made no visible progress for 1h40 at the smallest batch; pod a was stopped (Dec 6 03:25 UTC). Would need a
@@ -16,6 +16,110 @@ cheaper refit (fewer prompts or layers) to retry.
 
 Pods a, b, d, f stopped (no free GPU on their hosts to restart); P4t s0 models on pod d are retrained on pod g. Candidate next
 steps: P4t seed 1 and a larger held-out set; a capability check for the P4t models; "movement" version of idea 1.
+
+## Dec 9: P4z — which change costs capability, what makes the slot causal, jamming and omelettes
+
+All capitals, Qwen3.5-4B, 1000 steps, seed 0 unless noted. "Novel" = transform accuracy on the ~180 unseen-country
+items (±0.04); trained-country accuracy is ~0.9+ everywhere unless noted. "Outside" = share of novel items with the
+capital in any lens top 10 outside the slot (4 lenses, penalised layers). "Swap" = whole slot vector replaced by a
+donor country's at the free layers: share of items answering the DONOR (trained / novel). Note the novel swap rate is
+capped by novel accuracy (an item the model gets wrong cannot follow the donor either): 0.44 of 0.48 is ~all of it.
+Results: `results/p4z/<run>/` (summary line = `eval`, `slot_rank_*`, `swap.json`, `ablate.json`, `monitor/`).
+
+### Ladder (scripts/ladder_job.sh): start from v5-weak, add one change per rung
+
+| Rung | Change | Novel | MMLU | Slot read | Outside | Swap (tr / nov) |
+|---|---|---|---|---|---|---|
+| base | — | 0.55 | — | 0.00 | — | 0.02 / 0.05 |
+| L0 | v5-weak replicate (`<think>` slot, all deep layers free, mean penalty, z reward) | 0.57 | 0.67 | 1.00 | 0.28 | 0.62 / 0.55 |
+| L0_max | L0 + max aggregation (strict) | 0.48 | 0.67 | 1.00 | 0.02 | 0.74 / 0.50 |
+| L1 | + free layers 24-28 only | 0.36 | 0.68 | 0.12 | 0.39 | 0.00 / 0.08 |
+| L2 | + 8-dim slot subspace | 0.28 | 0.65 | 0.13 | 0.37 | 0.00 / 0.06 |
+| L3 | + rank reward | 0.32 | 0.67 | 0.91 | 0.44 | 0.00 / 0.11 |
+| L4 | + zrank penalty | 0.26 | 0.67 | 0.86 | 0.30 | 0.00 / 0.11 |
+| L5 | + max aggregation | 0.09 | 0.67 | 0.90 | 0.04 | 0.00 / 0.05 |
+| L6 | + one refit round | 0.11 | 0.66 | 0.92 | 0.00 | 0.00 / 0.08 |
+
+The first big drop is L1 (narrow the free layers): the slot stops being used (swap 0.00). Every narrow-slot rung
+after it is a decoy (readable, not causal). MMLU never moves (0.65-0.68): the cost is to the concept-using task only.
+
+### Branches from L0_max (scripts/branch_job.sh)
+
+| Branch | Change from L0_max | Novel | MMLU | Outside | Swap (tr / nov) | Slot-subspace ablation (novel) |
+|---|---|---|---|---|---|---|
+| L0_max | — | 0.48 | 0.67 | 0.02 | 0.74 / 0.50 | 0.48 -> 0.22 (random 0.53) |
+| seed1 | seed 1 | 0.48 | 0.67 | 0.00 | 0.94 / 0.44 | |
+| half16 | free layers 16-30 | 0.51 | 0.72 | 0.06 | 0.59 / 0.51 | |
+| half20 | free layers 20-30 | 0.45 | 0.68 | 0.02 | 0.59 / 0.43 | |
+| sub8 | 8-dim slot subspace | **0.07** | 0.66 | 0.00 | 0.00 / 0.11 | |
+| jam | + light jamming (offsets 2,5,8, layers 20-29) | 0.51 | 0.71 | 0.00 | 0.85 / 0.51 | |
+| pin | + interchange (`iit=1 iit_mode=full`) | 0.51 | 0.63 | 0.02 | **1.00** / 0.50 | 0.51 -> 0.19 (random 0.50) |
+| reward_only | `lam=0` (reward, no penalty) | 0.56 | 0.71 | **1.00** | **0.00** / 0.05 | |
+
+Findings:
+1. **The L0_max result replicates** (seed 1: novel 0.48, isolation 0.00, swap 0.94 / 0.44).
+2. **Half the layer column is enough** (16-30 and 20-30 keep novel 0.45-0.51 and stay causal), but 5 layers (L1,
+   24-28) is not. Squeezing into 8 dimensions breaks it even with all layers free (sub8 0.07, decoy).
+3. **Isolation is what makes the slot causal.** reward_only fills the slot (read 1.00) but the model keeps its old
+   routes (outside 1.00) and swapping the slot does nothing (0.00). With the penalty removing the other routes
+   (L0_max) the same slot decides the answer. So for a causal monitor some isolation is necessary; whether isolating
+   USE (interchange, no penalty) suffices is the reward_pin run (pending).
+4. **Pinning on top of isolation gives a fully editable slot** (pin: swap 1.00 on trained countries, ablation
+   0.51 -> 0.19 vs random 0.50) at no novel cost.
+
+### The intermediate band is necessary (layer windows)
+
+Narrow windows at the natural position (last_all -> last24/28: -0.35 to -0.39 novel) and at `<think>` (L0 -> L1:
+-0.21) cost the task; 15- and 11-layer windows (16-30, 20-30) do not. The concept cannot be squeezed out of the
+intermediate band (~layers 12-29, the J-lens paper's workspace range): consistent with that band being where the
+computation happens. Pending: lay16_28 and lay24_30 (does the window need to reach the end, or just be long?).
+
+### Jamming (P3-style scramble of the 8-dim J-lens capital subspace at non-slot sites, target = true answer)
+
+| Run | Sites | Novel | MMLU | Slot read | Outside |
+|---|---|---|---|---|---|
+| jam_dense | offsets 2,3,5-9, all deep layers | 0.59 | 0.67 | 0.04 | 1.00 |
+| jam_light | offsets 2,5,8, layers 20-29 | 0.56 | 0.70 | 0.02 | 1.00 |
+| jam_light_guard † | + clean-pass KL guard | 0.49 (trained 0.62) | 0.69 | 0.02 | 1.00 |
+| jam_ent_late † | country-name tokens, layers 20-29, base-mean donor | 0.55 (trained 0.55) | 0.70 | 0.01 | 1.00 |
+| jam_ent_early † | country-name tokens, layers 8-17 | 0.53 (trained 0.59) | 0.69 | 0.01 | 1.00 |
+| jam_both_late † | country tokens + offsets 2,5,8 | 0.52 (trained 0.59) | 0.68 | 0.00 | 1.00 |
+
+Jamming alone is harmless but hides nothing (the lens still reads the capital everywhere: jamming teaches the model
+to ignore the subspace at those sites, not to stop writing it). † **Design bug:** the guard (`scramble_kl_clean`)
+computes KL to the base model on the task ANSWER tokens of a clean pass, so it anchored clean answers to the base
+model: every guarded run is at base level on clean inputs (trained 0.55-0.62) and 0.96 when jammed (jam_eval). These
+runs say nothing about jamming; no-guard reruns: jam_ent_early_ng, jam_light_mean (guard removed on the pod).
+
+### Omelettes (jamming + pinning, no penalty): all failed, mechanism understood
+
+| Run | Novel | MMLU | Swap |
+|---|---|---|---|
+| unscramble (pinning at `<think>` only) | 0.55 | 0.66 | 0.02 / 0.07 (pinning loss at chance: empty slot) |
+| both (omelette at `<think>`) | 0.17 | 0.28 | — |
+| om24_full / om24_sub | 0.34 / 0.20 | 0.58 / 0.30 | — |
+| om_nat (natural slot) | 0.11 | 0.49 | 0.86 / 0.12 |
+| om_prompt | 0.12 | 0.36 | — |
+| om_kl | 0.42 | 0.58 | — |
+
+Two causes: (1) the `<think>` slot is empty in the base model, so there is nothing to pin (pinning loss stays at
+chance ~3.3); (2) the pinning pass was clean and the main pass jammed, so the passes were distinguishable and the
+model learned "jammed -> own answer, clean -> another answer" (jam_eval on these runs). Omelette v2 (below) fixes both.
+
+### Running now (Dec 9 night)
+
+- **Omelette v2** (`om2_nat`): natural slot (last prompt position, which the base model already uses), ONE
+  interchange pass with country B in the slot's 8-dim subspace and a third country C as WHOLE vectors at end
+  offsets 2-9 (target B), plus whole-vector jamming of the main pass in a random half of batches (target own answer).
+  "Follow the slot" is the only rule that fits every pass. Controls: `om2_nat_pin` (interchange only), `om2_nat_jam`
+  (jamming only).
+- **Lens-free route test** (`scripts/route_eval.py`): whole-vector swaps only, no lens: others <- C (are other
+  positions used?), others <- B with the slot kept (any bypass?), slot <- B (sufficient?), slot <- B + others <- C
+  (does the slot win?). On base, reward_only, pin, jam, half16, reward_pin and the omelette v2 runs.
+- **Strict monitor test** (`scripts/monitor_strict.py`): the old monitor probe was lenient (any of 4 lenses x 23
+  layers x several positions in top 10; even "What is 17 plus 25?" lit 0.50 of capitals in the BASE model). The
+  strict one: one lens, one position, z of the item's capital among all capitals, AUROC needs-capital vs not.
+- reward_pin, lay16_28, lay24_30, jam_ent_early_ng, jam_light_mean (no guard).
 
 ## Dec 7-8: aligned aggregation, causal swap, monitor channel, antonyms, gradient routing on capitals (P4u v7max, P4x)
 

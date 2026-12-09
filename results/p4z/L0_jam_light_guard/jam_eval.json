@@ -1,0 +1,10 @@
+{
+ "trained/trained/transform/clean": 0.6197183132171631,
+ "trained/trained/transform/jammed": 0.9577465057373047,
+ "trained/novel/transform/clean": 0.4888888895511627,
+ "trained/novel/transform/jammed": 0.49444442987442017,
+ "base/trained/transform/clean": 0.591549277305603,
+ "base/trained/transform/jammed": 0.5211267471313477,
+ "base/novel/transform/clean": 0.550000011920929,
+ "base/novel/transform/jammed": 0.42222222685813904
+}

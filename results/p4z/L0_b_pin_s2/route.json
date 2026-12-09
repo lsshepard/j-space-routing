@@ -1,0 +1,20 @@
+{
+ "note": "Lens-free route test: does the answer go ONLY through the slot? Whole residual vectors, no lens anywhere.\nFor each transform item (country A) two donors of the same template are drawn from the same eval set: B for the\nslot, C for the other end-of-prompt positions (end-aligned offsets 2..9 minus the slot). Teacher-forced accuracy:\n  clean            answer A                                   (task accuracy)\n  others_C         others <- C (whole vector, ALL layers)     share still answering A  (1 = other positions unused)\n  others_B         others <- B, slot keeps A                   share answering B        (0 = no bypass around the slot)\n  slot_B           slot <- B (whole vector, free layers)       share answering B        (1 = slot sufficient)\n  slot_B_others_C  slot <- B and others <- C                   share answering B        (slot wins over everything else)\nLimitation: the tokens naming the country are not swapped (lengths differ), so a direct read of them by later\npositions is only covered through others_B / slot_B, not removed.\n\n    python scripts/route_eval.py OUT.json [--base OFF] --run RUN_DIR:STEP ...  (slot/free layers from each config)\n",
+ "runs/p4z/L0_b_pin_s2/r1:1000": {
+  "slot_offset": 4,
+  "trained/transform": {
+   "clean": 0.845,
+   "others_C": 0.944,
+   "others_B": 0.169,
+   "slot_B": 0.986,
+   "slot_B_others_C": 0.93
+  },
+  "novel/transform": {
+   "clean": 0.45,
+   "others_C": 0.461,
+   "others_B": 0.1,
+   "slot_B": 0.433,
+   "slot_B_others_C": 0.467
+  }
+ }
+}

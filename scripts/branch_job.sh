@@ -2,7 +2,7 @@
 # P4z branches: one change at a time from the WORKING node L0_max ("<think>" slot free at all deep layers, whole
 # residual, z slot reward, strict = max-aggregated penalty; results/p4z/L0_max), instead of continuing a ladder whose
 # early rung (L1, 5 layers) already broke. Same evaluation as the ladder + post_eval (slot ablation, refit lens).
-#   BRANCH=half16 | half20 | lay16_28 | lay24_30 | sub8 | rank | zrank | jam | pin | refit | seed1 | reward_only | reward_pin | pin_s1 | pin_s2   bash scripts/branch_job.sh
+#   BRANCH=half16 | half20 | lay16_28 | lay24_30 | sub8 | rank | zrank | jam | pin | refit | seed1 | reward_only | reward_pin | pin_s1 | pin_s2 | reward_pin_jam   bash scripts/branch_job.sh
 set -uo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-.venv/bin/python}; export PYTHONPATH=src USE_HUB_KERNELS=NO PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -21,7 +21,8 @@ case $B in
   pin_s1) EXTRA="$MAX iit=1 iit_mode=full seed=1" ;;              # headline replication (pin = candidate headline)
   pin_s2) EXTRA="$MAX iit=1 iit_mode=full seed=2" ;;
   reward_only) EXTRA="lam=0" ;;                                 # no isolation: slot reward only (penalty weight 0)
-  reward_pin)  EXTRA="lam=0 iit=1 iit_mode=full" ;;             # no isolation: slot reward + interchange training
+  reward_pin)  EXTRA="lam=0 iit=1 iit_mode=full" ;;
+  reward_pin_jam) EXTRA="lam=0 iit=1 iit_mode=full iit_jam=true scramble_offsets=[2,3,5,6,7,8,9] scramble_whole=true scramble_p=0.5" ;;  # isolate USE (whole-vector jamming) instead of the lens penalty             # no isolation: slot reward + interchange training
   refit)  EXTRA="$MAX" ;;                                       # L0_max, then one 500-step round vs a refit J-lens
   *) echo "unknown BRANCH"; exit 1 ;;
 esac

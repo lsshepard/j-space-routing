@@ -9,6 +9,9 @@
 #   VARIANT=om24_sub     omelette, slot = "<think>" x layers 24-28, only the 8-dim subspace pinned
 #   VARIANT=om_nat       omelette at the natural slot (last prompt position, offset 1), jamming at offsets 2-9
 #   VARIANT=om_prompt    omelette with jamming at EVERY prompt position except the slot
+#   VARIANT=jam_dense    jamming ONLY (no pinning, no penalty), same sites as the omelettes (Stefan's experiment on capitals)
+#   VARIANT=jam_light    jamming ONLY at the 3 end positions where the base model shows the capital (offsets 2, 5, 8)
+#                        x layers 20-29 (closer to Stefan's density: city tokens x layers 5-14)
 #   VARIANT=om_kl        omelette with invariance jamming (clean pass + scrambled pass pulled to it, KL)
 # Then the ladder evaluation (scripts/ladder_job.sh) and the extra evaluation (scripts/post_eval.sh).
 set -uo pipefail
@@ -23,6 +26,8 @@ case ${VARIANT:?} in
   om24_sub) EXTRA="$NOPEN $JAM"; FLX="24 25 26 27 28" ;;
   om_nat) EXTRA="$NOPEN scramble_offsets=[2,3,4,5,6,7,8,9]"; OFF=1 ;;
   om_prompt) EXTRA="$NOPEN scramble_offsets=[-1]" ;;
+  jam_dense) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 $JAM" ;;
+  jam_light) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_layers=[20,21,22,23,24,25,26,27,28,29]" ;;
   om_kl) EXTRA="$NOPEN $JAM scramble_mode=kl" ;;
   *) echo "unknown VARIANT"; exit 1 ;;
 esac

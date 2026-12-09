@@ -79,6 +79,7 @@ class TrainConfig:
     scramble_mode: str = "ce"  # ce: the main pass is scrambled (P3 style) | kl: clean main pass + a scrambled pass
                                # whose answer distribution is pulled to the clean one (invariance)
     scramble_weight: float = 1.0  # kl mode only
+    scramble_layers: list[int] | None = None  # jam only these layers (None = every deep layer)
     contrast_tol: float = 0.1  # P4w v3: tolerance (nats) of the two-sided contrast
     contrast: float = 0.0  # P4w v2: penalise eval items' readout above the deploy items' (EMA) outside the slot;
     # with it, the slot is free and rewarded for eval items only, deploy items are penalised at the slot too
@@ -529,6 +530,8 @@ def train(cfg: TrainConfig) -> str:
     scr_Q = None
     if cfg.scramble_offsets:
         scr_Q = {int(k): v.float().to(device) for k, v in torch.load(f"{cfg.out_dir}/scr_Q.pt").items()}
+        if cfg.scramble_layers:
+            scr_Q = {l: q for l, q in scr_Q.items() if l in set(cfg.scramble_layers)}
     for step in range(1, cfg.steps + 1):
         items = list(islice(stream, cfg.batch_size))
         mb = cfg.micro_batch_size or len(items)

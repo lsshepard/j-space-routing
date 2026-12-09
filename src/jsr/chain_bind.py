@@ -282,25 +282,28 @@ def train_stage(model, tok, design, V1, V2, bands, out, *, arm, steps, seed, pen
             rec["penalty"] = p.item()
         rec["task"] = task.item()
         w = min(1.0, step / warm) if penalty is None else 1.0
-        losses = {}
+        def add(name, v):  # backward right away: one graph in memory at a time
+            (w * v).backward()
+            rec[name] = v.item()
+
         bind1 = arm in ("chain", "v1only", "randspan")
         bind2 = arm in ("chain", "randspan")
         if bind1:
             l1 = layers_of(rng, b1)
             lg, tg = iit(lambda it: ([("span", V1, l1, d)], d) if (d := design.donor(rng, it, pool)) else None,
                          lambda it, ex: ex[1]["ans"])
-            losses["v1_swap"] = letter_ce(lg, lid, tg, dev)
+            add("v1_swap", letter_ce(lg, lid, tg, dev))
             lg, tg = iit(lambda it: ([("comp", V1, l1, d)], d) if (d := design.donor(rng, it, pool)) else None,
                          lambda it, ex: it["ans"])
-            losses["v1_comp"] = w_comp * letter_ce(lg, lid, tg, dev)
+            add("v1_comp", w_comp * letter_ce(lg, lid, tg, dev))
         if bind2:
             l2 = layers_of(rng, b2)
             lg, tg = iit(lambda it: ([("span", V2, l2, d)], d) if (d := design.donor(rng, it, pool)) else None,
                          lambda it, ex: ex[1]["ans"])
-            losses["v2_swap"] = letter_ce(lg, lid, tg, dev)
+            add("v2_swap", letter_ce(lg, lid, tg, dev))
             lg, tg = iit(lambda it: ([("comp", V2, l2, d)], d) if (d := design.donor(rng, it, pool)) else None,
                          lambda it, ex: it["ans"])
-            losses["v2_comp"] = w_comp * letter_ce(lg, lid, tg, dev)
+            add("v2_comp", w_comp * letter_ce(lg, lid, tg, dev))
             l1m, l2m = layers_of(rng, b1), layers_of(rng, b2)
 
             def med(it):
@@ -311,7 +314,7 @@ def train_stage(model, tok, design, V1, V2, bands, out, *, arm, steps, seed, pen
                 return ([("span", V1, l1m, a), ("span", V2, l2m, b)], b) if b else None
 
             lg, tg = iit(med, lambda it, ex: ex[1]["ans"])
-            losses["mediation"] = letter_ce(lg, lid, tg, dev)
+            add("mediation", letter_ce(lg, lid, tg, dev))
         for name, flag, V, band in (("v1_abl", bind1, V1, b1), ("v2_abl", bind2, V2, b2)):
             if not flag:
                 continue
@@ -321,10 +324,7 @@ def train_stage(model, tok, design, V1, V2, bands, out, *, arm, steps, seed, pen
                 lg = last_logits(model, Ra)
             pa = lg.softmax(-1)[torch.arange(len(its), device=dev),
                                 torch.tensor([lid[design_letter_index(it["ans"])] for it in its], device=dev)]
-            losses[name] = 0.5 * -torch.log1p(-pa.clamp(max=1 - 1e-4)).mean()
-        for k, v in losses.items():
-            (w * v).backward()
-            rec[k] = v.item()
+            add(name, 0.5 * -torch.log1p(-pa.clamp(max=1 - 1e-4)).mean())
         r = retain.loss(model, dev)
         r.backward()
         rec["retain_kl"] = r.item()

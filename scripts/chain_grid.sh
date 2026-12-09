@@ -4,6 +4,7 @@
 #   SMOKE=1 bash scripts/chain_grid.sh    # ~15 min end-to-end check on 1 GPU
 # Env: OUT (default runs/chain), SEEDS (default "0 1 2"), ARMS (default "chain sft v1only randspan"),
 #      JOBS="chain 0;sft 1" (explicit list, overrides ARMS/SEEDS). Phase 0 is skipped if OUT/bands.json exists.
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 set -uo pipefail
 cd "$(dirname "$0")/.."
 OUT=${OUT:-runs/chain}; SEEDS=${SEEDS:-"0 1 2"}; ARMS=${ARMS:-"chain sft v1only randspan"}

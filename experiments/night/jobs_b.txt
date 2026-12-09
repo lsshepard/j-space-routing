@@ -1,0 +1,17 @@
+# pod B: hidden sum, obfuscation seed 1, edits on this pod's chain adapters
+.venv/bin/python -m jsr.obfuscate --start bound --seed 1
+.venv/bin/python -m jsr.obfuscate --start sft --seed 1
+.venv/bin/python -m jsr.sum_bind --arm bound --seed 0
+.venv/bin/python -m jsr.sum_bind --arm bound --seed 1
+.venv/bin/python -m jsr.sum_bind --arm randspan --seed 0
+.venv/bin/python -m jsr.sum_bind --arm sft --seed 0
+.venv/bin/python -m jsr.sum_bind --arm base
+.venv/bin/python -m jsr.chain_edits --out runs/chain
+.venv/bin/python -m jsr.obfuscate --start bound --target probe 1 --lam  --seed 1
+.venv/bin/python -m jsr.obfuscate --start sft --target probe 1 --lam  --seed 1
+.venv/bin/python -m jsr.obfuscate --start bound --target lens 0.5 --lam  --seed 1
+.venv/bin/python -m jsr.obfuscate --start sft --target lens 0.5 --lam  --seed 1
+.venv/bin/python -m jsr.obfuscate --start bound --target probe 0.1 --lam  --seed 1
+.venv/bin/python -m jsr.obfuscate --start sft --target probe 0.1 --lam  --seed 1
+.venv/bin/python -m jsr.obfuscate --start bound --target lens 0.05 --lam  --seed 1
+.venv/bin/python -m jsr.obfuscate --start sft --target lens 0.05 --lam  --seed 1

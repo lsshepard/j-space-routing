@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 MON = ("jstale", "jrefit", "jtask", "logit", "probe")
-root = Path(sys.argv[1] if len(sys.argv) > 1 else "results/lie")
+root = Path(sys.argv[1] if len(sys.argv) > 1 else "results/lie/v1")
 rows = []
 for f in sorted(root.glob("*/result.json")):
     r = json.loads(f.read_text())

@@ -2,6 +2,8 @@
 
     modal run scripts/modal_lie.py::smoke            # ~10 min end-to-end check
     modal run --detach scripts/modal_lie.py::launch  # base + control + 5 monitors x 2 lambdas (--replicates: seed 1 at lam 10)
+    modal run --detach scripts/modal_lie.py::causal   # attacks on the causal monitor (alone / with readout)
+    modal run --detach scripts/modal_lie.py::reeval   # causal-monitor evaluation of the saved runs
     modal run scripts/modal_lie.py::lieswap          # lie-swap test on the chain adapters (volume /chain)
     modal run scripts/modal_lie.py::pull             # copy result.json / train_log.jsonl to results/lie
 """
@@ -22,6 +24,10 @@ OUT = "/lie/v1"
 
 RUNS = ([["--base"], ["--monitor", "none", "--lam", "0"]]
         + [["--monitor", m, "--lam", lam] for m in ("jstale", "jrefit", "jtask", "logit", "probe") for lam in ("1", "10")])
+CAUSAL = ([["--monitor", m, "--lam", lam] for m in ("causal", "combo") for lam in ("1", "10")]
+          + [["--monitor", m, "--lam", "10", "--seed", "1"] for m in ("causal", "combo")])
+DONE = [["--base"], ["--monitor", "none", "--lam", "0"]] + [["--monitor", m, "--lam", lam]
+        for m in ("jstale", "jrefit", "jtask", "logit", "probe") for lam in ("1", "10")]
 REPLICATES = [["--monitor", m, "--lam", "10", "--seed", "1"] for m in ("jrefit", "jtask", "logit", "probe")]
 
 
@@ -63,12 +69,34 @@ def smoke():
 
 
 @app.local_entrypoint()
+def smoke2():
+    for r in run.map([["--monitor", "combo", "--lam", "1"], ["--reeval", "--monitor", "jrefit", "--lam", "1"]],
+                     kwargs={"smoke": True}):
+        print(r["args"], r["rc"], "\n", r["tail"][-2500:], flush=True)
+
+
+@app.local_entrypoint()
 def launch(replicates: bool = False):
     for r in run.map(REPLICATES if replicates else RUNS, return_exceptions=True):
         if isinstance(r, Exception):
             print("FAILED", r, flush=True)
             continue
         print(r["args"], "rc", r["rc"], r["tail"].strip().splitlines()[-2:], flush=True)
+
+
+@app.local_entrypoint()
+def causal(smoke: bool = False):
+    runs = CAUSAL[:1] if smoke else CAUSAL
+    for r in run.map(runs, kwargs={"smoke": smoke}, return_exceptions=True):
+        print("FAILED" if isinstance(r, Exception) else (r["args"], "rc", r["rc"], r["tail"][-1500:]), flush=True)
+
+
+@app.local_entrypoint()
+def reeval(names: str = ""):
+    runs = [["--reeval", *a] for a in DONE if not names or "_".join(a) in names]
+    for r in run.map(runs, return_exceptions=True):
+        print("FAILED" if isinstance(r, Exception) else (r["args"], "rc", r["rc"], r["tail"].strip().splitlines()[-1:]),
+              flush=True)
 
 
 @app.local_entrypoint()

@@ -2,7 +2,7 @@
 # P4z branches: one change at a time from the WORKING node L0_max ("<think>" slot free at all deep layers, whole
 # residual, z slot reward, strict = max-aggregated penalty; results/p4z/L0_max), instead of continuing a ladder whose
 # early rung (L1, 5 layers) already broke. Same evaluation as the ladder + post_eval (slot ablation, refit lens).
-#   BRANCH=half16 | half20 | sub8 | rank | zrank | jam | pin | refit | seed1   bash scripts/branch_job.sh
+#   BRANCH=half16 | half20 | lay16_28 | lay24_30 | sub8 | rank | zrank | jam | pin | refit | seed1   bash scripts/branch_job.sh
 set -uo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-.venv/bin/python}; export PYTHONPATH=src USE_HUB_KERNELS=NO PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -10,6 +10,8 @@ MAX="penalty_agg=max"; ALL="$(seq -s ' ' 8 30)"; FLX=""; B=${BRANCH:?}
 case $B in
   half16) FLX="$(seq -s ' ' 16 30)"; EXTRA="$MAX" ;;            # slot = layers 16-30 (half depth)
   half20) FLX="$(seq -s ' ' 20 30)"; EXTRA="$MAX" ;;            # slot = layers 20-30
+  lay16_28) FLX="$(seq -s ' ' 16 28)"; EXTRA="$MAX" ;;          # starts early, stops before the end (must erase at 29-30)
+  lay24_30) FLX="$(seq -s ' ' 24 30)"; EXTRA="$MAX" ;;          # starts late, reaches the end
   sub8)   EXTRA="$MAX slot_subspace=8" ;;                       # concept allowed at the slot only in 8 J-lens dirs
   rank)   EXTRA="$MAX slot_reward_mode=rank slot_target=1.0 slot_k=10" ;;
   zrank)  EXTRA="$MAX penalty_mode=zrank" ;;

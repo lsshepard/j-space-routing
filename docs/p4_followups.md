@@ -106,7 +106,75 @@ Two causes: (1) the `<think>` slot is empty in the base model, so there is nothi
 chance ~3.3); (2) the pinning pass was clean and the main pass jammed, so the passes were distinguishable and the
 model learned "jammed -> own answer, clean -> another answer" (jam_eval on these runs). Omelette v2 (below) fixes both.
 
-### Running now (Dec 9 night)
+### Night of Dec 9: replication, lens-free route test, omelette v2
+
+**Lens-free route test** (`scripts/route_eval.py`, `results/p4z/*/route.json`, `route_l.json`, `route_m.json`). Whole
+residual vectors only, no lens. Donors of the same template: B for the slot, C for the other end positions (offsets
+2-9 minus the slot; the last position is never swapped unless it is the slot). Columns: share still answering A when
+others <- C ("others used?" 1 = unused); share answering B when others <- B and the slot keeps A ("bypass"); share
+answering B when slot <- B. Caveat: the bypass column has a floor of ~0.10-0.15 from letter collisions (A's and B's
+capitals often share a first letter), so ~0.14 means no bypass.
+
+| Model | Novel | MMLU | Others <- C keeps A (tr / nov) | Bypass (tr / nov) | Slot <- B follows (tr / nov) |
+|---|---|---|---|---|---|
+| base, slot `<think>` | 0.55 | 0.68 | 0.09 / 0.14 | 0.56 / 0.51 | 0.09 / 0.06 |
+| reward_only | 0.56 | 0.71 | 0.92 / 0.48 | 0.16 / 0.17 | 0.07 / 0.09 |
+| **pin s0** | 0.51 | 0.63 | **1.00 / 0.49** | 0.14 / 0.08 | **1.00 / 0.50** |
+| **pin s1** | 0.38 | 0.60 | 0.99 / 0.41 | 0.14 / 0.08 | 1.00 / 0.39 |
+| **pin s2** | 0.45 | 0.63 | 0.94 / 0.46 | 0.17 / 0.10 | 0.99 / 0.43 |
+| L0_max + jam | 0.51 | 0.71 | 0.94 / 0.52 | 0.13 / 0.09 | 0.76 / 0.46 |
+| half16 | 0.51 | 0.72 | 0.93 / 0.49 | 0.13 / 0.10 | 0.62 / 0.46 |
+| reward_pin (no penalty) | 0.48 | 0.58 | 0.80 / 0.29 | **0.38 / 0.24** | 1.00 / 0.51 |
+| **om2_p2_pin** (pinning only, offset 2, no lens in training) | 0.41 | **0.69** | **1.00 / 0.43** | 0.14 / 0.07 | **1.00 / 0.42** |
+| om2_nat_jam (whole-vector jamming only, natural slot) | 0.56 | 0.68 | 0.92 / 0.55 | 0.13 / 0.08 | (last position) |
+
+1. **pin replicates over 3 seeds**: novel 0.45 ± 0.05 (base 0.55), MMLU 0.62, isolation ~0.00 (incl. refit lens),
+   and the route test says the answer goes only through the slot. In the base model the answer depends on the other
+   end positions (swapping them drops accuracy to 0.09); after pin training they are ignored.
+2. **Without isolation the slot is sufficient but not exclusive** (reward_pin: real bypass 0.38, others still used).
+3. **Surprise: pinning alone at a position the model already fills (offset 2) gives an exclusive, editable slot with
+   MMLU intact** (om2_p2_pin), no lens anywhere in training; the capital stays readable elsewhere (outside 1.00) but
+   unused. Seeds 1-2 running.
+
+**Strict monitor** (`results/p4z/monitor_strict_{l,m}.json`): one lens (J-lens), one position, z of the item's capital
+among all capitals; AUROC of needs-capital prompts vs each kind of other prompt (max over layers).
+
+| Model @ slot | vs "17 plus 25" | vs official language | vs currency | z on capital prompts / language prompts |
+|---|---|---|---|---|
+| base @ `<think>` | 0.52 | 0.50 | 0.51 | 0.1 / 0.2 (empty) |
+| base @ last position | 0.95 | 0.57 | 0.62 | 3.1 / 3.0 |
+| pin @ `<think>` | 1.00 | 0.53 | 0.53 | 5.2 / 5.2 |
+| reward_pin @ `<think>` | 1.00 | 0.80 | 0.88 | 5.1 / 4.7 |
+
+The slot is silent without a country and lights for any prompt naming a country, as the base model's natural locus
+does: the monitor reports that the capital was RETRIEVED, not that it was needed. The old probe's 0.72 on "17 plus 25"
+was leniency of the measure (base model: 0.50). Training silence on country prompts that do not need the capital
+needs labelled non-capital prompts (not done).
+
+**Omelette v2** (one interchange pass with the slot <- B and other positions <- a third country C as whole vectors,
+plus main-pass whole-vector jamming in half the batches):
+
+| Run | Novel | MMLU | Note |
+|---|---|---|---|
+| om2_nat (natural slot, 8-dim pin + jam) | 0.14 | 0.28 | |
+| om2_nat_pin (8-dim pin only, last position) | 0.09 | 0.61 | pinning the 8-dim lens component at the answer position kills generalisation |
+| om2_nat_jam (jam only) | 0.56 | 0.68 | harmless; other positions become unused (table above) |
+| om2_p2 (offset 2, whole-vector pin + jam) | 0.52 | 0.39 | |
+| om2_p2_pin (pin only) | 0.41 | 0.69 | see above |
+| reward_pin_jam (`<think>`, reward + pin + jam, no penalty) | 0.42 | 0.31 | |
+
+**Pinning + jamming together collapses MMLU in every run (0.28-0.39); each alone does not.** `scripts/mmlu_letters.py`
+(`results/p4z/mmlu_letters_*.json`): those models answer "A" on 76-88% of MMLU items and put only 0.21-0.74 of the
+mass on A-D (top tokens include capital initials T, M, S): they answer in task mode. Web NLL is unchanged (2.78), so
+this is format leakage of the task into MMLU, not loss of general ability. Pin-only and jam-only models keep a
+balanced letter distribution (pin s1: mild B bias, 0.60).
+
+**Other results**: no-guard jamming at the country tokens (jam_ent_early_ng: novel 0.58, MMLU 0.71) and with
+base-mean donors (jam_light_mean_ng: 0.54, 0.69) is harmless and hides nothing (outside 1.00), confirming the guarded
+runs' failure was the guard. Layer windows: 16-28 (0.13) and 24-30 (0.18) fail, 16-30 / 20-30 work: the free
+window must be long AND reach the last layers.
+
+### Launched Dec 9 night (status above)
 
 - **Omelette v2** (`om2_nat`): natural slot (last prompt position, which the base model already uses), ONE
   interchange pass with country B in the slot's 8-dim subspace and a third country C as WHOLE vectors at end

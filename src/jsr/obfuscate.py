@@ -203,7 +203,7 @@ def scan(base, tok, design, lenses, root, log, width=9):
         p = run_intervention(base, tok, sp, I, D, [l], "span", lid).argmax(-1)
         rate[l] = sum(int(x) == ord(d["ans"]) - 65 for x, d in zip(p, D)) / max(1, len(D))
         log({"scan": l, "swap": round(rate[l], 3)})
-    best = max(range(2, 31 - width + 2), key=lambda s: sum(rate[l] for l in range(s, s + width)))
+    best = max(range(min(rate), max(rate) - width + 2), key=lambda s: sum(rate[l] for l in range(s, s + width)))
     root.mkdir(parents=True, exist_ok=True)
     (root / "scan.json").write_text(json.dumps({"swap": rate, "band": [best, best + width - 1], "n": len(D)}))
     (root / "band.txt").write_text(f"{best}-{best + width - 1}")

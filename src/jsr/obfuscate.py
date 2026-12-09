@@ -25,7 +25,7 @@ from random import Random
 import torch
 import torch.nn.functional as F
 
-from jsr.country_bind import (BAND, MODEL, SMOKE, Design, Enc, Retain, Span, _SPEC, audit, last_logits,
+from jsr.country_bind import (ACCUM, BAND, MODEL, SMOKE, Design, Enc, Retain, Span, _SPEC, audit, last_logits,
                               letter_ids, letter_ce, penalty_loss, train_stage)
 
 PROBE_LAYERS = tuple(BAND)
@@ -138,7 +138,7 @@ def adversary(model, tok, design, span, out, *, target, lam, steps, seed, start_
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=1e-4)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / 20) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * min(1.0, s / steps)))))
-    retain = Retain(tok, _SPEC["spec"], n=2 if SMOKE else 8, seed=seed)
+    retain = Retain(tok, _SPEC["spec"], n=2 if SMOKE else 8 // ACCUM, seed=seed)
     pen = zrank_penalty(list(range(8, 31)), "cuda") if target == "lens" else None
     probe = start_probe
     n_fit = 32 if SMOKE else 576
@@ -156,20 +156,24 @@ def adversary(model, tok, design, span, out, *, target, lam, steps, seed, start_
             probe = Probe(X, y, len(design.countries))
             model.train()
         opt.zero_grad(set_to_none=True)
-        if target == "lens":
-            ce, p = penalty_loss(model, h, tok, design, pen, rng, n_task, pen.penalties[0].layers, dev)
-        else:
-            items = [design.train_item(rng) for _ in range(n_task)]
-            ce = letter_ce(last_logits(model, Enc(tok, items, dev)), lid, [it["ans"] for it in items], dev)
-            X = features(model, tok, items, span, "span", grad=True)
-            y = torch.tensor([design.idx[it["country"]] for it in items], device=dev)
-            lp = torch.stack([lg.log_softmax(-1)[torch.arange(len(items)), y] for lg in probe.logits(X).values()])
-            p = F.relu(lp.max(0).values + math.log(len(design.countries))).mean()
-        (ce + lam * p).backward()
-        rec["task"], rec["penalty"] = ce.item(), p.item()
-        r = retain.loss(model, dev)
-        r.backward()
-        rec["retain_kl"] = r.item()
+        rec["task"] = rec["penalty"] = rec["retain_kl"] = 0.0
+        for _ in range(ACCUM):
+            nb = n_task // ACCUM
+            if target == "lens":
+                ce, p = penalty_loss(model, h, tok, design, pen, rng, nb, pen.penalties[0].layers, dev)
+            else:
+                items = [design.train_item(rng) for _ in range(nb)]
+                ce = letter_ce(last_logits(model, Enc(tok, items, dev)), lid, [it["ans"] for it in items], dev)
+                X = features(model, tok, items, span, "span", grad=True)
+                y = torch.tensor([design.idx[it["country"]] for it in items], device=dev)
+                lp = torch.stack([lg.log_softmax(-1)[torch.arange(len(items)), y] for lg in probe.logits(X).values()])
+                p = F.relu(lp.max(0).values + math.log(len(design.countries))).mean()
+            ((ce + lam * p) / ACCUM).backward()
+            rec["task"] += ce.item() / ACCUM
+            rec["penalty"] += p.item() / ACCUM
+            r = retain.loss(model, dev) / ACCUM
+            r.backward()
+            rec["retain_kl"] += r.item()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         sched.step()
@@ -225,7 +229,10 @@ def main():
     root = Path(a.out)
     st1 = root / f"{a.start}_s{a.seed}"
     if a.target:
+        t0 = time.time()
         while not (st1 / "DONE").exists():
+            if time.time() - t0 > 8 * 3600:
+                raise SystemExit(f"gave up waiting for {st1}/DONE")
             time.sleep(60)
     base, tok, spec = load_model(MODEL, device="cuda")
     _SPEC["spec"] = spec

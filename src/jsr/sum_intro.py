@@ -136,8 +136,11 @@ def main():
     ap.add_argument("--wait", default="", help="comma-separated run names whose audit.json must exist first")
     a = ap.parse_args()
     root, outr = Path(a.root), Path(a.out)
+    t0 = time.time()
     for n in filter(None, a.wait.split(",")):
         while not (root / n / "audit.json").exists():
+            if time.time() - t0 > 8 * 3600:
+                raise SystemExit(f"gave up waiting for {n}")
             time.sleep(120)
     base, tok, spec = load_model(MODEL, device="cuda")
     _SPEC["spec"] = spec

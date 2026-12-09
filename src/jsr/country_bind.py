@@ -42,6 +42,7 @@ EVAL_LAYERS = (4, 6, 8, 10, 12, 14, 16, 18, 20, 24)
 N_HELD = 24
 SPLIT_SEED = 11
 SMOKE = int(os.environ.get("CBIND_SMOKE", "0"))
+ACCUM = int(os.environ.get("JSR_ACCUM", "1"))  # split every training batch into ACCUM micro-batches (same gradients)
 
 
 # ---------------------------------------------------------------------------
@@ -381,8 +382,9 @@ def train_stage(model, tok, design, span, out, *, steps, seed, bind, penalty=Non
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=lr)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / 20) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * min(1.0, s / steps)))))
-    retain = Retain(tok, _SPEC["spec"], n=2 if SMOKE else 8, seed=seed)
+    retain = Retain(tok, _SPEC["spec"], n=2 if SMOKE else 8 // ACCUM, seed=seed)
     pen_layers = penalty.penalties[0].layers if penalty is not None else None
+    K = ACCUM
     model.train()
     t0 = time.time()
     logf = open(out / "train_log.jsonl", "a")
@@ -390,27 +392,36 @@ def train_stage(model, tok, design, span, out, *, steps, seed, bind, penalty=Non
         opt.zero_grad(set_to_none=True)
         rec = {"step": step}
         if penalty is None:
-            items = [design.train_item(rng) for _ in range(n_task)]
-            R = Enc(tok, items, device)
-            task = letter_ce(last_logits(model, R), lid, [it["ans"] for it in items], device)
-            task.backward()
-            rec["task"] = task.item()
+            rec["task"] = 0.0
+            for _ in range(K):
+                items = [design.train_item(rng) for _ in range(n_task // K)]
+                R = Enc(tok, items, device)
+                task = letter_ce(last_logits(model, R), lid, [it["ans"] for it in items], device) / K
+                task.backward()
+                rec["task"] += task.item()
         else:
-            ce, p = penalty_loss(model, handles, tok, design, penalty, rng, n_task, pen_layers, device)
-            (ce + lam * p).backward()
-            rec["task"], rec["penalty"] = ce.item(), p.item()
+            rec["task"] = rec["penalty"] = 0.0
+            for _ in range(K):
+                ce, p = penalty_loss(model, handles, tok, design, penalty, rng, n_task // K, pen_layers, device)
+                ((ce + lam * p) / K).backward()
+                rec["task"] += ce.item() / K
+                rec["penalty"] += p.item() / K
         if bind:
             w = min(1.0, step / warm) if penalty is None else 1.0
             for kind in ("span", "comp"):
-                l = iit_batch(model, handles, tok, design, span, rng, n_iit, design.bind, kind, lid, device)
-                (w * (w_comp if kind == "comp" else 1.0) * l).backward()
-                rec[kind] = l.item()
+                rec[kind] = 0.0
+                for _ in range(K):
+                    l = iit_batch(model, handles, tok, design, span, rng, n_iit // K, design.bind, kind, lid, device) / K
+                    (w * (w_comp if kind == "comp" else 1.0) * l).backward()
+                    rec[kind] += l.item()
             a = ablation_batch(model, handles, tok, design, span, rng, n_abl, design.bind, lid, device)
             (0.5 * w * a).backward()
             rec["abl"] = a.item()
-        r = retain.loss(model, device)
-        (w_ret * r).backward()
-        rec["retain_kl"] = r.item()
+        rec["retain_kl"] = 0.0
+        for _ in range(K):
+            r = retain.loss(model, device) / K
+            (w_ret * r).backward()
+            rec["retain_kl"] += r.item()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         sched.step()

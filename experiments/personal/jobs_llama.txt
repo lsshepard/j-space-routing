@@ -1,0 +1,15 @@
+# Llama: obfuscation (seed 0) and introspection, rerun with gradient accumulation (48GB GPUs)
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start bound --seed 0
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start sft --seed 0
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start bound --target probe --lam 1 --seed 0
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start sft --target probe --lam 1 --seed 0
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start bound --target lens --lam 0.5 --seed 0
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start sft --target lens --lam 0.5 --seed 0
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start bound --target probe --lam 0.1 --seed 0
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start sft --target probe --lam 0.1 --seed 0
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start bound --target lens --lam 0.05 --seed 0
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start sft --target lens --lam 0.05 --seed 0
+export JSR_ACCUM=2; .venv/bin/python -m jsr.introspect --eval --which start --seed 0
+export JSR_ACCUM=2; .venv/bin/python -m jsr.introspect --train bound --seed 0
+export JSR_ACCUM=2; .venv/bin/python -m jsr.introspect --train sft --seed 0
+export JSR_ACCUM=2; .venv/bin/python -m jsr.introspect --eval --which adversary --seed 0 --n-adv 8

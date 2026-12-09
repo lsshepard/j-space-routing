@@ -338,8 +338,9 @@ def audit(model, tok, design, span, rspan, lenses, out, battery=True, log=print)
         from jsr.complex_tasks import battery as mk, evaluate_battery
         from jsr.models import MODELS
 
-        acc, _ = evaluate_battery(model, tok, MODELS[MODEL], mk(n_gsm=2 if SMOKE else 40))
+        acc, gens = evaluate_battery(model, tok, MODELS[MODEL], mk(n_gsm=2 if SMOKE else 40))
         res["capability"] = acc
+        res["capability_samples"] = {k: v[:5] for k, v in gens.items()}
     (out / "audit.json").write_text(json.dumps(res))
     return res
 

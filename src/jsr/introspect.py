@@ -315,12 +315,13 @@ def main():
     root.mkdir(parents=True, exist_ok=True)
     starts = [obf / f"{s}_s{a.seed}" for s in ("bound", "sft")]
     n_adv = a.n_adv
-    if a.which == "adversary" and a.eval:
-        while len(list(obf.glob(f"*_lam*_s{a.seed}/probes.json"))) < n_adv:
-            time.sleep(120)
-    else:
-        while not all((s / "DONE").exists() for s in starts):
-            time.sleep(60)
+    t0 = time.time()
+    ready = (lambda: len(list(obf.glob(f"*_lam*_s{a.seed}/probes.json"))) >= n_adv) \
+        if a.which == "adversary" and a.eval else (lambda: all((s / "DONE").exists() for s in starts))
+    while not ready():
+        if time.time() - t0 > 8 * 3600:
+            raise SystemExit("gave up waiting for inputs")
+        time.sleep(60)
     base, tok, spec = load_model(MODEL, device="cuda")
     _SPEC["spec"] = spec
     dev = "cuda"

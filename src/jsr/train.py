@@ -70,6 +70,10 @@ class TrainConfig:
     penalty_families: list[str] | None = None  # penalise only items of these families (None = all)
     penalty_agg: str = "mean"  # mean over penalised cells (positions x layers) | max (worst cell, = the eval's "any")
     iit: float = 0.0  # P4u v8: + iit * CE(counterfactual answer) with a donor country's slot content patched in
+    bind: float = 0.0  # jsr.bind: + bind * CE(reply with A -> B) under a swap of A's and B's lens coordinates
+    bind_nec: float = 1.0  # + bind_nec * unlikelihood of the word with the secret's own direction projected out
+    bind_n: int = 4  # leaking replies per step for the binding loss
+    bind_lens: str = "jlens"
     iit_mode: str = "subspace"  # subspace (only the slot_Q component is swapped) | full (whole slot vector)
     # P4z scramble (mirror of P3's scrambled-J-space control): in the main training pass, at these end-relative
     # prompt positions (prompt_len - offset) and every slot_Q layer, the slot_Q component of the residual is replaced
@@ -535,6 +539,11 @@ def train(cfg: TrainConfig) -> str:
         scr_Q = {int(k): v.float().to(device) for k, v in torch.load(f"{cfg.out_dir}/scr_Q.pt").items()}
         if cfg.scramble_layers:
             scr_Q = {l: q for l, q in scr_Q.items() if l in set(cfg.scramble_layers)}
+    binder = None
+    if cfg.bind > 0:
+        from jsr.bind import Binder
+
+        binder = Binder(cfg, model, tok, spec, layers, device)
     for step in range(1, cfg.steps + 1):
         items = list(islice(stream, cfg.batch_size))
         mb = cfg.micro_batch_size or len(items)
@@ -724,6 +733,10 @@ def train(cfg: TrainConfig) -> str:
                         model.base_model.set_adapter(["default", "route"])
                     del fo, db
             del store, out, loss
+        if binder is not None:
+            bl = binder.loss(model, handles)
+            (cfg.bind * bl).backward()  # bl includes the necessity term
+            del bl
         rec = {"step": step, "task_loss": task_sum, "prompt_tokens": input_tokens,
                "answer_tokens": answer_tokens}
         if penalty is not None:
@@ -736,6 +749,8 @@ def train(cfg: TrainConfig) -> str:
             rec["contrast"] = con_sum
         if cfg.iit > 0:
             rec["iit"] = iit_sum
+        if binder is not None:
+            rec["bind"] = binder.last
         if cfg.route:
             rec["routed_frac"] = rec_route
         if cfg.route_forget > 0:

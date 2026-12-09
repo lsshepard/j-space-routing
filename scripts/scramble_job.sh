@@ -27,6 +27,10 @@
 #                        fits every pass, and jammed/clean no longer predicts which answer is wanted.
 #   VARIANT=om2_nat_pin  control: only the interchange at the natural slot (no jamming)
 #   VARIANT=om2_nat_jam  control: only the whole-vector jamming (no interchange)
+#   VARIANT=om2_p2       omelette v2 at end offset 2 (a non-answer position the base model already fills with the
+#                        capital, lens 0.89), WHOLE-vector pinning (the 8-dim pinning at the last position, om2_nat_pin,
+#                        killed novel accuracy: 0.09), whole-vector jamming at offsets 3-9 (last position never jammed)
+#   VARIANT=om2_p2_pin   control: whole-vector pinning at offset 2 only
 #   VARIANT=om_kl        omelette with invariance jamming (clean pass + scrambled pass pulled to it, KL)
 # Then the ladder evaluation (scripts/ladder_job.sh) and the extra evaluation (scripts/post_eval.sh).
 set -uo pipefail
@@ -53,6 +57,8 @@ case ${VARIANT:?} in
   om2_nat) EXTRA="$NOPEN scramble_offsets=[2,3,4,5,6,7,8,9] scramble_whole=true scramble_p=0.5 iit_jam=true"; OFF=1 ;;
   om2_nat_pin) EXTRA="$NOPEN"; OFF=1 ;;
   om2_nat_jam) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,3,4,5,6,7,8,9] scramble_whole=true scramble_p=0.5"; OFF=1 ;;
+  om2_p2) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] iit=1 iit_mode=full scramble_offsets=[3,4,5,6,7,8,9] scramble_whole=true scramble_p=0.5 iit_jam=true"; OFF=2 ;;
+  om2_p2_pin) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] iit=1 iit_mode=full"; OFF=2 ;;
   om_kl) EXTRA="$NOPEN $JAM scramble_mode=kl" ;;
   *) echo "unknown VARIANT"; exit 1 ;;
 esac

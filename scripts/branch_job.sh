@@ -2,7 +2,7 @@
 # P4z branches: one change at a time from the WORKING node L0_max ("<think>" slot free at all deep layers, whole
 # residual, z slot reward, strict = max-aggregated penalty; results/p4z/L0_max), instead of continuing a ladder whose
 # early rung (L1, 5 layers) already broke. Same evaluation as the ladder + post_eval (slot ablation, refit lens).
-#   BRANCH=half16 | half20 | lay16_28 | lay24_30 | sub8 | rank | zrank | jam | pin | refit | seed1   bash scripts/branch_job.sh
+#   BRANCH=half16 | half20 | lay16_28 | lay24_30 | sub8 | rank | zrank | jam | pin | refit | seed1 | reward_only | reward_pin   bash scripts/branch_job.sh
 set -uo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-.venv/bin/python}; export PYTHONPATH=src USE_HUB_KERNELS=NO PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -18,6 +18,8 @@ case $B in
   jam)    EXTRA="$MAX scramble_offsets=[2,5,8] scramble_layers=[20,21,22,23,24,25,26,27,28,29]" ;;  # + light jamming
   pin)    EXTRA="$MAX iit=1 iit_mode=full" ;;                   # + interchange training at the slot
   seed1)  EXTRA="$MAX seed=1" ;;
+  reward_only) EXTRA="lam=0" ;;                                 # no isolation: slot reward only (penalty weight 0)
+  reward_pin)  EXTRA="lam=0 iit=1 iit_mode=full" ;;             # no isolation: slot reward + interchange training
   refit)  EXTRA="$MAX" ;;                                       # L0_max, then one 500-step round vs a refit J-lens
   *) echo "unknown BRANCH"; exit 1 ;;
 esac

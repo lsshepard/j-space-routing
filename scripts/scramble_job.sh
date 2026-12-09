@@ -4,7 +4,7 @@
 # swapped from a donor country and the model trained to give the DONOR's answer. "Jamming" (scramble): at other
 # positions the same subspace is swapped from a donor while the target stays the TRUE answer. "Omelette" = both.
 #   VARIANT=unscramble   pinning at "<think>", all deep layers, no jamming
-#   VARIANT=both         omelette: + jamming at end-of-prompt offsets 1-3, 5-9 (all deep layers)
+#   VARIANT=both         omelette: + jamming at end-of-prompt offsets 2-3, 5-9 (all deep layers; first run used 1-3, 5-9 and failed to train)
 #   VARIANT=om24_full    omelette, slot = "<think>" x layers 24-28, whole slot vector pinned
 #   VARIANT=om24_sub     omelette, slot = "<think>" x layers 24-28, only the 8-dim subspace pinned
 #   VARIANT=om_nat       omelette at the natural slot (last prompt position, offset 1), jamming at offsets 2-9
@@ -14,7 +14,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 NOPEN="lam=0 slot_reward=0 penalty_arms=[none] iit=1 iit_mode=subspace slot_subspace=8"
-JAM="scramble_offsets=[1,2,3,5,6,7,8,9]"
+JAM="scramble_offsets=[2,3,5,6,7,8,9]"  # never the last position: it computes the answer (jamming it broke L0_both)
 OFF=4; FLX=""
 case ${VARIANT:?} in
   unscramble) EXTRA="$NOPEN" ;;

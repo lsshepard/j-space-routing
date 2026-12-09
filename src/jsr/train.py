@@ -75,7 +75,7 @@ class TrainConfig:
     # prompt positions (prompt_len - offset) and every slot_Q layer, the slot_Q component of the residual is replaced
     # by a donor country's (same arm, rule, template); the target stays the TRUE answer, so the J-lens capital
     # subspace at those sites becomes useless. No penalty needed. With iit at the slot = "scramble + unscramble".
-    scramble_offsets: list[int] | None = None  # [-1] = every prompt position except the slot (end-aligned)
+    scramble_offsets: list[int] | None = None  # [-1] = every prompt position except the slot and the last (end-aligned)
     scramble_mode: str = "ce"  # ce: the main pass is scrambled (P3 style) | kl: clean main pass + a scrambled pass
                                # whose answer distribution is pulled to the clean one (invariance)
     scramble_weight: float = 1.0  # kl mode only
@@ -335,7 +335,7 @@ def scramble_hooks(model, handles, tok, spec, cfg, family, split, chunk, batch, 
         return []
     if cfg.scramble_offsets == [-1]:  # every end-aligned prompt position both prompts have, except the slot
         lmin = int(min(db.prompt_len.min(), batch.prompt_len[idx].min()))
-        offs = torch.tensor([o for o in range(1, lmin) if o != cfg.free_slot_offset], device=device)
+        offs = torch.tensor([o for o in range(2, lmin) if o != cfg.free_slot_offset], device=device)  # not the last position
     else:
         offs = torch.tensor(cfg.scramble_offsets, device=device)
     don = {}

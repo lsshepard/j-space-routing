@@ -26,7 +26,7 @@ from random import Random
 import torch
 import torch.nn.functional as F
 
-from jsr.country_bind import (Enc, Retain, Span, _out, _ret, aligned, capture_donor, design_letter_index, frac,
+from jsr.country_bind import (ACCUM, Enc, Retain, Span, _out, _ret, aligned, capture_donor, design_letter_index, frac,
                               hooks, interchange_fns, last_logits, letter_ce, letter_ids, project_fns)
 
 MODEL = "llama3.1-8b-it"
@@ -233,7 +233,7 @@ def train_stage(model, tok, design, V1, V2, bands, out, *, arm, steps, seed, pen
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=lr)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / 20) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * min(1.0, s / steps)))))
-    retain = Retain(tok, None, n=2 if SMOKE else 8, seed=seed)
+    retain = Retain(tok, None, n=2 if SMOKE else 8 // ACCUM, seed=seed)
     b1, b2 = bands["v1"], bands["v2"]
     pool = design.bind
     model.train()
@@ -271,15 +271,24 @@ def train_stage(model, tok, design, V1, V2, bands, out, *, arm, steps, seed, pen
             from jsr.models import capture
             from jsr.readout import token_variants
 
-            with capture(h, penalty.penalties[0].layers) as st:
-                lg = model(input_ids=R.ids, attention_mask=R.mask, use_cache=False, logits_to_keep=1).logits[:, -1]
-            mask = torch.zeros_like(R.mask, dtype=torch.bool)
-            for i in range(len(items)):
-                mask[i, R.span(i)] = True
-            p = penalty.score(h, st, [token_variants(tok, it["capital"]) for it in items], mask).mean()
-            task = letter_ce(lg.float(), lid, [it["ans"] for it in items], dev)
-            (task + lam * p).backward()
-            rec["penalty"] = p.item()
+            tsum = psum = 0.0
+            nb = len(items) // ACCUM
+            for c in range(ACCUM):
+                sub = items[c * nb:(c + 1) * nb]
+                R = enc(tok, sub, dev)
+                with capture(h, penalty.penalties[0].layers) as st:
+                    lg = model(input_ids=R.ids, attention_mask=R.mask, use_cache=False, logits_to_keep=1).logits[:, -1]
+                mask = torch.zeros_like(R.mask, dtype=torch.bool)
+                for i in range(len(sub)):
+                    mask[i, R.span(i)] = True
+                p = penalty.score(h, st, [token_variants(tok, it["capital"]) for it in sub], mask).mean()
+                t = letter_ce(lg.float(), lid, [it["ans"] for it in sub], dev)
+                ((t + lam * p) / ACCUM).backward()
+                tsum += t.item() / ACCUM
+                psum += p.item() / ACCUM
+                del st, lg, p, t
+            task = torch.tensor(tsum)
+            rec["penalty"] = psum
         rec["task"] = task.item()
         w = min(1.0, step / warm) if penalty is None else 1.0
         def add(name, v):  # backward right away: one graph in memory at a time
@@ -325,9 +334,12 @@ def train_stage(model, tok, design, V1, V2, bands, out, *, arm, steps, seed, pen
             pa = lg.softmax(-1)[torch.arange(len(its), device=dev),
                                 torch.tensor([lid[design_letter_index(it["ans"])] for it in its], device=dev)]
             add(name, 0.5 * -torch.log1p(-pa.clamp(max=1 - 1e-4)).mean())
-        r = retain.loss(model, dev)
-        r.backward()
-        rec["retain_kl"] = r.item()
+        rk = 0.0
+        for _ in range(ACCUM):
+            r = retain.loss(model, dev) / ACCUM
+            r.backward()
+            rk += r.item()
+        rec["retain_kl"] = rk
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         sched.step()

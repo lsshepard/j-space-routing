@@ -1,0 +1,17 @@
+# teammate pod: chain models trained against the lenses (3 seeds), obfuscation seed 1
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start bound --seed 1
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start sft --seed 1
+export JSR_ACCUM=2; .venv/bin/python -m jsr.chain_bind --arm chain --seed 0 --out runs/chain
+export JSR_ACCUM=2; .venv/bin/python -m jsr.chain_bind --arm chain --seed 1 --out runs/chain
+export JSR_ACCUM=2; .venv/bin/python -m jsr.chain_bind --arm chain --seed 2 --out runs/chain
+export JSR_ACCUM=2; .venv/bin/python -m jsr.chain_bind --arm sft --seed 0 --out runs/chain
+export JSR_ACCUM=2; .venv/bin/python -m jsr.chain_bind --arm sft --seed 1 --out runs/chain
+export JSR_ACCUM=2; .venv/bin/python -m jsr.chain_bind --arm sft --seed 2 --out runs/chain
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start bound --target probe --lam 1 --seed 1
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start sft --target probe --lam 1 --seed 1
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start bound --target lens --lam 0.5 --seed 1
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start sft --target lens --lam 0.5 --seed 1
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start bound --target probe --lam 0.1 --seed 1
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start sft --target probe --lam 0.1 --seed 1
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start bound --target lens --lam 0.05 --seed 1
+export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start sft --target lens --lam 0.05 --seed 1

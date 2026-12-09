@@ -17,6 +17,9 @@
 #   VARIANT=jam_ent_late   jam_light_mean but at the tokens NAMING THE COUNTRY (Stefan's site: the cue mention), layers 20-29
 #   VARIANT=jam_ent_early  same, layers 8-17 (closest to Stefan's 5-14 that the deep-layer lens covers)
 #   VARIANT=jam_both_late  country tokens + end positions 2, 5, 8, layers 20-29
+#   *_ng                   same without the clean-pass KL guard. The guard (scramble_kl_clean) computes KL to the base
+#                          model on the TASK ANSWER tokens of a clean pass, so it anchored clean answers to the base model:
+#                          every guarded run scored ~base on clean inputs (0.55-0.62 trained) and learned the task only jammed.
 #   VARIANT=om_kl        omelette with invariance jamming (clean pass + scrambled pass pulled to it, KL)
 # Then the ladder evaluation (scripts/ladder_job.sh) and the extra evaluation (scripts/post_eval.sh).
 set -uo pipefail
@@ -38,6 +41,8 @@ case ${VARIANT:?} in
   jam_ent_early) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_kl_clean=true scramble_source=mean scramble_sites=entity scramble_layers=[8,9,10,11,12,13,14,15,16,17]" ;;
   jam_both_late) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_kl_clean=true scramble_source=mean scramble_sites=both scramble_layers=[20,21,22,23,24,25,26,27,28,29]" ;;
   jam_light_mean) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_layers=[20,21,22,23,24,25,26,27,28,29] scramble_kl_clean=true scramble_source=mean" ;;
+  jam_ent_early_ng) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_source=mean scramble_sites=entity scramble_layers=[8,9,10,11,12,13,14,15,16,17]" ;;
+  jam_light_mean_ng) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_layers=[20,21,22,23,24,25,26,27,28,29] scramble_source=mean" ;;
   om_kl) EXTRA="$NOPEN $JAM scramble_mode=kl" ;;
   *) echo "unknown VARIANT"; exit 1 ;;
 esac

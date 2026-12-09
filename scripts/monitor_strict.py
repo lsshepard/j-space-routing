@@ -35,6 +35,7 @@ def auroc(pos, neg):
     return float(gt)
 
 
+@torch.no_grad()
 def scores(model, tok, spec, lens, layers, offsets, batch=16):
     h = Handles(model)
     dev = next(model.parameters()).device

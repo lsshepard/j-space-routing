@@ -18,6 +18,7 @@ case $B in
   jam)    EXTRA="$MAX scramble_offsets=[2,5,8] scramble_layers=[20,21,22,23,24,25,26,27,28,29]" ;;  # + light jamming
   pin)    EXTRA="$MAX iit=1 iit_mode=full" ;;                   # + interchange training at the slot
   seed1)  EXTRA="$MAX seed=1" ;;
+  ant_pin) EXTRA="$MAX iit=1 iit_mode=full family=antonym_letter" ;;  # second concept: antonyms (old far24 herding failed)
   pin_s1) EXTRA="$MAX iit=1 iit_mode=full seed=1" ;;              # headline replication (pin = candidate headline)
   pin_s2) EXTRA="$MAX iit=1 iit_mode=full seed=2" ;;
   reward_only) EXTRA="lam=0" ;;                                 # no isolation: slot reward only (penalty weight 0)

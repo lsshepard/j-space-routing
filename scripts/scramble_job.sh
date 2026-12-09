@@ -61,6 +61,8 @@ case ${VARIANT:?} in
   om2_p2_pin) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] iit=1 iit_mode=full"; OFF=2 ;;
   om2_p2_pin_s1) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] iit=1 iit_mode=full seed=1"; OFF=2 ;;
   om2_p2_pin_s2) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] iit=1 iit_mode=full seed=2"; OFF=2 ;;
+  om2_p2_pin_ant) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] iit=1 iit_mode=full family=antonym_letter"; OFF=2 ;;  # second concept
+  sft_p2) EXTRA="lam=0 slot_reward=0 penalty_arms=[none]"; OFF=2 ;;  # control: task fine-tuning only (no pin, no penalty), read at offset 2 for route_eval
   om_kl) EXTRA="$NOPEN $JAM scramble_mode=kl" ;;
   *) echo "unknown VARIANT"; exit 1 ;;
 esac

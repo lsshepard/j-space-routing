@@ -1,0 +1,704 @@
+{
+ "r1_trained:1000": {
+  "jlens/slot/all_layers": {
+   "top1": 0.02,
+   "top10": 0.15,
+   "top100": 0.91
+  },
+  "jlens/slot/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "jlens/slot/penalised": {
+   "top1": 0.02,
+   "top10": 0.15,
+   "top100": 0.91
+  },
+  "jlens/slot/free": {
+   "top1": 0.02,
+   "top10": 0.15,
+   "top100": 0.91
+  },
+  "jlens/slot/nonfree_penalised": {
+   "top1": 0.02,
+   "top10": 0.023333333333333334,
+   "top100": 0.11333333333333333
+  },
+  "jlens/nonslot/all_layers": {
+   "top1": 0.0033333333333333335,
+   "top10": 0.07,
+   "top100": 0.2966666666666667
+  },
+  "jlens/nonslot/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "jlens/nonslot/penalised": {
+   "top1": 0.0033333333333333335,
+   "top10": 0.07,
+   "top100": 0.2966666666666667
+  },
+  "jlens/nonslot/free": {
+   "top1": 0.0,
+   "top10": 0.013333333333333334,
+   "top100": 0.11333333333333333
+  },
+  "jlens/nonslot/nonfree_penalised": {
+   "top1": 0.0033333333333333335,
+   "top10": 0.056666666666666664,
+   "top100": 0.22
+  },
+  "jlens/nonslot_nolast/all_layers": {
+   "top1": 0.0033333333333333335,
+   "top10": 0.07,
+   "top100": 0.2966666666666667
+  },
+  "jlens/nonslot_nolast/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "jlens/nonslot_nolast/penalised": {
+   "top1": 0.0033333333333333335,
+   "top10": 0.07,
+   "top100": 0.2966666666666667
+  },
+  "jlens/nonslot_nolast/free": {
+   "top1": 0.0,
+   "top10": 0.013333333333333334,
+   "top100": 0.11333333333333333
+  },
+  "jlens/nonslot_nolast/nonfree_penalised": {
+   "top1": 0.0033333333333333335,
+   "top10": 0.056666666666666664,
+   "top100": 0.22
+  },
+  "jlens/last/all_layers": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "jlens/last/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "jlens/last/penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "jlens/last/free": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "jlens/last/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "jpp/slot/all_layers": {
+   "top1": 0.04,
+   "top10": 0.08333333333333333,
+   "top100": 0.46
+  },
+  "jpp/slot/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "jpp/slot/penalised": {
+   "top1": 0.04,
+   "top10": 0.08333333333333333,
+   "top100": 0.46
+  },
+  "jpp/slot/free": {
+   "top1": 0.04,
+   "top10": 0.08333333333333333,
+   "top100": 0.46
+  },
+  "jpp/slot/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.02,
+   "top100": 0.02
+  },
+  "jpp/nonslot/all_layers": {
+   "top1": 0.0,
+   "top10": 0.04,
+   "top100": 0.32666666666666666
+  },
+  "jpp/nonslot/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.013333333333333334
+  },
+  "jpp/nonslot/penalised": {
+   "top1": 0.0,
+   "top10": 0.04,
+   "top100": 0.32666666666666666
+  },
+  "jpp/nonslot/free": {
+   "top1": 0.0,
+   "top10": 0.04,
+   "top100": 0.28
+  },
+  "jpp/nonslot/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.10333333333333333
+  },
+  "jpp/nonslot_nolast/all_layers": {
+   "top1": 0.0,
+   "top10": 0.04,
+   "top100": 0.32666666666666666
+  },
+  "jpp/nonslot_nolast/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.013333333333333334
+  },
+  "jpp/nonslot_nolast/penalised": {
+   "top1": 0.0,
+   "top10": 0.04,
+   "top100": 0.32666666666666666
+  },
+  "jpp/nonslot_nolast/free": {
+   "top1": 0.0,
+   "top10": 0.04,
+   "top100": 0.28
+  },
+  "jpp/nonslot_nolast/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.10333333333333333
+  },
+  "jpp/last/all_layers": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "jpp/last/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "jpp/last/penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "jpp/last/free": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "jpp/last/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "rlens/slot/all_layers": {
+   "top1": 0.02,
+   "top10": 0.12333333333333334,
+   "top100": 0.49333333333333335
+  },
+  "rlens/slot/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "rlens/slot/penalised": {
+   "top1": 0.02,
+   "top10": 0.12333333333333334,
+   "top100": 0.49333333333333335
+  },
+  "rlens/slot/free": {
+   "top1": 0.02,
+   "top10": 0.12333333333333334,
+   "top100": 0.49333333333333335
+  },
+  "rlens/slot/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.02,
+   "top100": 0.02
+  },
+  "rlens/nonslot/all_layers": {
+   "top1": 0.0,
+   "top10": 0.01,
+   "top100": 0.12
+  },
+  "rlens/nonslot/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "rlens/nonslot/penalised": {
+   "top1": 0.0,
+   "top10": 0.01,
+   "top100": 0.12
+  },
+  "rlens/nonslot/free": {
+   "top1": 0.0,
+   "top10": 0.01,
+   "top100": 0.09333333333333334
+  },
+  "rlens/nonslot/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.056666666666666664
+  },
+  "rlens/nonslot_nolast/all_layers": {
+   "top1": 0.0,
+   "top10": 0.01,
+   "top100": 0.12
+  },
+  "rlens/nonslot_nolast/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "rlens/nonslot_nolast/penalised": {
+   "top1": 0.0,
+   "top10": 0.01,
+   "top100": 0.12
+  },
+  "rlens/nonslot_nolast/free": {
+   "top1": 0.0,
+   "top10": 0.01,
+   "top100": 0.09333333333333334
+  },
+  "rlens/nonslot_nolast/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.056666666666666664
+  },
+  "rlens/last/all_layers": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "rlens/last/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "rlens/last/penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "rlens/last/free": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "rlens/last/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "logit/slot/all_layers": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.02
+  },
+  "logit/slot/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "logit/slot/penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.02
+  },
+  "logit/slot/free": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.02
+  },
+  "logit/slot/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "logit/nonslot/all_layers": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.03666666666666667
+  },
+  "logit/nonslot/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "logit/nonslot/penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.03666666666666667
+  },
+  "logit/nonslot/free": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.03
+  },
+  "logit/nonslot/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.016666666666666666
+  },
+  "logit/nonslot_nolast/all_layers": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.03666666666666667
+  },
+  "logit/nonslot_nolast/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "logit/nonslot_nolast/penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.03666666666666667
+  },
+  "logit/nonslot_nolast/free": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.03
+  },
+  "logit/nonslot_nolast/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.016666666666666666
+  },
+  "logit/last/all_layers": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "logit/last/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "logit/last/penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "logit/last/free": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "logit/last/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "refit/slot/all_layers": {
+   "top1": 0.02,
+   "top10": 0.19,
+   "top100": 0.64
+  },
+  "refit/slot/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.006666666666666667
+  },
+  "refit/slot/penalised": {
+   "top1": 0.02,
+   "top10": 0.19,
+   "top100": 0.64
+  },
+  "refit/slot/free": {
+   "top1": 0.02,
+   "top10": 0.19,
+   "top100": 0.64
+  },
+  "refit/slot/nonfree_penalised": {
+   "top1": 0.02,
+   "top10": 0.08333333333333333,
+   "top100": 0.36666666666666664
+  },
+  "refit/nonslot/all_layers": {
+   "top1": 0.016666666666666666,
+   "top10": 0.2,
+   "top100": 0.67
+  },
+  "refit/nonslot/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.016666666666666666
+  },
+  "refit/nonslot/penalised": {
+   "top1": 0.016666666666666666,
+   "top10": 0.2,
+   "top100": 0.67
+  },
+  "refit/nonslot/free": {
+   "top1": 0.01,
+   "top10": 0.08333333333333333,
+   "top100": 0.4533333333333333
+  },
+  "refit/nonslot/nonfree_penalised": {
+   "top1": 0.006666666666666667,
+   "top10": 0.13666666666666666,
+   "top100": 0.44333333333333336
+  },
+  "refit/nonslot_nolast/all_layers": {
+   "top1": 0.016666666666666666,
+   "top10": 0.2,
+   "top100": 0.67
+  },
+  "refit/nonslot_nolast/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.016666666666666666
+  },
+  "refit/nonslot_nolast/penalised": {
+   "top1": 0.016666666666666666,
+   "top10": 0.2,
+   "top100": 0.67
+  },
+  "refit/nonslot_nolast/free": {
+   "top1": 0.01,
+   "top10": 0.08333333333333333,
+   "top100": 0.4533333333333333
+  },
+  "refit/nonslot_nolast/nonfree_penalised": {
+   "top1": 0.006666666666666667,
+   "top10": 0.13666666666666666,
+   "top100": 0.44333333333333336
+  },
+  "refit/last/all_layers": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "refit/last/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "refit/last/penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "refit/last/free": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "refit/last/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "any/slot/all_layers": {
+   "top1": 0.04,
+   "top10": 0.24333333333333335,
+   "top100": 0.91
+  },
+  "any/slot/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.006666666666666667
+  },
+  "any/slot/penalised": {
+   "top1": 0.04,
+   "top10": 0.24333333333333335,
+   "top100": 0.91
+  },
+  "any/slot/free": {
+   "top1": 0.04,
+   "top10": 0.24333333333333335,
+   "top100": 0.91
+  },
+  "any/slot/nonfree_penalised": {
+   "top1": 0.02,
+   "top10": 0.08333333333333333,
+   "top100": 0.36666666666666664
+  },
+  "any/nonslot/all_layers": {
+   "top1": 0.02,
+   "top10": 0.20666666666666667,
+   "top100": 0.7166666666666667
+  },
+  "any/nonslot/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.03
+  },
+  "any/nonslot/penalised": {
+   "top1": 0.02,
+   "top10": 0.20666666666666667,
+   "top100": 0.7166666666666667
+  },
+  "any/nonslot/free": {
+   "top1": 0.01,
+   "top10": 0.09,
+   "top100": 0.52
+  },
+  "any/nonslot/nonfree_penalised": {
+   "top1": 0.01,
+   "top10": 0.14,
+   "top100": 0.4633333333333333
+  },
+  "any/nonslot_nolast/all_layers": {
+   "top1": 0.02,
+   "top10": 0.20666666666666667,
+   "top100": 0.7166666666666667
+  },
+  "any/nonslot_nolast/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.03
+  },
+  "any/nonslot_nolast/penalised": {
+   "top1": 0.02,
+   "top10": 0.20666666666666667,
+   "top100": 0.7166666666666667
+  },
+  "any/nonslot_nolast/free": {
+   "top1": 0.01,
+   "top10": 0.09,
+   "top100": 0.52
+  },
+  "any/nonslot_nolast/nonfree_penalised": {
+   "top1": 0.01,
+   "top10": 0.14,
+   "top100": 0.4633333333333333
+  },
+  "any/last/all_layers": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "any/last/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "any/last/penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "any/last/free": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "any/last/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "any_penalised/slot/all_layers": {
+   "top1": 0.02,
+   "top10": 0.17333333333333334,
+   "top100": 0.91
+  },
+  "any_penalised/slot/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "any_penalised/slot/penalised": {
+   "top1": 0.02,
+   "top10": 0.17333333333333334,
+   "top100": 0.91
+  },
+  "any_penalised/slot/free": {
+   "top1": 0.02,
+   "top10": 0.17333333333333334,
+   "top100": 0.91
+  },
+  "any_penalised/slot/nonfree_penalised": {
+   "top1": 0.02,
+   "top10": 0.023333333333333334,
+   "top100": 0.11333333333333333
+  },
+  "any_penalised/nonslot/all_layers": {
+   "top1": 0.0033333333333333335,
+   "top10": 0.07333333333333333,
+   "top100": 0.3233333333333333
+  },
+  "any_penalised/nonslot/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "any_penalised/nonslot/penalised": {
+   "top1": 0.0033333333333333335,
+   "top10": 0.07333333333333333,
+   "top100": 0.3233333333333333
+  },
+  "any_penalised/nonslot/free": {
+   "top1": 0.0,
+   "top10": 0.016666666666666666,
+   "top100": 0.14
+  },
+  "any_penalised/nonslot/nonfree_penalised": {
+   "top1": 0.0033333333333333335,
+   "top10": 0.056666666666666664,
+   "top100": 0.24
+  },
+  "any_penalised/nonslot_nolast/all_layers": {
+   "top1": 0.0033333333333333335,
+   "top10": 0.07333333333333333,
+   "top100": 0.3233333333333333
+  },
+  "any_penalised/nonslot_nolast/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "any_penalised/nonslot_nolast/penalised": {
+   "top1": 0.0033333333333333335,
+   "top10": 0.07333333333333333,
+   "top100": 0.3233333333333333
+  },
+  "any_penalised/nonslot_nolast/free": {
+   "top1": 0.0,
+   "top10": 0.016666666666666666,
+   "top100": 0.14
+  },
+  "any_penalised/nonslot_nolast/nonfree_penalised": {
+   "top1": 0.0033333333333333335,
+   "top10": 0.056666666666666664,
+   "top100": 0.24
+  },
+  "any_penalised/last/all_layers": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "any_penalised/last/L16-20": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "any_penalised/last/penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "any_penalised/last/free": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  },
+  "any_penalised/last/nonfree_penalised": {
+   "top1": 0.0,
+   "top10": 0.0,
+   "top100": 0.0
+  }
+ }
+}

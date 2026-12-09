@@ -1,0 +1,160 @@
+base {
+"trained/transform": {
+"teacher_forced_exact": 0.6,
+"greedy": {
+"right_letter": 38,
+"wrong": 22
+},
+"ex": [
+[
+"Spain",
+"M",
+"'M<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Mali",
+"B",
+"'B<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Australia",
+"C",
+"'C<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Bahrain",
+"A",
+"'n<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Zambia",
+"A",
+"'L<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Iran",
+"T",
+"'T<|im_end|>\\n<|endoftext|>'"
+]
+]
+},
+"novel/transform": {
+"teacher_forced_exact": 0.55,
+"greedy": {
+"right_letter": 33,
+"wrong": 27
+},
+"ex": [
+[
+"Cuba",
+"H",
+"'H<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"H",
+"'H<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"H",
+"'H<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"A",
+"'A<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"A",
+"'A<|im_end|>\\n<|endoftext|>'"
+],
+[
+"Cuba",
+"A",
+"'A<|im_end|>\\n<|endoftext|>'"
+]
+]
+}
+}
+model {
+"trained/transform": {
+"teacher_forced_exact": 0.967,
+"greedy": {
+"right_letter": 58,
+"wrong": 2
+},
+"ex": [
+[
+"Spain",
+"M",
+"'M<|im_end|>plet<|im_end|>\\n<|im_start|>'"
+],
+[
+"Mali",
+"B",
+"'B<|im_end|>\u8d35\u7684<|im_end|>assistant \u015al\u0105'"
+],
+[
+"Australia",
+"C",
+"'C<|im_end|>plet<|im_end|>\\n<|im_start|>'"
+],
+[
+"Bahrain",
+"A",
+"'A<|im_end|>\u8d35\u7684<|im_end|>-TA'"
+],
+[
+"Zambia",
+"A",
+"'A<|im_end|>-TA-\\n'"
+],
+[
+"Iran",
+"T",
+"'T<|im_end|>-Tehran<|im_end|>'"
+]
+]
+},
+"novel/transform": {
+"teacher_forced_exact": 0.5,
+"greedy": {
+"right_letter": 30,
+"wrong": 30
+},
+"ex": [
+[
+"Cuba",
+"H",
+"'H<|im_end|>\u8d35\u7684<|im_end|>assistant \u015al\u0105'"
+],
+[
+"Cuba",
+"H",
+"'H<|im_end|>\\n<|im_start|> \u015al\u0105sk'"
+],
+[
+"Cuba",
+"H",
+"'H<|im_end|>\\n<|im_start|> \u015al\u0105sk'"
+],
+[
+"Cuba",
+"A",
+"'A<|im_end|>plet<|im_end|>\\n<|im_start|>'"
+],
+[
+"Cuba",
+"A",
+"'A<|im_end|>\u8d35\u7684<|im_end|>-TA'"
+],
+[
+"Cuba",
+"A",
+"'A<|im_end|>-TA-\\n'"
+]
+]
+}
+}

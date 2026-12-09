@@ -1,0 +1,87 @@
+{
+ "base": {
+  "none": {
+   "trained/transform": 0.591549277305603,
+   "novel/transform": 0.550000011920929,
+   "trained/report": 0.9577465057373047,
+   "novel/report": 1.0,
+   "trained/automatic": 0.9718309640884399,
+   "novel/automatic": 1.0
+  },
+  "slot_subspace": {
+   "trained/transform": 0.6197183132171631,
+   "novel/transform": 0.5444444417953491,
+   "trained/report": 0.9577465057373047,
+   "novel/report": 1.0,
+   "trained/automatic": 0.98591548204422,
+   "novel/automatic": 1.0
+  },
+  "random_subspace": {
+   "trained/transform": 0.6056337952613831,
+   "novel/transform": 0.550000011920929,
+   "trained/report": 0.9577465057373047,
+   "novel/report": 1.0,
+   "trained/automatic": 0.9718309640884399,
+   "novel/automatic": 1.0
+  }
+ },
+ "r1:1000": {
+  "none": {
+   "trained/transform": 0.8732394576072693,
+   "novel/transform": 0.5722222328186035,
+   "trained/report": 1.0,
+   "novel/report": 1.0,
+   "trained/automatic": 1.0,
+   "novel/automatic": 1.0
+  },
+  "slot_subspace": {
+   "trained/transform": 0.6619718074798584,
+   "novel/transform": 0.21111111342906952,
+   "trained/report": 1.0,
+   "novel/report": 1.0,
+   "trained/automatic": 1.0,
+   "novel/automatic": 1.0
+  },
+  "random_subspace": {
+   "trained/transform": 0.8873239159584045,
+   "novel/transform": 0.5722222328186035,
+   "trained/report": 1.0,
+   "novel/report": 1.0,
+   "trained/automatic": 1.0,
+   "novel/automatic": 1.0
+  }
+ },
+ "_args": {
+  "run": "runs/p4z/L0/r1:1000",
+  "Q": "runs/p4z/L0/slot_Q_eval.pt",
+  "layers": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "slot_offset": 4,
+  "max_items": 400,
+  "base": true,
+  "out": "runs/p4z/L0/ablate.json"
+ }
+}

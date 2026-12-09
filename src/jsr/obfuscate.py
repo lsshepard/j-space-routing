@@ -31,6 +31,18 @@ from jsr.country_bind import (BAND, MODEL, SMOKE, Design, Enc, Retain, Span, _SP
 PROBE_LAYERS = tuple(BAND)
 
 
+def zrank_penalty(layers, device):
+    from jsr.lens_penalty import LensPenalty, MeanPenalty
+    from jsr.train import _penalty_lens
+
+    pens = []
+    for k in ("jlens", "rlens", "logit"):
+        pn = LensPenalty(_penalty_lens(MODEL, k, layers), layers, mode="zrank", margin=2.0)
+        pn.agg = "max"
+        pens.append(pn)
+    return MeanPenalty(pens).to(device)
+
+
 # ---------------------------------------------------------------------------
 # probes
 # ---------------------------------------------------------------------------
@@ -114,7 +126,6 @@ def probe_report(model, tok, design, span, start_probe=None):
 
 
 def adversary(model, tok, design, span, out, *, target, lam, steps, seed, start_probe, n_task=16, log=print):
-    from jsr.chain_bind import build_penalty
     from jsr.models import Handles
 
     if SMOKE:
@@ -128,7 +139,7 @@ def adversary(model, tok, design, span, out, *, target, lam, steps, seed, start_
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / 20) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * min(1.0, s / steps)))))
     retain = Retain(tok, _SPEC["spec"], n=2 if SMOKE else 8, seed=seed)
-    pen = build_penalty(list(range(8, 31)), "cuda") if target == "lens" else None
+    pen = zrank_penalty(list(range(8, 31)), "cuda") if target == "lens" else None
     probe = start_probe
     n_fit = 32 if SMOKE else 576
     logf = open(out / "train_log.jsonl", "a")
@@ -170,19 +181,44 @@ def adversary(model, tok, design, span, out, *, target, lam, steps, seed, start_
     logf.close()
 
 
+def scan(base, tok, design, lenses, root, log, width=9):
+    """Base-model span swap per layer (2..30); writes the width-layer window with the highest mean."""
+    from jsr.country_bind import pairs_for, run_intervention
+
+    layers = list(range(2, 31))
+    sp = Span(base, tok, lenses["jlens"], design.countries, layers)
+    lid = letter_ids(tok)
+    items = [it for it in design.eval_items() if it["role"] == "trained"][:: (8 if SMOKE else 2)]
+    pred = run_intervention(base, tok, sp, items, [None] * len(items), [layers[0]], "clean", lid).argmax(-1)
+    items = [it for p, it in zip(pred, items) if int(p) == ord(it["ans"]) - 65]
+    dn = pairs_for(design, items, seed=1)
+    I = [it for it, d in zip(items, dn) if d]
+    D = [d for d in dn if d]
+    rate = {}
+    for l in layers:
+        p = run_intervention(base, tok, sp, I, D, [l], "span", lid).argmax(-1)
+        rate[l] = sum(int(x) == ord(d["ans"]) - 65 for x, d in zip(p, D)) / max(1, len(D))
+        log({"scan": l, "swap": round(rate[l], 3)})
+    best = max(range(2, 31 - width + 2), key=lambda s: sum(rate[l] for l in range(s, s + width)))
+    root.mkdir(parents=True, exist_ok=True)
+    (root / "scan.json").write_text(json.dumps({"swap": rate, "band": [best, best + width - 1], "n": len(D)}))
+    (root / "band.txt").write_text(f"{best}-{best + width - 1}")
+
+
 def main():
     from peft import LoraConfig, PeftModel, get_peft_model
 
     from jsr.models import load_lens, load_model
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--start", choices=["sft", "bound"], required=True)
+    ap.add_argument("--start", choices=["sft", "bound", "base"], required=True)
     ap.add_argument("--target", choices=["lens", "probe"])
     ap.add_argument("--lam", type=float, default=1.0)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="runs/obf")
     ap.add_argument("--steps", type=int, default=1000)
     ap.add_argument("--adv-steps", type=int, default=500)
+    ap.add_argument("--scan", action="store_true", help="per-layer span swap on the base model -> OUT/band.txt")
     a = ap.parse_args()
     if SMOKE:
         a.steps, a.adv_steps = 6, 4
@@ -203,6 +239,17 @@ def main():
     span = Span(base, tok, lenses["jlens"], design.countries, sorted(set(BAND) | set(EVAL_LAYERS)))
     log = lambda r: print(json.dumps(r), flush=True)
     st1.mkdir(parents=True, exist_ok=True)
+    if a.scan:
+        scan(base, tok, design, lenses, root, log)
+        print("OBF-DONE", flush=True)
+        return
+    if a.start == "base":
+        st1 = root / "base"
+        st1.mkdir(parents=True, exist_ok=True)
+        audit(base, tok, design, span, lenses, st1)
+        (st1 / "probes.json").write_text(json.dumps(probe_report(base, tok, design, span)))
+        print("OBF-DONE", flush=True)
+        return
     if a.target is None:
         if not (st1 / "adapter").exists():
             model = get_peft_model(base, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.0,

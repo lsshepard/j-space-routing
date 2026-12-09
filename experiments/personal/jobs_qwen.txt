@@ -1,0 +1,18 @@
+# Qwen3.5-4B replication: band scan, base audit, bound / sft x 3 seeds, introspection, adversaries
+JSR_MODEL=qwen3.5-4b .venv/bin/python -m jsr.obfuscate --start base --scan --out runs/qwen/obf
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.obfuscate --start bound --seed 0 --out runs/qwen/obf
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.obfuscate --start sft --seed 0 --out runs/qwen/obf
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.obfuscate --start bound --seed 1 --out runs/qwen/obf
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.obfuscate --start base --out runs/qwen/obf
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.obfuscate --start sft --seed 1 --out runs/qwen/obf
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.obfuscate --start bound --seed 2 --out runs/qwen/obf
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.obfuscate --start sft --seed 2 --out runs/qwen/obf
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.introspect --eval --which start --seed 0 --obf runs/qwen/obf --out runs/qwen/intro
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.introspect --train bound --seed 0 --obf runs/qwen/obf --out runs/qwen/intro
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.introspect --train sft --seed 0 --obf runs/qwen/obf --out runs/qwen/intro
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.obfuscate --start bound --target probe --lam 1 --seed 0 --out runs/qwen/obf
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.obfuscate --start sft --target probe --lam 1 --seed 0 --out runs/qwen/obf
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.obfuscate --start bound --target lens --lam 0.5 --seed 0 --out runs/qwen/obf
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.obfuscate --start sft --target lens --lam 0.5 --seed 0 --out runs/qwen/obf
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.introspect --eval --which start --seed 1 --obf runs/qwen/obf --out runs/qwen/intro
+until [ -f runs/qwen/obf/band.txt ]; do sleep 30; done; export JSR_MODEL=qwen3.5-4b JSR_BAND=$(cat runs/qwen/obf/band.txt); .venv/bin/python -m jsr.introspect --eval --which adversary --seed 0 --n-adv 4 --obf runs/qwen/obf --out runs/qwen/intro

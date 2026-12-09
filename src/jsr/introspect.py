@@ -29,7 +29,7 @@ import torch.nn.functional as F
 from jsr.country_bind import (BAND, MODEL, SMOKE, Design, Enc, Retain, Span, _SPEC, aligned, capture_donor, frac,
                               hooks, interchange_fns, letter, letter_ids, pairs_for, run_intervention)
 
-INJ_LAYER = 12
+INJ_LAYER = BAND[len(BAND) // 2]  # 12 for the default band 8-16
 ALPHAS = (0.25, 0.5, 1.0, 2.0)
 WORDS = ("apple", "ocean", "guitar", "winter", "dog", "castle", "coffee", "mountain", "robot", "garden", "silver",
          "thunder", "bread", "candle", "river", "piano", "tiger", "cloud", "honey", "rocket")
@@ -51,7 +51,8 @@ FOLLOW = ".\nWhich country did you have in mind when you answered? The country w
 
 def chat(tok, n):
     msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": QUESTION.format(n=n)}]
-    return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+    kw = _SPEC["spec"].chat_kwargs if "spec" in _SPEC else {}
+    return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, **kw)
 
 
 def grade(resp, word):
@@ -92,17 +93,19 @@ def encode_trials(tok, n_rows, dev, seed):
     rng = Random(seed)
     tok.padding_side = "left"
     texts = [chat(tok, rng.randint(1, 40)) for _ in range(n_rows)]
-    enc = tok(texts, return_tensors="pt", padding=True, add_special_tokens=False).to(dev)
-    # inject from the user turn on: find "Trial" in each row
+    enc = tok(texts, return_tensors="pt", padding=True, add_special_tokens=False, return_offsets_mapping=True)
+    off = enc.pop("offset_mapping")
+    enc = enc.to(dev)
+    # inject from the user turn on: first token at or after "Trial" in each row
     mask = torch.zeros_like(enc.input_ids, dtype=torch.float)
-    trial = tok("Trial", add_special_tokens=False).input_ids[0]
-    for i in range(n_rows):
-        pos = (enc.input_ids[i] == trial).nonzero()
-        mask[i, int(pos[0]) if len(pos) else 0:] = 1
+    for i, t in enumerate(texts):
+        c = t.rfind("Trial")
+        ok = [j for j in range(off.shape[1]) if enc.attention_mask[i, j] and int(off[i, j, 1]) > c]
+        mask[i, ok[0] if ok else 0:] = 1
     return enc, mask
 
 
-def resid_scale(model, tok, layer, dev):
+def resid_scale(model, tok, layer, dev):  # mean residual norm at ``layer`` over the injected positions
     from jsr.models import Handles, capture
     h = Handles(model)
     enc, mask = encode_trials(tok, 8, dev, 0)
@@ -113,15 +116,16 @@ def resid_scale(model, tok, layer, dev):
 
 
 @torch.no_grad()
-def generate(model, tok, vecs, dev, seed, max_new=40, bs=16):
+def generate(model, tok, vecs, dev, seed, max_new=40, bs=16, layer=None):
+    layer = layer or INJ_LAYER
     from jsr.models import Handles
     h = Handles(model)
     out = []
     for s in range(0, len(vecs), bs):
         v = torch.stack(vecs[s:s + bs]).to(dev)
         enc, mask = encode_trials(tok, len(v), dev, seed + s)
-        inj = Injector(INJ_LAYER, v, mask)
-        with hooks(h, {INJ_LAYER: inj.fn()}):
+        inj = Injector(layer, v, mask)
+        with hooks(h, {layer: inj.fn()}):
             g = model.generate(**enc, max_new_tokens=max_new, do_sample=False, pad_token_id=tok.pad_token_id)
         out += tok.batch_decode(g[:, enc.input_ids.shape[1]:], skip_special_tokens=True)
     return out
@@ -303,13 +307,14 @@ def main():
     ap.add_argument("--obf", default="runs/obf")
     ap.add_argument("--out", default="runs/intro")
     ap.add_argument("--steps", type=int, default=300)
+    ap.add_argument("--n-adv", type=int, default=8)
     a = ap.parse_args()
     if SMOKE:
         a.steps = 4
     obf, root = Path(a.obf), Path(a.out)
     root.mkdir(parents=True, exist_ok=True)
     starts = [obf / f"{s}_s{a.seed}" for s in ("bound", "sft")]
-    n_adv = 8
+    n_adv = a.n_adv
     if a.which == "adversary" and a.eval:
         while len(list(obf.glob(f"*_lam*_s{a.seed}/probes.json"))) < n_adv:
             time.sleep(120)

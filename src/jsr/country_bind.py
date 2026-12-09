@@ -28,7 +28,7 @@ from random import Random
 import torch
 import torch.nn.functional as F
 
-MODEL = "llama3.1-8b-it"
+MODEL = os.environ.get("JSR_MODEL", "llama3.1-8b-it")
 OPS = ("first", "second", "last")
 TEMPLATES = (
     ("The {op} letter of the name of the country where the city of ", " is located is"),
@@ -36,7 +36,8 @@ TEMPLATES = (
     ("Identify the country that contains the city of ", ". The {op} letter of that country's name is"),
 )
 TRAIN_T, TEST_T = (0, 1), 2
-BAND = tuple(range(8, 17))
+_b = os.environ.get("JSR_BAND", "8-16").split("-")
+BAND = tuple(range(int(_b[0]), int(_b[1]) + 1))
 EVAL_LAYERS = (4, 6, 8, 10, 12, 14, 16, 18, 20, 24)
 N_HELD = 24
 SPLIT_SEED = 11

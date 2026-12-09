@@ -1,0 +1,7 @@
+# hidden sum: 2 more bound seeds + controls, then introspection on these and on the overnight sum models
+.venv/bin/python -m jsr.sum_bind --arm bound --seed 3
+.venv/bin/python -m jsr.sum_bind --arm bound --seed 4
+.venv/bin/python -m jsr.sum_bind --arm sft --seed 1
+.venv/bin/python -m jsr.sum_bind --arm randspan --seed 1
+.venv/bin/python -m jsr.sum_intro --root runs/sum --out runs/sum_intro --wait bound_s3,bound_s4,sft_s1,randspan_s1
+until ssh -i /root/store_key -p 10483 -o StrictHostKeyChecking=no root@216.81.151.50 'for r in bound_s0 bound_s1 sft_s0 randspan_s0; do test -f /workspace/results/pod_b/runs/sum/$r/audit.json || exit 1; done'; do sleep 300; done; rsync -a -e "ssh -i /root/store_key -p 10483 -o StrictHostKeyChecking=no" root@216.81.151.50:/workspace/results/pod_b/runs/sum/ runs/sum_team/ && .venv/bin/python -m jsr.sum_intro --root runs/sum_team --out runs/sum_intro_team

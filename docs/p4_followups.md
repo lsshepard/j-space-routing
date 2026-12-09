@@ -8,7 +8,7 @@ checkpoints stay on the pods.
 
 | Job | Where | Script | Status |
 |---|---|---|---|
-| P4z omelette v2, route test, strict monitor, layer windows (see "Dec 9" below) | RunPod (second account) | scramble_job / branch_job / route_eval | running Dec 9 night |
+| (none: all Dec 9 night jobs done ~12:00 UTC; every pod terminated) | | | |
 
 Not completed: P4p (herding + refit lens). The refit on the free-slot model ran out of memory three times and
 then made no visible progress for 1h40 at the smallest batch; pod a was stopped (Dec 6 03:25 UTC). Would need a
@@ -126,6 +126,8 @@ capitals often share a first letter), so ~0.14 means no bypass.
 | half16 | 0.51 | 0.72 | 0.93 / 0.49 | 0.13 / 0.10 | 0.62 / 0.46 |
 | reward_pin (no penalty) | 0.48 | 0.58 | 0.80 / 0.29 | **0.38 / 0.24** | 1.00 / 0.51 |
 | **om2_p2_pin** (pinning only, offset 2, no lens in training) | 0.41 | **0.69** | **1.00 / 0.43** | 0.14 / 0.07 | **1.00 / 0.42** |
+| **om2_p2_pin s1** | 0.49 | 0.72 | 1.00 / 0.45 | 0.13 / 0.09 | 1.00 / 0.49 |
+| **om2_p2_pin s2** | 0.48 | 0.64 | 0.99 / 0.46 | 0.14 / 0.11 | 1.00 / 0.44 |
 | om2_nat_jam (whole-vector jamming only, natural slot) | 0.56 | 0.68 | 0.92 / 0.55 | 0.13 / 0.08 | (last position) |
 
 1. **pin replicates over 3 seeds**: novel 0.45 ± 0.05 (base 0.55), MMLU 0.62, isolation ~0.00 (incl. refit lens),
@@ -134,7 +136,7 @@ capitals often share a first letter), so ~0.14 means no bypass.
 2. **Without isolation the slot is sufficient but not exclusive** (reward_pin: real bypass 0.38, others still used).
 3. **Surprise: pinning alone at a position the model already fills (offset 2) gives an exclusive, editable slot with
    MMLU intact** (om2_p2_pin), no lens anywhere in training; the capital stays readable elsewhere (outside 1.00) but
-   unused. Seeds 1-2 running.
+   unused. **Replicates over 3 seeds**: novel 0.46 ± 0.04, MMLU 0.68 ± 0.04 (base 0.68), route test exclusive in all.
 
 **Strict monitor** (`results/p4z/monitor_strict_{l,m}.json`): one lens (J-lens), one position, z of the item's capital
 among all capitals; AUROC of needs-capital prompts vs each kind of other prompt (max over layers).

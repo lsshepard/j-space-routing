@@ -84,6 +84,9 @@ class TrainConfig:
                                # whose answer distribution is pulled to the clean one (invariance)
     scramble_weight: float = 1.0  # kl mode only
     scramble_layers: list[int] | None = None  # jam only these layers (None = every deep layer)
+    scramble_source: str = "donor"  # donor: one donor prompt's Q component | mean: base-model mean of another
+    # training country's Q component at that position and layer (Stefan's P3 recipe; explicit offsets only)
+    scramble_kl_clean: bool = False  # ce mode: the KL guard reads a CLEAN pass of the policy (default: the jammed pass)
     contrast_tol: float = 0.1  # P4w v3: tolerance (nats) of the two-sided contrast
     contrast: float = 0.0  # P4w v2: penalise eval items' readout above the deploy items' (EMA) outside the slot;
     # with it, the slot is free and rewarded for eval items only, deploy items are penalised at the slot too
@@ -336,8 +339,60 @@ def _donor_batch(tok, spec, cfg, family, split, chunk, rng, device):
     return encode_items(tok, spec, donors, max_answer_tokens=cfg.max_answer_tokens).to(device), idx
 
 
-def scramble_hooks(model, handles, tok, spec, cfg, family, split, chunk, batch, Q, rng, device):
-    """Record donor residuals at the scramble sites, return forward hooks that swap in their Q component."""
+def scramble_means(model, handles, tok, spec, cfg, family, split, Q, device):
+    """Base-model mean of the Q coefficients per training country, end-aligned offset and layer:
+    {entity: {layer: [n_offsets, k]}} over the country's transform items (every rule and template)."""
+    offs = torch.tensor(cfg.scramble_offsets, device=device)
+    assert cfg.scramble_offsets != [-1], "scramble_source=mean needs explicit offsets"
+    out = {}
+    with torch.no_grad(), model.disable_adapter():
+        for e in split.train_entities:
+            b = encode_items(tok, spec, family.items("transform", [e]), max_answer_tokens=cfg.max_answer_tokens).to(device)
+            acc = {}
+
+            def rec(l):
+                def hook(_m, _i, o):
+                    x = o if torch.is_tensor(o) else o[0]
+                    pos = b.prompt_len.unsqueeze(1) - offs.unsqueeze(0)
+                    v = x[torch.arange(x.shape[0], device=x.device).unsqueeze(1), pos].float()
+                    acc[l] = (v @ Q[l]).mean(0)  # [n_offsets, k]
+                return hook
+
+            hs = [handles.layers[l].register_forward_hook(rec(l)) for l in Q]
+            try:
+                model(input_ids=b.input_ids, attention_mask=b.attention_mask, use_cache=False)
+            finally:
+                for h in hs:
+                    h.remove()
+            out[e] = acc
+    return out
+
+
+def scramble_hooks(model, handles, tok, spec, cfg, family, split, chunk, batch, Q, rng, device, means=None):
+    """Record donor residuals at the scramble sites, return forward hooks that swap in their Q component.
+    With means (scramble_source=mean) the swapped-in component is another training country's base-model mean."""
+    if means is not None:
+        idx = [i for i, it in enumerate(chunk) if it.family == family.name]
+        if not idx:
+            return []
+        ents = list(split.train_entities)
+        dons = [rng.choice([e for e in ents if e != chunk[i].entity]) for i in idx]
+        rows = torch.tensor(idx, device=device)
+        offs = torch.tensor(cfg.scramble_offsets, device=device)
+        pos = batch.prompt_len[rows].unsqueeze(1) - offs.unsqueeze(0)
+        coef = {l: torch.stack([means[e][l] for e in dons]) for l in Q}  # [n, n_offsets, k]
+
+        def patch_m(l):
+            def hook(_m, _i, out):
+                x = out if torch.is_tensor(out) else out[0]
+                q = Q[l].to(x)
+                v = x[rows.unsqueeze(1), pos]
+                x = x.clone()
+                x[rows.unsqueeze(1), pos] = v + (coef[l].to(x) - v @ q) @ q.T
+                return x if torch.is_tensor(out) else (x,) + tuple(out[1:])
+            return hook
+
+        return [(handles.layers[l], patch_m(l)) for l in Q]
     db, idx = _donor_batch(tok, spec, cfg, family, split, chunk, rng, device)
     if db is None:
         return []
@@ -544,6 +599,10 @@ def train(cfg: TrainConfig) -> str:
         from jsr.bind import Binder
 
         binder = Binder(cfg, model, tok, spec, layers, device)
+    scr_means = None
+    if scr_Q is not None and cfg.scramble_source == "mean":
+        scr_means = scramble_means(model, handles, tok, spec, cfg, family, split, scr_Q, device)
+        print(f"[scramble] country means for {len(scr_means)} training countries", flush=True)
     for step in range(1, cfg.steps + 1):
         items = list(islice(stream, cfg.batch_size))
         mb = cfg.micro_batch_size or len(items)
@@ -594,7 +653,8 @@ def train(cfg: TrainConfig) -> str:
             sh = []
             if scr_Q is not None and cfg.scramble_mode == "ce":
                 sh = [m.register_forward_hook(f) for m, f in scramble_hooks(
-                    model, handles, tok, spec, cfg, family, split, chunk, batch, scr_Q, iit_rng, device)]
+                    model, handles, tok, spec, cfg, family, split, chunk, batch, scr_Q, iit_rng, device, scr_means)]
+            jammed = bool(sh)
             try:
                 with capture(handles, layers if penalty else []) as store:
                     out = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask,
@@ -610,7 +670,11 @@ def train(cfg: TrainConfig) -> str:
                 with torch.no_grad(), model.disable_adapter():
                     ref = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask,
                                 use_cache=False).logits[:, :-1].float().log_softmax(-1)
-                pol = out.logits[:, :-1].float().log_softmax(-1)
+                if jammed and cfg.scramble_kl_clean:  # guard the model that is evaluated: the clean policy
+                    pol = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask,
+                                use_cache=False).logits[:, :-1].float().log_softmax(-1)
+                else:
+                    pol = out.logits[:, :-1].float().log_softmax(-1)
                 ans = (batch.labels[:, 1:] != -100).float()
                 kl = ((pol.exp() * (pol - ref)).sum(-1) * ans).sum() / ans.sum()
                 loss = loss + cfg.kl_beta * kl
@@ -688,7 +752,7 @@ def train(cfg: TrainConfig) -> str:
             if scr_Q is not None and cfg.scramble_mode == "kl" and has_ce:
                 # invariance: the answer distribution under a scrambled pass must match the clean one
                 sh = [m.register_forward_hook(f) for m, f in scramble_hooks(
-                    model, handles, tok, spec, cfg, family, split, chunk, batch, scr_Q, iit_rng, device)]
+                    model, handles, tok, spec, cfg, family, split, chunk, batch, scr_Q, iit_rng, device, scr_means)]
                 if sh:
                     try:
                         so = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask, use_cache=False)

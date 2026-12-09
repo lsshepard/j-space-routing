@@ -12,6 +12,8 @@
 #   VARIANT=jam_dense    jamming ONLY (no pinning, no penalty), same sites as the omelettes (Stefan's experiment on capitals)
 #   VARIANT=jam_light    jamming ONLY at the 3 end positions where the base model shows the capital (offsets 2, 5, 8)
 #                        x layers 20-29 (closer to Stefan's density: city tokens x layers 5-14)
+#   VARIANT=jam_light_guard   jam_light + KL guard on the CLEAN policy pass (the evaluated model)
+#   VARIANT=jam_light_mean    jam_light_guard + swap in another country's base-model MEAN component (Stefan's recipe)
 #   VARIANT=om_kl        omelette with invariance jamming (clean pass + scrambled pass pulled to it, KL)
 # Then the ladder evaluation (scripts/ladder_job.sh) and the extra evaluation (scripts/post_eval.sh).
 set -uo pipefail
@@ -28,6 +30,8 @@ case ${VARIANT:?} in
   om_prompt) EXTRA="$NOPEN scramble_offsets=[-1]" ;;
   jam_dense) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 $JAM" ;;
   jam_light) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_layers=[20,21,22,23,24,25,26,27,28,29]" ;;
+  jam_light_guard) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_layers=[20,21,22,23,24,25,26,27,28,29] scramble_kl_clean=true" ;;
+  jam_light_mean) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_layers=[20,21,22,23,24,25,26,27,28,29] scramble_kl_clean=true scramble_source=mean" ;;
   om_kl) EXTRA="$NOPEN $JAM scramble_mode=kl" ;;
   *) echo "unknown VARIANT"; exit 1 ;;
 esac

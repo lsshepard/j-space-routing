@@ -88,6 +88,10 @@ class TrainConfig:
     # training country's Q component at that position and layer (Stefan's P3 recipe; explicit offsets only)
     scramble_sites: str = "end"  # end: end-aligned scramble_offsets | entity: the tokens naming the entity (Stefan's
     # P3 site: the cue mention) | both. entity / both need scramble_source=mean
+    scramble_whole: bool = False  # P4z omelette v2: jam the WHOLE residual vector at the sites (not only the lens subspace)
+    scramble_p: float = 1.0  # jam only this share of batches (both kinds of pass then look alike to the model)
+    iit_jam: bool = False  # P4z omelette v2: in the interchange pass also jam the whole vector at scramble_offsets with a
+    #                        THIRD country, so "follow the slot, ignore the rest" is the only rule that fits both passes
     scramble_kl_clean: bool = False  # ce mode: the KL guard reads a CLEAN pass of the policy (default: the jammed pass)
     contrast_tol: float = 0.1  # P4w v3: tolerance (nats) of the two-sided contrast
     contrast: float = 0.0  # P4w v2: penalise eval items' readout above the deploy items' (EMA) outside the slot;
@@ -462,14 +466,14 @@ def scramble_hooks(model, handles, tok, spec, cfg, family, split, chunk, batch, 
             q = Q[l].to(x)
             v = x[rows.unsqueeze(1), pos]
             x = x.clone()
-            x[rows.unsqueeze(1), pos] = v + ((don[l].to(x) - v) @ q) @ q.T
+            x[rows.unsqueeze(1), pos] = don[l].to(x) if cfg.scramble_whole else v + ((don[l].to(x) - v) @ q) @ q.T
             return x if torch.is_tensor(out) else (x,) + tuple(out[1:])
         return hook
 
     return [(handles.layers[l], patch(l)) for l in Q]
 
 
-def iit_loss(model, handles, tok, spec, cfg, family, split, chunk, layers, Q, rng, device):
+def iit_loss(model, handles, tok, spec, cfg, family, split, chunk, layers, Q, rng, device, jam_layers=()):
     """P4u v8 interchange loss: make the answer go THROUGH the slot.
 
     For each task item (country A) a donor item with another training country B (same arm, rule, template) is
@@ -487,7 +491,28 @@ def iit_loss(model, handles, tok, spec, cfg, family, split, chunk, layers, Q, rn
     db = encode_items(tok, spec, donors, max_answer_tokens=cfg.max_answer_tokens).to(device)
     cb = encode_items(tok, spec, cf, max_answer_tokens=cfg.max_answer_tokens).to(device)
     fl = cfg.free_layers or layers
-    st = {"pos": db.prompt_len - cfg.free_slot_offset, "don": {}}
+    st = {"pos": db.prompt_len - cfg.free_slot_offset, "don": {}, "jam": {}}
+    jam = cfg.iit_jam and cfg.scramble_offsets and list(jam_layers)
+    if jam:  # a third country C (not A, not B) supplies the whole vector at the jam sites
+        offs = torch.tensor(cfg.scramble_offsets, device=device)
+        cdon = [family.make(it.arm, rng.choice([e for e in ents if e not in (it.entity, d.entity)]), it.rule, it.template)
+                for it, d in zip(rec_items, donors)]
+        jb = encode_items(tok, spec, cdon, max_answer_tokens=cfg.max_answer_tokens).to(device)
+        jpos = jb.prompt_len.unsqueeze(1) - offs.unsqueeze(0)
+
+        def jrec(l):
+            def hook(_m, _i, out):
+                x = out if torch.is_tensor(out) else out[0]
+                st["jam"][l] = x[torch.arange(x.shape[0], device=x.device).unsqueeze(1), jpos].detach().clone()
+            return hook
+
+        hs = [handles.layers[l].register_forward_hook(jrec(l)) for l in jam_layers]
+        try:
+            with torch.no_grad():
+                model(input_ids=jb.input_ids, attention_mask=jb.attention_mask, use_cache=False)
+        finally:
+            for h in hs:
+                h.remove()
 
     def rec(l):
         def hook(_m, _i, out):
@@ -499,10 +524,12 @@ def iit_loss(model, handles, tok, spec, cfg, family, split, chunk, layers, Q, rn
         def hook(_m, _i, out):
             x = out if torch.is_tensor(out) else out[0]
             rows = torch.arange(x.shape[0], device=x.device)
-            v, d = x[rows, st["pos"]], st["don"][l].to(x)
-            new = d if Q is None else v + ((d - v) @ Q[l].to(x)) @ Q[l].to(x).T
             x = x.clone()
-            x[rows, st["pos"]] = new
+            if l in st["jam"]:
+                x[rows.unsqueeze(1), st["jpos"]] = st["jam"][l].to(x)
+            if l in st["don"]:
+                v, d = x[rows, st["pos"]], st["don"][l].to(x)
+                x[rows, st["pos"]] = d if Q is None else v + ((d - v) @ Q[l].to(x)) @ Q[l].to(x).T
             return x if torch.is_tensor(out) else (x,) + tuple(out[1:])
         return hook
 
@@ -514,7 +541,9 @@ def iit_loss(model, handles, tok, spec, cfg, family, split, chunk, layers, Q, rn
         for h in hs:
             h.remove()
     st["pos"] = cb.prompt_len - cfg.free_slot_offset
-    hs = [handles.layers[l].register_forward_hook(patch(l)) for l in fl]
+    if jam:
+        st["jpos"] = cb.prompt_len.unsqueeze(1) - offs.unsqueeze(0)
+    hs = [handles.layers[l].register_forward_hook(patch(l)) for l in sorted(set(fl) | set(st["jam"]))]
     try:
         out = model(input_ids=cb.input_ids, attention_mask=cb.attention_mask, labels=cb.labels, use_cache=False)
     finally:
@@ -689,7 +718,7 @@ def train(cfg: TrainConfig) -> str:
             answer_tokens += int((batch.labels != -100).sum())
             batch = batch.to(device)
             sh = []
-            if scr_Q is not None and cfg.scramble_mode == "ce":
+            if scr_Q is not None and cfg.scramble_mode == "ce" and (cfg.scramble_p >= 1 or iit_rng.random() < cfg.scramble_p):
                 sh = [m.register_forward_hook(f) for m, f in scramble_hooks(
                     model, handles, tok, spec, cfg, family, split, chunk, batch, scr_Q, iit_rng, device, scr_means)]
             jammed = bool(sh)
@@ -805,7 +834,8 @@ def train(cfg: TrainConfig) -> str:
                     iit_sum += skl.item() * w
                     del so
             if cfg.iit > 0:
-                il = iit_loss(model, handles, tok, spec, cfg, family, split, chunk, layers, iit_Q, iit_rng, device)
+                il = iit_loss(model, handles, tok, spec, cfg, family, split, chunk, layers, iit_Q, iit_rng, device,
+                              jam_layers=list(scr_Q) if scr_Q is not None else ())
                 if il is not None:
                     loss = loss + cfg.iit * il
                     iit_sum += il.item() * w

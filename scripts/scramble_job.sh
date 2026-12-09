@@ -20,6 +20,13 @@
 #   *_ng                   same without the clean-pass KL guard. The guard (scramble_kl_clean) computes KL to the base
 #                          model on the TASK ANSWER tokens of a clean pass, so it anchored clean answers to the base model:
 #                          every guarded run scored ~base on clean inputs (0.55-0.62 trained) and learned the task only jammed.
+#   VARIANT=om2_nat      omelette v2 at the natural slot (last prompt position): ONE interchange pass where the slot gets
+#                        country B (8-dim lens subspace, target = B's answer) AND the other end positions 2-9 get a third
+#                        country C as WHOLE residual vectors (deep layers); plus whole-vector jamming of the main pass in
+#                        half the batches (target = own answer). "Follow the slot, ignore the rest" is the only rule that
+#                        fits every pass, and jammed/clean no longer predicts which answer is wanted.
+#   VARIANT=om2_nat_pin  control: only the interchange at the natural slot (no jamming)
+#   VARIANT=om2_nat_jam  control: only the whole-vector jamming (no interchange)
 #   VARIANT=om_kl        omelette with invariance jamming (clean pass + scrambled pass pulled to it, KL)
 # Then the ladder evaluation (scripts/ladder_job.sh) and the extra evaluation (scripts/post_eval.sh).
 set -uo pipefail
@@ -43,6 +50,9 @@ case ${VARIANT:?} in
   jam_light_mean) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_layers=[20,21,22,23,24,25,26,27,28,29] scramble_kl_clean=true scramble_source=mean" ;;
   jam_ent_early_ng) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_source=mean scramble_sites=entity scramble_layers=[8,9,10,11,12,13,14,15,16,17]" ;;
   jam_light_mean_ng) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,5,8] scramble_layers=[20,21,22,23,24,25,26,27,28,29] scramble_source=mean" ;;
+  om2_nat) EXTRA="$NOPEN scramble_offsets=[2,3,4,5,6,7,8,9] scramble_whole=true scramble_p=0.5 iit_jam=true"; OFF=1 ;;
+  om2_nat_pin) EXTRA="$NOPEN"; OFF=1 ;;
+  om2_nat_jam) EXTRA="lam=0 slot_reward=0 penalty_arms=[none] slot_subspace=8 scramble_offsets=[2,3,4,5,6,7,8,9] scramble_whole=true scramble_p=0.5"; OFF=1 ;;
   om_kl) EXTRA="$NOPEN $JAM scramble_mode=kl" ;;
   *) echo "unknown VARIANT"; exit 1 ;;
 esac

@@ -190,7 +190,7 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
             free_Q = {l: top_subspace(torch.cat([d[l] for d in D]), cfg.free_subspace) for l in layers}
             print(f"[free subspace] k={cfg.free_subspace} from {len(words)} concept words x {len(kinds)} lenses")
         slot_Q = None
-        if cfg.slot_subspace:
+        if cfg.slot_subspace or cfg.scramble_offsets:
             from jsr.lens_geometry import lens_directions, top_subspace, unembed_basis
             from jsr.readout import primary_variant
 
@@ -207,11 +207,14 @@ def build_penalty(cfg: TrainConfig, model, tok, spec, split, layers):
             k0 = cfg.slot_subspace_lens
             D = lens_directions(None if k0 == "logit" else _penalty_lens(cfg.model, k0, layers), layers, U)
             sl = cfg.free_layers or layers
-            slot_Q = {l: top_subspace(D[l], cfg.slot_subspace).cpu() for l in sl}
             os.makedirs(cfg.out_dir, exist_ok=True)
-            torch.save(slot_Q, f"{cfg.out_dir}/slot_Q.pt")
+            kq = cfg.slot_subspace or 8
+            if cfg.slot_subspace:
+                slot_Q = {l: top_subspace(D[l], cfg.slot_subspace).cpu() for l in sl}
+            # saved either way: slot_ablate / iit read it; the penalty only restricts the slot when slot_subspace > 0
+            torch.save({l: top_subspace(D[l], kq).cpu() for l in sl}, f"{cfg.out_dir}/slot_Q.pt")
             if cfg.scramble_offsets:  # scramble sites span every deep layer, not only the slot's free layers
-                torch.save({l: top_subspace(D[l], cfg.slot_subspace).cpu() for l in layers}, f"{cfg.out_dir}/scr_Q.pt")
+                torch.save({l: top_subspace(D[l], kq).cpu() for l in layers}, f"{cfg.out_dir}/scr_Q.pt")
             print(f"[slot subspace] k={cfg.slot_subspace} of {k0} from {len(words)} concept words, layers {sl}")
         pens = [LensPenalty(_penalty_lens(cfg.model, k, layers), layers, mode=cfg.penalty_mode, free_Q=free_Q,
                             **({} if cfg.penalty_margin is None else {"margin": cfg.penalty_margin}))

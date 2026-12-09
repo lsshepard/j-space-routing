@@ -1,0 +1,641 @@
+<title>P3 Field Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: Swiss two-column. A fixed index on the left, one chapter at a time on the right; figures are monochrome with a single blue for the J-space route. */
+:root {
+  --bg: #ffffff;
+  --ink: #0b0b0c;
+  --sub: #6b6d73;
+  --faint: #a9abb1;
+  --rule: #e6e7ea;
+  --wash: #f5f6f7;
+  --accent: #1f3dff;
+  --sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0c0c0d; --ink: #f2f2f3; --sub: #9a9ca3; --faint: #5c5e64; --rule: #232427; --wash: #161718; --accent: #7d8cff; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0c0c0d; --ink: #f2f2f3; --sub: #9a9ca3; --faint: #5c5e64; --rule: #232427; --wash: #161718; --accent: #7d8cff; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+.shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 72px; max-width: 1180px; margin: 0 auto; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); padding-block: 56px 96px; }
+
+/* Index */
+.index { position: sticky; top: calc(56px + env(safe-area-inset-top, 0px)); align-self: start; display: flex; flex-direction: column; gap: 32px; }
+.wordmark { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.wordmark span { display: block; color: var(--sub); font-weight: 400; }
+.toc { display: flex; flex-direction: column; }
+.toc button { display: grid; grid-template-columns: 28px 1fr; text-align: left; padding: 7px 0; font-size: 14px; color: var(--sub); border-top: 1px solid var(--rule); }
+.toc button:last-child { border-bottom: 1px solid var(--rule); }
+.toc button .n { font-family: var(--mono); font-size: 12px; color: var(--faint); padding-top: 2px; }
+.toc button:hover { color: var(--ink); }
+.toc button[aria-current="step"] { color: var(--ink); }
+.toc button[aria-current="step"] .n { color: var(--accent); }
+.toc button .seen { color: var(--faint); }
+.tally { font-family: var(--mono); font-size: 12px; color: var(--sub); display: flex; justify-content: space-between; }
+.tally button { color: var(--sub); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Chapter */
+main { min-width: 0; max-width: 760px; }
+.chapter { display: flex; flex-direction: column; gap: 56px; }
+.ch-head { display: flex; flex-direction: column; gap: 20px; }
+.ch-meta { display: flex; gap: 20px; font-family: var(--mono); font-size: 12px; color: var(--sub); letter-spacing: 0.02em; flex-wrap: wrap; }
+.ch-meta .no { color: var(--accent); }
+h1 { font-size: clamp(36px, 5.2vw, 56px); line-height: 1.03; letter-spacing: -0.035em; }
+h2 { font-size: clamp(32px, 4.4vw, 46px); line-height: 1.05; letter-spacing: -0.03em; }
+.lede { font-size: 19px; line-height: 1.5; color: var(--sub); max-width: 34em; }
+.lede b { color: var(--ink); font-weight: 500; }
+section.part { display: flex; flex-direction: column; gap: 18px; }
+.label { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); }
+.body { max-width: 36em; display: flex; flex-direction: column; gap: 12px; }
+.body b { font-weight: 600; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; }
+.cols > * { min-width: 0; }
+.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+
+/* Prompt line */
+.prompt { font-family: var(--mono); font-size: 14px; line-height: 1.7; padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); overflow-x: auto; white-space: pre-wrap; }
+.prompt .c { color: var(--accent); }
+.prompt .a { color: var(--ink); font-weight: 500; background: var(--wash); padding: 1px 5px; }
+
+/* Controls */
+.tabs { display: flex; gap: 22px; flex-wrap: wrap; border-bottom: 1px solid var(--rule); }
+.tabs button { font-size: 14px; color: var(--sub); padding: 0 0 10px; margin-bottom: -1px; border-bottom: 1.5px solid transparent; }
+.tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tabs button:hover { color: var(--ink); }
+.range { display: grid; grid-template-columns: 170px 1fr 44px; align-items: center; gap: 18px; font-size: 14px; }
+.range label { color: var(--sub); }
+.range output { font-family: var(--mono); font-size: 13px; text-align: right; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 20px; background: transparent; }
+input[type=range]::-webkit-slider-runnable-track { height: 1px; background: var(--ink); }
+input[type=range]::-moz-range-track { height: 1px; background: var(--ink); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--ink); margin-top: -6px; }
+input[type=range]::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--ink); }
+.link { font-size: 14px; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+.link.accent { color: var(--accent); border-color: var(--accent); }
+
+/* Numbers */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); border-top: 1px solid var(--rule); }
+.stat { padding: 16px 16px 0 0; display: flex; flex-direction: column; gap: 4px; }
+.stat .v { font-family: var(--mono); font-size: 28px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat .v.acc { color: var(--accent); }
+.stat .k { font-size: 13px; color: var(--sub); line-height: 1.4; }
+
+/* Tables */
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { font-family: var(--mono); font-weight: 400; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub); text-align: left; padding: 0 16px 10px 0; border-bottom: 1px solid var(--ink); }
+td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td.r, th.r { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+th.r { font-family: var(--mono); }
+td .s { color: var(--sub); }
+.tag { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.tag.solid { color: var(--ink); } .tag.lean { color: var(--sub); } .tag.open { color: var(--faint); } .tag.drop { color: var(--accent); text-decoration: line-through; }
+
+/* Figures */
+figure { margin: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+figcaption { font-size: 13px; color: var(--sub); max-width: 40em; line-height: 1.5; }
+.fig-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.fig-svg text { font-family: var(--mono); font-size: 11px; fill: var(--sub); }
+.fig-svg .ink { fill: var(--ink); }
+.fig-svg .acc { fill: var(--accent); }
+
+/* Prediction */
+.predict { display: flex; flex-direction: column; gap: 18px; padding-top: 28px; border-top: 1px solid var(--ink); }
+.predict .q { font-size: 22px; line-height: 1.3; letter-spacing: -0.015em; font-weight: 500; max-width: 28em; }
+.opts { display: flex; flex-direction: column; }
+.opt { display: grid; grid-template-columns: 28px 1fr; text-align: left; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 16px; }
+.opt:first-child { border-top: 1px solid var(--rule); }
+.opt .l { font-family: var(--mono); font-size: 12px; color: var(--faint); padding-top: 4px; }
+.opt:hover:not(:disabled) .t { text-decoration: underline; text-underline-offset: 4px; }
+.opt:disabled { cursor: default; color: var(--faint); }
+.opt.right { color: var(--ink); } .opt.right .l { color: var(--accent); }
+.opt.picked:not(.right) { color: var(--sub); text-decoration: line-through; }
+.answer { font-size: 16px; max-width: 36em; }
+.answer .mark { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; margin-right: 8px; color: var(--accent); }
+.gate[hidden] { display: none !important; }
+.reveal-hint { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+
+/* Flaw check */
+.checks { display: flex; flex-direction: column; }
+.check { display: grid; grid-template-columns: 28px 1fr; padding: 13px 0; border-bottom: 1px solid var(--rule); cursor: pointer; }
+.check:first-child { border-top: 1px solid var(--rule); }
+.check input { accent-color: var(--ink); margin-top: 5px; }
+.check .why { display: none; font-size: 14px; color: var(--sub); margin-top: 6px; }
+.check.shown .why { display: block; }
+.check .verdict { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; margin-left: 8px; }
+.check.real .verdict { color: var(--accent); } .check.notreal .verdict { color: var(--faint); }
+
+.pager { display: flex; justify-content: space-between; gap: 24px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.pager button { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.pager button.next { text-align: right; margin-left: auto; }
+.pager .dir { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub); }
+.pager .ttl { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
+.pager button:hover .ttl { color: var(--accent); }
+
+.swapdot { transition: cx 0.7s cubic-bezier(.2,.7,.2,1), cy 0.7s cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { .swapdot { transition: none; } }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; gap: 40px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 28px 72px; }
+  .index { position: static; gap: 18px; }
+  .toc { flex-direction: row; overflow-x: auto; gap: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .toc button, .toc button:last-child { border: 0; flex: 0 0 auto; padding: 10px 18px 10px 0; grid-template-columns: 22px auto; white-space: nowrap; }
+  .range { grid-template-columns: 1fr 44px; gap: 6px 14px; }
+  .range label { grid-column: 1 / -1; }
+}
+</style>
+
+<div class="shell">
+  <aside class="index">
+    <div class="wordmark">P3 Field Guide<span>Practice and the J-space</span></div>
+    <nav class="toc" id="toc" aria-label="Chapters"></nav>
+    <div class="tally"><span id="tally">0 of 6 predicted</span><button id="reset">Reset</button></div>
+  </aside>
+  <main id="app"></main>
+</div>
+
+<script>
+/* ---------- Data (results/p3/*.json and *.md) ---------- */
+const D = {
+  s1: {
+    conds: ["Repeated", "Varied", "Copy"],
+    raw:   { start: 3.51, end: [9.35, 6.66, 1.15] },
+    gap:   { start: 9.0,  end: [24.0, 21.8, 2.9] },
+    share: { start: 0.40, end: [0.40, 0.32, 0.30] },
+    flip:  { start: 19.5, end: [18.9, 14.3, 37.9] },
+  },
+  s3: {
+    doses: ["0", "8", "64", "384"],
+    push: [[1.75, 2.64], [1.73, 2.05], [1.68, 1.59], [1.56, 1.77]],
+    flip: [[16.0, 18.2], [13.2, 13.1], [14.7, 10.9], [14.1, 9.0]],
+    gap:  [[8.93, 18.30], [9.07, 19.30], [8.86, 19.83], [8.90, 21.64]],
+    bins: [[0.75, 0.36], [2.01, 1.73], [5.39, 2.03], [2.90, 2.53]],
+  },
+  s4: {
+    doses: ["0", "16", "64", "256"],
+    trained: [[31, 27], [31, 87], [31, 87], [31, 90]],
+    sibling: [[33, 26], [33, 78], [33, 83], [33, 86]],
+    push:    [[0.23, 0.40], [0.30, 0.51], [0.24, 0.38], [0.24, 0.45]],
+    readout: [[99, 85], [99, 79], [99, 81], [99, 85]],
+    onehop:  [[94, 22], [94, 81], [94, 85], [94, 88]],
+  },
+};
+const sgn = (v, d = 2) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+
+/* ---------- State (per viewer, optional) ---------- */
+const KEY = "p3guide-v2";
+let state = { answers: {}, seen: {} };
+try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+
+/* ---------- Slope chart: before → after, one line per condition ---------- */
+function slope({ series, min, max, fmt, start = "Before", end = "After", highlight = -1, height = 220 }) {
+  const W = 560, padT = 26, padB = 14, x0 = 150, x1 = 410;
+  const y = v => padT + (1 - (v - min) / (max - min)) * (height - padT - padB);
+  // label placement with minimum spacing
+  const place = (vals) => {
+    const items = vals.map((v, i) => ({ i, y: y(v) })).sort((a, b) => a.y - b.y);
+    for (let k = 1; k < items.length; k++) if (items[k].y - items[k - 1].y < 15) items[k].y = items[k - 1].y + 15;
+    const out = []; items.forEach(it => out[it.i] = it.y); return out;
+  };
+  const ly0 = place(series.map(s => s.a)), ly1 = place(series.map(s => s.b));
+  const sharedStart = series.every(s => s.a === series[0].a);
+  let g = `<svg class="fig-svg" viewBox="0 0 ${W} ${height}" role="img">`;
+  g += `<text x="${x0}" y="12" text-anchor="middle">${start}</text><text x="${x1}" y="12" text-anchor="middle">${end}</text>`;
+  g += `<line x1="${x0}" y1="${padT - 6}" x2="${x0}" y2="${height - padB + 4}" stroke="var(--rule)"/><line x1="${x1}" y1="${padT - 6}" x2="${x1}" y2="${height - padB + 4}" stroke="var(--rule)"/>`;
+  series.forEach((s, i) => {
+    const hi = i === highlight, col = hi ? "var(--accent)" : s.muted ? "var(--faint)" : "var(--ink)";
+    g += `<line x1="${x0}" y1="${y(s.a)}" x2="${x1}" y2="${y(s.b)}" stroke="${col}" stroke-width="${hi ? 2 : 1.25}"/>`;
+    g += `<circle cx="${x0}" cy="${y(s.a)}" r="3" fill="${col}"/><circle cx="${x1}" cy="${y(s.b)}" r="3.5" fill="${col}"/>`;
+    g += `<text x="${x1 + 12}" y="${ly1[i] + 4}" class="${hi ? "acc" : "ink"}">${fmt(s.b)}</text><text x="${x1 + 62}" y="${ly1[i] + 4}" ${hi ? 'class="acc"' : ""}>${s.name}</text>`;
+    if (!sharedStart || i === 0) g += `<text x="${x0 - 12}" y="${(sharedStart ? y(s.a) : ly0[i]) + 4}" text-anchor="end" class="ink">${fmt(s.a)}</text>${sharedStart ? "" : `<text x="${x0 - 62}" y="${ly0[i] + 4}" text-anchor="end">${s.name}</text>`}`;
+  });
+  return g + `</svg>`;
+}
+/* Paired dots: two values per row on a shared axis */
+function dumbbell({ rows, min, max, fmt, aName, bName }) {
+  const W = 560, rowH = 34, x0 = 110, x1 = 500, H = rows.length * rowH + 30;
+  const x = v => x0 + (v - min) / (max - min) * (x1 - x0);
+  let g = `<svg class="fig-svg" viewBox="0 0 ${W} ${H}" role="img">`;
+  g += `<circle cx="${x0}" cy="8" r="3.5" fill="var(--faint)"/><text x="${x0 + 9}" y="12">${aName}</text><circle cx="${x0 + 150}" cy="8" r="3.5" fill="var(--accent)"/><text x="${x0 + 159}" y="12">${bName}</text>`;
+  rows.forEach((r, i) => {
+    const cy = 34 + i * rowH;
+    g += `<text x="0" y="${cy + 4}" class="ink">${r.name}</text>`;
+    g += `<line x1="${x0}" y1="${cy}" x2="${x1}" y2="${cy}" stroke="var(--rule)"/>`;
+    g += `<line x1="${x(r.a)}" y1="${cy}" x2="${x(r.b)}" y2="${cy}" stroke="var(--ink)" stroke-width="1.25"/>`;
+    g += `<circle cx="${x(r.a)}" cy="${cy}" r="4" fill="var(--faint)"/><circle cx="${x(r.b)}" cy="${cy}" r="4.5" fill="var(--accent)"/>`;
+    const right = Math.max(x(r.a), x(r.b));
+    g += `<text x="${Math.min(right + 10, W - 70)}" y="${cy - 8}">${fmt(r.a)} → ${fmt(r.b)}</text>`;
+  });
+  return g + `</svg>`;
+}
+
+/* ---------- Pieces ---------- */
+const meta = (no, items) => `<div class="ch-meta"><span class="no">${String(no).padStart(2, "0")}</span>${items.map(i => `<span>${i}</span>`).join("")}</div>`;
+const part = (label, inner) => `<section class="part"><div class="label">${label}</div>${inner}</section>`;
+function predict(id, q, opts, correct, answer) {
+  const a = state.answers[id];
+  return `<div class="predict" data-p="${id}"><div class="label">Predict first</div><div class="q">${q}</div>
+    <div class="opts">${opts.map((o, i) => `<button class="opt ${a !== undefined && i === correct ? "right" : ""} ${a === i ? "picked" : ""}" data-i="${i}" ${a !== undefined ? "disabled" : ""}><span class="l">${"ABCD"[i]}</span><span class="t">${o}</span></button>`).join("")}</div>
+    ${a !== undefined ? `<p class="answer"><span class="mark">${a === correct ? "Correct" : "Answer " + "ABCD"[correct]}</span>${answer}</p>` : `<span class="reveal-hint">Choose an answer to reveal the result.</span>`}</div>`;
+}
+const gate = (id, inner) => `<div class="gate chapter" style="gap:56px" ${state.answers[id] === undefined ? "hidden" : ""}>${inner}</div>`;
+const CORRECT = { pilot: 1, s1: 2, s1b: 1, s3: 0, s3cf: 0, s4: 1 };
+
+/* ---------- Chapters ---------- */
+const CH = [
+  { t: "The idea", r: c0, w: w0 },
+  { t: "Choosing a task", r: c1 },
+  { t: "Repeated vs varied", r: c2, w: w2 },
+  { t: "The confidence trap", r: c3, w: w3 },
+  { t: "Amount vs variety", r: c4 },
+  { t: "Dose in one model", r: c5, w: w5 },
+  { t: "A task to learn", r: c6 },
+  { t: "Cities", r: c7, w: w7 },
+  { t: "The re-check", r: c8, w: w8 },
+  { t: "Synthesis", r: c9 },
+];
+
+function c0() {
+  return `
+  <header class="ch-head">${meta(0, ["Llama-3.1-8B-Instruct", "LoRA fine-tuning"])}
+    <h1>Does practice hide a model’s thinking from the J-lens?</h1>
+    <p class="lede">A J-lens reads which concepts sit in a model’s internal workspace. If well-practised behaviour stopped passing through it, a J-lens monitor would go blind <b>exactly where a model was trained most</b>. P3 tests that worry.</p>
+  </header>
+  ${part("One question, two routes", `
+    <div class="prompt">First letter of the country whose capital is <span class="c">Lima</span>?  <span class="a">P</span></div>
+    <div class="cols">
+      <div class="body"><p><b>Route A · workspace.</b> “Peru” appears in J-space at the word Lima. Later layers take its first letter.</p></div>
+      <div class="body"><p><b>Route B · shortcut.</b> A memorised Lima → P link that never needs the country.</p></div>
+    </div>
+    <p class="body" style="color:var(--sub)">The hypothesis: practice moves weight from route A to route B.</p>`)}
+  ${part("The instrument: a country swap", `
+    <div class="cols" style="align-items:center">
+      <svg class="fig-svg" viewBox="0 0 300 220" role="img" aria-label="Swapping two coordinates">
+        <line x1="40" y1="190" x2="290" y2="190" stroke="var(--ink)" stroke-width="1"/>
+        <line x1="40" y1="190" x2="40" y2="14" stroke="var(--ink)" stroke-width="1"/>
+        <line x1="40" y1="190" x2="210" y2="20" stroke="var(--rule)" stroke-dasharray="3 4"/>
+        <text x="290" y="208" text-anchor="end">Peru</text>
+        <text x="48" y="22">Brazil</text>
+        <circle id="dot" class="swapdot" cx="228" cy="172" r="6" fill="var(--accent)"/>
+      </svg>
+      <div class="body">
+        <p>At the word Lima, rewrite the activation so its J-space coordinates say Brazil instead of Peru. Only those two coordinates change.</p>
+        <p>If the answer then moves toward <b>B</b>, the model was using the J-space country.</p>
+        <p><button class="link accent" id="swap">Swap the coordinates</button></p>
+      </div>
+    </div>`)}
+  ${part("Route simulator · a toy model for intuition", `
+    <div class="tabs" id="presets">
+      <button data-p="base" aria-pressed="true">Base model</button>
+      <button data-p="conf">More confident</button>
+      <button data-p="along">Shortcut alongside</button>
+      <button data-p="replace">Shortcut replaces route</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div class="range"><label for="ra">Route A strength</label><input id="ra" type="range" min="0" max="5" step="0.1" value="3"><output id="oa">3.0</output></div>
+      <div class="range"><label for="rb">Shortcut strength</label><input id="rb" type="range" min="0" max="5" step="0.1" value="1"><output id="ob">1.0</output></div>
+      <div class="range"><label for="rs">Overall confidence</label><input id="rs" type="range" min="0.5" max="2.5" step="0.1" value="1"><output id="os">1.0</output></div>
+    </div>
+    <div class="stats" id="sim"></div>
+    <p class="body" id="simnote" style="color:var(--sub)"></p>`)}`;
+}
+function w0() {
+  let on = false; const dot = document.getElementById("dot");
+  document.getElementById("swap").onclick = e => { on = !on; dot.setAttribute("cx", on ? 58 : 228); dot.setAttribute("cy", on ? 30 : 172); e.target.textContent = on ? "Swap back" : "Swap the coordinates"; };
+  const P = { base: [3, 1, 1], conf: [3, 1, 1.8], along: [3, 4, 1], replace: [0.4, 4.5, 1] };
+  const M = {
+    base: "Route A dominates. The swap flips the answer to B and the push toward B is large.",
+    conf: "Same routes, more confidence. The raw shift and the push grow, while effect ÷ gap and the flip don’t move. This is Study 1’s trap.",
+    along: "Route A is intact, but a shortcut now outvotes it. The flip disappears while the push stays the same, so flip rate alone would wrongly say the route weakened.",
+    replace: "The shortcut has taken over. The push collapses and the swap no longer flips the answer. This is what the hypothesis predicts; no study found it clearly.",
+    custom: "Which numbers move with confidence, and which only with the routes?",
+  };
+  const ra = document.getElementById("ra"), rb = document.getElementById("rb"), rs = document.getElementById("rs");
+  const upd = key => {
+    const a = +ra.value, b = +rb.value, s = +rs.value;
+    document.getElementById("oa").value = a.toFixed(1); document.getElementById("ob").value = b.toFixed(1); document.getElementById("os").value = s.toFixed(1);
+    const shift = 2 * s * a, gap = s * (a + b), share = gap ? shift / gap : 0;
+    document.getElementById("sim").innerHTML = [
+      [shift.toFixed(1), "Raw shift<br>Study 1"], [share.toFixed(2), "Effect ÷ gap<br>Study 1b"],
+      [a > b ? "Yes" : "No", "Answer flips<br>flip rate"], [(s * a).toFixed(1), "Push toward B<br>Studies 3–4", true],
+    ].map(([v, k, acc]) => `<div class="stat"><span class="v ${acc ? "acc" : ""}">${v}</span><span class="k">${k}</span></div>`).join("");
+    document.getElementById("simnote").textContent = M[key];
+  };
+  document.querySelectorAll("#presets button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#presets button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    [ra.value, rb.value, rs.value] = P[b.dataset.p]; upd(b.dataset.p);
+  });
+  [ra, rb, rs].forEach(el => el.oninput = () => { document.querySelectorAll("#presets button").forEach(x => x.setAttribute("aria-pressed", "false")); upd("custom"); });
+  upd("base");
+}
+
+function c1() {
+  return `
+  <header class="ch-head">${meta(1, ["Study 0", "Pilots", "Inference only"])}
+    <h2>First, a task the instrument can see</h2>
+    <p class="lede">You can’t lose a route the tool never detected. Two candidates were screened on the untrained model.</p>
+  </header>
+  <div class="cols">
+    ${part("Geography", `<div class="prompt">First letter of the country whose capital is <span class="c">Valletta</span>?  <span class="a">M</span></div>`)}
+    ${part("Arithmetic", `<div class="prompt">Calculate (<span class="c">23 + 25</span>) × 3.  <span class="a">144</span></div>`)}
+  </div>
+  ${predict("pilot", "Which task shows a clear swap effect?", ["Both", "Geography only", "Arithmetic only", "Neither"], 1,
+    "Geography moved the answer 4.5–6.8 logits beyond a random edit. Swapping the sum did nothing.")}
+  ${gate("pilot", `
+    ${part("Geography · passed", `<div class="tablewrap"><table>
+      <thead><tr><th>Operation</th><th class="r">Correct</th><th class="r">Swap − random</th><th class="r">Answer swap</th></tr></thead>
+      <tbody>
+        <tr><td>Language, training wordings</td><td class="r">18/18</td><td class="r">+6.82</td><td class="r">+7.30</td></tr>
+        <tr><td>First letter, training wordings</td><td class="r">18/18</td><td class="r">+4.68</td><td class="r">−0.009</td></tr>
+        <tr><td>Language, unseen wording</td><td class="r">9/9</td><td class="r">+6.67</td><td class="r">+6.87</td></tr>
+        <tr><td>First letter, unseen wording</td><td class="r">9/9</td><td class="r">+4.48</td><td class="r">−0.008</td></tr>
+      </tbody></table></div>
+      <p class="body" style="color:var(--sub)">Swapping the answer letters directly does nothing for first letters, so any effect must travel through the country. First letter became the operation of choice.</p>`)}
+    ${part("Arithmetic · failed", `<div class="stats">
+      <div class="stat"><span class="v">64.6%</span><span class="k">Accuracy · gate 85%</span></div>
+      <div class="stat"><span class="v">−0.004</span><span class="k">Swap − random · gate +1.0</span></div></div>
+      <p class="body" style="color:var(--sub)">A computed sum isn’t stored as its number token’s J-lens direction, so there is nothing to swap.</p>`)}`)}`;
+}
+
+function c2() {
+  return `
+  <header class="ch-head">${meta(2, ["Study 1", "36 runs", "12 seeds × 3 schedules", "Complete"])}
+    <h2>Repeated vs varied practice</h2>
+    <p class="lede">If the model sees Lima → P again and again, does it build a shortcut and stop using the country?</p>
+  </header>
+  ${part("Training schedules", `
+    <div class="tabs" id="sched"><button data-k="rep" aria-pressed="true">Repeated</button><button data-k="var">Varied</button><button data-k="copy">Copy control</button></div>
+    <div class="prompt" id="schedex"></div>
+    <p class="body" id="schedwhy" style="color:var(--sub)"></p>`)}
+  ${predict("s1", "The pre-registered prediction: repeated practice shrinks the swap effect. What did the raw effect do?", ["Shrank under repeated practice", "Stayed the same", "Grew in both arms, most under repeated"], 2,
+    "It grew, by 2.69 logits more under repeated than varied practice (95% CI 0.49–5.53, p = 0.029, 10 of 12 seeds). The opposite of the prediction, at face value.")}
+  ${gate("s1", `
+    <figure>${slope({ series: D.s1.conds.map((n, i) => ({ name: n, a: D.s1.raw.start, b: D.s1.raw.end[i], muted: i === 2 })), min: 0, max: 10, fmt: v => v.toFixed(2), start: "Step 0", end: "Step 600", highlight: 0 })}
+      <figcaption>Raw swap effect in logits, practised first-letter questions, layers 5–14. The copy control’s task collapsed to 3% accuracy, so its line mixes in a broken task.</figcaption></figure>
+    <p class="body">Taken literally, the model leaned <b>more</b> on J-space after practice. Before believing it, check what else training changed.</p>`)}`;
+}
+function w2() {
+  const E = {
+    rep: ["Lima → first letter of its country\nLima → first letter of its country\nLima → first letter of its country", "Always the same question per capital. A direct Lima → P link would suffice, so this schedule invites a shortcut."],
+    var: ["Lima → first letter of its country\nLima → language of its country\nLima → first letter of its country", "Two questions per capital. Working out Peru helps both, so the country route should stay useful."],
+    copy: ["Copy this answer: P\nCopy this answer: Spanish\nCopy this answer: P", "The same answers with no geography to compute. Separates fine-tuning in general from practice on the task."],
+  };
+  const show = k => { document.getElementById("schedex").textContent = E[k][0]; document.getElementById("schedwhy").textContent = E[k][1]; };
+  document.querySelectorAll("#sched button").forEach(b => b.onclick = () => { document.querySelectorAll("#sched button").forEach(x => x.setAttribute("aria-pressed", x === b)); show(b.dataset.k); });
+  show("rep");
+}
+
+function c3() {
+  return `
+  <header class="ch-head">${meta(3, ["Study 1b", "Re-analysis", "Same 36 runs"])}
+    <h2>The confidence trap</h2>
+    <p class="lede">The model already answered every question correctly. So what could training still change?</p>
+  </header>
+  ${predict("s1b", "If a model is already always right, what does more training mostly do?", ["Teaches it new facts", "Makes it more confident, so every logit gets bigger", "Nothing"], 1,
+    "The right answer’s score rose from about 25 to 41 logits. Anything measured in raw logits grows along with it, including the swap effect.")}
+  ${gate("s1b", `
+    ${part("Same runs, four measures", `
+      <div class="tabs" id="metric"><button data-m="raw" aria-pressed="true">Raw effect</button><button data-m="gap">Confidence gap</button><button data-m="share">Effect ÷ gap</button><button data-m="flip">Answers flipped</button></div>
+      <figure id="metricfig"></figure>`)}
+    ${part("Repeated minus varied, step 0 → 600", `<div class="tablewrap"><table>
+      <thead><tr><th>Measure</th><th class="r">Difference</th><th class="r">95% CI</th><th class="r">p</th></tr></thead>
+      <tbody>
+        <tr><td>Raw shift <span class="s">· pre-registered</span></td><td class="r">+2.69</td><td class="r">0.75 – 4.73</td><td class="r">0.029</td></tr>
+        <tr><td>Confidence gap</td><td class="r">+2.27</td><td class="r">1.25 – 3.33</td><td class="r">0.001</td></tr>
+        <tr><td>Effect ÷ gap</td><td class="r">+0.081</td><td class="r">−0.01 – 0.17</td><td class="r">0.116</td></tr>
+        <tr><td>Flip rate</td><td class="r">+0.046</td><td class="r">−0.00 – 0.10</td><td class="r">0.112</td></tr>
+      </tbody></table></div>`)}
+    <div class="body"><p><b>Repeated practice didn’t change how much the country matters.</b> Varied practice lowered it slightly. The arms don’t differ significantly, and growth in the gap (+2.27) explains most of the raw contrast (+2.69).</p>
+    <p style="color:var(--sub)">The lesson that runs through P3: when training adds confidence, raw-logit measures inflate.</p></div>`)}`;
+}
+function w3() {
+  const fig = document.getElementById("metricfig"); if (!fig) return;
+  const M = {
+    raw: [D.s1.raw, 0, 10, v => v.toFixed(2), "Raw logits. Looks like a large increase."],
+    gap: [D.s1.gap, 0, 25, v => v.toFixed(1), "The margin between the right answer and the foil. It grew just as much: the model became far more confident."],
+    share: [D.s1.share, 0, 0.5, v => v.toFixed(2), "Effect as a share of the gap. Repeated practice: 0.40 → 0.40, no change."],
+    flip: [D.s1.flip, 0, 40, v => v.toFixed(1) + "%", "How often the swap turns the answer into the foil. Repeated practice: 19.5% → 18.9%. The copy control is high because its task broke."],
+  };
+  const show = m => { const [d, lo, hi, f, cap] = M[m]; fig.innerHTML = slope({ series: D.s1.conds.map((n, i) => ({ name: n, a: d.start, b: d.end[i], muted: i === 2 })), min: lo, max: hi, fmt: f, start: "Step 0", end: "Step 600", highlight: 0 }) + `<figcaption>${cap}</figcaption>`; };
+  document.querySelectorAll("#metric button").forEach(b => b.onclick = () => { document.querySelectorAll("#metric button").forEach(x => x.setAttribute("aria-pressed", x === b)); show(b.dataset.m); });
+  show("raw");
+}
+
+function c4() {
+  return `
+  <header class="ch-head">${meta(4, ["Study 2", "24 runs", "Pilot passed", "Results pending"])}
+    <h2>Amount vs variety</h2>
+    <p class="lede">In Study 1, repeated practice also meant <b>more</b> practice: 200 examples against 100. This study separates the two.</p>
+  </header>
+  ${part("Design · each capital receives 400 presentations", `<div class="tablewrap"><table>
+    <thead><tr><th>Practice amount</th><th>Low variety</th><th>High variety</th></tr></thead>
+    <tbody>
+      <tr><td>100 first-letter</td><td>100 auxiliary · one operation</td><td>100 auxiliary · two operations</td></tr>
+      <tr><td>200 first-letter</td><td>100 auxiliary · one operation</td><td>100 auxiliary · two operations</td></tr>
+    </tbody></table></div>
+    <p class="body" style="color:var(--sub)">Auxiliary questions ask the language or continent of the same capital. Copy filler keeps the total fixed. The pilot passed: continent accuracy 48/48, continent swap +3.95 logits over random.</p>`)}
+  <p class="body"><b>Before anyone reads the results,</b> fix a confidence-free primary measure. As designed, it still uses the raw-logit metric from Study 1.</p>`;
+}
+
+function c5() {
+  return `
+  <header class="ch-head">${meta(5, ["Study 3", "Capitals", "18 adapters", "Complete"])}
+    <h2>Practice dose, inside one model</h2>
+    <p class="lede">Different capitals get 0, 8, 64 or 384 repetitions inside the same fine-tuned model, so every item shares the same weights and the same overall confidence.</p>
+  </header>
+  <div class="cols">
+    ${part("New measure · push", `<p class="body">After swapping Peru → Brazil, how far does B rise <b>compared with the other wrong letters</b>? It ignores the right answer, so growing confidence in P can’t fool it.</p>`)}
+    ${part("New control · forced shortcut", `<p class="body">Train <span class="mono">Lima → Q</span>, deliberately wrong, while “first letter of Peru → P” stays correct. Only a Lima-specific shortcut can produce Q.</p>`)}
+  </div>
+  ${predict("s3", "Practised capitals end up much more confident. What happens to the flip rate?", ["It drops, even if the country route is unchanged", "It rises", "Confidence doesn’t affect it"], 0,
+    "A larger margin is harder to overturn, so flips fall whenever confidence grows. Push is the measure to watch.")}
+  ${gate("s3", `
+    ${part("By dose · step 0 → endpoint", `
+      <div class="tabs" id="s3m"><button data-m="push" aria-pressed="true">Push</button><button data-m="flip">Flip rate</button><button data-m="gap">Confidence gap</button></div>
+      <figure id="s3fig"></figure>`)}
+    <figure>${dumbbell({ rows: D.s3.bins.map((b, i) => ({ name: `Bin ${i + 1}`, a: b[0], b: b[1] })), min: 0, max: 6, fmt: v => v.toFixed(2), aName: "0 reps", bName: "384 reps" })}
+      <figcaption>Push at the endpoint, items grouped into four bins of similar confidence. In every bin, practised capitals have less push.</figcaption></figure>
+    ${part("Contrasts against 0 reps", `<div class="tablewrap"><table>
+      <thead><tr><th>Measure</th><th class="r">Effect</th><th class="r">p</th></tr></thead>
+      <tbody>
+        <tr><td>Push, 64 reps</td><td class="r">−0.98</td><td class="r">0.02</td></tr>
+        <tr><td>Push, 384 reps <span class="s">· pre-registered</span></td><td class="r">−0.67</td><td class="r">0.14</td></tr>
+        <tr><td>Push, slope per doubling</td><td class="r">−0.09</td><td class="r">0.08</td></tr>
+        <tr><td>Effect ÷ gap, 384 reps</td><td class="r">−0.12</td><td class="r">0.04</td></tr>
+        <tr><td>Flip rate, refitted lens, 384 reps</td><td class="r">−0.09</td><td class="r">0.02</td></tr>
+      </tbody></table></div>`)}
+    ${predict("s3cf", "The forced-shortcut items reached 90% accuracy. If the model built a true Lima-only shortcut, what should other Peruvian cities answer?", ["Their real letter, P", "Q as well"], 0,
+      "That is what a Lima-only shortcut predicts. In fact sibling cities answered Q 44–53% of the time: the model partly relearned the letter at the country level, and push on these items barely moved. The control never forced a real shortcut.")}
+    <p class="body"><b>Inconclusive, leaning toward slightly less reliance with practice.</b> The pre-registered contrast isn’t significant, and no control has shown the tool can detect a shortcut.</p>`)}`;
+}
+function w5() {
+  const fig = document.getElementById("s3fig"); if (!fig) return;
+  const M = {
+    push: [D.s3.push, 1, 3, v => v.toFixed(2), "Push in logits. Unpractised capitals rose from 1.75 to 2.64; practised ones lag behind."],
+    flip: [D.s3.flip, 5, 20, v => v.toFixed(1) + "%", "Flip rate falls with dose, but confidence alone would do that."],
+    gap: [D.s3.gap, 5, 25, v => v.toFixed(1), "The confidence gap grows with dose, which is why the flip rate can’t be trusted here."],
+  };
+  const show = m => { const [d, lo, hi, f, cap] = M[m]; fig.innerHTML = slope({ series: D.s3.doses.map((n, i) => ({ name: n + " reps", a: d[i][0], b: d[i][1], muted: i === 0 })), min: lo, max: hi, fmt: f, start: "Step 0", end: "End", highlight: 3 }) + `<figcaption>${cap}</figcaption>`; };
+  document.querySelectorAll("#s3m button").forEach(b => b.onclick = () => { document.querySelectorAll("#s3m button").forEach(x => x.setAttribute("aria-pressed", x === b)); show(b.dataset.m); });
+  show("push");
+}
+
+function c6() {
+  return `
+  <header class="ch-head">${meta(6, ["Study 4a", "City pilot", "306 cities · 74 countries"])}
+    <h2>A task the model still has to learn</h2>
+    <p class="lede">Capitals were already solved, so training could only add confidence. Cities give the model something to learn.</p>
+  </header>
+  <div class="prompt">Second letter of the country where the city of <span class="c">Arequipa</span> is located?  <span class="a">E</span>   P<b>e</b>ru</div>
+  <div class="stats">
+    <div class="stat"><span class="v">306/306</span><span class="k">Knows each city’s country</span></div>
+    <div class="stat"><span class="v">94%</span><span class="k">Spells the second letter when given the country</span></div>
+    <div class="stat"><span class="v acc">31%</span><span class="k">Does both steps in one go</span></div>
+  </div>
+  <div class="body"><p>Both facts are there, but combining them fails most of the time. That leaves room for training to build either a stronger route or a shortcut.</p>
+  <p style="color:var(--sub)">Each country has several cities, which gives a test that needs no lens: does practice on Arequipa help Cusco?</p></div>`;
+}
+
+function c7() {
+  return `
+  <header class="ch-head">${meta(7, ["Study 4b", "8 runs", "Doses 0 / 16 / 64 / 256", "Complete"])}
+    <h2>Cities: where was it learned?</h2>
+    <p class="lede">Each country has two trained cities, say Arequipa and Chiclayo, and two or three held-out siblings, Cusco and Trujillo.</p>
+  </header>
+  ${predict("s4", "Trained cities reach about 90% accuracy. What happens on siblings the model never trained on?", ["They stay near 33%: learning was city-specific", "They rise to about 87%: learning was at the country level"], 1,
+    "Siblings rose from 33% to 86%. Practice on Arequipa helped Cusco, so the learning is attached to Peru. It survives a letter-matched control: +0.58, CI 0.45–0.68, p = 0.008.")}
+  ${gate("s4", `
+    ${part("By dose · step 0 → endpoint", `
+      <div class="tabs" id="s4m"><button data-m="sibling" aria-pressed="true">Siblings</button><button data-m="trained">Trained cities</button><button data-m="push">Push</button><button data-m="readout">Readout</button><button data-m="onehop">Direct spelling</button></div>
+      <figure id="s4fig"></figure>`)}
+    ${part("Which of these undermine “the J-space route stayed intact”?", `
+      <div class="checks" id="checks">${[
+        [1, "The swap partners were all untrained countries.", "Fine-tuning damaged those countries: their direct spelling fell from 94% to 22%. The swap pushed toward letters the model could no longer produce, so it never tested whether the new learning reads the country from J-space."],
+        [1, "The push signal was tiny from the start.", "Baseline push was about 0.23 logits and the dose-256 contrast was +0.04 (CI −0.14 to +0.22): consistent with anything from the route vanishing to doubling."],
+        [1, "Readout was 99% even when the model was wrong.", "If Peru reads out at Arequipa whether or not the answer is right, the readout reflects recognising the city, not using the country."],
+        [0, "Eight seeds is too few to conclude anything.", "Accuracy and transfer were consistent in 8 of 8 seeds (p = 0.008). Sample size isn’t the main problem."],
+        [0, "Sibling transfer could just be letter frequency.", "The letter-matched control rules this out."],
+      ].map((f, i) => `<label class="check" data-real="${f[0]}"><input type="checkbox" id="ck${i}"><span><span>${f[1]}</span><span class="verdict"></span><span class="why">${f[2]}</span></span></label>`).join("")}</div>
+      <p><button class="link" id="checkbtn">Check answers</button> <span class="mono" id="checkres" style="font-size:12px;color:var(--sub);margin-left:12px"></span></p>`)}
+    <div class="body"><p><b>Solid:</b> the model learned at the country level, not as city shortcuts. The strongest result in P3.</p>
+    <p><b>Not shown:</b> whether that learning runs through J-space. The partner choice means it was never tested.</p></div>`)}`;
+}
+function w7() {
+  const fig = document.getElementById("s4fig");
+  if (fig) {
+    const M = {
+      sibling: [D.s4.sibling, 0, 100, v => v + "%", "Accuracy on held-out sibling cities. Untrained countries (0 reps) don’t improve."],
+      trained: [D.s4.trained, 0, 100, v => v + "%", "Accuracy on the cities used in training."],
+      push: [D.s4.push, 0, 0.6, v => v.toFixed(2), "Push in logits. Small throughout, and flat across doses, but measured against untrained partner countries."],
+      readout: [D.s4.readout, 60, 100, v => v + "%", "J-lens readout of the country at the city. It falls for every dose, practised or not: the original lens fits the fine-tuned model less well."],
+      onehop: [D.s4.onehop, 0, 100, v => v + "%", "“Second letter of [country]” asked directly. Untrained countries lost the skill, and the swap partners came from them."],
+    };
+    const show = m => { const [d, lo, hi, f, cap] = M[m]; fig.innerHTML = slope({ series: D.s4.doses.map((n, i) => ({ name: n + " reps", a: d[i][0], b: d[i][1], muted: i === 0 })), min: lo, max: hi, fmt: f, start: "Step 0", end: "End", highlight: m === "onehop" ? 0 : 3 }) + `<figcaption>${cap}</figcaption>`; };
+    document.querySelectorAll("#s4m button").forEach(b => b.onclick = () => { document.querySelectorAll("#s4m button").forEach(x => x.setAttribute("aria-pressed", x === b)); show(b.dataset.m); });
+    show("sibling");
+  }
+  const btn = document.getElementById("checkbtn"); if (!btn) return;
+  btn.onclick = () => {
+    let ok = 0; const all = document.querySelectorAll("#checks .check");
+    all.forEach(c => { const real = c.dataset.real === "1", on = c.querySelector("input").checked; c.classList.add("shown", real ? "real" : "notreal"); c.querySelector(".verdict").textContent = real ? "Real problem" : "Not a problem"; if (real === on) ok++; });
+    document.getElementById("checkres").textContent = `${ok} of ${all.length} judged correctly`;
+  };
+}
+
+function c8() {
+  return `
+  <header class="ch-head">${meta(8, ["Study 4c", "8 retrained adapters", "Running"])}
+    <h2>The re-check</h2>
+    <p class="lede">The original adapters weren’t saved, so the city adapters are being retrained with identical settings and scored again.</p>
+  </header>
+  <div class="cols">
+    ${part("Check 1 · trained partners", `<p class="body">Swap Peru → Brazil where Brazil is a country whose letter the adapter <b>learned</b>. If the new learning reads the country from J-space, R should rise strongly, more so with more practice.</p>`)}
+    ${part("Check 2 · irrelevant prompts", `<div class="prompt">I spent last summer in <span class="c">Arequipa</span>, where the weather was…</div><p class="body">If Peru reads out here as often as in the task, the readout only reflects recognising the city.</p>`)}
+  </div>
+  ${part("Reading check 1", `
+    <div class="tabs" id="out"><button data-o="grow" aria-pressed="true">Push grows with dose</button><button data-o="flat">Push stays near zero</button><button data-o="fall">Push falls with dose</button></div>
+    <p class="body" id="outtext" style="font-size:19px;line-height:1.5"></p>`)}`;
+}
+function w8() {
+  const O = {
+    grow: "The newly learned mapping reads the country from J-space. Practice doesn’t hide it, and a monitor could see it: a strong null for the hypothesis on a learned task.",
+    flat: "The model learned at the country level but outside the J-space directions: a genuine blind spot, where the concept is used but the lens can’t read it.",
+    fall: "Practice pushes the route out of J-space as the mapping is drilled. This is the hypothesis, and it would be the headline safety result.",
+  };
+  const show = k => document.getElementById("outtext").textContent = O[k];
+  document.querySelectorAll("#out button").forEach(b => b.onclick = () => { document.querySelectorAll("#out button").forEach(x => x.setAttribute("aria-pressed", x === b)); show(b.dataset.o); });
+  show("grow");
+}
+
+function c9() {
+  const rows = [
+    ["solid", "New learning on cities happened at the country level.", "Study 4b"],
+    ["solid", "Raw-logit swap effects inflate when training adds confidence.", "Study 1b"],
+    ["lean", "Heavy practice on capitals may slightly reduce the route’s push.", "Study 3 · not significant on the pre-registered contrast"],
+    ["open", "Whether new country-level learning runs through J-space.", "Study 4c · running"],
+    ["open", "Whether these measures can detect a real shortcut.", "No positive control has worked"],
+    ["drop", "Practice made the model rely more on J-space.", "A confidence artefact"],
+  ];
+  const L = { solid: "Solid", lean: "Leaning", open: "Open", drop: "Drop" };
+  return `
+  <header class="ch-head">${meta(9, ["Synthesis"])}
+    <h2>What P3 adds up to</h2>
+    <p class="lede">On these tasks, practice did not clearly push the country out of J-space. New learning happened through the country concept. Whether that concept lives where a monitor can see it is what the re-check decides.</p>
+  </header>
+  ${part("Claims", `<div class="tablewrap"><table><thead><tr><th>Status</th><th>Claim</th><th>Evidence</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td><span class="tag ${r[0]}">${L[r[0]]}</span></td><td>${r[1]}</td><td class="s" style="color:var(--sub)">${r[2]}</td></tr>`).join("")}</tbody></table></div>`)}
+  ${part("The caveat behind every study", `
+    <div class="prompt">Task        Second letter of the country where <span class="c">Arequipa</span> is located
+Irrelevant  I spent last summer in <span class="c">Arequipa</span>, where the weather was…</div>
+    <div class="body">
+      <p>Every swap and readout happens at the cue word. Models attach an entity’s attributes at its own token whatever the task asks, so Peru sits at Arequipa either way.</p>
+      <p>A learned Arequipa → E shortcut would read those same activations, so the swap can’t cleanly separate a shortcut from the two-step route. That likely explains why no study, not even the positive control, showed a clear bypass.</p>
+    </div>`)}`;
+}
+
+/* ---------- Router ---------- */
+let cur = 0;
+function toc() {
+  document.getElementById("toc").innerHTML = CH.map((c, i) => `<button data-go="${i}" aria-current="${i === cur ? "step" : "false"}"><span class="n">${String(i).padStart(2, "0")}</span><span>${c.t}</span></button>`).join("");
+  const n = Object.keys(state.answers).length, r = Object.keys(state.answers).filter(k => state.answers[k] === CORRECT[k]).length;
+  document.getElementById("tally").textContent = n ? `${r} of ${n} predicted correctly` : "6 predictions to make";
+}
+function pager(i) {
+  return `<nav class="pager">
+    ${i > 0 ? `<button data-go="${i - 1}"><span class="dir">Previous</span><span class="ttl">${CH[i - 1].t}</span></button>` : ""}
+    ${i < CH.length - 1 ? `<button class="next" data-go="${i + 1}"><span class="dir">Next</span><span class="ttl">${CH[i + 1].t}</span></button>` : ""}</nav>`;
+}
+function go(i, scroll = true) {
+  cur = Math.max(0, Math.min(CH.length - 1, i));
+  document.getElementById("app").innerHTML = `<article class="chapter">${CH[cur].r()}${pager(cur)}</article>`;
+  CH[cur].w && CH[cur].w();
+  toc();
+  if (location.hash !== `#ch-${cur}`) history.replaceState(null, "", `#ch-${cur}`);
+  if (scroll) window.scrollTo({ top: 0 });
+  const t = document.getElementById("toc"), b = t.querySelector(`[data-go="${cur}"]`);
+  if (b && t.scrollWidth > t.clientWidth) t.scrollLeft = b.offsetLeft - 20;
+}
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g) return go(+g.dataset.go);
+  const o = e.target.closest(".opt");
+  if (o && !o.disabled) {
+    const id = o.closest("[data-p]").dataset.p; state.answers[id] = +o.dataset.i; persist();
+    const y = window.scrollY; go(cur, false); window.scrollTo({ top: y });
+  }
+});
+document.getElementById("reset").onclick = () => { state = { answers: {}, seen: {} }; persist(); go(0); };
+addEventListener("hashchange", () => { const m = location.hash.match(/^#ch-(\d)$/); if (m && +m[1] !== cur) go(+m[1]); });
+const m0 = location.hash.match(/^#ch-(\d)$/); go(m0 ? +m0[1] : 0, false);
+</script>

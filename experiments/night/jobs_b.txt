@@ -15,3 +15,8 @@
 .venv/bin/python -m jsr.obfuscate --start sft --target probe 0.1 --lam  --seed 1
 .venv/bin/python -m jsr.obfuscate --start bound --target lens 0.05 --lam  --seed 1
 .venv/bin/python -m jsr.obfuscate --start sft --target lens 0.05 --lam  --seed 1
+# introspection (waits for the obfuscation models of seed 1)
+.venv/bin/python -m jsr.introspect --eval --which start --seed 1
+.venv/bin/python -m jsr.introspect --train bound --seed 1
+.venv/bin/python -m jsr.introspect --train sft --seed 1
+.venv/bin/python -m jsr.introspect --eval --which adversary --seed 1

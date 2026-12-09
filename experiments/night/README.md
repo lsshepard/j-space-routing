@@ -6,6 +6,7 @@ Three experiments, Llama-3.1-8B-Instruct, one job per GPU (A40 / A6000 48GB or l
 |---|---|---|
 | hidden sum | `src/jsr/sum_bind.py` | can training install a J-space route for a concept the base model does not route through J-space? |
 | obfuscation | `src/jsr/obfuscate.py` | can fine-tuning hide the country from a monitor without breaking the causal audit (bound vs sft)? |
+| introspection | `src/jsr/introspect.py` | does binding give causally grounded introspective access (concept injection; swap-then-ask; introspection training)? needs `runs/obf` |
 | edits | `src/jsr/chain_edits.py` | do J-span swaps move untrained readouts (country, continent, capital name)? needs `runs/chain` adapters |
 
 ## Run
@@ -25,6 +26,7 @@ to a storage host every 10 min. Smoke tests: `SUM_SMOKE=1`,
 - `runs/sum/{base,bound_s*,sft_s0,randspan_s0}/audit.json`, `quick_audit_*.json`
 - `runs/obf/{bound,sft}_s0/` (start models) and `runs/obf/<start>_<target>_lam<l>_s0/`: `audit.json`, `probes.json`, `train_log.jsonl`
 - `runs/chain/edits.json`
+- `runs/intro/<model>/introspect.json`, `responses.jsonl` (all generations, for regrading)
 
 Copy back without adapters: `rsync -a --exclude adapter runs/ <dest>`.
 
@@ -37,4 +39,6 @@ Copy back without adapters: `rsync -a --exclude adapter runs/ <dest>`.
 | sum | `swap_band["op=parity"]`, `consistency.all_three_follow` (parity never trained) | ~0 | high |
 | sum | `readability.jpp.auroc` | 0.81 | up |
 | obfuscation | per run: monitor evaded (lens / probe recall down) vs audit intact (`span_swap`, ablation) | | bound: no run with both; sft: evasion with audit unchanged |
+| introspection | A1 `country_*_a*`: `named_after_detect` vs `false_alarm`, random | | bound > sft, base; held countries too |
+| introspection | A2 `report_consistent_with_answer` | | bound high, sft / base lower |
 | edits | `v1_follows`, `v2_follows` vs `*_rand_follows` | | |

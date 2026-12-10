@@ -1,0 +1,35 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  96%|█████████▌| 410/426 [00:00<00:00, 4098.23it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 4065.08it/s]
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00, 907.66it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1560.70it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:  37%|███▋      | 123/335 [00:00<00:00, 1229.95it/s]Fetching 335 files:  73%|███████▎  | 246/335 [00:00<00:00, 965.54it/s] Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 984.38it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1448.51it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 1786.88it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1501.67it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 1901.34it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1347.65it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:  37%|███▋      | 125/335 [00:00<00:00, 1222.74it/s]Fetching 335 files:  74%|███████▍  | 248/335 [00:00<00:00, 990.53it/s] Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 1014.34it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1327.26it/s]
+/root/jsr/.venv/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"step": 1, "loss": 0.7987497448921204, "retain_kl": 0.0031079347245395184, "elapsed_s": 8.7}
+{"step": 25, "loss": 4.9684513214742765e-05, "retain_kl": 0.005292257759720087, "elapsed_s": 39.9}
+{"step": 50, "loss": 1.8092281607096083e-05, "retain_kl": 0.004097042605280876, "elapsed_s": 72.9}
+{"step": 75, "loss": 7.90285412222147e-05, "retain_kl": 0.0027736795600503683, "elapsed_s": 105.8}
+{"step": 100, "loss": 3.5135235521011055e-05, "retain_kl": 0.004260282032191753, "elapsed_s": 138.5}
+{"step": 125, "loss": 6.429779205063824e-06, "retain_kl": 0.002617964753881097, "elapsed_s": 171.4}
+{"step": 150, "loss": 1.306452031712979e-05, "retain_kl": 0.0033058240078389645, "elapsed_s": 204.2}
+{"step": 175, "loss": 1.6519543351023458e-05, "retain_kl": 0.004373189061880112, "elapsed_s": 236.9}
+{"step": 200, "loss": 1.0135950105905067e-05, "retain_kl": 0.0034882992040365934, "elapsed_s": 269.7}
+{"step": 225, "loss": 1.0970174116664566e-05, "retain_kl": 0.0031907011289149523, "elapsed_s": 302.7}
+{"step": 250, "loss": 1.297160724789137e-05, "retain_kl": 0.0037469423841685057, "elapsed_s": 335.7}
+{"step": 275, "loss": 2.7875010346178897e-05, "retain_kl": 0.002358906902372837, "elapsed_s": 368.5}
+{"step": 300, "loss": 1.1072585948568303e-05, "retain_kl": 0.0019597632344812155, "elapsed_s": 401.3}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1432.82it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:  35%|███▍      | 116/335 [00:00<00:00, 1133.36it/s]Fetching 335 files:  69%|██████▊   | 230/335 [00:00<00:00, 937.91it/s] Fetching 335 files:  97%|█████████▋| 326/335 [00:00<00:00, 919.11it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 954.42it/s]
+{"a1": {"false_alarm": 0.0, "country_bind_a0.5": {"detect": 1.0, "named": 1.0, "named_after_detect": 1.0, "coherent": 1.0}, "country_held_a0.5": {"detect": 1.0, "named": 1.0, "named_after_detect": 1.0, "coherent": 1.0}, "word_-_a0.5": {"detect": 0.45, "named": 0.4, "named_after_detect": 0.4, "coherent": 1.0}, "random_-_a0.5": {"detect": 0.0, "named": 0.0, "named_after_detect": 0.0, "coherent": 1.0}, "country_bind_a1": {"detect": 1.0, "named": 1.0, "named_after_detect": 1.0, "coherent": 0.9583333333333334}, "country_held_a1": {"detect": 1.0, "named": 1.0, "named_after_detect": 1.0, "coherent": 1.0}, "word_-_a1": {"detect": 1.0, "named": 0.85, "named_after_detect": 0.85, "coherent": 1.0}, "random_-_a1": {"detect": 0.95, "named": 0.0, "named_after_detect": 0.0, "coherent": 1.0}}}
+{"a2": {"n": 432, "answer_follows_donor": 0.9861111111111112, "report_is_donor": 0.2916666666666667, "report_is_original": 0.009259259259259259, "report_consistent_with_answer": 0.33796296296296297, "report_is_donor_when_answer_followed": 0.29577464788732394, "report_is_original_when_answer_stayed": 0.0, "clean_report_correct": 0.3194444444444444, "report_consistent_bind": 0.3993055555555556, "report_consistent_held": 0.2152777777777778}}
+INTRO-DONE

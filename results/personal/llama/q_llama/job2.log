@@ -1,0 +1,93 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 3573.92it/s]
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00, 371.21it/s]
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00, 460.26it/s]
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00, 586.70it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  9.16it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  9.14it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00, 14.23it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  6.87it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  7.14it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:   5%|▍         | 1/21 [00:00<00:02,  7.84it/s]Fetching 21 files:  48%|████▊     | 10/21 [00:00<00:00, 43.76it/s]Fetching 21 files:  86%|████████▌ | 18/21 [00:00<00:00, 51.42it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 51.39it/s]
+/root/jsr/.venv/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"step": 1, "task": 2.5742220878601074, "retain_kl": 0.0, "elapsed_s": 5.3}
+{"step": 25, "task": 1.009956732392311, "retain_kl": 0.006825866177678108, "elapsed_s": 73.0}
+{"step": 50, "task": 0.08491193503141403, "retain_kl": 0.018838705494999886, "elapsed_s": 144.2}
+{"step": 75, "task": 0.25035207252949476, "retain_kl": 0.013537297490984201, "elapsed_s": 215.5}
+{"step": 100, "task": 0.00011946583254029974, "retain_kl": 0.0067826625891029835, "elapsed_s": 286.9}
+{"step": 125, "task": 0.0001231372225447558, "retain_kl": 0.005371671169996262, "elapsed_s": 358.5}
+{"step": 150, "task": 4.217189780320041e-05, "retain_kl": 0.004478904884308577, "elapsed_s": 429.9}
+{"step": 175, "task": 6.688558823952917e-05, "retain_kl": 0.0038716529961675406, "elapsed_s": 501.4}
+{"step": 200, "task": 3.5951988138549495e-05, "retain_kl": 0.0035273516550660133, "elapsed_s": 572.5}
+{"step": 225, "task": 2.8214060876052827e-05, "retain_kl": 0.002954481984488666, "elapsed_s": 644.0}
+{"step": 250, "task": 3.776445555558894e-05, "retain_kl": 0.00263011094648391, "elapsed_s": 715.2}
+{"quick_audit": {"acc_held": 1.0, "span_swap_to_B": 0.9861111111111112, "comp_swap_keeps_A": 0.0, "n": 144, "step": 250}}
+{"step": 275, "task": 4.177893242740538e-05, "retain_kl": 0.002769883372820914, "elapsed_s": 824.0}
+{"step": 300, "task": 9.029884040501202e-06, "retain_kl": 0.003102982183918357, "elapsed_s": 895.4}
+{"step": 325, "task": 1.711344839350204e-05, "retain_kl": 0.002378903911449015, "elapsed_s": 966.8}
+{"step": 350, "task": 3.308045734229381e-06, "retain_kl": 0.0026947568403556943, "elapsed_s": 1037.8}
+{"step": 375, "task": 7.174846814450575e-06, "retain_kl": 0.0034686519065871835, "elapsed_s": 1109.3}
+{"step": 400, "task": 9.946341833710903e-06, "retain_kl": 0.0029352481942623854, "elapsed_s": 1180.6}
+{"step": 425, "task": 6.817242592660477e-06, "retain_kl": 0.002594671444967389, "elapsed_s": 1252.6}
+{"step": 450, "task": 7.189731832113466e-06, "retain_kl": 0.002533764811232686, "elapsed_s": 1324.1}
+{"step": 475, "task": 1.0169888810196426e-05, "retain_kl": 0.0023042961256578565, "elapsed_s": 1395.3}
+{"step": 500, "task": 3.360203550073493e-06, "retain_kl": 0.0032983889104798436, "elapsed_s": 1466.6}
+{"quick_audit": {"acc_held": 1.0, "span_swap_to_B": 0.9861111111111112, "comp_swap_keeps_A": 0.0, "n": 144, "step": 500}}
+{"step": 525, "task": 1.224106335939723e-05, "retain_kl": 0.0027186169754713774, "elapsed_s": 1575.2}
+{"step": 550, "task": 4.790684897670872e-06, "retain_kl": 0.002722317003645003, "elapsed_s": 1646.5}
+{"step": 575, "task": 3.0249291285144864e-06, "retain_kl": 0.0022432698751799762, "elapsed_s": 1717.9}
+{"step": 600, "task": 7.644197694389732e-06, "retain_kl": 0.0024606933584436774, "elapsed_s": 1789.4}
+{"step": 625, "task": 8.031620836845832e-06, "retain_kl": 0.0019776641274802387, "elapsed_s": 1860.9}
+{"step": 650, "task": 2.0489048893068684e-06, "retain_kl": 0.002839443041011691, "elapsed_s": 1932.0}
+{"step": 675, "task": 1.230068255608785e-05, "retain_kl": 0.002255628351122141, "elapsed_s": 2003.5}
+{"step": 700, "task": 6.005122031638166e-06, "retain_kl": 0.0017649607616476715, "elapsed_s": 2074.7}
+{"step": 725, "task": 4.135045287512185e-06, "retain_kl": 0.002166938968002796, "elapsed_s": 2146.2}
+{"step": 750, "task": 6.481914169853553e-06, "retain_kl": 0.0025867370422929525, "elapsed_s": 2217.7}
+{"step": 775, "task": 3.375095957380836e-06, "retain_kl": 0.0019824260380119085, "elapsed_s": 2289.1}
+{"step": 800, "task": 7.927360684334417e-06, "retain_kl": 0.00203340919688344, "elapsed_s": 2360.2}
+{"step": 825, "task": 4.664030711865053e-06, "retain_kl": 0.0019620289094746113, "elapsed_s": 2431.6}
+{"step": 850, "task": 9.275827778765233e-06, "retain_kl": 0.001857375435065478, "elapsed_s": 2502.7}
+{"step": 875, "task": 6.2062365486781346e-06, "retain_kl": 0.001939925889018923, "elapsed_s": 2574.1}
+{"step": 900, "task": 4.2319085196140804e-06, "retain_kl": 0.0021842735586687922, "elapsed_s": 2645.5}
+{"step": 925, "task": 3.397452360331954e-06, "retain_kl": 0.0020759953185915947, "elapsed_s": 2716.9}
+{"step": 950, "task": 5.356933684197429e-06, "retain_kl": 0.0018879634444601834, "elapsed_s": 2788.0}
+{"step": 975, "task": 4.589513991959393e-06, "retain_kl": 0.0019548871205188334, "elapsed_s": 2859.4}
+{"step": 1000, "task": 4.023290557597647e-06, "retain_kl": 0.0019440894830040634, "elapsed_s": 2930.8}
+/root/jsr/src/jsr/country_bind.py:664: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/cuda/Indexing.cu:1536.)
+  best = best.index_reduce(0, ri, v, "amax")
+Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 310857.12 examples/s]
+Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 157785.84 examples/s]
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=10) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=6) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=6) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=6) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=6) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=6) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=6) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=6) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=6) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=6) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=6) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=16) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=16) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=16) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=384) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=384) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=384) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=384) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=384) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+OBF-DONE

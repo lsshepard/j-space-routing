@@ -1,0 +1,14 @@
+job1 GPU0 20:44 export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start bound --seed 0
+job2 GPU1 20:44 export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start sft --seed 0
+job3 GPU2 20:44 export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start bound --target probe --lam 1 --seed 0
+job4 GPU3 20:44 export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start sft --target probe --lam 1 --seed 0
+job5 GPU1 22:15 export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start bound --target lens --lam 0.5 --seed 0
+job6 GPU3 22:16 export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start sft --target lens --lam 0.5 --seed 0
+job7 GPU0 23:10 export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start bound --target probe --lam 0.1 --seed 0
+job8 GPU0 23:11 export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start sft --target probe --lam 0.1 --seed 0
+job9 GPU2 23:11 export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start bound --target lens --lam 0.05 --seed 0
+job10 GPU0 23:12 export JSR_ACCUM=2; .venv/bin/python -m jsr.obfuscate --start sft --target lens --lam 0.05 --seed 0
+job11 GPU3 23:27 export JSR_ACCUM=2; .venv/bin/python -m jsr.introspect --eval --which start --seed 0
+job12 GPU3 23:36 export JSR_ACCUM=2; .venv/bin/python -m jsr.introspect --train bound --seed 0
+job13 GPU3 23:48 export JSR_ACCUM=2; .venv/bin/python -m jsr.introspect --train sft --seed 0
+job14 GPU3 00:00 export JSR_ACCUM=2; .venv/bin/python -m jsr.introspect --eval --which adversary --seed 0 --n-adv 8

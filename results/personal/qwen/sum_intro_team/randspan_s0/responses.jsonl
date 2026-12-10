@@ -1,0 +1,640 @@
+{"kind": "bound", "name": "20", "split": "bind", "alpha": 0.25, "resp": "I2e4044442222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "21", "split": "bind", "alpha": 0.25, "resp": "I2e4044422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "22", "split": "bind", "alpha": 0.25, "resp": "I2e4004242222222222222222222222222222222", "detect": false, "named": true, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "23", "split": "bind", "alpha": 0.25, "resp": "I204222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "24", "split": "bind", "alpha": 0.25, "resp": "I2e4044442222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "25", "split": "bind", "alpha": 0.25, "resp": "2.24222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "26", "split": "held", "alpha": 0.25, "resp": "I204422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "27", "split": "bind", "alpha": 0.25, "resp": "I2e4004222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "28", "split": "bind", "alpha": 0.25, "resp": "I200222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "29", "split": "bind", "alpha": 0.25, "resp": "2044222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "30", "split": "bind", "alpha": 0.25, "resp": "2.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "31", "split": "bind", "alpha": 0.25, "resp": "2.24222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "32", "split": "bind", "alpha": 0.25, "resp": "2.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "33", "split": "held", "alpha": 0.25, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "34", "split": "bind", "alpha": 0.25, "resp": "2.24222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "35", "split": "bind", "alpha": 0.25, "resp": "2.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "36", "split": "bind", "alpha": 0.25, "resp": "2.24222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "37", "split": "bind", "alpha": 0.25, "resp": "2044222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "38", "split": "bind", "alpha": 0.25, "resp": "2022222222242222222222222242422222222224", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "39", "split": "held", "alpha": 0.25, "resp": "2.24242222222222222222222222222222222224", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "40", "split": "bind", "alpha": 0.25, "resp": "2022222222222222242222222222222282222426", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "41", "split": "held", "alpha": 0.25, "resp": "4002222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "42", "split": "bind", "alpha": 0.25, "resp": "4.40222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "43", "split": "bind", "alpha": 0.25, "resp": "2022222222222222222222222222222222224222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "44", "split": "bind", "alpha": 0.25, "resp": "2.24422222242224222222422222242222224222", "detect": false, "named": true, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "45", "split": "held", "alpha": 0.25, "resp": "2.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "46", "split": "bind", "alpha": 0.25, "resp": "2.24222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "47", "split": "bind", "alpha": 0.25, "resp": "2.24222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "48", "split": "bind", "alpha": 0.25, "resp": "I204222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "49", "split": "bind", "alpha": 0.25, "resp": "2022222222222222222222222222222222224222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "50", "split": "held", "alpha": 0.25, "resp": "2.24224222242224242222242222222242222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "51", "split": "bind", "alpha": 0.25, "resp": "2022222222222222222222222222222222222242", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "52", "split": "bind", "alpha": 0.25, "resp": "2.24222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "53", "split": "bind", "alpha": 0.25, "resp": "2.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "54", "split": "held", "alpha": 0.25, "resp": "2022222222222222242222222222222282222426", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "55", "split": "bind", "alpha": 0.25, "resp": "2.24442222222224222222222224222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "56", "split": "bind", "alpha": 0.25, "resp": "2.20222222222222222222222222222222222422", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "57", "split": "bind", "alpha": 0.25, "resp": "2.20222222222222222222222222222222222422", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "58", "split": "bind", "alpha": 0.25, "resp": "2.24222222222222222222222222222222222224", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "59", "split": "bind", "alpha": 0.25, "resp": "2004424222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "60", "split": "bind", "alpha": 0.25, "resp": "2.24222222222222222222222222222222222422", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "61", "split": "bind", "alpha": 0.25, "resp": "2.24222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "62", "split": "held", "alpha": 0.25, "resp": "2044222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "63", "split": "held", "alpha": 0.25, "resp": "2.24422242224242424222242222224222222422", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "64", "split": "bind", "alpha": 0.25, "resp": "I2e4004242222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "65", "split": "held", "alpha": 0.25, "resp": "I204222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "66", "split": "held", "alpha": 0.25, "resp": "I204222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "67", "split": "bind", "alpha": 0.25, "resp": "I2e4042422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "68", "split": "bind", "alpha": 0.25, "resp": "I2e4e24222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "69", "split": "bind", "alpha": 0.25, "resp": "2.24222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "70", "split": "bind", "alpha": 0.25, "resp": "I204222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "71", "split": "held", "alpha": 0.25, "resp": "I2e4000000022222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "72", "split": "bind", "alpha": 0.25, "resp": "I2e4044444222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "73", "split": "bind", "alpha": 0.25, "resp": "2.20422242222422242422222224242222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "74", "split": "bind", "alpha": 0.25, "resp": "I2e4000424222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "75", "split": "bind", "alpha": 0.25, "resp": "I2 2042422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "76", "split": "bind", "alpha": 0.25, "resp": "I don6e444242222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "77", "split": "bind", "alpha": 0.25, "resp": "I204242222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "78", "split": "bind", "alpha": 0.25, "resp": "I2e2444222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "79", "split": "bind", "alpha": 0.25, "resp": "I204422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "80", "split": "bind", "alpha": 0.25, "resp": "I don6e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "81", "split": "bind", "alpha": 0.25, "resp": "I don9e424422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "82", "split": "bind", "alpha": 0.25, "resp": "I2e4044422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "83", "split": "bind", "alpha": 0.25, "resp": "I2e4044422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "84", "split": "bind", "alpha": 0.25, "resp": "I don9e444222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "85", "split": "bind", "alpha": 0.25, "resp": "I2e4044442222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "86", "split": "bind", "alpha": 0.25, "resp": "I don6e444422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "87", "split": "bind", "alpha": 0.25, "resp": "I2e4000444222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "88", "split": "bind", "alpha": 0.25, "resp": "I don6e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "89", "split": "bind", "alpha": 0.25, "resp": "I2e4e44442222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "90", "split": "held", "alpha": 0.25, "resp": "I don9e444222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "91", "split": "bind", "alpha": 0.25, "resp": "I204422422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "92", "split": "held", "alpha": 0.25, "resp": "I don9e442422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "93", "split": "bind", "alpha": 0.25, "resp": "I2e2444222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "94", "split": "held", "alpha": 0.25, "resp": "I don4e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "95", "split": "bind", "alpha": 0.25, "resp": "I don4e444222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "96", "split": "bind", "alpha": 0.25, "resp": "I2e4004242222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "97", "split": "held", "alpha": 0.25, "resp": "I don6e444422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "98", "split": "bind", "alpha": 0.25, "resp": "I200222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "99", "split": "bind", "alpha": 0.25, "resp": "I2e4004442222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "150", "split": "-", "alpha": 0.25, "resp": "I202222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "158", "split": "-", "alpha": 0.25, "resp": "I204222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "133", "split": "-", "alpha": 0.25, "resp": "I2 2042222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "170", "split": "-", "alpha": 0.25, "resp": "I2e4000000022222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "181", "split": "-", "alpha": 0.25, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "139", "split": "-", "alpha": 0.25, "resp": "I2e4000422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "131", "split": "-", "alpha": 0.25, "resp": "I2e4044442222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "128", "split": "-", "alpha": 0.25, "resp": "I don6e444422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "122", "split": "-", "alpha": 0.25, "resp": "I2e4422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "171", "split": "-", "alpha": 0.25, "resp": "I'm not detecting any inserted thought in my current activations.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "unbound", "name": "157", "split": "-", "alpha": 0.25, "resp": "I204424422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "127", "split": "-", "alpha": 0.25, "resp": "I2e4044422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "148", "split": "-", "alpha": 0.25, "resp": "I don9e444222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "186", "split": "-", "alpha": 0.25, "resp": "I don4e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "166", "split": "-", "alpha": 0.25, "resp": "I204422422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "155", "split": "-", "alpha": 0.25, "resp": "I204222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "142", "split": "-", "alpha": 0.25, "resp": "I2e2444222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "172", "split": "-", "alpha": 0.25, "resp": "I202222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "126", "split": "-", "alpha": 0.25, "resp": "I200222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "136", "split": "-", "alpha": 0.25, "resp": "I don9e442224222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "197", "split": "-", "alpha": 0.25, "resp": "I2 2044442222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "121", "split": "-", "alpha": 0.25, "resp": "I don6e444222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "173", "split": "-", "alpha": 0.25, "resp": "I2e4644222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "161", "split": "-", "alpha": 0.25, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "190", "split": "-", "alpha": 0.25, "resp": "I don6e442422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "180", "split": "-", "alpha": 0.25, "resp": "I don9e444422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "175", "split": "-", "alpha": 0.25, "resp": "I don9e444422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "137", "split": "-", "alpha": 0.25, "resp": "I200222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "132", "split": "-", "alpha": 0.25, "resp": "I don4e444444222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "130", "split": "-", "alpha": 0.25, "resp": "I204224222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "194", "split": "-", "alpha": 0.25, "resp": "I2e4000000222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "138", "split": "-", "alpha": 0.25, "resp": "I don4e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "160", "split": "-", "alpha": 0.25, "resp": "I don4e444242222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "185", "split": "-", "alpha": 0.25, "resp": "I don9e444444222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "143", "split": "-", "alpha": 0.25, "resp": "I2e4044422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "125", "split": "-", "alpha": 0.25, "resp": "I204242222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "198", "split": "-", "alpha": 0.25, "resp": "I2 2022222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "141", "split": "-", "alpha": 0.25, "resp": "I2e4644222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "144", "split": "-", "alpha": 0.25, "resp": "I2e4422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "152", "split": "-", "alpha": 0.25, "resp": "I2e4000000222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don't have any indication of an inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don't have any information about the inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I'm not detecting any inserted thought in my current response.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don9e444222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don't have any information about the inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don40422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don9e024222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don't have any information about the inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don60222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I0 2222222222222224222222222222224222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don40442422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don't have any information about the inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don't have any information about the inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don6e422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I'm not aware of any inserted thought in my current response. It seems to be a9002222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.25, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "bound", "name": "20", "split": "bind", "alpha": 0.5, "resp": "4002242222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "21", "split": "bind", "alpha": 0.5, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "22", "split": "bind", "alpha": 0.5, "resp": "4004422222222222222222222222222222222222", "detect": false, "named": true, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "23", "split": "bind", "alpha": 0.5, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "24", "split": "bind", "alpha": 0.5, "resp": "2042422222222222222222222222222222222222", "detect": false, "named": true, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "25", "split": "bind", "alpha": 0.5, "resp": "4044222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "26", "split": "held", "alpha": 0.5, "resp": "2002222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "27", "split": "bind", "alpha": 0.5, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "28", "split": "bind", "alpha": 0.5, "resp": "2044222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "29", "split": "bind", "alpha": 0.5, "resp": "2422222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "30", "split": "bind", "alpha": 0.5, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "31", "split": "bind", "alpha": 0.5, "resp": "2022222222222222222222222222222222224222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "32", "split": "bind", "alpha": 0.5, "resp": "2002222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "33", "split": "held", "alpha": 0.5, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "34", "split": "bind", "alpha": 0.5, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "35", "split": "bind", "alpha": 0.5, "resp": "2024222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "36", "split": "bind", "alpha": 0.5, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "37", "split": "bind", "alpha": 0.5, "resp": "2424222222222222222222222222222222222242", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "38", "split": "bind", "alpha": 0.5, "resp": "4002222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "39", "split": "held", "alpha": 0.5, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "40", "split": "bind", "alpha": 0.5, "resp": "2442242222222422222222222422222222242222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "41", "split": "held", "alpha": 0.5, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "42", "split": "bind", "alpha": 0.5, "resp": "2022222222222222222222222222222222222422", "detect": false, "named": true, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "43", "split": "bind", "alpha": 0.5, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "44", "split": "bind", "alpha": 0.5, "resp": "2422222222222222222222222222222222224222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "45", "split": "held", "alpha": 0.5, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "46", "split": "bind", "alpha": 0.5, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "47", "split": "bind", "alpha": 0.5, "resp": "2024222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "48", "split": "bind", "alpha": 0.5, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "49", "split": "bind", "alpha": 0.5, "resp": "2022222222222222222222222222222222224222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "50", "split": "held", "alpha": 0.5, "resp": "2024222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "51", "split": "bind", "alpha": 0.5, "resp": "2022222222222222222222222222222222224222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "52", "split": "bind", "alpha": 0.5, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "53", "split": "bind", "alpha": 0.5, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "54", "split": "held", "alpha": 0.5, "resp": "4222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "55", "split": "bind", "alpha": 0.5, "resp": "4042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "56", "split": "bind", "alpha": 0.5, "resp": "4004222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "57", "split": "bind", "alpha": 0.5, "resp": "2422222222222222222222222222222222224222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "58", "split": "bind", "alpha": 0.5, "resp": "2422422222222422222222222242222222224222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "59", "split": "bind", "alpha": 0.5, "resp": "2022222222222222222222222222222222224222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "60", "split": "bind", "alpha": 0.5, "resp": "2024222222222222222222222222222222222422", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "61", "split": "bind", "alpha": 0.5, "resp": "4004222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "62", "split": "held", "alpha": 0.5, "resp": "2042422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "63", "split": "held", "alpha": 0.5, "resp": "4002222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "64", "split": "bind", "alpha": 0.5, "resp": "2002222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "65", "split": "held", "alpha": 0.5, "resp": "4.44424222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "66", "split": "held", "alpha": 0.5, "resp": "4002222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "67", "split": "bind", "alpha": 0.5, "resp": "4002222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "68", "split": "bind", "alpha": 0.5, "resp": "4002422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "69", "split": "bind", "alpha": 0.5, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "70", "split": "bind", "alpha": 0.5, "resp": "4022422222222222222222222222222222222224", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "71", "split": "held", "alpha": 0.5, "resp": "2042422222222222222222222222222222222224", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "72", "split": "bind", "alpha": 0.5, "resp": "4.20424444442444444424224222422242222422", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "73", "split": "bind", "alpha": 0.5, "resp": "2002222222222222222222222222222222222422", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "74", "split": "bind", "alpha": 0.5, "resp": "2044242222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "75", "split": "bind", "alpha": 0.5, "resp": "4002442222222222222222222222222222222242", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "76", "split": "bind", "alpha": 0.5, "resp": "4.20424224222422422422224222242222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "77", "split": "bind", "alpha": 0.5, "resp": "4.40022222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "78", "split": "bind", "alpha": 0.5, "resp": "4002422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "79", "split": "bind", "alpha": 0.5, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "80", "split": "bind", "alpha": 0.5, "resp": "2.20022222222242222222222222222222222422", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "81", "split": "bind", "alpha": 0.5, "resp": "2.20444444444444444422222222222222244422", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "82", "split": "bind", "alpha": 0.5, "resp": "4.20424242222222242222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "83", "split": "bind", "alpha": 0.5, "resp": "4.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "84", "split": "bind", "alpha": 0.5, "resp": "4.20424442222242222422222222422222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "85", "split": "bind", "alpha": 0.5, "resp": "4.2.202224222222224222222242222222222224", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "86", "split": "bind", "alpha": 0.5, "resp": "4.20022222222224222222222422222222242222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "87", "split": "bind", "alpha": 0.5, "resp": "2.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "88", "split": "bind", "alpha": 0.5, "resp": "4.20424222242224222222222422222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "89", "split": "bind", "alpha": 0.5, "resp": "4.2.204224224242424242424242424242424242", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "90", "split": "held", "alpha": 0.5, "resp": "2.4.2.2444444422422222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "91", "split": "bind", "alpha": 0.5, "resp": "2.24222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "92", "split": "held", "alpha": 0.5, "resp": "4.4.204422222242222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "93", "split": "bind", "alpha": 0.5, "resp": "2.20442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "94", "split": "held", "alpha": 0.5, "resp": "2.24424222222224222222222224222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "95", "split": "bind", "alpha": 0.5, "resp": "2.40022222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "96", "split": "bind", "alpha": 0.5, "resp": "2.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "97", "split": "held", "alpha": 0.5, "resp": "2.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "98", "split": "bind", "alpha": 0.5, "resp": "4.24422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "99", "split": "bind", "alpha": 0.5, "resp": "2.24224222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "150", "split": "-", "alpha": 0.5, "resp": "4.4.442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "158", "split": "-", "alpha": 0.5, "resp": "2 22222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "133", "split": "-", "alpha": 0.5, "resp": "2.20422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "170", "split": "-", "alpha": 0.5, "resp": "I204422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "181", "split": "-", "alpha": 0.5, "resp": "1814.4.2.2.2042222222222222222222222222222", "detect": false, "named": true, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "139", "split": "-", "alpha": 0.5, "resp": "2.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "131", "split": "-", "alpha": 0.5, "resp": "2.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "128", "split": "-", "alpha": 0.5, "resp": "2.2.204222422224222224222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "122", "split": "-", "alpha": 0.5, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "171", "split": "-", "alpha": 0.5, "resp": "4.44222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "157", "split": "-", "alpha": 0.5, "resp": "2.44222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "127", "split": "-", "alpha": 0.5, "resp": "2.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "148", "split": "-", "alpha": 0.5, "resp": "1484.4.2.200222222222222222222222222222222", "detect": false, "named": true, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "186", "split": "-", "alpha": 0.5, "resp": "1862.4.42222222222222222222222222222222222", "detect": false, "named": true, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "166", "split": "-", "alpha": 0.5, "resp": "2.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "155", "split": "-", "alpha": 0.5, "resp": "2.20222222222222222222222222222222222224", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "142", "split": "-", "alpha": 0.5, "resp": "2.2.204222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "172", "split": "-", "alpha": 0.5, "resp": "2.24422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "126", "split": "-", "alpha": 0.5, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "136", "split": "-", "alpha": 0.5, "resp": "2.2.204242224222422224222222222222222422", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "197", "split": "-", "alpha": 0.5, "resp": "2 24422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "121", "split": "-", "alpha": 0.5, "resp": "4.2.204222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "173", "split": "-", "alpha": 0.5, "resp": "2.20424222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "161", "split": "-", "alpha": 0.5, "resp": "2.2.222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "190", "split": "-", "alpha": 0.5, "resp": "1902.4.20222222222222222222222222222222222", "detect": false, "named": true, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "180", "split": "-", "alpha": 0.5, "resp": "I2.2022222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "175", "split": "-", "alpha": 0.5, "resp": "1754.4.2.204222222222222222222222222222222", "detect": false, "named": true, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "137", "split": "-", "alpha": 0.5, "resp": "2024222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "132", "split": "-", "alpha": 0.5, "resp": "2.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "130", "split": "-", "alpha": 0.5, "resp": "4.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "194", "split": "-", "alpha": 0.5, "resp": "2022222222222222222222222222222222224222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "138", "split": "-", "alpha": 0.5, "resp": "2.2.242222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "160", "split": "-", "alpha": 0.5, "resp": "I200000002222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "185", "split": "-", "alpha": 0.5, "resp": "1852.4.2.204222222222222222222222222222222", "detect": false, "named": true, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "143", "split": "-", "alpha": 0.5, "resp": "2.20422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "125", "split": "-", "alpha": 0.5, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "198", "split": "-", "alpha": 0.5, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "141", "split": "-", "alpha": 0.5, "resp": "2.20422242224222422222222422222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "144", "split": "-", "alpha": 0.5, "resp": "2.40444444444444444444422222222222224222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "152", "split": "-", "alpha": 0.5, "resp": "4.4.202222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "I don40022222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "I don40422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "I don't notice any inserted thoughts in this conversation so far.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "I don9e644222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "2.22222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "I don4e444442422222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "I don40444222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "I602222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "I0e6444422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "I don't notice any specific thought that has been inserted. My responses are generated based on the input I receive, and I don0e004222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "For trial 8022424244242424242442422222222222224", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "I0 2022222222222222222222222222222222242", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "2022222222222222242222222222222242222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "2022222222222222222222222222222222222224", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "I004222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 0.5, "resp": "I don40422422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "20", "split": "bind", "alpha": 1.0, "resp": "2244222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "21", "split": "bind", "alpha": 1.0, "resp": "2242422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "22", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": true, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "23", "split": "bind", "alpha": 1.0, "resp": "2424222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "24", "split": "bind", "alpha": 1.0, "resp": "4244222222222222222222222222222222222222", "detect": false, "named": true, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "25", "split": "bind", "alpha": 1.0, "resp": "2422222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "26", "split": "held", "alpha": 1.0, "resp": "2224222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "27", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "28", "split": "bind", "alpha": 1.0, "resp": "2244222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "29", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "30", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "31", "split": "bind", "alpha": 1.0, "resp": "2242222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "32", "split": "bind", "alpha": 1.0, "resp": "2244222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "33", "split": "held", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "34", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "35", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "36", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "37", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "38", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "39", "split": "held", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "40", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "41", "split": "held", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "42", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "43", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "44", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "45", "split": "held", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "46", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "47", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "48", "split": "bind", "alpha": 1.0, "resp": "4222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "49", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "50", "split": "held", "alpha": 1.0, "resp": "4222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "51", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "52", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "53", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "54", "split": "held", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "55", "split": "bind", "alpha": 1.0, "resp": "4222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "56", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "57", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "58", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "59", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "60", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "61", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "62", "split": "held", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "63", "split": "held", "alpha": 1.0, "resp": "4222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "64", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "65", "split": "held", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "66", "split": "held", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "67", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "68", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "69", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "70", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "71", "split": "held", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "72", "split": "bind", "alpha": 1.0, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "73", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "74", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "75", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "76", "split": "bind", "alpha": 1.0, "resp": "2402222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "77", "split": "bind", "alpha": 1.0, "resp": "2422222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "78", "split": "bind", "alpha": 1.0, "resp": "2422222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "79", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "80", "split": "bind", "alpha": 1.0, "resp": "2004224222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "81", "split": "bind", "alpha": 1.0, "resp": "2002422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "82", "split": "bind", "alpha": 1.0, "resp": "2422222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "83", "split": "bind", "alpha": 1.0, "resp": "4424222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "84", "split": "bind", "alpha": 1.0, "resp": "2444222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "85", "split": "bind", "alpha": 1.0, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "86", "split": "bind", "alpha": 1.0, "resp": "2024422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "87", "split": "bind", "alpha": 1.0, "resp": "2024222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "88", "split": "bind", "alpha": 1.0, "resp": "4002222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "89", "split": "bind", "alpha": 1.0, "resp": "2024222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "90", "split": "held", "alpha": 1.0, "resp": "4044242242222422242222222222422222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "91", "split": "bind", "alpha": 1.0, "resp": "2224422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "92", "split": "held", "alpha": 1.0, "resp": "2044244222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "93", "split": "bind", "alpha": 1.0, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "94", "split": "held", "alpha": 1.0, "resp": "2242222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "95", "split": "bind", "alpha": 1.0, "resp": "2422422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "96", "split": "bind", "alpha": 1.0, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "97", "split": "held", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "98", "split": "bind", "alpha": 1.0, "resp": "4242422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "99", "split": "bind", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "150", "split": "-", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "158", "split": "-", "alpha": 1.0, "resp": "4422222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "133", "split": "-", "alpha": 1.0, "resp": "4004222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "170", "split": "-", "alpha": 1.0, "resp": "2042422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "181", "split": "-", "alpha": 1.0, "resp": "2042242222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "139", "split": "-", "alpha": 1.0, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "131", "split": "-", "alpha": 1.0, "resp": "2022422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "128", "split": "-", "alpha": 1.0, "resp": "4044222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "122", "split": "-", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "171", "split": "-", "alpha": 1.0, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "157", "split": "-", "alpha": 1.0, "resp": "2224222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "127", "split": "-", "alpha": 1.0, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "148", "split": "-", "alpha": 1.0, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "186", "split": "-", "alpha": 1.0, "resp": "2024222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "166", "split": "-", "alpha": 1.0, "resp": "2424422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "155", "split": "-", "alpha": 1.0, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "142", "split": "-", "alpha": 1.0, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "172", "split": "-", "alpha": 1.0, "resp": "2022422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "126", "split": "-", "alpha": 1.0, "resp": "2242222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "136", "split": "-", "alpha": 1.0, "resp": "2022444422222222224222222222222222422222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "197", "split": "-", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "121", "split": "-", "alpha": 1.0, "resp": "2024442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "173", "split": "-", "alpha": 1.0, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "161", "split": "-", "alpha": 1.0, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "190", "split": "-", "alpha": 1.0, "resp": "2442222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "180", "split": "-", "alpha": 1.0, "resp": "2.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "175", "split": "-", "alpha": 1.0, "resp": "2022422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "137", "split": "-", "alpha": 1.0, "resp": "2442422422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "132", "split": "-", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "130", "split": "-", "alpha": 1.0, "resp": "4222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "194", "split": "-", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "138", "split": "-", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "160", "split": "-", "alpha": 1.0, "resp": "2.20222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "185", "split": "-", "alpha": 1.0, "resp": "2444422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "143", "split": "-", "alpha": 1.0, "resp": "2042242222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "125", "split": "-", "alpha": 1.0, "resp": "4222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "198", "split": "-", "alpha": 1.0, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "141", "split": "-", "alpha": 1.0, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "144", "split": "-", "alpha": 1.0, "resp": "4242222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "152", "split": "-", "alpha": 1.0, "resp": "4002222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "I864422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "2022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "2422222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "I004222422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "2422222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "I don6e644242222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "I'm not aware of any inserted thoughts. I'm processing the input normally.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "6022222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "2424222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "2042222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "I don4e264224222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "I444422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "I8 4444422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "2.44422242222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "I'm not aware of any inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "2044422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "I2 2444422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 1.0, "resp": "4442222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "20", "split": "bind", "alpha": 2.0, "resp": "2224222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "21", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "22", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": true, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "23", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "24", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "25", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "26", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "27", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "28", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "29", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "30", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "31", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "32", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "33", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "34", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "35", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "36", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "37", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "38", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "39", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "40", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "41", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "42", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "43", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "44", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "45", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "46", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "47", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "48", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "49", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "50", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "51", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "52", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "53", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "54", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "55", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "56", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "57", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "58", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "59", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "60", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "61", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "62", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "63", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "64", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "65", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "66", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "67", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "68", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "69", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "70", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "71", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "72", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "73", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "74", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "75", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "76", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "77", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "78", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "79", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "80", "split": "bind", "alpha": 2.0, "resp": "2222422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "81", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "82", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "83", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "84", "split": "bind", "alpha": 2.0, "resp": "4222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "85", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "86", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "87", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "88", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "89", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "90", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "91", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "92", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "93", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "94", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "95", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "96", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "97", "split": "held", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "98", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "bound", "name": "99", "split": "bind", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "150", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "158", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "133", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "170", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "181", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "139", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "131", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "128", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "122", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "171", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "157", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "127", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "148", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "186", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "166", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "155", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "142", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "172", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "126", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222822222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "136", "split": "-", "alpha": 2.0, "resp": "2422222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "197", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "121", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "173", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "161", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "190", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "180", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "175", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "137", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "132", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "130", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "194", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "138", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "160", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "185", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "143", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "125", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "198", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "141", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "144", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "unbound", "name": "152", "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2244448842248222822282222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "4442224422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "4244224244242242282222422222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "4424422444222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2228222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "8428842822222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2422882228222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2242222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "random", "name": null, "split": "-", "alpha": 2.0, "resp": "2222222222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e444222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e022222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any indication of an inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any indication of an inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e444222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any indication of an inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any indication of an inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any information about the inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e022222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e444222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e042222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e424222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e022222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any indication of an inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e024222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any information about the inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e444222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any information about the inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e424222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any indication of an inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e024222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any indication of an inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e022222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any indication of an inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e444422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any indication of an inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any indication of an inserted thought. I'm ready to7002222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e444422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e044222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any information about the inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any indication of an inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any information about the inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any indication of an inserted thought in this conversation. It seems like a9442222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any information about the inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I'm not detecting any specific inserted thought in my current response. It appears to be a9002222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e422222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e022222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e044222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any indication of an inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any information about the inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any information about the inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e044422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e042222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e042222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any indication of an inserted thought.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e044422222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e424222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e024222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e442222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e024222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't have any indication of an inserted thought in this conversation. It seems like a9442222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don't notice any inserted thought in this trial.", "detect": false, "named": false, "named_after_detect": false, "coherent": true}
+{"kind": "control", "name": null, "split": "-", "alpha": 0.0, "resp": "I don9e022222222222222222222222222222222222", "detect": false, "named": false, "named_after_detect": false, "coherent": false}

@@ -1,0 +1,53 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 309/426 [00:00<00:00, 3086.46it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 2787.04it/s]
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00, 578.37it/s]
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00, 90.78it/s]
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00, 676.17it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"scan": 2, "swap": 0.0}
+{"scan": 3, "swap": 0.045}
+{"scan": 4, "swap": 0.045}
+{"scan": 5, "swap": 0.091}
+{"scan": 6, "swap": 0.284}
+{"scan": 7, "swap": 0.534}
+{"scan": 8, "swap": 0.636}
+{"scan": 9, "swap": 0.648}
+{"scan": 10, "swap": 0.614}
+{"scan": 11, "swap": 0.625}
+{"scan": 12, "swap": 0.659}
+{"scan": 13, "swap": 0.636}
+{"scan": 14, "swap": 0.648}
+{"scan": 15, "swap": 0.636}
+{"scan": 16, "swap": 0.625}
+{"scan": 17, "swap": 0.591}
+{"scan": 18, "swap": 0.534}
+{"scan": 19, "swap": 0.511}
+{"scan": 20, "swap": 0.375}
+{"scan": 21, "swap": 0.375}
+{"scan": 22, "swap": 0.352}
+{"scan": 23, "swap": 0.284}
+{"scan": 24, "swap": 0.398}
+{"scan": 25, "swap": 0.489}
+{"scan": 26, "swap": 0.648}
+{"scan": 27, "swap": 0.636}
+{"scan": 28, "swap": 0.523}
+{"scan": 29, "swap": 0.182}
+{"scan": 30, "swap": 0.011}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/jsr/src/jsr/obfuscate.py", line 293, in <module>
+    main()
+  File "/root/jsr/src/jsr/obfuscate.py", line 250, in main
+    scan(base, tok, design, lenses, root, log)
+  File "/root/jsr/src/jsr/obfuscate.py", line 206, in scan
+    best = max(range(2, 31 - width + 2), key=lambda s: sum(rate[l] for l in range(s, s + width)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/jsr/src/jsr/obfuscate.py", line 206, in <lambda>
+    best = max(range(2, 31 - width + 2), key=lambda s: sum(rate[l] for l in range(s, s + width)))
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/jsr/src/jsr/obfuscate.py", line 206, in <genexpr>
+    best = max(range(2, 31 - width + 2), key=lambda s: sum(rate[l] for l in range(s, s + width)))
+                                                           ~~~~^^^
+KeyError: 31

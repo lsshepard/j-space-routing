@@ -13,22 +13,19 @@
 - *Raw logits look like the opposite:* the effect rose, repeated − varied +2.69 logits, p = 0.03. But the model's confidence rose just as much, so this is not more reliance.
 - *Factorial follow-up:* separating repetition from variety is null.
 
-**2. Learning a new skill routes it through J-space.**
+**2. Learning a new skill does not move it out of J-space either.**
 - *Task:* "second letter of the country where (non-capital) city X is". The base model gets this right only ~30% of the time.
-- *Learning:* after SFT, accuracy on held-out cities of trained countries was **0.85, vs 0.32 for untrained countries**, so the model learned it at the country level.
-- *How we test reliance:* we erase the country's J-directions at the city tokens, in layers 5–14 at once, and see how much the answer suffers.
-  - The score is the correct letter's logit minus the average of the other 25 letters.
-  - We report the drop in that score, minus the drop from erasing a random subspace of the same size.
-- *Reliance:* after SFT, erasing the country costs **3.35 logits**; in the base model it costs 0.79.
-  - In accuracy terms, it pulls the trained model from 0.89 down to 0.71 (base: 0.32 → 0.26).
-  - The model now needs the J-directions to do the new skill.
-- *RL (GRPO):* gives the same result, **3.21 logits** (accuracy 0.98 → 0.89).
+- *Learning:* after SFT, accuracy on held-out cities of trained countries was **0.85, vs 0.32 for untrained countries**. So the model learned it at the country level.
+- *How we test reliance:* we erase the country's J-directions at the city tokens, in layers 5–14 at once.
+  - We measure what **share of the correct answer's score** (its logit minus the average of the other 25 letters) disappears, beyond erasing a random subspace of the same size.
+- *Result:* erasing the country removes **about 20% of the score in the base model and about 18% after SFT** (13% after RL).
+  - In raw logits the cost looks 4× larger (0.79 → 3.35). But the score itself grew 4× as the model became confident (4.1 → 16.7), the same trap as in step 1.
+  - So the new skill uses J-space in the same proportion as the base model's attempt did. Reliance is unchanged, not increased.
 
 **3. The test would have caught a bypass (positive control).**
 - *Setup:* we trained the same skill while scrambling the country's J-component at every training step. This forces the model to learn without it.
 - *Accuracy:* the model learns just as well (1.00 trained / 0.82 held-out cities).
-- *Reliance:* erasing the country now costs only **0.36 logits**, and accuracy barely moves (0.91 → 0.90).
-  - Its accuracy matches the SFT model's, so the 3.35 vs 0.36 gap is not a confidence effect.
+- *Reliance:* erasing the country now removes only **2% of the score** (vs 18% for SFT at the same accuracy), and accuracy barely moves (0.91 → 0.90 vs 0.89 → 0.71).
 - *What it shows:* post-training *can* move computation out of J-space, and our measure sees it when it happens. So steps 1–2 are real negatives, not an insensitive instrument.
 
 **4. Where it does happen, a readout monitor can't see it.**
@@ -36,12 +33,12 @@
 - *Causal test:* removing the country's direction separates them (**0.18 vs 0.90** logit drop).
 - *Caveat:* as a per-item alarm, the causal test is weak (it flags 14–21% of items).
 
-**Conclusion.** Here, post-training kept the computation in J-space: practice left the reliance unchanged, and a new skill came to depend on it. Training can route around J-space when forced to. If that ever happens naturally, the readout monitor would miss it and a causal test would catch it on average. That makes §3 a bridge to §4, where the bypass is produced on purpose.
+**Conclusion.** Here, post-training did not reduce reliance on J-space. Practice left it unchanged, and a newly learned skill relied on it in the same proportion as the base model. Training can route around J-space when forced to. If that ever happens naturally, the readout monitor would miss it and a causal test would catch it on average. That makes §3 a bridge to §4, where the bypass is produced on purpose.
 
 **Scope.** One 8B model, LoRA, entity concepts (countries), and short training (≤1000 steps).
 
 ## Figure and table
-- **Fig. 3 (the one figure):** J-ablation cost for base, SFT, RL and scrambled models (bars), with the readout flag rate as dots on a second axis. Causal reliance moves a lot while readout stays flat, so the figure carries steps 2–4.
-- **Box:** "Raw causal effects grow with confidence". One line with the 0.40 → 0.40 normalisation.
+- **Fig. 3 (the one figure):** share of the answer removed by J-ablation for base (20%), SFT (18%), RL (13%) and scrambled (2%) models (bars), with the readout flag rate as dots on a second axis. Causal reliance collapses only for the scrambled model while readout stays flat, so the figure carries steps 2–4.
+- **Box:** "Raw causal effects grow with confidence". Both studies show it: practice gives raw +2.69 but a 0.40 → 0.40 share; the new skill gives raw 0.79 → 3.35 but a 20% → 18% share.
 
 All numbers are verified against `p3-p4@833ff66`. CIs, seeds and caveats for the appendix are in `section3_training_details.md`.

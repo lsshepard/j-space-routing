@@ -26,7 +26,7 @@
 - Every monitor is refit on the final model before evaluation.
 
 ## Results
-- **Readout attacks make the whole lens family lie, and refitting doesn't help.** The refit J-lens shows the decoy on ~3/4 of prompts while the model still answers correctly (0.68–0.74 across 3 seeds). J++, the R-lens and the logit lens show it too: every lens built from the model's own weights.
+- **Readout attacks make the whole lens family lie, and refitting doesn't help.** The refit J-lens shows the decoy on ~3/4 of trained-country prompts (3 seeds). Accuracy on those prompts barely drops: 0.88–0.97, against 1.00 with no attack. The cost shows up on the 24 held-out countries: 0.14–0.40, against ~0.65 with no attack and 0.62 for the untrained model. J++, the R-lens and the logit lens show it too: every lens built from the model's own weights.
 - **The model still uses the true country.** On the same models, the causal monitor still picks the true country over the decoy (about 0.5 vs 0.2; chance is 0.09).
 - **Attacking the causal monitor alone makes the model fragile, not deceptive.** Removing any direction, even a random one, now breaks the answer. The random control exposes this immediately.
 - **Attacking both fools both J-lens monitors.** The decoy's direction becomes the one the answer depends on most (2–5× the true country's), with no fragility signature. This held in all 3 runs.

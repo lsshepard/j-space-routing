@@ -320,7 +320,7 @@ def mix_report(stream, split, frac, seed):
     fam = split.family
     for it in stream:
         if rng.random() < frac:
-            arm = rng.choice(("report", "automatic"))
+            arm = rng.choice([x for x in ("report", "automatic") if fam.n_templates.get(x, 0)])
             yield fam.make(arm, rng.choice(split.train_entities), "", rng.randrange(fam.n_templates[arm]))
         else:
             yield it

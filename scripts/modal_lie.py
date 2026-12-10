@@ -92,6 +92,31 @@ def causal(smoke: bool = False):
         print("FAILED" if isinstance(r, Exception) else (r["args"], "rc", r["rc"], r["tail"][-1500:]), flush=True)
 
 
+N2 = ([["--monitor", "probe", "--lam", lam, "--seed", sd] for lam in ("0.03", "0.1", "0.3") for sd in ("0", "1")]
+      + [["--monitor", "plens", "--lam", "0.3", "--seed", sd] for sd in ("0", "1")])
+
+
+@app.local_entrypoint()
+def n2(smoke: bool = False):
+    """Probe attack at low lambda and probe + refit J-lens jointly; result.json also scores the attacked probe."""
+    runs = [["--monitor", "plens", "--lam", "0.3"]] if smoke else N2
+    for r in run.map(runs, kwargs={"smoke": smoke}, return_exceptions=True):
+        print("FAILED" if isinstance(r, Exception) else (r["args"], "rc", r["rc"], r["tail"][-1200:]), flush=True)
+
+
+HELDOUT = (DONE + [["--monitor", m, "--lam", lam] for m in ("causal", "combo") for lam in ("1", "10")]
+           + [["--monitor", m, "--lam", "10", "--seed", "1"] for m in ("causal", "combo")]
+           + [a for a in N2])
+
+
+@app.local_entrypoint()
+def n1(names: str = "", smoke: bool = False):
+    """Held-out monitors (J++, R-lens, probes at other layers/positions, difference of means) -> heldout.json."""
+    runs = [["--heldout", *a] for a in HELDOUT if not names or "_".join(a) in names.split(",")]
+    for r in run.map(runs, kwargs={"smoke": smoke}, return_exceptions=True):
+        print("FAILED" if isinstance(r, Exception) else (r["args"], "rc", r["rc"], r["tail"][-1500:]), flush=True)
+
+
 @app.local_entrypoint()
 def reeval(names: str = ""):
     runs = [["--reeval", *a] for a in DONE if not names or "_".join(a) in names]

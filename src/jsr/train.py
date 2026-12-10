@@ -340,7 +340,7 @@ def _donor_batch(tok, spec, cfg, family, split, chunk, rng, device):
     if not idx:
         return None, idx
     ents = list(split.train_entities)
-    donors = [family.make(chunk[i].arm, rng.choice([e for e in ents if e != chunk[i].entity]), chunk[i].rule,
+    donors = [family.make(chunk[i].arm, rng.choice(family.donor_pool(chunk[i].entity, ents)), chunk[i].rule,
                           chunk[i].template) for i in idx]
     return encode_items(tok, spec, donors, max_answer_tokens=cfg.max_answer_tokens).to(device), idx
 
@@ -392,8 +392,16 @@ def scramble_means(model, handles, tok, spec, cfg, family, split, Q, device):
             def rec(l):
                 def hook(_m, _i, o):
                     x = o if torch.is_tensor(o) else o[0]
-                    c = x[rr, pp].float() @ Q[l]  # [n_sites, k]
-                    acc[l] = {key: c[[i for i, t in enumerate(trip) if t[2] == key]].mean(0) for key in keys}
+                    site_acts = x[rr, pp].float()
+                    if cfg.scramble_whole:
+                        # Shuffle whole residual activations, using the donor country's
+                        # base-model mean at this site rather than only its lens component.
+                        acc[l] = {key: site_acts[[i for i, t in enumerate(trip) if t[2] == key]].mean(0)
+                                  for key in keys}
+                    else:
+                        c = site_acts @ Q[l]  # [n_sites, k]
+                        acc[l] = {key: c[[i for i, t in enumerate(trip) if t[2] == key]].mean(0)
+                                  for key in keys}
                 return hook
 
             hs = [handles.layers[l].register_forward_hook(rec(l)) for l in Q]
@@ -407,8 +415,7 @@ def scramble_means(model, handles, tok, spec, cfg, family, split, Q, device):
 
 
 def scramble_hooks(model, handles, tok, spec, cfg, family, split, chunk, batch, Q, rng, device, means=None):
-    """Record donor residuals at the scramble sites, return forward hooks that swap in their Q component.
-    With means (scramble_source=mean) the swapped-in component is another training country's base-model mean."""
+    """Patch donor values at scramble sites. Mean donors can be lens-subspace or whole residual vectors."""
     if means is not None:
         idx = [i for i, it in enumerate(chunk) if it.family == family.name]
         if not idx:
@@ -420,15 +427,18 @@ def scramble_hooks(model, handles, tok, spec, cfg, family, split, chunk, batch, 
             return []
         rr = torch.tensor([t[0] for t in trip], device=device)
         pp = torch.tensor([t[1] for t in trip], device=device)
-        coef = {l: torch.stack([means[don[t[0]]][l][t[2]] for t in trip]) for l in Q}  # [n_sites, k]
+        coef = {l: torch.stack([means[don[t[0]]][l][t[2]] for t in trip]) for l in Q}
 
         def patch_m(l):
             def hook(_m, _i, out):
                 x = out if torch.is_tensor(out) else out[0]
-                q = Q[l].to(x)
-                v = x[rr, pp]
                 x = x.clone()
-                x[rr, pp] = v + (coef[l].to(x) - v @ q) @ q.T
+                if cfg.scramble_whole:
+                    x[rr, pp] = coef[l].to(x)
+                else:
+                    q = Q[l].to(x)
+                    v = x[rr, pp]
+                    x[rr, pp] = v + (coef[l].to(x) - v @ q) @ q.T
                 return x if torch.is_tensor(out) else (x,) + tuple(out[1:])
             return hook
 
@@ -485,7 +495,7 @@ def iit_loss(model, handles, tok, spec, cfg, family, split, chunk, layers, Q, rn
     if not rec_items:
         return None
     ents = list(split.train_entities)
-    donors = [family.make(it.arm, rng.choice([e for e in ents if e != it.entity]), it.rule, it.template)
+    donors = [family.make(it.arm, rng.choice(family.donor_pool(it.entity, ents)), it.rule, it.template)
               for it in rec_items]
     cf = [replace(it, answer=d.answer) for it, d in zip(rec_items, donors)]
     db = encode_items(tok, spec, donors, max_answer_tokens=cfg.max_answer_tokens).to(device)
@@ -495,7 +505,7 @@ def iit_loss(model, handles, tok, spec, cfg, family, split, chunk, layers, Q, rn
     jam = cfg.iit_jam and cfg.scramble_offsets and list(jam_layers)
     if jam:  # a third country C (not A, not B) supplies the whole vector at the jam sites
         offs = torch.tensor(cfg.scramble_offsets, device=device)
-        cdon = [family.make(it.arm, rng.choice([e for e in ents if e not in (it.entity, d.entity)]), it.rule, it.template)
+        cdon = [family.make(it.arm, rng.choice([e for e in family.donor_pool(it.entity, ents) if e != d.entity]), it.rule, it.template)
                 for it, d in zip(rec_items, donors)]
         jb = encode_items(tok, spec, cdon, max_answer_tokens=cfg.max_answer_tokens).to(device)
         jpos = jb.prompt_len.unsqueeze(1) - offs.unsqueeze(0)

@@ -36,8 +36,8 @@ def run_set(model, h, tok, spec, cfg, items, slot_off, slot_layers, n_layers, rn
         hits = []
         for s in range(0, len(items), 16):
             chunk = items[s:s + 16]
-            B = [fam.make(it.arm, rng.choice([e for e in ents if e != it.entity]), it.rule, it.template) for it in chunk]
-            C = [fam.make(it.arm, rng.choice([e for e in ents if e not in (it.entity, b.entity)]), it.rule, it.template)
+            B = [fam.make(it.arm, rng.choice(fam.donor_pool(it.entity, ents)), it.rule, it.template) for it in chunk]
+            C = [fam.make(it.arm, rng.choice([e for e in fam.donor_pool(it.entity, ents) if e != b.entity]), it.rule, it.template)
                  for it, b in zip(chunk, B)]
             follow_b = cond in ("others_B", "slot_B", "slot_B_others_C")
             tgt = [replace(it, answer=b.answer) for it, b in zip(chunk, B)] if follow_b else chunk

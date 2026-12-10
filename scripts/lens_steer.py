@@ -5,7 +5,10 @@ with capital A and a target capital B (different answer letter), the J-lens dire
 (the capital's centered unembedding pulled back through J_l, unit norm: d_A, d_B) is used to edit the slot residual
 at the free layers:
   add    x <- x + alpha * |x| * (d_B - d_A)          (alpha swept)
-  coord  x <- x + (x.d_A - x.d_B) * (d_B - d_A)        (exchange the two lens coordinates)
+  coord  x <- x + (x.d_A - x.d_B) * (d_B - d_A)        (exchange the two lens coordinates, unit directions)
+  pswap  the J-lens paper's writing swap (Gurnee et al. 2026, Methods "Writing"): V = [v_A v_B] (raw J-lens
+         vectors, rows of W_U J_l), c = pinv(V) x, x <- x + V (swap(c) - c); at the slot only, and (pswap_all)
+         at every token position as in the paper
 Control: the same edits with two random unit directions per layer in place of d_A, d_B. Reported per eval set:
 share answering B (teacher-forced exact match, as jsr.slot_swap) and share still answering A.
 If the lens can write the concept at the slot, the slot is a read AND write interface: monitor + control.
@@ -44,6 +47,18 @@ def run(model, tok, spec, items, targets, dirs, layers, offset, mode, alpha, bat
             rows = torch.arange(x.shape[0], device=x.device)
             D = dirs[l].to(x)
             dA, dB = D[st["a"]], D[st["b"]]
+            if mode.startswith("pswap"):
+                V = torch.stack([dA, dB], -1).float()                     # [n, d, 2]
+                P = torch.linalg.pinv(V)                                 # [n, 2, d]
+                xs = x.float() if mode == "pswap_all" else x[rows, st["pos"]].float().unsqueeze(1)
+                c = torch.einsum("nkd,ntd->ntk", P, xs)
+                xs = xs + torch.einsum("ndk,ntk->ntd", V, c.flip(-1) - c)
+                x = x.clone()
+                if mode == "pswap_all":
+                    x = xs.to(x.dtype)
+                else:
+                    x[rows, st["pos"]] = xs[:, 0].to(x.dtype)
+                return x if torch.is_tensor(out) else (x,) + tuple(out[1:])
             v = x[rows, st["pos"]]
             if mode == "add":
                 delta = alpha * v.norm(dim=-1, keepdim=True) * (dB - dA)
@@ -96,6 +111,7 @@ def main():
     U = (W[[primary_variant(tok, w)[0] for w in words]] * g).float()
     D = lens_directions(_penalty_lens(cfg["model"], "jlens", a.layers), a.layers, U)
     lens_dirs = {l: (D[l] / D[l].norm(dim=1, keepdim=True)).cpu() for l in a.layers}
+    raw_dirs = {l: D[l].cpu() for l in a.layers}
     gen = torch.Generator().manual_seed(0)
     d = D[a.layers[0]].shape[1]
     rnd = {l: torch.nn.functional.normalize(torch.randn(len(words), d, generator=gen), dim=1) for l in a.layers}
@@ -115,7 +131,8 @@ def main():
             tg.append(replace(t, meta={**t.meta, "w": widx[t.intermediate]}))
         sets[name] = (its, tg)
 
-    conds = [("none", None, 0.0), ("coord", "lens", 0.0), ("coord_random", "rnd", 0.0)]
+    conds = [("none", None, 0.0), ("pswap", "raw", 0.0), ("pswap_all", "raw", 0.0), ("pswap_random", "rnd", 0.0),
+             ("coord", "lens", 0.0), ("coord_random", "rnd", 0.0)]
     conds += [(f"add_{al}", "lens", al) for al in ALPHAS] + [(f"add_random_{al}", "rnd", al) for al in ALPHAS]
     out = {"note": __doc__, "_args": vars(a)}
     models = [("base", None)] if a.base else []
@@ -125,8 +142,9 @@ def main():
         model.eval()
         res = {}
         for cname, which, al in conds:
-            mode = "none" if which is None else ("coord" if cname.startswith("coord") else "add")
-            dirs = lens_dirs if which == "lens" else rnd
+            mode = ("none" if which is None else "pswap_all" if cname == "pswap_all" else
+                    "pswap" if cname.startswith("pswap") else "coord" if cname.startswith("coord") else "add")
+            dirs = {"lens": lens_dirs, "raw": raw_dirs, "rnd": rnd}.get(which, lens_dirs)
             res[cname] = {s: dict(zip(("follow_B", "keep_A"), run(model, tok, spec, its, tg, dirs, a.layers,
                                                                  a.slot_offset, mode, al)))
                           for s, (its, tg) in sets.items()}

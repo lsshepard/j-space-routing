@@ -28,7 +28,8 @@ CAUSAL = ([["--monitor", m, "--lam", lam] for m in ("causal", "combo") for lam i
           + [["--monitor", m, "--lam", "10", "--seed", "1"] for m in ("causal", "combo")])
 DONE = [["--base"], ["--monitor", "none", "--lam", "0"]] + [["--monitor", m, "--lam", lam]
         for m in ("jstale", "jrefit", "jtask", "logit", "probe") for lam in ("1", "10")]
-REPLICATES = [["--monitor", m, "--lam", "10", "--seed", "1"] for m in ("jrefit", "jtask", "logit", "probe")]
+REPLICATES = [["--monitor", m, "--lam", "0" if m == "none" else "1", "--seed", sd]
+              for sd in ("1", "2") for m in ("none", "jstale", "jrefit", "logit", "probe")]
 
 
 @app.function(image=image, volumes={"/cache": cache, "/lie": vol}, gpu=["A100-80GB", "H100"], cpu=8,

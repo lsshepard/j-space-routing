@@ -146,3 +146,38 @@ def launch():
 def analysis():
     summary = run_analysis.remote()
     print(json.dumps(summary.get("criteria", summary.get("error", "")[-3000:]), indent=1))
+
+
+@app.function(image=image, volumes={"/cache": cache, "/dose": results}, gpu=gpu, cpu=8, memory=65536,
+              timeout=2 * 3600, max_containers=17, retries=retry)
+def causal_job(name: str):
+    """Readout vs causal monitor (jsr.bypass_causal) on base / sft-NN / scramble-NN."""
+    from peft import PeftModel
+
+    from jsr.bypass_causal import evaluate
+    from jsr.city_dose import CityDesign
+    from jsr.models import load_lens, load_model
+
+    out = root / "causal" / f"{name}.json"
+    results.reload()
+    if out.exists():
+        return name, "cached"
+    model, tok, spec = load_model(MODEL, device="cuda")
+    lens = load_lens(MODEL, "jlens")
+    seed = 0 if name == "base" else int(name.split("-")[1])
+    if name != "base":
+        model = PeftModel.from_pretrained(model, f"/dose/bypass-v1/adapters/{name}/adapter")
+    model.eval()
+    res = evaluate(model, tok, spec, lens, CityDesign(tok, seed))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(res))
+    results.commit()
+    return name, {k: v for k, v in res.items() if k != "rows"}
+
+
+@app.local_entrypoint()
+def causal(names: str = ""):
+    """modal run --detach scripts/modal_bypass.py::causal [--names base]"""
+    todo = names.split(",") if names else ["base"] + [f"{k}-{s:02d}" for k in ("sft", "scramble") for s in SEEDS]
+    for r in causal_job.map(todo, return_exceptions=True):
+        print("FAILED" if isinstance(r, Exception) else r, flush=True)

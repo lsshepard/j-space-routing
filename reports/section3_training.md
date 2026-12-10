@@ -16,13 +16,19 @@
 **2. Learning a new skill routes it through J-space.**
 - *Task:* "second letter of the country where (non-capital) city X is". The base model gets this right only ~30% of the time.
 - *Learning:* after SFT, accuracy on held-out cities of trained countries was **0.85, vs 0.32 for untrained countries**, so the model learned it at the country level.
-- *Reliance:* ablating the country's J-directions now costs **3.35 logits**, vs 0.79 in the base model.
-- *RL (GRPO):* gives the same result, **3.21**.
+- *How we test reliance:* we erase the country's J-directions at the city tokens, in layers 5–14 at once, and see how much the answer suffers.
+  - The score is the correct letter's logit minus the average of the other 25 letters.
+  - We report the drop in that score, minus the drop from erasing a random subspace of the same size.
+- *Reliance:* after SFT, erasing the country costs **3.35 logits**; in the base model it costs 0.79.
+  - In accuracy terms, it pulls the trained model from 0.89 down to 0.71 (base: 0.32 → 0.26).
+  - The model now needs the J-directions to do the new skill.
+- *RL (GRPO):* gives the same result, **3.21 logits** (accuracy 0.98 → 0.89).
 
 **3. The test would have caught a bypass (positive control).**
 - *Setup:* we trained the same skill while scrambling the country's J-component at every training step. This forces the model to learn without it.
 - *Accuracy:* the model learns just as well (1.00 trained / 0.82 held-out cities).
-- *Reliance:* ablation now costs only **0.36 logits**.
+- *Reliance:* erasing the country now costs only **0.36 logits**, and accuracy barely moves (0.91 → 0.90).
+  - Its accuracy matches the SFT model's, so the 3.35 vs 0.36 gap is not a confidence effect.
 - *What it shows:* post-training *can* move computation out of J-space, and our measure sees it when it happens. So steps 1–2 are real negatives, not an insensitive instrument.
 
 **4. Where it does happen, a readout monitor can't see it.**

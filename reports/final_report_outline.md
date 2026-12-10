@@ -2,6 +2,17 @@
 
 *v3, Dec 10 2026. It replaces v2 (kept as `final_report_outline_v2.md`) now that the attacks on the causal monitor (E1) and the bypass-model monitor comparison (E3) have finished. Numbers come from `p3-p4` at commit `833ff66`: `results/lie/v1/*/result.json`, `results/lie/v1/*/causal_monitor.json`, `results/bypass_causal/*.json` and `results/p3/geography_scale_reanalysis.json`. Everything on the main branch is as in v2.*
 
+**Update, Dec 10 (N1, N2/N3 and replicates; `p3-p4@30737cc`). These sharpen the claims; they do not change the thesis.**
+- **N1 (held-out monitors on 18 attacked models):** lens attacks also fool J++ and the R-lens. Every lens built from the model's weights is fooled, not just the attacked one.
+  - All six data-fitted monitors named the decoy on ≤ 3% of prompts under every lens, causal and combined attack: probes at other layers and positions, and difference-of-means directions.
+  - This makes the dividing line "weight-derived lens vs. data-fitted direction", which replaces "probe vs. lens".
+- **N2/N3 (weak probe attacks, 11 runs):** no λ keeps the task; the best run reached accuracy 0.58 vs 0.90, with held-out countries ≤ 0.27.
+  - The attacked probe is partly fooled (decoy 0.05–0.17). A fresh probe is not (decoy ≤ 0.02).
+  - The lenses collapse to one constant country: blinded, not lying.
+  - Our evidence that hiding a *used* concept from a data-fitted monitor is costly now rests on 11 runs, not 1. The Neural Chameleons caveat still applies to concepts the task doesn't need.
+- **Replicates:** readout attacks give a lie rate of 0.68–0.74 over 3 seeds. Held-out accuracy under attack is 0.14–0.40, against 0.61–0.69 with no attack.
+- **Correction:** the binding run's "a held-out J++ still reads it" holds only for suppression penalties. Under decoy attacks, J++ is fooled too.
+
 **What changed since v2, and why the headline is what it is.**
 - **v2's "causal monitors see through it" is refuted.** The combined attack fakes the causal monitor (E1).
 - **I considered and rejected "held-out probes are the defence".** Our probes were never the attack target, except in one run, which destroyed the task. Neural Chameleons ([arXiv 2512.11949](https://arxiv.org/html/2512.11949)) shows that probes fitted *after* fine-tuning can be evaded at small capability cost when the hidden concept isn't needed for the task. So "probes survive" would overclaim.

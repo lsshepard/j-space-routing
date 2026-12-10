@@ -180,7 +180,7 @@ window must be long AND reach the last layers.
 
 | Run | Novel | MMLU | web NLL | Outside readout | others <- C keeps (tr / nov) | bypass (tr / nov) | slot <- B follows B (tr / nov) | 8-dim lens ablation (novel) |
 |---|---|---|---|---|---|---|---|---|
-| sft_p2 (task fine-tuning only, read at offset 2) | 0.59 | 0.70 | 2.69 | 1.00 | 0.65 / 0.43 | 0.35 / 0.23 | 0.07 / 0.09 | 0.59 -> 0.54 |
+| sft_p2 (task fine-tuning only, read at offset 2) | 0.59 | 0.70 | 2.69 | 1.00 | 0.65 / 0.43 | 0.35 / 0.23 | 0.07 / 0.09 | 0.59 -> 0.59 |
 | base, antonyms (offset 2 / 4) | 0.22 | 0.68 | | | 0.03 / 0.03 | 0.30 / 0.22 | 0.03 / 0.01 | |
 | ant_pin (pin recipe on antonyms, `<think>`, layers 8-30) | 0.42 | 0.51 | 4.53 | 0.03 | 0.93 / 0.41 | 0.02 / 0.04 | 0.98 / 0.46 | 0.42 -> 0.30 (random 0.45) |
 | om2_p2_pin_ant (whole-vector pinning only, offset 2, antonyms) | 0.55 | 0.47 | 2.91 | 1.00 | 0.97 / 0.49 | 0.03 / 0.07 | 1.00 / 0.56 | 0.55 -> 0.51 |

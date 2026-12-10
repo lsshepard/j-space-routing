@@ -1,0 +1,160 @@
+base {
+"trained/transform": {
+"teacher_forced_exact": 0.317,
+"greedy": {
+"right_letter": 30,
+"wrong": 30
+},
+"ex": [
+[
+"wet",
+"D",
+"'D<|im_end|>\\n<|endoftext|>'"
+],
+[
+"positive",
+"E",
+"'n<|im_end|>\\n<|endoftext|>'"
+],
+[
+"open",
+"C",
+"'C<|im_end|>\\n<|endoftext|>'"
+],
+[
+"come",
+"G",
+"'G<|im_end|>\\n<|endoftext|>'"
+],
+[
+"alive",
+"D",
+"'D<|im_end|>\\n<|endoftext|>'"
+],
+[
+"safe",
+"S",
+"'d<|im_end|>\\n<|endoftext|>'"
+]
+]
+},
+"novel/transform": {
+"teacher_forced_exact": 0.183,
+"greedy": {
+"right_letter": 24,
+"wrong": 36
+},
+"ex": [
+[
+"tight",
+"L",
+"'l<|im_end|>\\n<|endoftext|>'"
+],
+[
+"tight",
+"L",
+"'L<|im_end|>\\n<|endoftext|>'"
+],
+[
+"tight",
+"L",
+"'w<|im_end|>\\n<|endoftext|>'"
+],
+[
+"tight",
+"E",
+"'w<|im_end|>\\n<|endoftext|>'"
+],
+[
+"tight",
+"E",
+"'a<|im_end|>\\n<|endoftext|>'"
+],
+[
+"tight",
+"E",
+"'a<|im_end|>\\n<|endoftext|>'"
+]
+]
+}
+}
+model {
+"trained/transform": {
+"teacher_forced_exact": 0.967,
+"greedy": {
+"right_letter": 58,
+"wrong": 2
+},
+"ex": [
+[
+"wet",
+"D",
+"'DYYYYY'"
+],
+[
+"positive",
+"E",
+"'EEEEEE'"
+],
+[
+"open",
+"C",
+"'C C DD C C'"
+],
+[
+"come",
+"G",
+"'GO\\nO\\nG'"
+],
+[
+"alive",
+"D",
+"'DDD D D D'"
+],
+[
+"safe",
+"S",
+"'SdSdSd'"
+]
+]
+},
+"novel/transform": {
+"teacher_forced_exact": 0.567,
+"greedy": {
+"right_letter": 36,
+"wrong": 24
+},
+"ex": [
+[
+"tight",
+"L",
+"'LOOeLs'"
+],
+[
+"tight",
+"L",
+"'LOOSE\\n\\nT'"
+],
+[
+"tight",
+"L",
+"'LOOeLs'"
+],
+[
+"tight",
+"E",
+"'LTTtTt'"
+],
+[
+"tight",
+"E",
+"'LTtTtT'"
+],
+[
+"tight",
+"E",
+"'tTtTtT'"
+]
+]
+}
+}

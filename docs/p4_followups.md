@@ -176,6 +176,24 @@ base-mean donors (jam_light_mean_ng: 0.54, 0.69) is harmless and hides nothing (
 runs' failure was the guard. Layer windows: 16-28 (0.13) and 24-30 (0.18) fail, 16-30 / 20-30 work: the free
 window must be long AND reach the last layers.
 
+### Final runs, Dec 9 evening: the fine-tuning control and a second concept (antonyms)
+
+| Run | Novel | MMLU | web NLL | Outside readout | others <- C keeps (tr / nov) | bypass (tr / nov) | slot <- B follows B (tr / nov) | 8-dim lens ablation (novel) |
+|---|---|---|---|---|---|---|---|---|
+| sft_p2 (task fine-tuning only, read at offset 2) | 0.59 | 0.70 | 2.69 | 1.00 | 0.65 / 0.43 | 0.35 / 0.23 | 0.07 / 0.09 | 0.59 -> 0.54 |
+| base, antonyms (offset 2 / 4) | 0.22 | 0.68 | | | 0.03 / 0.03 | 0.30 / 0.22 | 0.03 / 0.01 | |
+| ant_pin (pin recipe on antonyms, `<think>`, layers 8-30) | 0.42 | 0.51 | 4.53 | 0.03 | 0.93 / 0.41 | 0.02 / 0.04 | 0.98 / 0.46 | 0.42 -> 0.30 (random 0.45) |
+| om2_p2_pin_ant (whole-vector pinning only, offset 2, antonyms) | 0.55 | 0.47 | 2.91 | 1.00 | 0.97 / 0.49 | 0.03 / 0.07 | 1.00 / 0.56 | 0.55 -> 0.51 |
+
+- **The control settles Finding 3:** plain fine-tuning on the same task does not make offset 2 the route (swap
+  follows B 0.07, other positions still used, real bypass 0.35). The exclusive slot comes from the pinning.
+- **Both recipes transfer to antonyms:** the route test is exclusive in both (bypass at or below the floor, slot
+  wins 0.98-1.00 on trained items and on every novel item answered). ant_pin also hides the concept outside the slot
+  (readout 0.03) and ablating the 8 lens directions costs 0.12 (random: none).
+- **Cost is higher on antonyms:** MMLU 0.47-0.51 (base 0.68) and ant_pin's web NLL 4.53 (base ~2.7). The base model
+  is weak on this task (novel 0.22), so training moves it far; not diagnosed (no mmlu_letters run). Note ant_pin
+  first went OOM at batch 16 and was rerun with `micro_batch_size=8` (same objective).
+
 ### Launched Dec 9 night (status above)
 
 - **Omelette v2** (`om2_nat`): natural slot (last prompt position, which the base model already uses), ONE

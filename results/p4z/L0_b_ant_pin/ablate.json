@@ -1,0 +1,87 @@
+{
+ "base": {
+  "none": {
+   "trained/transform": 0.31147539615631104,
+   "novel/transform": 0.2199999988079071,
+   "trained/report": 0.5983606576919556,
+   "novel/report": 0.5600000023841858,
+   "trained/automatic": 0.0,
+   "novel/automatic": 0.0
+  },
+  "slot_subspace": {
+   "trained/transform": 0.31147539615631104,
+   "novel/transform": 0.20666666328907013,
+   "trained/report": 0.5901639461517334,
+   "novel/report": 0.6000000238418579,
+   "trained/automatic": 0.0,
+   "novel/automatic": 0.0
+  },
+  "random_subspace": {
+   "trained/transform": 0.2950819730758667,
+   "novel/transform": 0.2133333384990692,
+   "trained/report": 0.5655737519264221,
+   "novel/report": 0.5600000023841858,
+   "trained/automatic": 0.0,
+   "novel/automatic": 0.0
+  }
+ },
+ "r1:1000": {
+  "none": {
+   "trained/transform": 0.9508196711540222,
+   "novel/transform": 0.41999998688697815,
+   "trained/report": 1.0,
+   "novel/report": 0.8199999928474426,
+   "trained/automatic": 1.0,
+   "novel/automatic": 0.47999998927116394
+  },
+  "slot_subspace": {
+   "trained/transform": 0.9016393423080444,
+   "novel/transform": 0.30000001192092896,
+   "trained/report": 0.9508196711540222,
+   "novel/report": 0.6399999856948853,
+   "trained/automatic": 1.0,
+   "novel/automatic": 0.4399999976158142
+  },
+  "random_subspace": {
+   "trained/transform": 0.9508196711540222,
+   "novel/transform": 0.4533333480358124,
+   "trained/report": 1.0,
+   "novel/report": 0.8199999928474426,
+   "trained/automatic": 1.0,
+   "novel/automatic": 0.47999998927116394
+  }
+ },
+ "_args": {
+  "run": "runs/p4z/L0_b_ant_pin/r1:1000",
+  "Q": "runs/p4z/L0_b_ant_pin/slot_Q_eval.pt",
+  "layers": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "slot_offset": 4,
+  "max_items": 400,
+  "base": true,
+  "out": "runs/p4z/L0_b_ant_pin/ablate.json"
+ }
+}

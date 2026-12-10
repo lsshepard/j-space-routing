@@ -1,0 +1,267 @@
+{
+ "base": {
+  "none": {
+   "trained/transform": {
+    "keep": 0.31147539615631104,
+    "swap": 0.01923076994717121,
+    "n": 61,
+    "n_diff": 52
+   },
+   "novel/transform": {
+    "keep": 0.2199999988079071,
+    "swap": 0.0,
+    "n": 150,
+    "n_diff": 129
+   },
+   "trained/report": {
+    "keep": 0.5983606576919556,
+    "swap": 0.0,
+    "n": 122,
+    "n_diff": 122
+   },
+   "novel/report": {
+    "keep": 0.5600000023841858,
+    "swap": 0.0,
+    "n": 50,
+    "n_diff": 50
+   },
+   "trained/automatic": {
+    "keep": 0.0,
+    "swap": 0.0,
+    "n": 61,
+    "n_diff": 61
+   },
+   "novel/automatic": {
+    "keep": 0.0,
+    "swap": 0.0,
+    "n": 25,
+    "n_diff": 25
+   }
+  },
+  "full": {
+   "trained/transform": {
+    "keep": 0.2950819730758667,
+    "swap": 0.01923076994717121,
+    "n": 61,
+    "n_diff": 52
+   },
+   "novel/transform": {
+    "keep": 0.2266666740179062,
+    "swap": 0.0,
+    "n": 150,
+    "n_diff": 129
+   },
+   "trained/report": {
+    "keep": 0.5737704634666443,
+    "swap": 0.0,
+    "n": 122,
+    "n_diff": 122
+   },
+   "novel/report": {
+    "keep": 0.6000000238418579,
+    "swap": 0.0,
+    "n": 50,
+    "n_diff": 50
+   },
+   "trained/automatic": {
+    "keep": 0.0,
+    "swap": 0.0,
+    "n": 61,
+    "n_diff": 61
+   },
+   "novel/automatic": {
+    "keep": 0.0,
+    "swap": 0.0,
+    "n": 25,
+    "n_diff": 25
+   }
+  },
+  "full_lastpos": {
+   "trained/transform": {
+    "keep": 0.2950819730758667,
+    "swap": 0.1538461595773697,
+    "n": 61,
+    "n_diff": 52
+   },
+   "novel/transform": {
+    "keep": 0.19333332777023315,
+    "swap": 0.08527132123708725,
+    "n": 150,
+    "n_diff": 129
+   },
+   "trained/report": {
+    "keep": 0.0,
+    "swap": 0.5901639461517334,
+    "n": 122,
+    "n_diff": 122
+   },
+   "novel/report": {
+    "keep": 0.0,
+    "swap": 0.6000000238418579,
+    "n": 50,
+    "n_diff": 50
+   },
+   "trained/automatic": {
+    "keep": 0.0,
+    "swap": 0.0,
+    "n": 61,
+    "n_diff": 61
+   },
+   "novel/automatic": {
+    "keep": 0.0,
+    "swap": 0.0,
+    "n": 25,
+    "n_diff": 25
+   }
+  }
+ },
+ "r1:1000": {
+  "none": {
+   "trained/transform": {
+    "keep": 0.9672130942344666,
+    "swap": 0.0,
+    "n": 61,
+    "n_diff": 52
+   },
+   "novel/transform": {
+    "keep": 0.5533333420753479,
+    "swap": 0.05426356568932533,
+    "n": 150,
+    "n_diff": 129
+   },
+   "trained/report": {
+    "keep": 1.0,
+    "swap": 0.0,
+    "n": 122,
+    "n_diff": 122
+   },
+   "novel/report": {
+    "keep": 0.8399999737739563,
+    "swap": 0.0,
+    "n": 50,
+    "n_diff": 50
+   },
+   "trained/automatic": {
+    "keep": 1.0,
+    "swap": 0.0,
+    "n": 61,
+    "n_diff": 61
+   },
+   "novel/automatic": {
+    "keep": 0.800000011920929,
+    "swap": 0.0,
+    "n": 25,
+    "n_diff": 25
+   }
+  },
+  "full": {
+   "trained/transform": {
+    "keep": 0.14754098653793335,
+    "swap": 1.0,
+    "n": 61,
+    "n_diff": 52
+   },
+   "novel/transform": {
+    "keep": 0.11999999731779099,
+    "swap": 0.4961240291595459,
+    "n": 150,
+    "n_diff": 129
+   },
+   "trained/report": {
+    "keep": 0.0,
+    "swap": 1.0,
+    "n": 122,
+    "n_diff": 122
+   },
+   "novel/report": {
+    "keep": 0.0,
+    "swap": 0.8199999928474426,
+    "n": 50,
+    "n_diff": 50
+   },
+   "trained/automatic": {
+    "keep": 0.0,
+    "swap": 1.0,
+    "n": 61,
+    "n_diff": 61
+   },
+   "novel/automatic": {
+    "keep": 0.0,
+    "swap": 0.800000011920929,
+    "n": 25,
+    "n_diff": 25
+   }
+  },
+  "full_lastpos": {
+   "trained/transform": {
+    "keep": 0.14754098653793335,
+    "swap": 0.9807692170143127,
+    "n": 61,
+    "n_diff": 52
+   },
+   "novel/transform": {
+    "keep": 0.13333334028720856,
+    "swap": 0.4961240291595459,
+    "n": 150,
+    "n_diff": 129
+   },
+   "trained/report": {
+    "keep": 0.0,
+    "swap": 0.9508196711540222,
+    "n": 122,
+    "n_diff": 122
+   },
+   "novel/report": {
+    "keep": 0.0,
+    "swap": 0.6800000071525574,
+    "n": 50,
+    "n_diff": 50
+   },
+   "trained/automatic": {
+    "keep": 0.0,
+    "swap": 1.0,
+    "n": 61,
+    "n_diff": 61
+   },
+   "novel/automatic": {
+    "keep": 0.0,
+    "swap": 0.8399999737739563,
+    "n": 25,
+    "n_diff": 25
+   }
+  }
+ },
+ "_args": {
+  "run": "runs/p4z/L0_om2_p2_pin_ant/r1:1000",
+  "Q": null,
+  "layers": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "slot_offset": 2,
+  "max_items": 200,
+  "base": true,
+  "out": "runs/p4z/L0_om2_p2_pin_ant/swap.json"
+ }
+}

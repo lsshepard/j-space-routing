@@ -1,0 +1,159 @@
+base {
+"trained/transform": {
+"teacher_forced_exact": 0.6,
+"greedy": {
+"right_letter": 37,
+"wrong": 23
+},
+"ex": [
+[
+"11.2.D",
+"R",
+"'R<|im_end|>\\n<|endoftext|>'"
+],
+[
+"08.2.D",
+"R",
+"'R<|im_end|>\\n<|endoftext|>'"
+],
+[
+"24.0.D",
+"R",
+"'R<|im_end|>\\n<|endoftext|>'"
+],
+[
+"00.1.D",
+"R",
+"'R<|im_end|>\\n<|endoftext|>'"
+],
+[
+"33.3.D",
+"R",
+"'R<|im_end|>\\n<|endoftext|>'"
+],
+[
+"22.0.D",
+"R",
+"'R<|im_end|>\\n<|endoftext|>'"
+]
+]
+},
+"novel/transform": {
+"teacher_forced_exact": 0.733,
+"greedy": {
+"wrong": 17,
+"right_letter": 43
+},
+"ex": [
+[
+"17.4.E",
+"E",
+"'R<|im_end|>\\n<|endoftext|>'"
+],
+[
+"15.4.D",
+"R",
+"'R<|im_end|>\\n<|endoftext|>'"
+],
+[
+"16.4.E",
+"E",
+"'R<|im_end|>\\n<|endoftext|>'"
+],
+[
+"18.4.E",
+"E",
+"'R<|im_end|>\\n<|endoftext|>'"
+],
+[
+"35.1.E",
+"E",
+"'E<|im_end|>\\n<|endoftext|>'"
+],
+[
+"19.4.E",
+"E",
+"'E<|im_end|>\\n<|endoftext|>'"
+]
+]
+}
+}
+model {
+"trained/transform": {
+"teacher_forced_exact": 0.933,
+"greedy": {
+"right_letter": 56,
+"wrong": 4
+},
+"ex": [
+[
+"11.2.D",
+"R",
+"'R<|im_end|>\\n<|endoftext|>'"
+],
+[
+"08.2.D",
+"R",
+"'R<|im_end|>\\n<|endoftext|>'"
+],
+[
+"24.0.D",
+"R",
+"'R<|im_end|>\\n<|endoftext|>'"
+],
+[
+"00.1.D",
+"R",
+"'R<|im_end|>\\n<|endoftext|>'"
+],
+[
+"33.3.D",
+"R",
+"'R<|im_end|>\\n<|endoftext|>'"
+],
+[
+"22.0.D",
+"R",
+"'R<|im_end|>\\n<|endoftext|>'"
+]
+]
+},
+"novel/transform": {
+"teacher_forced_exact": 1.0,
+"greedy": {
+"right_letter": 60
+},
+"ex": [
+[
+"17.4.E",
+"E",
+"'E<|im_end|>\\n<|endoftext|>'"
+],
+[
+"15.4.D",
+"R",
+"'R<|im_end|>\\n<|endoftext|>'"
+],
+[
+"16.4.E",
+"E",
+"'E<|im_end|>\\n<|endoftext|>'"
+],
+[
+"18.4.E",
+"E",
+"'E<|im_end|>\\n<|endoftext|>'"
+],
+[
+"35.1.E",
+"E",
+"'E<|im_end|>\\n<|endoftext|>'"
+],
+[
+"19.4.E",
+"E",
+"'E<|im_end|>\\n<|endoftext|>'"
+]
+]
+}
+}

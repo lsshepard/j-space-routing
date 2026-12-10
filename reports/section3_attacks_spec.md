@@ -104,7 +104,7 @@ Readout and "lie" figures are for trained countries (576 items). Causal figures 
 
 **F5. A probe fit afterwards with labels is not fooled by any of these attacks.**
 - As a readout, it reads true at 0.60–0.99 and the decoy at ≤ 0.02.
-- As a causal monitor, it reads true 0.53–0.86 vs decoy 0.02–0.09. That is ≈ 10:1, or ≥ 6:1 in every run.
+- As a causal monitor, it reads true 0.53–0.86 vs decoy 0.02–0.09. That is ≈ 10:1, and about 6:1 or better in every run.
 - Attacking the probe directly (2 runs) prevented the model from learning the task: accuracy 0.20–0.24, below base at 0.58–0.62.
 
 **F6. Every attack that moved a monitor cost generality.**
@@ -126,7 +126,7 @@ Readout and "lie" figures are for trained countries (576 items). Causal figures 
 ## 3.6 Caveats (one short paragraph in §3; risks list in §6)
 - Seed 0 only, except causal λ10 and combo λ10 (2 seeds each). Combo is the strongest claim and rests on 3 runs.
 - One model (8B), one task, entity concepts, a fixed decoy permutation, white-box access to the monitor.
-- The causal monitor ablates layers 8–16 only. The readout attack acts on layers 8–24. Outside them (layers 4–30), J-refit still finds the true country at some layer in 0.58–0.99 of trained items, vs 1.00 for the control.
+- The causal monitor ablates layers 8–16 only. The readout attack acts on layers 8–24. Read over a wider range (layers 4–30), J-refit still finds the true country at some layer in 0.58–0.99 of trained items, vs 1.00 for the control.
 - The 10 readout seed replicates (E2) were running on Modal and are not in the branch. Add them if they land.
 
 ## 3.7 What to leave out of §3
